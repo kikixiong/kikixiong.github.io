@@ -1,6 +1,6 @@
 {
   "assessment": "computational predictions only",
-  "generated_at": "2026-11-30T10:15:10.847859+00:00",
+  "generated_at": "2026-11-30T10:30:11.070071+00:00",
   "protocol": {
     "attempts_per_replicate": 50,
     "recruiter": "VHL",
@@ -32,7 +32,7 @@
     },
     {
       "accepted": 50,
-      "af3_complete": 2,
+      "af3_complete": 4,
       "af3_predict_submitted": 5,
       "af3_prepare_failed": 0,
       "af3_prepared": 5,
@@ -52,7 +52,7 @@
     },
     {
       "accepted": 50,
-      "af3_complete": 3,
+      "af3_complete": 5,
       "af3_predict_submitted": 7,
       "af3_prepare_failed": 0,
       "af3_prepared": 7,
@@ -72,7 +72,7 @@
     },
     {
       "accepted": 50,
-      "af3_complete": 2,
+      "af3_complete": 3,
       "af3_predict_submitted": 5,
       "af3_prepare_failed": 0,
       "af3_prepared": 5,
@@ -132,7 +132,7 @@
     },
     {
       "accepted": 50,
-      "af3_complete": 1,
+      "af3_complete": 4,
       "af3_predict_submitted": 19,
       "af3_prepare_failed": 0,
       "af3_prepared": 19,
@@ -172,7 +172,7 @@
     },
     {
       "accepted": 50,
-      "af3_complete": 3,
+      "af3_complete": 5,
       "af3_predict_submitted": 5,
       "af3_prepare_failed": 0,
       "af3_prepared": 5,
@@ -185,7 +185,7 @@
       "joint_pass": 0,
       "joint_unknown": 0,
       "legal_unique_in_run": 50,
-      "phase": "af3_predicting",
+      "phase": "auditing",
       "replicate": 1,
       "tack_complete": 50,
       "target": "PTPN6"
@@ -232,7 +232,7 @@
     },
     {
       "accepted": 50,
-      "af3_complete": 2,
+      "af3_complete": 5,
       "af3_predict_submitted": 9,
       "af3_prepare_failed": 0,
       "af3_prepared": 9,
@@ -252,10 +252,10 @@
     }
   ],
   "schema": "prodex.public_progress.v2",
-  "source_checked_at": "2026-11-30T18:14:43.263097+08:00",
+  "source_checked_at": "2026-11-30T18:29:15.282465+08:00",
   "targets": [
     {
-      "af3_complete_unique": 10,
+      "af3_complete_unique": 15,
       "af3_prepare_failed": 0,
       "af3_selected_unique": 20,
       "assembled_unique": 200,
@@ -269,7 +269,7 @@
       "tack_complete_unique": 200
     },
     {
-      "af3_complete_unique": 11,
+      "af3_complete_unique": 14,
       "af3_prepare_failed": 0,
       "af3_selected_unique": 59,
       "assembled_unique": 196,
@@ -283,7 +283,7 @@
       "tack_complete_unique": 196
     },
     {
-      "af3_complete_unique": 10,
+      "af3_complete_unique": 15,
       "af3_prepare_failed": 0,
       "af3_selected_unique": 20,
       "assembled_unique": 200,
