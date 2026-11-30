@@ -27,12 +27,13 @@ const stateText=r=>r.blocker||((r.agent_state==='needs_attention'?'Agent 待处�
 const bar=(label,n,denom,style='')=>`<div class="track ${style}"><span style="width:${pct(n,denom)}%"></span></div><div class="track-label"><span>${label}</span><b>${integer(n)} / ${integer(denom)}</b></div>`;
 function render(d){
  const targets=d.targets, runs=d.runs;
- const total=(key)=>targets.reduce((n,t)=>n+(t.summary_available?t[key]:0),0);
+ const total=key=>targets.length===3&&targets.every(t=>Number.isInteger(t[key]))?targets.reduce((sum,t)=>sum+t[key],0):null;
  const source=new Date(d.source_checked_at), age=(Date.now()-source.getTime())/60000;
  $('fresh-label').textContent=Number.isFinite(age)&&age>30?'快照更新超过 30 分钟':'最近一次计算快照';
  $('fresh-detail').textContent=source.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})+' 北京时间';
  const failed=runs.reduce((n,r)=>n+r.af3_prepare_failed,0);
- $('blocker').innerHTML=failed?`<div class="error" style="margin-bottom:16px"><strong>AF3 准备受阻</strong> · ${integer(failed)} 条结构准备作业的原生回执为失败，原因归类为参数摘要缓存不可用。当前 AF3 五样本完成数依据真实作业回执统计。</div>`:'';
+ const cacheFailures=runs.filter(r=>r.blocker==='AF3 参数摘要缓存待修复').reduce((n,r)=>n+r.af3_prepare_failed,0);
+ $('blocker').innerHTML=failed?`<div class="error" style="margin-bottom:16px"><strong>AF3 准备受阻</strong> · ${integer(failed)} 条结构准备作业的原生回执为失败，其中 ${integer(cacheFailures)} 项报告参数摘要缓存不可用。</div>`:'';
  const cards=[['设计尝试',total('attempted'),'/ 600 个名额'],['入库唯一分子',total('assembled_unique'),'三靶点合计'],['TACK 完成',total('tack_complete_unique'),'同条件预测'],['AF3 五样本完成',total('af3_complete_unique'),'每分子五个结构样本']];
  $('summary').innerHTML=cards.map(([label,val,sub])=>`<div class="metric"><span class="value">${integer(val)}</span><span class="label">${label} · ${sub}</span></div>`).join('');
  $('targets').innerHTML=targets.map(t=>{
