@@ -1009,8 +1009,10 @@ dialog::backdrop {
   font-weight: 400;
   color: var(--ink);
 }
-#baseline-table .baseline-tbd {
+#baseline-table td[colspan] {
   text-align: left;
+}
+#baseline-table .baseline-tbd {
   color: #a32e39;
   font-weight: 650;
 }
@@ -2026,9 +2028,9 @@ dialog::backdrop {
           <p>同预算提名，在同一靶点和任务内分别比较指标分布及先验参照。正式排名待测。</p>
         </div>
         <section id="benchmark-baselines" class="baseline-panel" aria-labelledby="baselines-title">
-          <h3 id="baselines-title">方法基线对照</h3>
-          <p>RFD4 与纯 LLM 两条基线均取未经精修的初代候选，由 ESMFold2 Standard 评分。GLP‑1R 和 TfR1 各覆盖同一组 100 个靶点表面区域，每种方法每个区域生成 2 条。</p>
-          <div class="snapshot-scroll" role="region" tabindex="0" aria-label="按靶点比较各基线，可横向滚动">
+          <h3 id="baselines-title">NanoBuddy 与初代基线对照</h3>
+          <p>纯 LLM 与纯 RFD4 两行展示未经精修的初代。NanoBuddy 一行汇总各代精修产生的设计，每条设计记录计一次。三行均使用 ESMFold2 Standard 评分。</p>
+          <div class="snapshot-scroll" role="region" tabindex="0" aria-label="按靶点比较 NanoBuddy 与基线，可横向滚动">
             <table id="baseline-table" aria-labelledby="baselines-title">
               <thead>
                 <tr>
@@ -2045,10 +2047,11 @@ dialog::backdrop {
               </thead>
             </table>
           </div>
-          <p>六组初代的双向最小 ipSAE 中位数均为 0。前五名取各方法在该靶点按 ipSAE 排名前五的中位数。TNF‑α 的生成数分别为 96 和 30，最高分受样本数影响。</p>
+          <p>GLP‑1R 和 TfR1 的两条初代基线各用 200 个名额。NanoBuddy 分别从 7 个和 4 个入选的 RFD4 初代出发，额外生成 100 个和 66 个子代。表中计数仅覆盖各自行的生成阶段。TNF‑α 仅有初代结果。</p>
           <details class="evidence">
             <summary>统计口径与数据来源</summary>
-            <p>数据截至 2026 年 12 月 2 日 03:50 UTC。按三个靶点冻结的 ranking.csv 中的生成方法与亲本字段识别初代，每条有评分的候选计一次。ipSAE 取两个方向的较小值，链对 ipTM 取抗原→VHH，VHH pLDDT 为 0–100。ΔSASA 按有该读数的候选汇总。0.40 仅用于描述单项分布。红色 TBD 表示该方法在这三个靶点的基准结果待补。按冻结提名做的 AF3 终评另行排名。</p>
+            <p>数据截至 2026 年 12 月 2 日 03:50 UTC。按冻结评分表的生成方法与直接亲本字段识别初代和精修子代。GLP‑1R 与 TfR1 各自的两组初代覆盖相同的 100 个靶点表面区域，每种方法每个区域生成 2 条。TfR1 的 66 条精修设计对应 65 条不同序列。精修结果同时受亲本选择与额外设计预算影响。</p>
+            <p>ipSAE 取双向较小值。前五名仅在同一靶点、同一行内按 ipSAE 排序后取中位数。链对 ipTM 取抗原→VHH，VHH pLDDT 为 0–100。ΔSASA 按有该读数的候选汇总。0.40 仅用于描述单项分布。红色 TBD 表示外部方法的结果待补。正式排名使用等预算提名后的 AF3 留出评估。</p>
           </details>
         </section>
         <figure class="threshold-figure" aria-labelledby="threshold-title">
@@ -2646,11 +2649,13 @@ window.NANOBUDDY_SNAPSHOT = {
     {
       id: 'glp1r',
       name: 'GLP-1R',
-      initialBaselines: [
+      methodResults: [
+        { arm: 'llm', n: 200, bestIpsae: 0.523498, top5MedianIpsae: 0.324194, ipsaeAt04: 2,
+          medianPairIptm: 0.16535, medianVhhPlddt: 77.385, medianSasa: 1624.2, sasaN: 176 },
         { arm: 'rfd4', n: 200, bestIpsae: 0.834377, top5MedianIpsae: 0.755408, ipsaeAt04: 20,
           medianPairIptm: 0.2101, medianVhhPlddt: 82.605, medianSasa: 1403.2, sasaN: 152 },
-        { arm: 'llm', n: 200, bestIpsae: 0.523498, top5MedianIpsae: 0.324194, ipsaeAt04: 2,
-          medianPairIptm: 0.16535, medianVhhPlddt: 77.385, medianSasa: 1624.2, sasaN: 176 }
+        { arm: 'refined', n: 100, bestIpsae: 0.897176, top5MedianIpsae: 0.871094, ipsaeAt04: 61,
+          medianPairIptm: 0.7637, medianVhhPlddt: 88.93, medianSasa: 1880.75, sasaN: 48 }
       ],
       trees: [
         {
@@ -2857,11 +2862,13 @@ window.NANOBUDDY_SNAPSHOT = {
     {
       id: 'tfr1',
       name: 'TfR1',
-      initialBaselines: [
+      methodResults: [
+        { arm: 'llm', n: 200, bestIpsae: 0.581260, top5MedianIpsae: 0.306568, ipsaeAt04: 2,
+          medianPairIptm: 0.13035, medianVhhPlddt: 78.215, medianSasa: 1783.2, sasaN: 152 },
         { arm: 'rfd4', n: 200, bestIpsae: 0.610148, top5MedianIpsae: 0.590854, ipsaeAt04: 6,
           medianPairIptm: 0.1466, medianVhhPlddt: 82.31, medianSasa: 1552.6, sasaN: 104 },
-        { arm: 'llm', n: 200, bestIpsae: 0.581260, top5MedianIpsae: 0.306568, ipsaeAt04: 2,
-          medianPairIptm: 0.13035, medianVhhPlddt: 78.215, medianSasa: 1783.2, sasaN: 152 }
+        { arm: 'refined', n: 66, bestIpsae: 0.642987, top5MedianIpsae: 0.634794, ipsaeAt04: 18,
+          medianPairIptm: 0.48135, medianVhhPlddt: 85.805, medianSasa: 1663.2, sasaN: 48 }
       ],
       trees: [
         {
@@ -2983,11 +2990,12 @@ window.NANOBUDDY_SNAPSHOT = {
     {
       id: 'tnfa',
       name: 'TNF-α',
-      initialBaselines: [
+      methodResults: [
+        { arm: 'llm', n: 30, bestIpsae: 0.212660, top5MedianIpsae: 0.012749, ipsaeAt04: 0,
+          medianPairIptm: 0.1523, medianVhhPlddt: 80.58, medianSasa: null, sasaN: 0 },
         { arm: 'rfd4', n: 90, bestIpsae: 0.474834, top5MedianIpsae: 0.312290, ipsaeAt04: 1,
           medianPairIptm: 0.17555, medianVhhPlddt: 82.66, medianSasa: 1400.6, sasaN: 30 },
-        { arm: 'llm', n: 30, bestIpsae: 0.212660, top5MedianIpsae: 0.012749, ipsaeAt04: 0,
-          medianPairIptm: 0.1523, medianVhhPlddt: 80.58, medianSasa: null, sasaN: 0 }
+        { arm: 'refined', n: 0, status: '尚未精修' }
       ],
       trees: [],
       depthCounts: [0],
@@ -3273,7 +3281,7 @@ window.NANOBUDDY_SNAPSHOT = {
 
   const snapshot = window.NANOBUDDY_SNAPSHOT;
   const baselineTable = get('baseline-table');
-  const armNames = { rfd4: 'RFD4', llm: '纯 LLM' };
+  const armNames = { llm: '纯 LLM', rfd4: '纯 RFD4', refined: 'NanoBuddy（精修）' };
   function addBaselineRow(body, targetName, method, span) {
     const row = body.insertRow();
     if (body.rows.length === 1) {
@@ -3289,11 +3297,17 @@ window.NANOBUDDY_SNAPSHOT = {
   }
   for (const target of snapshot.targets) {
     const body = baselineTable.createTBody();
-    for (const score of target.initialBaselines) {
-      const row = addBaselineRow(body, target.name, armNames[score.arm], target.initialBaselines.length);
+    for (const score of target.methodResults) {
+      const row = addBaselineRow(body, target.name, armNames[score.arm], target.methodResults.length);
+      row.append(make('td', score.n + '/' + target.budget[score.arm]));
+      if (!score.n) {
+        const status = make('td', score.status);
+        status.colSpan = baselineTable.tHead.rows[0].cells.length - 3;
+        row.append(status);
+        continue;
+      }
       const sasa = score.sasaN ? score.medianSasa.toLocaleString('zh-CN') + '（' + score.sasaN + '）' : '未测（0）';
       row.append(
-        make('td', score.n + '/' + target.budget[score.arm]),
         make('td', score.bestIpsae.toFixed(4)),
         make('td', score.top5MedianIpsae.toFixed(4)),
         make('td', score.ipsaeAt04 + '/' + score.n),
