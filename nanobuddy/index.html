@@ -1407,6 +1407,38 @@ dialog::backdrop {
     font-size: 12px;
   }
 }
+
+.gen-score {
+  font: 600 11px var(--sans);
+  fill: #245e4c;
+}
+.generation-maxima {
+  border-top: 1px solid var(--line);
+  padding: 15px clamp(12px, 2.5vw, 23px);
+}
+.generation-maxima h4 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0;
+}
+.generation-maxima p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 3px 0 10px;
+}
+.generation-maxima .current-depth {
+  background: #edf5ef;
+}
+.generation-maxima .current-depth th {
+  box-shadow: inset 3px 0 #367661;
+}
+.generation-maxima td,
+.generation-maxima th:first-child {
+  white-space: nowrap;
+}
+.generation-maxima table :is(td, th):not(:first-child) {
+  text-align: right;
+}
 </style>
   </head>
   <body>
@@ -1487,7 +1519,7 @@ dialog::backdrop {
           <div class="atlas-head">
             <div>
               <h3 id="lineage-title">精修谱系演化图</h3>
-              <p>从参加精修的初代亲本出发，沿连线查看各分支实际产生了几代子代。</p>
+              <p>从参加精修的初代亲本出发，沿连线查看各分支实际产生了几代子代。图中 ipSAE 为该代的最高值。</p>
             </div>
             <div id="lineage-target" class="atlas-picker" role="group" aria-label="选择谱系靶点"></div>
           </div>
@@ -1508,6 +1540,24 @@ dialog::backdrop {
             </div>
             <p id="generation-note" aria-live="polite"></p>
           </div>
+          <section id="generation-maxima" class="generation-maxima" aria-labelledby="maxima-title">
+            <h4 id="maxima-title">每代最高分</h4>
+            <p>按 ESMFold2 读数逐项取当代最大值。三列可以来自不同候选。G0 仅含实际产生子代的初代亲本。</p>
+            <div class="snapshot-scroll">
+              <table aria-labelledby="maxima-title">
+                <thead>
+                  <tr>
+                    <th scope="col">代数</th>
+                    <th scope="col">候选数</th>
+                    <th scope="col">双向最小 ipSAE</th>
+                    <th scope="col">抗原→VHH 链对 ipTM</th>
+                    <th scope="col">VHH pLDDT（0–100）</th>
+                  </tr>
+                </thead>
+                <tbody id="generation-maxima-rows"></tbody>
+              </table>
+            </div>
+          </section>
           <details id="reference-distributions" class="reference-detail">
             <summary>比较亲本与子代的指标分布</summary>
             <p id="distribution-scope"></p>
@@ -2390,6 +2440,13 @@ window.NANOBUDDY_SNAPSHOT = {
         }
       ],
       depthCounts: [7, 28, 44, 16, 12],
+      generationMaxima: [
+        { minIpsae: 0.834377, pairIptm: 0.9093, vhhPlddt: 93.54 },
+        { minIpsae: 0.871094, pairIptm: 0.9301, vhhPlddt: 94.29 },
+        { minIpsae: 0.818435, pairIptm: 0.9051, vhhPlddt: 94.14 },
+        { minIpsae: 0.897176, pairIptm: 0.9418, vhhPlddt: 94.01 },
+        { minIpsae: 0.840643, pairIptm: 0.9127, vhhPlddt: 92.41 }
+      ],
       parents: 25,
       distributions: [
         {
@@ -2503,6 +2560,12 @@ window.NANOBUDDY_SNAPSHOT = {
         }
       ],
       depthCounts: [4, 48, 12, 6],
+      generationMaxima: [
+        { minIpsae: 0.610148, pairIptm: 0.7082, vhhPlddt: 91.47 },
+        { minIpsae: 0.638456, pairIptm: 0.7282, vhhPlddt: 91.69 },
+        { minIpsae: 0.642987, pairIptm: 0.7336, vhhPlddt: 92.43 },
+        { minIpsae: 0.356614, pairIptm: 0.61, vhhPlddt: 90.01 }
+      ],
       parents: 6,
       distributions: [
         {
@@ -2589,6 +2652,7 @@ window.NANOBUDDY_SNAPSHOT = {
       name: 'TNF-α',
       trees: [],
       depthCounts: [0],
+      generationMaxima: [],
       parents: 0,
       distributions: [],
       budget: {
@@ -2924,7 +2988,7 @@ window.NANOBUDDY_SNAPSHOT = {
     svg.style.display = 'block';
     const vertical = smallScreen.matches;
     const w = vertical ? 380 : 900,
-      h = vertical ? 360 : 355;
+      h = vertical ? 390 : 375;
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     const parts = [
       svgEl('title', { id: 'lineage-svg-title' }, selected.name + ' 实际精修谱系'),
@@ -2936,15 +3000,15 @@ window.NANOBUDDY_SNAPSHOT = {
           '。每条边连接子代和直接亲本。'
       )
     ];
-    const axis = (d) => (vertical ? 33 + (d * (h - 61)) / max : 66 + (d * (w - 132)) / max);
+    const axis = (d) => (vertical ? 23 + (d * (h - 65)) / max : 66 + (d * (w - 132)) / max);
     selected.depthCounts.forEach((n, d) => {
       const pos = axis(d);
       parts.push(
         svgEl(
           'line',
           vertical
-            ? { x1: 72, x2: w - 10, y1: pos, y2: pos, class: 'gen-guide' }
-            : { x1: pos, x2: pos, y1: 49, y2: h - 12, class: 'gen-guide' }
+            ? { x1: 90, x2: w - 10, y1: pos, y2: pos, class: 'gen-guide' }
+            : { x1: pos, x2: pos, y1: 64, y2: h - 12, class: 'gen-guide' }
         )
       );
       parts.push(
@@ -2971,10 +3035,22 @@ window.NANOBUDDY_SNAPSHOT = {
           n + (d === 0 ? ' 亲本' : ' 子代')
         )
       );
+      parts.push(
+        svgEl(
+          'text',
+          {
+            x: vertical ? 12 : pos,
+            y: vertical ? pos + 30 : 52,
+            'text-anchor': vertical ? 'start' : 'middle',
+            class: 'gen-score'
+          },
+          'ipSAE ' + selected.generationMaxima[d].minIpsae.toFixed(4)
+        )
+      );
     });
     for (const node of nodes) {
-      node.x = vertical ? 81 + (w - 101) * node.offset : axis(node.depth);
-      node.y = vertical ? axis(node.depth) : 52 + (h - 69) * node.offset;
+      node.x = vertical ? 97 + (w - 115) * node.offset : axis(node.depth);
+      node.y = vertical ? axis(node.depth) : 67 + (h - 84) * node.offset;
     }
     for (const node of nodes) {
       if (!node.parent) continue;
@@ -3002,6 +3078,9 @@ window.NANOBUDDY_SNAPSHOT = {
       );
     }
     svg.replaceChildren(...parts);
+    for (const [d, row] of Array.from(get('generation-maxima-rows').rows).entries()) {
+      row.classList.toggle('current-depth', d === depth);
+    }
     if (depth) {
       const group = nodes.filter((node) => node.depth === depth);
       const sources = new Set(group.map((node) => node.parent)).size;
@@ -3040,6 +3119,17 @@ window.NANOBUDDY_SNAPSHOT = {
       ...counts.slice(1).map((_, i) => new Option('G' + (i + 1) + ' · 第 ' + (i + 1) + ' 代', String(i + 1)))
     );
     depthPicker.disabled = !target.trees.length;
+    get('generation-maxima').hidden = !target.generationMaxima.length;
+    get('generation-maxima-rows').replaceChildren(
+      ...target.generationMaxima.map(({ minIpsae, pairIptm, vhhPlddt }, d) =>
+        dataRow('G' + d, [
+          target.depthCounts[d],
+          minIpsae.toFixed(4),
+          pairIptm.toFixed(4),
+          vhhPlddt.toFixed(2)
+        ])
+      )
+    );
     const distributions = get('lineage-distributions');
     distributions.replaceChildren();
     get('reference-distributions').hidden = !target.trees.length;
