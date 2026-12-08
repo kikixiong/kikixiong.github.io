@@ -1795,6 +1795,33 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+.hero-secondary {
+  display: inline-block;
+  margin: 10px 0 10px 14px;
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+.affinity-table {
+  border-collapse: collapse;
+  width: min(100%, 38rem);
+  font-variant-numeric: tabular-nums;
+}
+.affinity-table caption {
+  margin: 0.5rem 0;
+  text-align: left;
+  font-weight: 650;
+}
+.affinity-table th, .affinity-table td {
+  padding: 0.28rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.affinity-table th:first-child { text-align: left; }
+.affinity-table tbody th { font-weight: 450; }
+.archive { margin-bottom: 2rem; }
+.archive > summary { font-size: 1.1rem; font-weight: 650; cursor: pointer; }
+.archive[open] > summary { margin-bottom: 1.5rem; }
 </style>
     <style>
 .historical-chart-grid {
@@ -2127,15 +2154,14 @@ dialog::backdrop {
 </style>
   </head>
   <body>
-    <a class="skip" href="#benchmark-baselines">跳到靶点指标图</a>
+    <a class="skip" href="#framework">跳到当前方案</a>
     <header>
       <div class="shell headrow">
         <a class="brand" href="#top" aria-label="NanoBuddy 首页"
           ><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>NanoBuddy</a
         >
         <nav aria-label="页内导航">
-          <a href="#candidate-board">候选看板</a><a href="#benchmark-baselines">靶点指标</a><a href="#lineage">谱系演化</a><a href="#run-progress">实验进度</a><a href="#framework">生成与精修</a
-          ><a href="#evaluation">评估</a>
+          <a href="#framework">当前方案</a><a href="#candidate-board">候选看板</a><a href="#benchmark-baselines">靶点读数</a><a href="#lineage">精修谱系</a><a href="#formal-benchmark">正式终评</a><a href="#archive">历史归档</a>
         </nav>
         <a
           class="repo"
@@ -2149,15 +2175,15 @@ dialog::backdrop {
       <section class="hero" aria-labelledby="project-title">
         <div class="herocopy">
           <div class="updated">
-            <span class="live-dot"></span>第一版实验验收 <span class="rule"></span><time id="release-date"></time>
+            <span class="live-dot"></span>方案更新 <span class="rule"></span><time id="release-date"></time>
           </div>
           <h1 id="project-title" lang="en">NanoBuddy</h1>
           <h2>多智能体纳米抗体设计</h2>
           <p>
-            NanoBuddy
-            协调生成、编辑和评审角色，记录每条纳米抗体的来源与结构反馈。第一版已汇总九个正式条件的开发评分。可逐条查看精修子代相对直接亲本的变化，等预算的独立复评仍待完成。
+            从抗原热点和固定框架生成 VHH，再用结构预测比较子代与直接亲本。这里可以查看每轮精修依据、候选读数，以及冻结提名后的独立复评进度。
           </p>
-          <a class="primary" href="#candidate-board">查看候选迭代看板 <span aria-hidden="true">↓</span></a>
+          <a class="primary" href="#framework">查看当前精修方案 <span aria-hidden="true">↓</span></a>
+          <a class="hero-secondary" href="#candidate-board">查看候选记录</a>
         </div>
         <figure class="structure">
           <div class="plate">
@@ -2195,6 +2221,65 @@ dialog::backdrop {
         <div><strong id="scope-conditions"></strong><span>靶点–任务条件</span></div>
         <div><strong id="scope-slots"></strong><span>每方法每条件最多提名</span></div>
       </section>
+      <section id="framework" class="section" aria-labelledby="framework-title">
+        <div class="section-heading">
+          <h2 id="framework-title">当前生成与精修方案</h2>
+          <p>12 月 8 日更新 · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/docs/in-silico-bench.md">Bench 版本 6bb0a13</a></p>
+        </div>
+        <h3 id="analyzer-loop">从初代到下一轮</h3>
+        <ol class="feedback-steps">
+          <li><b>生成初代。</b>设计 LLM 根据抗原热点、框架和允许变化的 CDR 提交候选；RFD4 对照用抗原结构和框架生成 VHH 及设计姿态。任务 A 保留同靶点亲本的 FR，任务 B 使用外部框架。<a href="#formal-benchmark">两项任务的输入范围</a></li>
+          <li><b>读反馈，选父代和动作。</b>ESMFold2 给出界面置信度、热点接触和姿态读数。Analyzer 可结合直接亲本、同根历史及剩余预算选动作。GFP adaptive 每轮执行一种方法，同一谱系可跨轮组合使用。</li>
+          <li><b>配对复评。</b>ESMFold2 Standard 用相同设置重跑子代和直接亲本。记录配对变化、采样数和复折叠数，再决定继续这条谱系、保留亲本，或转向别的父代。</li>
+        </ol>
+        <div class="flow">
+          <article><h4>RFD4 · 重建 CDR</h4><p>在父代姿态上默认重建 CDR3，可放宽长度范围或重建三段 CDR。每轮最多采样 4 条。</p></article>
+          <article><h4>SolubleMPNN · 改序列</h4><p>沿用父代骨架，保护 FR 和近接触位点。最多采样 40 条，按模型分数选最多 4 条复评。</p></article>
+          <article><h4>LLM · 单点编辑</h4><p>读取父代序列、CDR 范围和同根反馈，在允许的位置提出一次替换，同时记录理由。</p></article>
+        </div>
+        <h3 id="affinity-policy">亲和力在选亲时怎么用？</h3>
+        <p class="framework-note">先看姿态能否复现，再看指定热点、双向较小 ipSAE 和链对 ipTM。PRODIGY 根据复合物姿态估算 <i>K</i><sub>D</sub>；姿态和界面证据相近时，可用它辅助比较。GFP、MBP 后续筛选和精修均跳过 MochiBind。</p>
+        <details class="method-detail" id="affinity-evidence">
+          <summary>查看 216 对历史亲子的亲和力回测</summary>
+          <p>GFP 125 对、MBP 91 对。每条子代与直接父代比较，计算预测亲和力改善（Δp<i>K</i><sub>D</sub>）与各项结构改善量的 Spearman ρ。正值表示两项变化的排序趋于一致。</p>
+          <table class="affinity-table">
+            <caption>PRODIGY 预测亲和力改善与结构变化的相关性</caption>
+            <thead><tr><th scope="col">子代相对亲本的变化</th><th scope="col">GFP</th><th scope="col">MBP</th></tr></thead>
+            <tbody><tr><th scope="row">界面接触数增加</th><td>0.80</td><td>0.77</td></tr>
+              <tr><th scope="row">埋藏面积增加</th><td>0.83</td><td>0.71</td></tr>
+              <tr><th scope="row">链对 ipTM 提高</th><td>0.36</td><td>0.38</td></tr>
+              <tr><th scope="row">双向较小 ipSAE 提高</th><td>0.22</td><td>0.18</td></tr>
+              <tr><th scope="row">VHH pLDDT 提高</th><td>0.25</td><td>0.10</td></tr>
+              <tr><th scope="row">姿态 RMSD 降低</th><td>0.11</td><td>0.24</td></tr></tbody>
+          </table>
+          <p>PRODIGY 本身使用界面接触特征。另取 52 条固定 GFP 序列换种子复折叠，两次预测 <i>K</i><sub>D</sub> 排名的 ρ 为 0.22。需要用该读数选择相近的子代时，可补做跨种子亲子复评。上述 216 对的实际结合亲和力尚未测量。</p>
+          <p>MochiBind 与 PRODIGY 改善量的 ρ 为 −0.011（GFP）和 +0.019（MBP）。另用有 SPR 实测的三个 GFP–LaG19 单点子代核对，MochiBind 一条判对、一条判错，另一条交换输入顺序后判断不一致。<a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/docs/mochibind.md">回测口径</a> · <a href="https://doi.org/10.1016/j.str.2025.01.019">LaG19 实验对照</a></p>
+        </details>
+        <details class="method-detail" id="adaptive-implementation">
+          <summary>GFP 自动晋级规则、模型分工与编辑简报</summary>
+          <p>默认动作取决于父代姿态和热点。姿态可复用且触及热点时优先 SolubleMPNN，零热点时优先 RFD4；姿态不可复用时只开放 LLM 单点编辑。12 月 6 日登记的 200 条 GFP Task B 初代中，56 条满足姿态复用条件。编辑简报含抗原和父代序列、CDR 范围、结构路径、已计算的指标及同根其他子代记录。</p>
+          <p>在登记的 GFP Task B 队列，结构规则要求子代姿态可复用、热点数不降，并检查 ipSAE、链对 ipTM 或热点改善。<code>gfp-affinity-v2</code> 还允许在父子姿态均可复用、子代有界面信号，且热点数、ipSAE 与链对 ipTM 均不降时，以同次复评中更低的预测 <i>K</i><sub>D</sub> 支持晋级。当前代码使用同作业配对，跨种子一致性另作复核。<a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/src/nanobuddy/gfp_adaptive.py">配对规则实现</a></p>
+          <p>ESMFold2 用于开发评分，Boltz‑2 可独立复折叠，AF3 用于冻结提名后的留出终评。OpenDDE 曾复评历史 GFP 候选；OpenDDE-Harness 列为外部设计对照。</p>
+        </details>
+        <details class="method-detail" id="gfp-analyzer-pilot">
+          <summary>GFP t141 实例 · Analyzer 为什么保留父代？</summary>
+          <p>12 月 7 日前瞻小试的首批 4 条均未触及指定热点，Analyzer 再开 5 条，然后选亲。单点编辑子代与直接亲本同批复评，链对 ipTM 从 0.526 降至 0.106，亲本初测的热点接触也未复现，Analyzer 记录 <code>keep_parent</code>。全程尝试 11 次，10 条独特候选取得开发评分，冻结提名 0 条。</p>
+          <p>另一次 t141 初代实验把上一批反馈写入下一批 LLM 提示；五批共复评 20 条，指定热点命中 0 条。常规 <code>select</code> 也可把兄弟子代和热点记录写入 <code>lessons.json</code>，供 <code>submit --informed</code> 调整采样。模型权重保持固定。<a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/docs/in-silico-bench.md">工作流与试验记录</a></p>
+        </details>
+        <details class="method-detail" id="shared-skills">
+          <summary>5 个共享 skill 与 Raven 读取方式</summary>
+          <dl class="skill-list">
+            <div><dt>nanobuddy-task-to-harness</dt><dd>把任务及其输入输出接入可执行流程。</dd></div>
+            <div><dt>nanobuddy-biomed-workflow-design</dt><dd>定义科研问题、比较条件和证据要求。</dd></div>
+            <div><dt>nanobuddy-research-action-routing</dt><dd>结合已有读数与预算，选择下一步研究动作。</dd></div>
+            <div><dt>nanobuddy-refinement-methods</dt><dd>解读亲子配对证据，决定如何精修或补做复评。</dd></div>
+            <div><dt>nanobuddy-relation-assessment</dt><dd>离线比较预先定义的关系。</dd></div>
+          </dl>
+          <h4 id="skill-access">生成器和 Analyzer 怎么拿到 skill？</h4>
+          <p>Raven 的研究角色可通过 <code>read_skill</code> 按需读取共享 skill。隔离测试中，模型实际调用了精修 skill 并引用正文。12 月 7 日 GFP 小试走直接模型请求，三个角色当时均未获得此工具。纯序列生成和 GFP 单点编辑另有可选的 FR/CDR 背景简报。</p>
+          <p><a href="https://github.com/kikixiong/nanobuddy/blob/main/verification/raven-fork/skill-readback-20261207.json">读取验证回执</a> · <a href="https://github.com/kikixiong/nanobuddy/tree/main/skills">共享 skill 正文</a></p>
+        </details>
+      </section>
       <section id="candidate-board" class="baseline-panel candidate-board" aria-labelledby="board-title">
         <div class="board-intro">
           <div><h2 id="board-title">候选迭代看板</h2>
@@ -2215,7 +2300,7 @@ dialog::backdrop {
         <div id="board-lanes" class="board-lanes"></div>
         <details class="evidence"><summary>如何读这张卡</summary>
           <p>界面列按双向最小 ipSAE 与抗原→VHH 链对 ipTM 的变化划分，持平单独识别。箭头只表示数值方向，微小差异可能来自预测波动。pLDDT 用 0–100 标度。RMSD（Å）在抗原对齐后衡量 VHH 主链与该候选自身原设计姿态的偏差；数值越小，复现自身姿态越好。亲本和子代可有不同参照，RMSD 差值衡量两次复现误差之差。</p>
-          <p>同一亲本的不同子代各计一次，包括后续未提名的设计。缺少一侧读数时保留已有值，差值标为缺测。编号在同一条件内关联亲子记录。</p>
+          <p>同一亲本可有多张子代卡。<a href="#baseline-counting">查看配对、去重与缺测口径</a></p>
         </details>
       </section>
       <section id="benchmark-baselines" class="baseline-panel" aria-labelledby="baselines-title">
@@ -2250,7 +2335,7 @@ dialog::backdrop {
           <summary>计数、缺测与公平比较</summary>
           <p>第一版开发读数支持三种口径。默认按完整 VHH 序列在同一任务、靶点和方法内去重；同一序列多次测得同一指标时先取中位数。按设计记录查看时，每个设计编号占一次权重。两种口径都保留已测得的零分、低分和后续排除记录；某项缺测只减少该项的有效数。</p>
           <p>配对图将每条精修子代与直接亲本比较，同一亲本可对应多个子代。每项差值按对子计算，有更多子代的谱系相应占更大权重。初代和精修候选池的中位数差异也会受亲本选择及额外精修预算影响。</p>
-          <p>正式终评在同一条件下固定方法的输入权限和预算。每方法预先冻结最多四条不同 VHH，以同一留出预测器逐项复评。每项给出有效数 / 4，四条均可评估时才在同一条件内排名。<a class="case-link" href="#formal-benchmark">查看正式终评</a></p>
+          <p><a class="case-link" href="#formal-benchmark">正式提名、缺测与排名规则 →</a></p>
         </details>
         <aside id="il4ra-literature" class="evidence" aria-labelledby="il4ra-literature-title" hidden>
           <h3 id="il4ra-literature-title">IL‑4Rα · 与 OpenAI/Onava 的 VHH 如何比较</h3>
@@ -2277,7 +2362,7 @@ dialog::backdrop {
         <p class="baseline-pending"><span class="formal-tbd">TBD</span> · OpenDDE Harness、ProteinMCP、Codex CLI 和 Claude Code 的同条件对照待补。<a class="case-link" href="#formal-benchmark">查看正式终评</a></p>
       </section>
       <section id="run-progress" class="baseline-panel" aria-labelledby="run-progress-title">
-        <h2 id="run-progress-title">第一版实验验收</h2>
+        <h2 id="run-progress-title">第一版开发评分进度</h2>
         <p id="v1-status">11 个条件的旧规则精修循环均已结束。9 个正式条件已入表 <strong>4,403</strong> 条设计记录，其中 <strong>819</strong> 条为精修子代；另有两个探索队列，共 250 条精修子代，单独统计。</p>
         <p>A · TNF‑α 的最后 4 条已于 12 月 4 日 03:27 UTC 入表，精修子代收齐 100/100 条；A · GFP 在 8/100 条停机。B · IL‑4Rα 结算 106 个名额，105 条已入表。九个正式条件的等预算冻结提名终评均待补。</p>
         <p>截至 <time id="run-progress-time"></time>。每组的阶段目标为 100 个名额。“已登记”包含已提交和已结算的名额，“已结算”取生成作业的账本记录，“已入表”取该组最近一次开发评分归档。独立留出评估另计。</p>
@@ -2285,7 +2370,7 @@ dialog::backdrop {
       </section>
       <section id="experiments" class="section" aria-labelledby="experiments-title">
         <div class="section-heading">
-          <h2 id="experiments-title">精修演化</h2>
+          <h2 id="experiments-title">亲子谱系</h2>
           <p>数据截点 <time id="lineage-cutoff"></time>。<a class="case-link" href="#run-progress">查看各条件的精修进度</a></p>
         </div>
         <article class="atlas" id="lineage" aria-labelledby="lineage-title">
@@ -2327,6 +2412,122 @@ dialog::backdrop {
             <div class="historical-chart-grid" id="lineage-distributions" role="group" aria-label="直接亲本和子代的指标分布"></div>
           </details>
         </article>
+      </section>
+      <section id="evaluation" class="section eval" aria-labelledby="evaluation-title">
+        <div class="section-heading">
+          <h2 id="evaluation-title">独立结构终评</h2>
+          <p>在相同抗原构建体、先验权限和预算条件下，比较直接生成和反馈精修的候选。各方法先冻结提名，再用统一的 AF3 设置复评。</p>
+        </div>
+        <section id="formal-benchmark" class="baseline-panel formal-benchmark" aria-labelledby="formal-title">
+          <h3 id="formal-title">正式终评 · 六个靶点，九个条件</h3>
+          <p>同一靶点的 A、B 任务分别比较。差别在于设计者可以看到哪些亲本信息。</p>
+          <div class="formal-tasks">
+            <div>
+              <h4>任务 A · 固定亲本 FR，重设计 CDR</h4>
+              <strong>GFP、EGFR、TNF‑α、IL‑4Rα</strong>
+              <p>输入抗原和亲本 VHH 的四段框架区（FR）。设计三段 CDR 时隐藏天然 CDR 序列、环坐标和结合姿态。复评在相同构建体、链映射、模型和种子下计算候选相对完整亲本的差值。</p>
+            </div>
+            <div>
+              <h4>任务 B · 无同靶点亲本的 de novo 设计</h4>
+              <strong>GFP、TfR1、PMVK、IL‑4Rα、EGFR</strong>
+              <p>输入抗原，可使用通用 VHH 框架。设计期间屏蔽同靶点已知结合者及其姿态。终评检查设计姿态的复现情况。仅有序列时比较不同预测器的姿态。匹配的已知结合者可作终评参照。</p>
+            </div>
+          </div>
+          <div class="formal-explorer" id="formal-results">
+            <div class="formal-explorer-head">
+              <h4>冻结提名的独立复评</h4>
+              <label for="formal-condition">任务与靶点
+                <select id="formal-condition">
+                  <optgroup label="A · 固定亲本 FR">
+                    <option value="A-gfp">A · GFP</option>
+                    <option value="A-egfr">A · EGFR</option>
+                    <option value="A-tnfa">A · TNF‑α</option>
+                    <option value="A-il4ra">A · IL‑4Rα</option>
+                  </optgroup>
+                  <optgroup label="B · De novo">
+                    <option value="B-gfp">B · GFP</option>
+                    <option value="B-tfr1">B · TfR1</option>
+                    <option value="B-pmvk">B · PMVK</option>
+                    <option value="B-il4ra">B · IL‑4Rα</option>
+                    <option value="B-egfr">B · EGFR</option>
+                  </optgroup>
+                </select>
+              </label>
+            </div>
+            <p id="formal-result-caption" aria-live="polite"></p>
+            <div id="formal-empty" hidden>
+              <p><strong class="formal-tbd">TBD</strong> 此条件的冻结提名尚无正式留出读数。</p>
+              <ul id="formal-awaiting-metrics" aria-label="待评估的结构指标"></ul>
+              <a id="formal-develop-link" class="case-link" href="#benchmark-baselines">查看本条件的开发评分</a>
+            </div>
+            <div id="formal-metrics" class="formal-metrics"></div>
+            <details id="formal-methods" class="evidence">
+              <summary>比较方法与评估覆盖</summary>
+              <ul id="formal-method-list"></ul>
+            </details>
+          </div>
+          <details class="evidence">
+            <summary>同预算比较、冻结提名与排名规则</summary>
+            <dl class="formal-rules">
+              <div><dt>预算与提名</dt><dd>每方法每条件最多提名 4 条不同 VHH，冻结顺序、首选和已有姿态。记录工具权限、尝试数、失败数、去重数、模型调用和 GPU 时。各条件资源上限及外部方法的版本、兼容性和提名规则待定。探索批次的 200 / 200 / 100 是三类设计的名额。</dd></div>
+              <div><dt>逐条复评</dt><dd>ESMFold2 用于开发评分，Boltz‑2 用于独立复折叠。正式 AF3 终评统一种子与每个种子的样本数，先在种子内取中位数，再跨种子取中位数。分别标明事前首选（Top‑1）及每项事后最高值（Best‑of‑4）的候选编号。</dd></div>
+              <div><dt>单项排名</dt><dd>列出每项读数的中位数、范围、有效数 / 4 和缺测原因。该项四条齐备时，按中位数从高到低排名，并列取平均名次。双向最小 ipSAE、抗原→VHH 链对 ipTM、VHH pLDDT 分别排名。ΔSASA（Å²）报告分布，有姿态参照时另报抗原对齐后的 VHH 主链 RMSD（Å）。</dd></div>
+              <div><dt>达线比例</dt><dd>pLDDT 档位为 ≥ 80 / 85 / 90，ipSAE 为 ≥ 0.40 / 0.50 / 0.60，链对 ipTM 为 ≥ 0.60 / 0.70 / 0.80。逐档报告达到条数 / 该项有效数，保留未满四条时的已有读数。</dd></div>
+              <div><dt>跨靶点比较</dt><dd>匹配的参照可包括完整亲本、直接亲本和仅在终评时可见的已知结合者，标明先验权限。没有匹配参照时展示候选分布。跨靶点时只取同任务、各方法记录齐全的共同靶点，对各指标分别计算等权平均名次并注明覆盖数。</dd></div>
+              <div><dt>精修消融</dt><dd>从固定工作流起，依次开放按观测选动作、选择提名和递归精修。用最后两组的冻结提名，比较同一预算下各项中位数与达线比例的配对差。保留未采纳的修订，另报直接亲子差值、CDR 多样性和成本。九个条件的消融结果待补。</dd></div>
+            </dl>
+          </details>
+          <details class="evidence formal-history">
+            <summary>九个条件目前各有哪些相关实验？</summary>
+            <ul>
+              <li><strong>A · GFP</strong> 已知复合物对照使用了亲本 CDR 和姿态。仅给四段亲本 FR 的正式比较与完整亲本配对差值待补。</li>
+              <li><strong>A · EGFR</strong> 200 个 RFD4 结构来自外部框架。另有 18 条历史候选复评。正式亲本 FR 条件的冻结提名与配对差值待补。</li>
+              <li><strong>A · TNF‑α</strong> 有固定 FR 序列质检、18 条历史复评和探索批次的初代评分。与完整亲本同设置的正式终评待补。</li>
+              <li><strong>A · IL‑4Rα</strong> NanoBuddy 已有子代与直接亲本的开发配对。相对完整参考亲本的正式终评待补。OpenAI/Onava 文献组使用未公开的亲本复合物骨架，184 条送测中有 182 条取得读数，128 条单剂量结合筛查阳性。<a class="case-link" href="https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf#page=26">报告 §3.3.2</a></li>
+              <li><strong>B · EGFR</strong> 原 changjiang-egfr 队列使用外部框架，12 月 3 日纳入 de novo 任务。LLM 初代包含不同背景资料权限的批次，正式等预算比较需按输入权限核对。<a class="case-link" href="#baseline-B-egfr">查看 B · EGFR 开发评分</a></li>
+              <li><strong>B · GFP</strong> 外部框架初代已有预选子集的跨模型复评。OpenDDE 在该批担任复评器，端到端 OpenDDE Harness 对照与正式终评另行计数。</li>
+              <li><strong>B · TfR1</strong> 截至 12 月 2 日 03:50 UTC，早期探索批次记录了 66 个精修设计。另一次抗原盲对照记录了 3 条序列。正式等预算提名的留出结果待补。</li>
+              <li><strong>B · PMVK</strong> 12 月 2 日小试的 2 条候选均在裁剪构建体上完成开发复折叠。同条件冻结提名与正式 AF3 留出结果待补。<a class="case-link" href="#target-pmvk">查看 PMVK 的进度与参照</a></li>
+              <li><strong>B · IL‑4Rα</strong> NanoBuddy 的 de novo 提名与正式终评待补。OpenAI/Onava 的另一组初代候选有 92 条入选送测，11 条单剂量结合筛查阳性。<a class="case-link" href="https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf#page=63">报告附录 C</a></li>
+            </ul>
+            <p>NK2R 的 3 条归档序列和 75 次 AF3 重复预测保留在历史记录中。GLP‑1R 的多代精修属于额外探索。<a class="case-link" href="#target-nk2r">NK2R 历史记录</a> · <a class="case-link" href="#case-glp1r">GLP‑1R 探索轨迹</a></p>
+          </details>
+        </section>
+        <figure class="threshold-figure" aria-labelledby="threshold-title">
+          <div class="threshold-heading">
+            <div>
+              <h3 id="threshold-title">历史队列的单项指标分布</h3>
+              <p>各队列内按去重候选计数，每个指标使用自己的可评估分母。实验结合率仍待测。</p>
+            </div>
+            <div class="threshold-controls">
+              <label>观测队列<select id="distribution-cohort"></select></label>
+              <label>单项指标<select id="distribution-metric"></select></label>
+            </div>
+          </div>
+          <div class="threshold-readout" aria-live="polite" aria-atomic="true">
+            <div id="distribution-bars" class="threshold-bars"></div>
+            <div class="threshold-summary">
+              <dl>
+                <div>
+                  <dt>该指标中位数</dt>
+                  <dd id="distribution-median"></dd>
+                </div>
+                <div>
+                  <dt>观测范围</dt>
+                  <dd id="distribution-range"></dd>
+                </div>
+                <div>
+                  <dt>ΔSASA 中位数</dt>
+                  <dd id="distribution-area"></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <figcaption id="distribution-caption"></figcaption>
+        </figure>
+      </section>
+      <details class="baseline-panel archive" id="archive">
+        <summary>历史归档 · 早期精修案例、预算和靶点记录</summary>
         <section id="case-history" class="case-history" aria-labelledby="case-history-heading">
           <div class="case-heading">
             <h3 id="case-history-heading">历史精修案例 · 12 月 2 日归档</h3>
@@ -2434,245 +2635,7 @@ dialog::backdrop {
           </div>
         </article>
         <noscript>请启用 JavaScript 查看按靶点整理的实验记录，或查看仓库中的 website/progress.js。</noscript>
-      </section>
-      <section id="framework" class="section" aria-labelledby="framework-title">
-        <div class="section-heading">
-          <h2 id="framework-title">生成器与精修循环</h2>
-          <p>软件快照 <a href="https://github.com/kikixiong/nanobuddy/blob/da53a2dcaccf184643466cb7ee9d6cbcdf4c4466/docs/in-silico-bench.md">insilico-bench-20261206 · <code>da53a2d</code></a>。12 月 7 日补充 <a href="#analyzer-loop">GFP 决策记录</a>和 <a href="#skill-access">Raven 的 skill 读取验证</a>。</p>
-        </div>
-        <h3>初代候选由谁生成？</h3>
-        <p class="framework-note">
-          两类生成器都拿到抗原裁剪、指定热点和四段固定框架（FR）。任务 A 提供同靶点亲本的 FR，隐藏天然 CDR、环坐标与结合姿态。
-          任务 B 使用外部框架，设计者看不到已知同靶点结合者。GFP 配对实验使用 7EOW 的 FR。
-        </p>
-        <dl class="generation-modes">
-          <div><dt>RFD4-Proteina</dt><dd>读取抗原结构和框架条件，生成完整 VHH 序列及其相对抗原的设计姿态。</dd></div>
-          <div><dt>设计 LLM</dt><dd>序列模式读取 FR、CDR 长度范围与热点邻域，交回三段 CDR 和设计理由，再与 FR 拼成完整序列。GFP 结构模式还提供抗原骨架，作者另交回同一坐标系中的完整 VHH 主链。</dd></div>
-        </dl>
-        <h3 id="analyzer-loop">从初代提案到 Analyzer 的下一步决定</h3>
-        <p class="framework-note">12 月 7 日的 GFP t141 小试从空候选池开始。生成器提出候选，ESMFold2 给出开发读数，Analyzer 引用当时可见的证据作决定。运行入口先保存决定，再派发下一项工作。</p>
-        <ol class="feedback-steps">
-          <li><b>生成与评分。</b>设计 LLM 读取本批任务简报，提交候选。开发评估随后记录候选 ID、界面置信度、指定热点接触和姿态。新候选自己的评分从这一步起才可见。</li>
-          <li><b>分析与派发。</b>Analyzer 读取已评分候选、评估条件和可用名额，记录动作、依据和理由。首批 4 条获评分的候选均未接触指定热点，Analyzer 决定再开 5 条。看到第二批的结果后，它选定其中一条作父代。</li>
-          <li><b>编辑与配对复评。</b>编辑器读取父代简报，提交一条单点编辑子代。父代与子代在同一作业重跑后，子代的链对 ipTM 从父代的 0.526 降至 0.106，初测的热点接触在父代重跑时也消失了。Analyzer 随后记录 <code>keep_parent</code>。本次共 11 次尝试、10 条独特候选获开发评分，冻结提名 0 条。</li>
-        </ol>
-        <h3>GFP adaptive 每轮可选三种精修动作</h3>
-        <p class="framework-note">从登记的 200 条 GFP Task B 初代及已复评后代中选一个父代，每轮对它执行一种方法。同一条谱系可以先用 RFD4 重建环，复评后再让 SolubleMPNN 修改选中子代的序列。</p>
-        <div class="flow">
-          <article>
-            <h4>RFD4 · 重建环</h4>
-            <p>在父代预测姿态上重建指定 CDR。默认只重建 CDR3，长度在亲本附近调整。另可放宽 CDR3 长度，或同时重建三段 CDR。每轮最多采样 4 条。</p>
-          </article>
-          <article>
-            <h4>SolubleMPNN · 在骨架上改序列</h4>
-            <p>沿用当前父代骨架，只在开放的 CDR 位点采样，保护 FR 和靠近抗原的接触位点。每轮最多采样 40 条，按模型评分最多选 4 条复折叠。</p>
-          </article>
-          <article>
-            <h4>LLM · 单点编辑</h4>
-            <p>GFP 编辑器 GPT-6.2 Astra 读取父代和同根历史，在一段 CDR 中提出一次氨基酸替换，交回位置、原残基、新残基及理由。每轮生成 1 条。</p>
-          </article>
-        </div>
-        <h3>上一轮的反馈怎样改变下一轮？</h3>
-        <ol class="feedback-steps">
-          <li><b>选父代和动作。</b>默认规则优先考虑有界面信号的谱系，并参考该根已用的轮数。姿态可复用时，有指定热点接触就先试 SolubleMPNN，零接触就先试 RFD4。姿态不可复用时，只开放 LLM 单点编辑。agent 也可根据当前反馈快照提交带理由的选择。</li>
-          <li><b>生成子代，再与直接父代同批复评。</b>ESMFold2 Standard 在相同设置下重新预测父代和入选子代。子代自己的分数此时才产生。系统分别记录生成采样数和复折叠数，重跑的父代也占一个复折叠名额。</li>
-          <li><b>比较亲子，回到选亲。</b>子代须有可复用姿态，指定热点接触数也须持平或增加。在此前提下，双向较小 ipSAE 与抗原→VHH 链对 ipTM 均高于同批父代，或热点接触数增加且 ipSAE 持平或上升，才进入默认策略的后续选亲范围。系统保留同根其他子代的结果，可继续该谱系或转向其他父代，直至额度用完或没有可选动作。</li>
-        </ol>
-        <p class="method-example"><b>一次实际预览</b>　GFP 初代 <code>gfp-fr-t141-0002</code> 的 ipSAE 为 0.354、链对 ipTM 为 0.729，姿态可复用，指定热点接触数为 0。默认计划选它做 4 次 RFD4 的 CDR3 重建。12 月 6 日快照中，这批 200 条初代已有 56 条姿态可复用，新版 adaptive 实际生成子代为 0 条。</p>
-        <details class="method-detail">
-          <summary>编辑器能看到什么？哪些模型负责复核？</summary>
-          <p>LLM 编辑简报包含抗原序列和热点、父代完整序列、三段 CDR 的范围、已有读数、结构文件路径，以及同根各轮的动作、结果和子代指标。结构后端读取坐标。GFP 的姿态复用条件是抗原裁剪对齐 RMSD ≤ 3 Å 且重叠原子数 ≤ 5。VHH pLDDT、CDR3 接触占比、埋藏面积（ΔSASA）和可计算的姿态偏移也保留在记录里，供判读。</p>
-          <p>常规按靶点的 <code>select</code> 还整理兄弟子代差异和历次热点、裁剪表现，供后续 <code>submit --informed</code> 选取设计条件。GFP adaptive 使用本批登记与同根反馈。常规 <code>refine</code> 的三个 RFD4 预设依次为 <code>cdr3_only</code>、<code>cdr3_resample</code> 和 <code>all_cdrs</code>，对应上文的三种重建范围。固定终末 SolubleMPNN 对照从预登记的骨架队列开始。</p>
-          <p>ESMFold2 是开发阶段的预测器，AF3 用于留出终评，Boltz-2 有独立复评入口。OpenDDE 曾对历史 GFP 候选做结构预测，OpenDDE-Harness 是 Task A/B 的外部设计对照。留出读数在冻结提名后产生。</p>
-          <p><a href="https://github.com/kikixiong/nanobuddy/blob/da53a2dcaccf184643466cb7ee9d6cbcdf4c4466/src/nanobuddy/gfp_adaptive.py">选亲与晋级规则</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/da53a2dcaccf184643466cb7ee9d6cbcdf4c4466/src/nanobuddy/gfp_adaptive_edit.py">编辑简报字段</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/da53a2dcaccf184643466cb7ee9d6cbcdf4c4466/docs/gfp-adaptive.md">GFP 精修入口</a></p>
-        </details>
-        <details class="method-detail">
-          <summary>每个靶点的哪些内容会随迭代改变？</summary>
-          <p>同一靶点的候选沿亲子关系积累。复评后，下一轮可选不同的父代，改变可编辑的 CDR 或生成方法。常规 <code>select</code> 还会把本靶点历轮的亲子变化、兄弟子代差异、热点和裁剪表现写入 <code>lessons.json</code>。RFD4 在启用 <code>submit --informed</code> 时用这些记录调整新一批初代的采样条件。</p>
-          <p>当 LLM 在提示里读到前几轮的设计和反馈，再决定本轮编辑时，这一步用到了上下文学习（ICL）。GFP 单点编辑具有这个入口。常规 LLM 初代简报默认只提供设计条件及相应提案记录，不附历史预测分数。GFP adaptive 的自动选亲和方法顺序由代码决定，整个循环使用固定的模型权重和共享 skill 文本。</p>
-          <p>GFP t141 的初代实验实际把上一批反馈送入了下一批提示。五批共复评 20 条，命中指定热点 0 条。这个结果证实反馈已传到作者，收益仍需在相同预算下与不读反馈的作者配对比较。<a href="https://github.com/kikixiong/nanobuddy/blob/da53a2dcaccf184643466cb7ee9d6cbcdf4c4466/docs/in-silico-bench.md">GFP 实验记录</a></p>
-        </details>
-        <details class="method-detail" id="shared-skills" open>
-          <summary>5 个共享 skill 的职责</summary>
-          <dl class="skill-list">
-            <div><dt>nanobuddy-task-to-harness</dt><dd>把任务及其输入输出接入可执行流程。</dd></div>
-            <div><dt>nanobuddy-biomed-workflow-design</dt><dd>定义科研问题、比较条件和证据要求。</dd></div>
-            <div><dt>nanobuddy-research-action-routing</dt><dd>结合已有读数与预算，选择下一步研究动作。</dd></div>
-            <div><dt>nanobuddy-refinement-methods</dt><dd>解读亲子配对证据，决定如何精修或补做复评。</dd></div>
-            <div><dt>nanobuddy-relation-assessment</dt><dd>离线比较预先定义的关系。</dd></div>
-          </dl>
-          <h4 id="skill-access">生成器和 Analyzer 怎么拿到 skill？</h4>
-          <p>生成简报负责交代固定框架和允许设计的区域。功能分支 <code>3a37cd4</code> 可把共享的 FR/CDR 背景正文和 SHA-256 写入纯序列初代简报或 GFP 单点编辑简报，默认关闭。Analyzer 若要解释亲子复评，可查 <code>nanobuddy-refinement-methods</code>；若要按证据和预算选下一步，可查 <code>nanobuddy-research-action-routing</code>。通过 Raven 按需查阅时，项目 skill 放在运行工作区的 <code>skills/</code> 下，作决定的角色须获得 <code>read_skill</code>。</p>
-          <p>在隔离工作区，Raven 逐个读到了五份正文。另一次真实模型测试给 GPT-6.2 Astra 五个名称并要求查阅，它选中精修 skill，调用 <code>read_skill</code>，在下一次请求收到正文并准确引用了有关归因的一句。这次测试验证了按需读取。上面的 GFP 小试走直接模型请求，生成器、Analyzer 和编辑器均未获得该工具；随后原生 Raven 的结果回读仅开放了 <code>read_gfp_t141_results</code>。<a href="https://github.com/kikixiong/nanobuddy/blob/3a37cd4f08f809bdc9acf77544fecaae0a7c69d7/docs/in-silico-bench.md">可选简报的实现说明</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/main/verification/raven-fork/skill-readback-20261207.json">模型请求与工具回执摘要</a></p>
-          <p>五个 skill 共用一套研究方法。靶点各自的输入、候选、配对读数和经验由案例与运行记录保存。<a href="https://github.com/kikixiong/nanobuddy/tree/main/skills">仓库中的共享 skills</a></p>
-        </details>
-      </section>
-      <section id="evaluation" class="section eval" aria-labelledby="evaluation-title">
-        <div class="section-heading">
-          <h2 id="evaluation-title">In silico benchmark</h2>
-          <p>在相同的输入和计算预算下，NanoBuddy 根据结构反馈精修后提名的候选，在独立结构预测中是否优于直接生成的候选？评估对象是各方法在看到终评分数前提名的序列。</p>
-        </div>
-        <section id="formal-benchmark" class="baseline-panel formal-benchmark" aria-labelledby="formal-title">
-          <h3 id="formal-title">正式终评 · 六个靶点，九个条件</h3>
-          <p>每个比较条件由一项任务和一个靶点确定。GFP、EGFR 和 IL‑4Rα 各参加两项任务，因此六个靶点对应九个条件。各方法在同一条件下获得相同的输入和预算，独立提名最多四条候选。</p>
-          <div class="formal-tasks">
-            <div>
-              <h4>任务 A · 固定亲本 FR，重设计 CDR</h4>
-              <strong>GFP、EGFR、TNF‑α、IL‑4Rα</strong>
-              <p>各方法获得同一抗原和亲本 VHH 的四段框架区（FR）。固定 FR 后，重新设计三段 CDR。亲本的 CDR 序列、环坐标和结合姿态在设计时隐藏。终评使用同一构建体、链映射、模型和种子，对每条候选报告各项读数相对完整亲本的差值。</p>
-            </div>
-            <div>
-              <h4>任务 B · 无同靶点亲本的 de novo 设计</h4>
-              <strong>GFP、TfR1、PMVK、IL‑4Rα、EGFR</strong>
-              <p>各方法获得同一抗原，可使用通用 VHH 框架。设计期间屏蔽同靶点已知结合者及其姿态。有设计姿态时，终评检查独立复折叠能否复现该姿态。仅有序列时，比较不同预测器给出的姿态。若有匹配的已知结合者，可在终评时用作参照。</p>
-            </div>
-          </div>
-          <div class="formal-explorer" id="formal-results">
-            <div class="formal-explorer-head">
-              <h4>冻结提名的独立复评</h4>
-              <label for="formal-condition">任务与靶点
-                <select id="formal-condition">
-                  <optgroup label="A · 固定亲本 FR">
-                    <option value="A-gfp">A · GFP</option>
-                    <option value="A-egfr">A · EGFR</option>
-                    <option value="A-tnfa">A · TNF‑α</option>
-                    <option value="A-il4ra">A · IL‑4Rα</option>
-                  </optgroup>
-                  <optgroup label="B · De novo">
-                    <option value="B-gfp">B · GFP</option>
-                    <option value="B-tfr1">B · TfR1</option>
-                    <option value="B-pmvk">B · PMVK</option>
-                    <option value="B-il4ra">B · IL‑4Rα</option>
-                    <option value="B-egfr">B · EGFR</option>
-                  </optgroup>
-                </select>
-              </label>
-            </div>
-            <p id="formal-result-caption" aria-live="polite"></p>
-            <div id="formal-empty" hidden>
-              <p><strong class="formal-tbd">TBD</strong> 此条件的冻结提名尚无正式留出读数。</p>
-              <ul id="formal-awaiting-metrics" aria-label="待评估的结构指标"></ul>
-              <a id="formal-develop-link" class="case-link" href="#benchmark-baselines">查看本条件的开发评分</a>
-            </div>
-            <div id="formal-metrics" class="formal-metrics"></div>
-            <details id="formal-methods" class="evidence">
-              <summary>比较方法与评估覆盖</summary>
-              <ul id="formal-method-list"></ul>
-            </details>
-          </div>
-          <dl class="formal-rules">
-            <div><dt>预算与提名</dt><dd>每个条件内各方法共用生成与预测的资源上限。记录尝试数、去重数、模型调用、失败尝试和 GPU 时。每方法最多提名 4 条不同 VHH，冻结名单、顺序、首选及已有姿态后，才揭晓共同的 AF3 留出评分。各条件最终资源上限和外部方法的版本、兼容性及提名规则为 <span class="formal-tbd">TBD</span>。</dd></div>
-            <div><dt>读数与名次</dt><dd>逐条报告留出读数并标出事前首选。对每项指标列出中位数、范围和可评估条数，并说明缺项原因。四条提名在该指标上均可评估时，才按中位数在同一条件内排名。双向最小 ipSAE、链对 ipTM 与 VHH pLDDT 分别排名。ΔSASA 按 Å² 展示分布，有姿态参照时另报抗原对齐后的 VHH 主链 RMSD（Å）。</dd></div>
-            <div><dt>精修消融</dt><dd>从固定工作流出发，依次比较增加观测选择、增加提名选择、再增加递归精修的四种设置。最后两组的冻结提名用于检验同预算下精修的额外收益。另报子代相对直接亲本的逐项差值、CDR 多样性和成本。九个条件的正式消融结果均为 <span class="formal-tbd">TBD</span>。</dd></div>
-          </dl>
-          <details class="evidence formal-history">
-            <summary>九个条件目前各有哪些相关实验？</summary>
-            <ul>
-              <li><strong>A · GFP</strong> 已知复合物对照使用了亲本 CDR 和姿态。仅给四段亲本 FR 的正式比较与完整亲本配对差值待补。</li>
-              <li><strong>A · EGFR</strong> 200 个 RFD4 结构来自外部框架。另有 18 条历史候选复评。正式亲本 FR 条件的冻结提名与配对差值待补。</li>
-              <li><strong>A · TNF‑α</strong> 有固定 FR 序列质检、18 条历史复评和探索批次的初代评分。与完整亲本同设置的正式终评待补。</li>
-              <li><strong>A · IL‑4Rα</strong> NanoBuddy 已有子代与直接亲本的开发配对。相对完整参考亲本的正式终评待补。OpenAI/Onava 文献组使用未公开的亲本复合物骨架，184 条送测中有 182 条取得读数，128 条单剂量结合筛查阳性。<a class="case-link" href="https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf#page=26">报告 §3.3.2</a></li>
-              <li><strong>B · EGFR</strong> 原 changjiang-egfr 队列使用外部框架，12 月 3 日纳入 de novo 任务。LLM 初代包含不同背景资料权限的批次，正式等预算比较需按输入权限核对。<a class="case-link" href="#baseline-B-egfr">查看 B · EGFR 开发评分</a></li>
-              <li><strong>B · GFP</strong> 外部框架初代已有预选子集的跨模型复评。OpenDDE 在该批担任复评器，端到端 OpenDDE Harness 对照与正式终评另行计数。</li>
-              <li><strong>B · TfR1</strong> 截至 12 月 2 日 03:50 UTC，早期探索批次记录了 66 个精修设计。另一次抗原盲对照记录了 3 条序列。正式等预算提名的留出结果待补。</li>
-              <li><strong>B · PMVK</strong> 12 月 2 日小试的 2 条候选均在裁剪构建体上完成开发复折叠。同条件冻结提名与正式 AF3 留出结果待补。<a class="case-link" href="#target-pmvk">查看 PMVK 的进度与参照</a></li>
-              <li><strong>B · IL‑4Rα</strong> NanoBuddy 的 de novo 提名与正式终评待补。OpenAI/Onava 的另一组初代候选有 92 条入选送测，11 条单剂量结合筛查阳性。<a class="case-link" href="https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf#page=63">报告附录 C</a></li>
-            </ul>
-            <p>NK2R 的 3 条归档序列和 75 次 AF3 重复预测保留在历史记录中。GLP‑1R 的多代精修属于额外探索。<a class="case-link" href="#target-nk2r">NK2R 历史记录</a> · <a class="case-link" href="#case-glp1r">GLP‑1R 探索轨迹</a></p>
-          </details>
-        </section>
-        <figure class="threshold-figure" aria-labelledby="threshold-title">
-          <div class="threshold-heading">
-            <div>
-              <h3 id="threshold-title">历史队列的单项指标分布</h3>
-              <p>各队列内按去重候选计数，每个指标使用自己的可评估分母。实验结合率仍待测。</p>
-            </div>
-            <div class="threshold-controls">
-              <label>观测队列<select id="distribution-cohort"></select></label>
-              <label>单项指标<select id="distribution-metric"></select></label>
-            </div>
-          </div>
-          <div class="threshold-readout" aria-live="polite" aria-atomic="true">
-            <div id="distribution-bars" class="threshold-bars"></div>
-            <div class="threshold-summary">
-              <dl>
-                <div>
-                  <dt>该指标中位数</dt>
-                  <dd id="distribution-median"></dd>
-                </div>
-                <div>
-                  <dt>观测范围</dt>
-                  <dd id="distribution-range"></dd>
-                </div>
-                <div>
-                  <dt>ΔSASA 中位数</dt>
-                  <dd id="distribution-area"></dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-          <figcaption id="distribution-caption"></figcaption>
-        </figure>
-        <div class="eval-grid">
-          <div class="pipeline">
-            <h3>公平比较的单位是什么？</h3>
-            <dl>
-              <div>
-                <dt>同靶点、同任务</dt>
-                <dd>
-                  在同一抗原构建体和相同先验权限下比较各方法。GFP、EGFR 与 IL‑4Rα 均按两种输入条件分别比较。
-                </dd>
-              </div>
-              <div>
-                <dt>方法对照</dt>
-                <dd>
-                  计划比较 NanoBuddy、固定工作流、Codex CLI、Claude Code、ProteinMCP 与 OpenDDE
-                  Harness；各方法的输入、工具权限和实际成本随结果登记。
-                </dd>
-              </div>
-              <div>
-                <dt>同等预算</dt>
-                <dd>
-                  正式方案按同一条件内各方法等预算比较。探索流水线的每靶点 200 / 200 / 100 是三类设计的名额。ESMFold2 用于开发评分，Boltz‑2 用于独立复折叠，冻结提名后用 AF3 统一终评。
-                </dd>
-              </div>
-              <div>
-                <dt>先提名，再终评</dt>
-                <dd>
-                  每种方法最多提交四条不同候选，提前冻结顺序和可用的姿态参照。所有方法使用同一组 AF3
-                  种子和每种子的采样数，先按种子内样本取中位数，再按种子取中位数；每条候选每个指标最终只有一个读数。
-                </dd>
-              </div>
-            </dl>
-          </div>
-          <div class="protocol">
-            <h3>正式终评怎样排名？</h3>
-            <details open>
-              <summary>用四条的典型表现，还是只看最好一条？</summary>
-              <p>
-                正式终评列出每条冻结提名的读数，以四条的中位数在同一靶点和任务内为各方法排序。VHH pLDDT、最小方向
-                ipSAE 和抗原→VHH 链对 ipTM
-                各排一列，高值在前，并列取平均名次。另标出每种方法事前选定的首选（Top‑1）；事后最高值（Best‑of‑4）附指标和候选编号，展示该批候选的最佳观测。
-              </p>
-            </details>
-            <details open>
-              <summary>怎样看单项达线比例和缺测？</summary>
-              <p>
-                以下展示档位用于描述分布。VHH pLDDT ≥ 80 / 85 / 90，双向 ipSAE 取小值 ≥ 0.40 / 0.50 /
-                0.60，链对 ipTM ≥ 0.60 / 0.70 / 0.80。每档独立报告达到条数 / 该指标可评估条数，并列可评估数 /
-                4。缺额或缺少规定的留出预测时保留已有读数，四条不齐的该项暂不排名。ΔSASA 以 Å²
-                展示分布，不预设优劣方向。
-              </p>
-            </details>
-            <details>
-              <summary>怎样看不同靶点和精修收益？</summary>
-              <p>
-                有同条件参照时，分别叠加完整起始亲本、直接亲本或仅供终评的已知结合者读数。注明设计时能否接触先验；没有匹配参照时只展示候选分布。各靶点按单项比较，不设综合通过率。需要跨靶点概览时，在相同任务、各方法都有完整记录的共同靶点上，按指标分别取等权平均名次，并标明覆盖靶点数。精修消融比较同一预算下开放修订前后各单项中位数及达线比例的配对差，保留未采纳的修订。
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
+      </details>
     </main>
     <footer>
       <div class="shell">
@@ -2690,7 +2653,7 @@ dialog::backdrop {
   <script>
 // One target entry corresponds to one tab. Fractions count only the named cohort.
 window.NANOBUDDY_PROGRESS = {
-  updated: '2026-12-04',
+  updated: '2026-12-08',
   scope: { targets: 6, conditions: 9, slots: 4 },
   formalCoverage: {
     'NanoBuddy（精修）': {},
@@ -28026,6 +27989,20 @@ window.NANOBUDDY_HISTORY_CHARTS = (() => {
     return element;
   };
 
+  // Legacy target and case links point to content selected by JS. Reveal any
+  // containing disclosure before those handlers scroll to the selected panel.
+  function revealLinkedSection() {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    let target = get(id);
+    if (!target && data.targets.some(entry => id === 'target-' + entry.id)) target = get('target-tabs');
+    if (!target && id.startsWith('case-')) target = get('case-picker');
+    for (let node = target; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+  }
+  revealLinkedSection();
+  window.addEventListener('hashchange', revealLinkedSection);
   for (const id of ['release-date', 'footer-date']) {
     get(id).dateTime = data.updated;
     get(id).textContent = data.updated.replaceAll('-', '.');
