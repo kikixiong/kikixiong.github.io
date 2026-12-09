@@ -2502,18 +2502,50 @@ dialog::backdrop {
         </div>
         <figure class="paper-fig-card" id="trajectories-figure">
           <div class="paper-fig-head">
-            <span><strong>精修曲线与多靶点提升</strong></span>
+            <span><strong>多指标过线轨迹与分布整体抬升（中位数 / Q75）</strong></span>
             <a href="fig-refinement-trajectories.png" target="_blank" rel="noopener">查看原图 ↗</a>
           </div>
           <img
             src="fig-refinement-trajectories.png"
-            width="3616"
-            height="2446"
+            width="3840"
+            height="2676"
             loading="lazy"
-            alt="精修曲线与多靶点提升四面板图：a-c 展示 B·GFP、A·EGFR 与 Expl.·GLP-1R 随精修名额推进的候选分布与当前最高 ipSAE，d 展示 8 组靶点指标相对初代最高分的提升。"
+            alt="多指标过线精修轨迹与分布整体抬升四面板图：a-c 展示 A·EGFR、B·EGFR 与 A·IL-4Rα 上四项联合过线候选的 Top-5 均值与中位数爬升，d 展示多靶点 ipSAE 与 ipTM 的中位数/Q75 整体提升。"
           />
           <figcaption class="paper-fig-cap">
-            a–c 展示 B·GFP、A·EGFR 和 Expl.·GLP-1R 随精修名额推进的候选分布（空心圆）和当前最高 <code>ipSAE</code>（实线），虚线是同靶点约 400 条纯 RFD4 / 纯 LLM 初代的最高分。d 对比了 8 组靶点–指标在精修前后的最高分，提升在 <code>+0.033</code> 到 <code>+0.138</code> 之间。
+            为排除“只刷单一指标”或“靠初代极值撑高起点”的偏差，<strong>a–c</strong> 显式区分四项同时过线（<code>ipSAE ≥ 0.50</code>、<code>ipTM ≥ 0.70</code>、<code>pLDDT ≥ 85</code>、<code>RMSD ≤ 2.0 Å</code>，彩色实心点）与未过线候选（灰空心点）：<code>A·EGFR</code> 从接近 <code>0</code> 起步，中位数升至 <code>0.631</code>、Top-5 均值升至 <code>0.789</code>（过线 <code>50/100</code>）；<code>A·IL-4Rα</code> 的 Top-5 均值（<code>0.669</code>）直接反超 198 条纯 RFD4 初代的最高分（<code>0.474</code>）。<strong>d</strong> 用整池<strong>中位数 / Q75</strong>（而非单条极值）对比精修前后，<code>ipSAE</code> 与 <code>ipTM</code> 同步抬升 <code>+0.369</code> 至 <code>+0.742</code>（同组 <code>VHH pLDDT</code> 中位数同步提升 <code>+5.1</code> 至 <code>+7.0</code> 分）。注：读数均来自开发期 <code>ESMFold2 Standard</code>，跨模型泛化待独立 <code>AF3 / Boltz-2</code> 复核。
+          </figcaption>
+        </figure>
+        <figure class="paper-fig-card" id="yield-figure">
+          <div class="paper-fig-head">
+            <span><strong>四项联合过线累积产出与严格通过率（对比一次性初代）</strong></span>
+            <a href="fig-multimetric-yield.png" target="_blank" rel="noopener">查看原图 ↗</a>
+          </div>
+          <img
+            src="fig-multimetric-yield.png"
+            width="3940"
+            height="1588"
+            loading="lazy"
+            alt="多指标联合过线累积产出曲线与严格通过率对比图：左图展示各靶点从 0 起步的四项联合过线累积数量，右图对比一次性 RFD4 初代与 NanoBuddy 精修的联合通过率。"
+          />
+          <figcaption class="paper-fig-cap">
+            <strong>a</strong> 统计每推进一个评估槽位，累积产出多少条<strong>四项全部过线</strong>（<code>ipSAE ≥ 0.50</code>、<code>ipTM ≥ 0.70</code>、<code>pLDDT ≥ 85</code>、<code>RMSD ≤ 2.0 Å</code>）的候选——所有曲线严格从 <code>0</code> 起步：<code>B·GFP</code> 与 <code>A·EGFR</code> 在 100 槽内均产出 <code>50</code> 条（<code>X·GLP-1R</code> 150 槽产出 <code>58</code> 条），而一次性 RFD4 初代在 <code>B·GFP</code> 上的四项过线率只有 <code>3.0%</code>（<code>6/200</code>，每 100 槽约 <code>3</code> 条，产出相差 <code>16.7×</code>）。<strong>b</strong> 汇总成对审计的严格联合通过率：除 <code>B·GFP</code>（<code>3.0% → 50.0%</code>）外，按 OpenAI 图 18 五项硬条件（含三个 CDR 主链 <code>RMSD ≤ 2.0 Å</code>），<code>A·IL-4Rα</code> 从 <code>0/198 (0.0%)</code> 升至 <code>13/100 (13.0%)</code>，<code>B·IL-4Rα</code> 从 <code>1/198 (0.5%)</code> 升至 <code>7/76 (9.2%)</code>。
+          </figcaption>
+        </figure>
+        <figure class="paper-fig-card" id="comeback-figure">
+          <div class="paper-fig-head">
+            <span><strong>单条真实谱系从亲代起点同步爬升（四项指标同图核对）</strong></span>
+            <a href="fig-lineage-comebacks.png" target="_blank" rel="noopener">查看原图 ↗</a>
+          </div>
+          <img
+            src="fig-lineage-comebacks.png"
+            width="3803"
+            height="2587"
+            loading="lazy"
+            alt="四个靶点单条真实亲代-子代谱系的四指标同步爬升图：完整 NanoBuddy B·GFP、A·IL-4Rα、X·GLP-1R、A·EGFR 同图展示 ipSAE、ipTM、pLDDT 与对数坐标 Pose RMSD。"
+          />
+          <figcaption class="paper-fig-cap">
+            不拿全池极值作参照，而是追踪真实单条亲代–子代主线从各自的 <code>G0</code> 起点跨代演化的完整四项指标（左轴 <code>ipSAE</code>、<code>ipTM</code>、<code>pLDDT/100</code> 越高越好；右轴橙色虚线 <code>Pose RMSD</code> 对数刻度越低越好）。<strong>a</strong> 完整 NanoBuddy <code>B·GFP</code> 从 <code>0.000 ipSAE / 55.64 Å</code> 爬升至 <code>G4 0.450 / 1.05 Å</code>；<strong>b</strong> <code>A·IL-4Rα</code> 把原本不及格的 <code>G0 #2</code>（<code>0.284 / 7.26 Å</code>）在三代内推进到四项全过线的 <code>G3 #83</code>（<code>0.686 / 1.43 Å</code>）；<strong>c</strong> <code>X·GLP-1R</code> 中游种子 <code>#4</code>（<code>0.537</code>）逆袭至 <code>0.897 / 0.44 Å</code>；<strong>d</strong> <code>A·EGFR</code> 从 <code>G0 #5</code> 到 <code>G2 #52</code> 四项指标全部单调改善。
           </figcaption>
         </figure>
         <figure class="paper-fig-card" id="valley-svg-figure">
