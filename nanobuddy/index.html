@@ -2182,13 +2182,21 @@ dialog::backdrop {
   background: #ffffff;
 }
 .paper-fig-cap {
-  padding: 12px 16px;
+  padding: 14px 18px;
   border-top: 1px solid var(--line);
   background: var(--paper);
-  font-size: 13.5px;
-  line-height: 1.75;
-  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  color: #364a45;
 }
+.paper-fig-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.paper-fig-list li strong { color: var(--ink); font-weight: 650; }
 .paper-overview-grid {
   display: grid;
   grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
@@ -2234,7 +2242,7 @@ dialog::backdrop {
           ><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>NanoBuddy</a
         >
         <nav aria-label="页内导航">
-          <a href="#framework">当前方案</a><a href="#candidate-board">候选看板</a><a href="#benchmark-baselines">靶点读数</a><a href="#lineage">精修谱系</a><a href="#formal-benchmark">正式终评</a><a href="#archive">历史归档</a>
+          <a href="#framework">当前方案</a><a href="#candidate-board">候选看板</a><a href="#benchmark-baselines">靶点读数</a><a href="#experiments">结果与谱系</a><a href="#formal-benchmark">正式终评</a><a href="#archive">历史归档</a>
         </nav>
         <a
           class="repo"
@@ -2253,7 +2261,7 @@ dialog::backdrop {
           <h1 id="project-title" lang="en">NanoBuddy</h1>
           <h2>多智能体纳米抗体设计</h2>
           <p>
-            从抗原热点和固定框架生成 VHH，再用结构预测比较子代与直接亲本。这里可以查看每轮精修依据、候选读数，以及冻结提名后的独立复评进度。
+            针对给定抗原自动生成并迭代优化纳米抗体（VHH），每轮用结构预测把子代和直接亲本放在一起对照。下方可以直接查看系统流程、最新实验结果、逐条候选记录以及独立复评进度。
           </p>
           <a class="primary" href="#framework">查看当前精修方案 <span aria-hidden="true">↓</span></a>
           <a class="hero-secondary" href="#candidate-board">查看候选记录</a>
@@ -2297,47 +2305,51 @@ dialog::backdrop {
       <section id="framework" class="section" aria-labelledby="framework-title">
         <div class="section-heading">
           <h2 id="framework-title">当前生成与精修方案</h2>
-          <p>12 月 9 日更新 · <a href="#architecture-figure">多智能体架构图</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/docs/in-silico-bench.md">Bench 版本 6bb0a13</a></p>
+          <p>12 月 9 日更新 · <a href="#architecture-figure">系统总览图</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/docs/in-silico-bench.md">Bench 版本 6bb0a13</a></p>
         </div>
         <figure class="paper-fig-card" id="architecture-figure">
           <div class="paper-fig-head">
-            <span><strong>Figure 2 · NanoBuddy 多智能体 RSI 闭环架构与三层评估防火墙</strong>（先验隔离 · 顺时针闭环 · NanoBuddy + 分叉谱系 + 3D 指标优化中心枢纽 · 盲评防火墙）</span>
-            <a href="fig2-architecture.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
+            <span><strong>系统总览：任务隔离、多智能体迭代与独立终评</strong></span>
+            <a href="fig2-architecture.png" target="_blank" rel="noopener">查看原图 ↗</a>
           </div>
           <img
             src="fig2-architecture.png"
             width="1586"
             height="992"
             loading="eager"
-            alt="NanoBuddy 多智能体递归自我改进（RSI）系统架构图：左侧任务 A/B 先验隔离适配器，中间顺时针闭环围绕整合了 NanoBuddy 标识、不等深分叉探索谱系 DAG 与概念版 3D 倒置雨伞多指标优化漏斗的中心枢纽，右侧三层评估防火墙与底栏治理基础设施。"
+            alt="NanoBuddy 系统流程图：左侧区分 Task A 固定框架与 Task B 从头设计输入限制，中间顺时针展示生成、评估、分析、编辑、同批复评与晋级/保留循环以及谱系树和多指标优化，右侧为三层评估隔离。"
           />
           <figcaption class="paper-fig-cap">
-            <strong>架构总览：</strong><strong>A</strong> 区分固定亲本框架（Task A，遮蔽亲本 CDR 与复合物姿态）与盲法从头设计（Task B，遮蔽全部同靶点已知结合子）。<strong>B</strong> 以自然顺时针闭环（<strong>Generator → Dev Eval → Analyzer → Editor &amp; Operators（智能体调度多领域模型）→ Same-Job Co-Refold（亲子同作业复评）→ Post-Pair Review</strong>，并支持 <code>reopen_batch</code> 批次反馈回流）围绕紧凑三段式中心枢纽：左侧 <strong>NanoBuddy</strong> 标识、中部多根不等深分叉的 <strong>Immutable Lineage DAG</strong>（同步记录晋级路径与保留的 <code>keep_parent</code> 剪枝叶）、右侧概念版 3D 倒置雨伞 <strong>Metric Optimization</strong> 漏斗（展示 <code>ipSAE</code>、<code>ipTM</code>、<code>pLDDT</code>、<code>ΔSASA</code> 协同收敛至最优谷底）。<strong>C</strong> 通过三层防火墙将开发迭代与冻结 Top-K 后的盲法 AlphaFold 3 终评严格隔离。
+            <ul class="paper-fig-list">
+              <li><strong>左（A）输入隔离：</strong>Task A 只提供亲本框架、隐藏亲本 CDR 和复合物姿态；Task B 不提供任何同靶点已知结合子，做盲法从头设计。</li>
+              <li><strong>中（B）迭代环路：</strong>生成、ESMFold2 复评、Analyzer 决策（选亲或带反馈重开批次 <code>reopen_batch</code>）、Editor 调用领域模型修改、亲子同批复评与晋级/保留（<code>keep_parent</code>）连成循环；中间同步记录分叉谱系与几项核心结构指标的变化。</li>
+              <li><strong>右（C）评估隔离：</strong>开发期打分与最终评测分开，冻结 Top-K 提名后再交给 AlphaFold 3 独立盲评。</li>
+            </ul>
           </figcaption>
         </figure>
         <div class="paper-overview-grid">
           <figure class="paper-fig-card" id="motivation-figure">
             <div class="paper-fig-head">
-              <span><strong>Figure 1 · 研究动机与范式对比</strong></span>
-              <a href="fig1-teaser.png" target="_blank" rel="noopener">高清原图 ↗</a>
+              <span><strong>研究动机：为什么从头设计 VHH 不容易</strong></span>
+              <a href="fig1-teaser.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </div>
             <img
               src="fig1-teaser.png"
               width="1086"
               height="1448"
               loading="lazy"
-              alt="纳米抗体从头设计动机对比图：上方对比常规 IgG 平面表位与 VHH 延长 CDR3 探入凹陷口袋的生物物理难点，中部对比三类既有计算范式的局限，下方总结 NanoBuddy 多智能体 RSI 与盲评防火墙方案。"
+              alt="纳米抗体从头设计动机对比图：上方对比 IgG 平面表位与 VHH 延长 CDR3 伸入凹槽的难点，中部对比三类常见方法的局限，下方概括 NanoBuddy 的对应设计。"
             />
             <figcaption class="paper-fig-cap">
-              紧凑单域 VHH 依赖延长的 CDR3 探入凹陷口袋，微小序列改动即可在单体折叠保持完好时破坏结合。NanoBuddy 用先验隔离、配对同作业复评、分叉谱系零删除与三层防火墙闭合从头设计反馈环。
+              VHH 只有常规抗体约十分之一大小，主要靠一根较长的 CDR3 环伸进抗原凹槽结合。局部只改一两个残基，常出现自身折叠还很稳、结合位置却偏移的情况；图下方对比了三种常见做法的短板与 NanoBuddy 的对应设计。
             </figcaption>
           </figure>
           <div class="paper-overview-copy">
-            <h3>为什么需要多智能体 RSI？</h3>
+            <h3>为什么这样设计？</h3>
             <ul class="motivation-points">
-              <li><b>生物物理悬崖：</b>相比 ~150 kDa 常规 IgG，~15 kDa 单域 VHH 将结合能集中在延长的 CDR3 环上，微调易引发折叠与结合姿态解耦。</li>
-              <li><b>既有范式缺口：</b>固定模板突变存在已知结合子先验泄漏；一次性开环采样缺少反馈迭代；单代理指标闭环难以隔离预测器偏移与后代退化。</li>
-              <li><b>NanoBuddy 解法：</b>以机械式 Task A/B 先验掩码、亲子同作业复评（<code>keep_parent</code> 零删除保护）与三层独立评估防火墙，将结构反馈转化为可审计的谱系探索决策。</li>
+              <li><b>为什么容易改坏：</b>常规 IgG 靠双链 6 段 CDR 贴在较平的表面上；单域 VHH 高度依赖一段长 CDR3 探进窄口袋，小幅改动很容易把结合姿态打掉。</li>
+              <li><b>常见流程卡在哪：</b>在已知结合子上做突变不算真正的从头设计；一次采样不迭代很难碰出好姿态；只看单个打分器容易在多轮后漂移或“刷分”。</li>
+              <li><b>我们的做法：</b>按任务锁住不该看到的先验信息；每次改出子代，都和直接亲本放在同一批作业里重算对比，没变好就记 <code>keep_parent</code> 且不删记录；最后冻结提名交给独立模型盲评。</li>
             </ul>
             <h3 id="analyzer-loop">从初代到下一轮</h3>
             <ol class="feedback-steps">
@@ -2485,55 +2497,58 @@ dialog::backdrop {
       </section>
       <section id="experiments" class="section" aria-labelledby="experiments-title">
         <div class="section-heading">
-          <h2 id="experiments-title">结果可视化与亲子谱系</h2>
-          <p>含 12 月 9 日端到端 GFP Task B 结果与 V1 精修轨迹 · 数据截点 <time id="lineage-cutoff"></time> · <a class="case-link" href="#run-progress">查看各条件的精修进度</a></p>
+          <h2 id="experiments-title">实验结果与亲子谱系</h2>
+          <p>包含 12 月 9 日 GFP Task B 实测与 V1 多靶点精修曲线 · 谱系数据截点 <time id="lineage-cutoff"></time> · <a class="case-link" href="#run-progress">查看各条件进度</a></p>
         </div>
         <figure class="paper-fig-card" id="trajectories-figure">
           <div class="paper-fig-head">
-            <span><strong>精修预算轨迹与多靶点结构提升</strong>（B·GFP / A·EGFR / Expl.·GLP-1R 逐槽位累计最优曲线 + 8 组相对 ~400 初代哑铃提升）</span>
-            <a href="fig-refinement-trajectories.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
+            <span><strong>精修曲线与多靶点提升</strong></span>
+            <a href="fig-refinement-trajectories.png" target="_blank" rel="noopener">查看原图 ↗</a>
           </div>
           <img
             src="fig-refinement-trajectories.png"
             width="3616"
             height="2446"
             loading="lazy"
-            alt="NanoBuddy 精修预算轨迹与多靶点结构提升四面板图：a-c 展示 B·GFP、A·EGFR 与 Expl.·GLP-1R 随评估槽位推进的候选散点与累计最优 ipSAE 阶梯上升曲线，d 展示八组靶点指标相对约 400 条初代最优值的哑铃提升。"
+            alt="精修曲线与多靶点提升四面板图：a-c 展示 B·GFP、A·EGFR 与 Expl.·GLP-1R 随精修名额推进的候选分布与当前最高 ipSAE，d 展示 8 组靶点指标相对初代最高分的提升。"
           />
           <figcaption class="paper-fig-cap">
-            <strong>(a–c)</strong> 展示 V1 开发队列中每个评估槽位窗口的真实精修候选分布（空心圆点）与阶梯累计最优 <code>ipSAE</code>，均显著突破同靶点约 400 条纯 RFD4 / 纯 LLM 初代的最高基线（水平虚线）；<strong>(d)</strong> 汇总 8 组靶点–指标相对初代上限的绝对增益（<code>+0.033</code> 至 <code>+0.138</code>）。
+            a–c 展示 B·GFP、A·EGFR 和 Expl.·GLP-1R 随精修名额推进的候选分布（空心圆）和当前最高 <code>ipSAE</code>（实线），虚线是同靶点约 400 条纯 RFD4 / 纯 LLM 初代的最高分。d 对比了 8 组靶点–指标在精修前后的最高分，提升在 <code>+0.033</code> 到 <code>+0.138</code> 之间。
           </figcaption>
         </figure>
         <figure class="paper-fig-card" id="funnel-figure">
           <div class="paper-fig-head">
-            <span><strong>3D 倒置雨伞多指标收敛谷地（Expl.·GLP-1R）</strong>（ipSAE · pair ipTM · VHH pLDDT · ΔSASA · Pose RMSD 协同向谷底收敛）</span>
-            <a href="fig-multimetric-funnel.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
+            <span><strong>多指标怎么一起变好（Expl.·GLP-1R）</strong></span>
+            <a href="fig-multimetric-funnel.png" target="_blank" rel="noopener">查看原图 ↗</a>
           </div>
           <img
             src="fig-multimetric-funnel.png"
             width="1672"
             height="941"
             loading="lazy"
-            alt="NanoBuddy 3D 倒置雨伞多指标收敛谷地图：左侧展示 Expl.·GLP-1R 队列在 ipSAE、pair ipTM、VHH pLDDT 与 ΔSASA 四根伞骨上从初代分位向谷底最优候选收敛；右侧展示 G0 至 G3 最优谱系 #101 沿四根结构伞骨含 Pose RMSD 下降至 0.44 埃。"
+            alt="Expl.·GLP-1R 多指标倒置雨伞收敛图：左图对比初代分位、NanoBuddy 精修分位和谷底最优候选，右图展示最优谱系从 G0 到 G3 #101 的变化。"
           />
           <figcaption class="paper-fig-cap">
-            以真实 Expl.·GLP-1R 冻结读数标注的 3D 多指标收敛示意（同心环间距为立体示意）：<strong>(a)</strong> 四根伞骨同步刻画从一次性初代分位到 NanoBuddy 精修分位及谷底最优峰值（<code>ipSAE 0.897 · ipTM 0.942 · pLDDT 94.7 · ΔSASA 2310 Å²</code>）的整体内敛；<strong>(b)</strong> 展示 <code>n = 150</code> 条精修探索中外缘 <code>keep_parent</code> 退化液滴与 <code>G0 #4 → G1 #21 → G2 #64 → G3 #101</code>（<code>RMSD 1.57 → 0.44 Å</code>）向谷底收敛的代际演进。
+            把几个结构指标画成倒置雨伞的骨架，越靠近底部中心说明各项读数越理想。左图对比了初代分位、NanoBuddy 精修分位和最优候选（<code>ipSAE 0.897</code>、<code>ipTM 0.942</code>、<code>pLDDT 94.7</code>、<code>ΔSASA 2,310 Å²</code>）；右图展示最优谱系从 G0 走到 G3（<code>#101</code>，姿态 RMSD 从 1.57 Å 降到 0.44 Å）的变化。圆环间距为立体示意，数值均来自真实冻结记录。
           </figcaption>
         </figure>
         <figure class="paper-fig-card" id="gfp-dec9-figure">
           <div class="paper-fig-head">
-            <span><strong>12 月 9 日 · 端到端 Raven GFP Task B 全池与 50 提名分布（n = 112 / 50）</strong></span>
-            <a href="gfp-task-b-score-distributions-20261209.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
+            <span><strong>12 月 9 日 · GFP Task B 实测分布（112 条已评 / 50 条提名）</strong></span>
+            <a href="gfp-task-b-score-distributions-20261209.png" target="_blank" rel="noopener">查看原图 ↗</a>
           </div>
           <img
             src="gfp-task-b-score-distributions-20261209.png"
             width="2400"
             height="1120"
             loading="lazy"
-            alt="12 月 9 日 GFP Task B 全候选池与各取 50 条提名的五项 ESMFold2 指标累积分布曲线（ipSAE、pair ipTM、VHH pLDDT、Pose RMSD、界面 ΔSASA）。"
+            alt="12 月 9 日 GFP Task B 全池与 50 提名的五项 ESMFold2 指标累积分布曲线。"
           />
           <figcaption class="paper-fig-cap">
-            <strong>12 月 9 日端到端闭环实测：</strong>在无同靶点亲本的 GFP Task B 条件下，完整 NanoBuddy（LLM 初代 + Raven 调度 LLM/RFD4 精修）消耗 125 次尝试得到 112 条独立评分序列并冻结 50 条开发提名（另记 74 次同批亲本复评）。按 50 提名对比，NanoBuddy 平均链对 <code>ipTM</code> 达 <strong>0.460</strong>（历史 RFD4 初代 0.371），平均自身姿态 <code>RMSD</code> 降至 <strong>13.02 Å</strong>（vs. 36.65 Å）；最优谱系历经四代由零分 LLM 初代（<code>0.000 ipSAE / 55.64 Å</code>）演进至 <code>gfp09-b-b20-s4</code>（<strong>0.450 ipSAE · 0.787 ipTM · 0.899 pLDDT · 1.05 Å RMSD</strong>）。历史 RFD4 精修组在同规则 50 提名中均值仍更高（0.772 ipSAE / 2.06 Å）；三组原始搜索预算与起始生成器不同，独立复评与留出 AF3 终评待补。
+            <ul class="paper-fig-list">
+              <li><strong>实测结果：</strong>在不给任何同靶点结合子的 GFP 任务上，完整 NanoBuddy（LLM 生成初代，Raven 调度 LLM 或 RFD4 精修）跑满 125 次尝试，得到 112 条去重序列并冻结 50 条提名。同取 50 条对比，NanoBuddy 平均链对 <code>ipTM</code> 为 <strong>0.460</strong>、平均姿态 RMSD 为 <strong>13.02 Å</strong>，优于历史 RFD4 初代（0.371 / 36.65 Å）；最优谱系经四代把零分初代改到 <strong>0.450</strong> <code>ipSAE</code>、<strong>0.787</strong> <code>ipTM</code> 和 <strong>1.05 Å</strong> RMSD。</li>
+              <li><strong>对照边界：</strong>历史 RFD4 精修组在同规则 50 提名下均值更高（0.772 <code>ipSAE</code> / 2.06 Å）；三组起始生成器与预算不同，独立复评和 AF3 终评待补。</li>
+            </ul>
           </figcaption>
         </figure>
         <article class="atlas" id="lineage" aria-labelledby="lineage-title">
