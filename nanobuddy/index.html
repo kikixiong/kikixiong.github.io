@@ -2301,7 +2301,7 @@ dialog::backdrop {
         </div>
         <figure class="paper-fig-card" id="architecture-figure">
           <div class="paper-fig-head">
-            <span><strong>Figure 2 · NanoBuddy 多智能体 RSI 闭环架构与三层评估防火墙</strong>（先验隔离 · 顺时针六步闭环 · 长短不一分叉谱系 DAG · 盲评防火墙）</span>
+            <span><strong>Figure 2 · NanoBuddy 多智能体 RSI 闭环架构与三层评估防火墙</strong>（先验隔离 · 顺时针闭环 · NanoBuddy + 分叉谱系 + 3D 指标优化中心枢纽 · 盲评防火墙）</span>
             <a href="fig2-architecture.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
           </div>
           <img
@@ -2309,10 +2309,10 @@ dialog::backdrop {
             width="1586"
             height="992"
             loading="eager"
-            alt="NanoBuddy 多智能体递归自我改进（RSI）系统架构图：左侧任务 A/B 先验隔离适配器，中间顺时针六步闭环围绕多根分叉探索的不可变谱系 DAG，右侧三层评估防火墙与底栏治理基础设施。"
+            alt="NanoBuddy 多智能体递归自我改进（RSI）系统架构图：左侧任务 A/B 先验隔离适配器，中间顺时针闭环围绕整合了 NanoBuddy 标识、不等深分叉探索谱系 DAG 与概念版 3D 倒置雨伞多指标优化漏斗的中心枢纽，右侧三层评估防火墙与底栏治理基础设施。"
           />
           <figcaption class="paper-fig-cap">
-            <strong>架构总览：</strong><strong>A</strong> 区分固定亲本框架（Task A，遮蔽亲本 CDR 与复合物姿态）与盲法从头设计（Task B，遮蔽全部同靶点已知结合子）。<strong>B</strong> 围绕中央多根、长短不一的不可变探索谱系树 <code>G = (V, E)</code>（同步记录晋级分支、保留的 <code>keep_parent</code> 剪枝叶与前沿节点），按顺时针执行 <strong>1 Generator → 2 Dev Eval → 3 Analyzer → 4 Editor（智能体调度多领域模型）→ 5 Same-Job Co-Refold（亲子同作业配对复评）→ 6 Post-Pair Review</strong>，并支持 <code>reopen_batch</code> 批次反馈回流。<strong>C</strong> 通过三层防火墙将开发迭代与冻结 Top-K 后的盲法 AlphaFold 3 终评严格隔离。
+            <strong>架构总览：</strong><strong>A</strong> 区分固定亲本框架（Task A，遮蔽亲本 CDR 与复合物姿态）与盲法从头设计（Task B，遮蔽全部同靶点已知结合子）。<strong>B</strong> 以自然顺时针闭环（<strong>Generator → Dev Eval → Analyzer → Editor &amp; Operators（智能体调度多领域模型）→ Same-Job Co-Refold（亲子同作业复评）→ Post-Pair Review</strong>，并支持 <code>reopen_batch</code> 批次反馈回流）围绕紧凑三段式中心枢纽：左侧 <strong>NanoBuddy</strong> 标识、中部多根不等深分叉的 <strong>Immutable Lineage DAG</strong>（同步记录晋级路径与保留的 <code>keep_parent</code> 剪枝叶）、右侧概念版 3D 倒置雨伞 <strong>Metric Optimization</strong> 漏斗（展示 <code>ipSAE</code>、<code>ipTM</code>、<code>pLDDT</code>、<code>ΔSASA</code> 协同收敛至最优谷底）。<strong>C</strong> 通过三层防火墙将开发迭代与冻结 Top-K 后的盲法 AlphaFold 3 终评严格隔离。
           </figcaption>
         </figure>
         <div class="paper-overview-grid">
@@ -2485,9 +2485,57 @@ dialog::backdrop {
       </section>
       <section id="experiments" class="section" aria-labelledby="experiments-title">
         <div class="section-heading">
-          <h2 id="experiments-title">亲子谱系</h2>
-          <p>数据截点 <time id="lineage-cutoff"></time>。<a class="case-link" href="#run-progress">查看各条件的精修进度</a></p>
+          <h2 id="experiments-title">结果可视化与亲子谱系</h2>
+          <p>含 12 月 9 日端到端 GFP Task B 结果与 V1 精修轨迹 · 数据截点 <time id="lineage-cutoff"></time> · <a class="case-link" href="#run-progress">查看各条件的精修进度</a></p>
         </div>
+        <figure class="paper-fig-card" id="trajectories-figure">
+          <div class="paper-fig-head">
+            <span><strong>精修预算轨迹与多靶点结构提升</strong>（B·GFP / A·EGFR / Expl.·GLP-1R 逐槽位累计最优曲线 + 8 组相对 ~400 初代哑铃提升）</span>
+            <a href="fig-refinement-trajectories.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
+          </div>
+          <img
+            src="fig-refinement-trajectories.png"
+            width="3616"
+            height="2446"
+            loading="lazy"
+            alt="NanoBuddy 精修预算轨迹与多靶点结构提升四面板图：a-c 展示 B·GFP、A·EGFR 与 Expl.·GLP-1R 随评估槽位推进的候选散点与累计最优 ipSAE 阶梯上升曲线，d 展示八组靶点指标相对约 400 条初代最优值的哑铃提升。"
+          />
+          <figcaption class="paper-fig-cap">
+            <strong>(a–c)</strong> 展示 V1 开发队列中每个评估槽位窗口的真实精修候选分布（空心圆点）与阶梯累计最优 <code>ipSAE</code>，均显著突破同靶点约 400 条纯 RFD4 / 纯 LLM 初代的最高基线（水平虚线）；<strong>(d)</strong> 汇总 8 组靶点–指标相对初代上限的绝对增益（<code>+0.033</code> 至 <code>+0.138</code>）。
+          </figcaption>
+        </figure>
+        <figure class="paper-fig-card" id="funnel-figure">
+          <div class="paper-fig-head">
+            <span><strong>3D 倒置雨伞多指标收敛谷地（Expl.·GLP-1R）</strong>（ipSAE · pair ipTM · VHH pLDDT · ΔSASA · Pose RMSD 协同向谷底收敛）</span>
+            <a href="fig-multimetric-funnel.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
+          </div>
+          <img
+            src="fig-multimetric-funnel.png"
+            width="1672"
+            height="941"
+            loading="lazy"
+            alt="NanoBuddy 3D 倒置雨伞多指标收敛谷地图：左侧展示 Expl.·GLP-1R 队列在 ipSAE、pair ipTM、VHH pLDDT 与 ΔSASA 四根伞骨上从初代分位向谷底最优候选收敛；右侧展示 G0 至 G3 最优谱系 #101 沿四根结构伞骨含 Pose RMSD 下降至 0.44 埃。"
+          />
+          <figcaption class="paper-fig-cap">
+            以真实 Expl.·GLP-1R 冻结读数标注的 3D 多指标收敛示意（同心环间距为立体示意）：<strong>(a)</strong> 四根伞骨同步刻画从一次性初代分位到 NanoBuddy 精修分位及谷底最优峰值（<code>ipSAE 0.897 · ipTM 0.942 · pLDDT 94.7 · ΔSASA 2310 Å²</code>）的整体内敛；<strong>(b)</strong> 展示 <code>n = 150</code> 条精修探索中外缘 <code>keep_parent</code> 退化液滴与 <code>G0 #4 → G1 #21 → G2 #64 → G3 #101</code>（<code>RMSD 1.57 → 0.44 Å</code>）向谷底收敛的代际演进。
+          </figcaption>
+        </figure>
+        <figure class="paper-fig-card" id="gfp-dec9-figure">
+          <div class="paper-fig-head">
+            <span><strong>12 月 9 日 · 端到端 Raven GFP Task B 全池与 50 提名分布（n = 112 / 50）</strong></span>
+            <a href="gfp-task-b-score-distributions-20261209.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
+          </div>
+          <img
+            src="gfp-task-b-score-distributions-20261209.png"
+            width="2400"
+            height="1120"
+            loading="lazy"
+            alt="12 月 9 日 GFP Task B 全候选池与各取 50 条提名的五项 ESMFold2 指标累积分布曲线（ipSAE、pair ipTM、VHH pLDDT、Pose RMSD、界面 ΔSASA）。"
+          />
+          <figcaption class="paper-fig-cap">
+            <strong>12 月 9 日端到端闭环实测：</strong>在无同靶点亲本的 GFP Task B 条件下，完整 NanoBuddy（LLM 初代 + Raven 调度 LLM/RFD4 精修）消耗 125 次尝试得到 112 条独立评分序列并冻结 50 条开发提名（另记 74 次同批亲本复评）。按 50 提名对比，NanoBuddy 平均链对 <code>ipTM</code> 达 <strong>0.460</strong>（历史 RFD4 初代 0.371），平均自身姿态 <code>RMSD</code> 降至 <strong>13.02 Å</strong>（vs. 36.65 Å）；最优谱系历经四代由零分 LLM 初代（<code>0.000 ipSAE / 55.64 Å</code>）演进至 <code>gfp09-b-b20-s4</code>（<strong>0.450 ipSAE · 0.787 ipTM · 0.899 pLDDT · 1.05 Å RMSD</strong>）。历史 RFD4 精修组在同规则 50 提名中均值仍更高（0.772 ipSAE / 2.06 Å）；三组原始搜索预算与起始生成器不同，独立复评与留出 AF3 终评待补。
+          </figcaption>
+        </figure>
         <article class="atlas" id="lineage" aria-labelledby="lineage-title">
           <div class="atlas-head">
             <div>
