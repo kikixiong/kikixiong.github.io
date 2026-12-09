@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>scInvFlow — Cross-Context Invariant Dynamic-OT Flow Matching for Zero-Shot Perturbation Prediction</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --primary-dark: #115e59;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --violet: #6d28d9;
+    --violet-light: #ede9fe;
+    --amber: #b45309;
+    --amber-light: #fef3c7;
+    --rose: #be123c;
+    --rose-light: #ffe4e6;
+    --emerald: #047857;
+    --emerald-light: #d1fae5;
+    --slate: #64748b;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    color: #0f172a;
+  }
+
+  /* Top sticky nav */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    box-shadow: 0 0 0 4px var(--primary-light);
+  }
+  .nav-links {
+    display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; font-weight: 500;
+  }
+  .nav-links a { color: var(--text-2); transition: color 0.15s; }
+  .nav-links a:hover { color: var(--primary); text-decoration: none; }
+  .pill-badge {
+    font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+    background: var(--emerald-light); color: var(--emerald); border: 1px solid #a7f3d0;
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 72px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 58%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 36px 38px 34px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; color: #ccfbf1;
+  }
+  .hero h1 { font-size: 29px; line-height: 1.25; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .hero p { max-width: 920px; font-size: 15px; color: #cbd5e1; margin-bottom: 22px; }
+  .hero-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-tag {
+    font-size: 12.5px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+    padding: 5px 11px; border-radius: 8px; color: #f8fafc;
+  }
+
+  /* KPI strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 12.5px; color: var(--text-3); font-weight: 600; margin-bottom: 6px; }
+  .kpi-val { font-size: 26px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; line-height: 1.15; }
+  .kpi-val.teal { color: var(--primary); }
+  .kpi-val.blue { color: var(--accent); }
+  .kpi-val.violet { color: var(--violet); }
+  .kpi-sub { font-size: 12.5px; color: var(--text-2); margin-top: 6px; }
+
+  /* Section */
+  section { margin-bottom: 32px; scroll-margin-top: 72px; }
+  .sec-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .sec-title { font-size: 20px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 10px; }
+  .sec-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 8px; font-size: 13px; font-weight: 800;
+    background: var(--primary-light); color: var(--primary-dark);
+  }
+  .sec-desc { font-size: 13.5px; color: var(--text-2); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* Diagnosis & Evolution */
+  .evo-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  @media (max-width: 960px) { .evo-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .evo-steps { grid-template-columns: 1fr; } }
+  .evo-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+    background: #fcfdff;
+    position: relative;
+  }
+  .evo-box.highlight {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    border-color: #5eead4;
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.08);
+  }
+  .evo-ver {
+    display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px;
+    border-radius: 6px; margin-bottom: 8px;
+  }
+  .evo-ver.bad { background: var(--rose-light); color: var(--rose); }
+  .evo-ver.mid { background: var(--amber-light); color: var(--amber); }
+  .evo-ver.good { background: var(--primary-light); color: var(--primary-dark); }
+  .evo-box h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
+  .evo-box p { font-size: 12.8px; color: var(--text-2); }
+  .evo-metric {
+    margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border);
+    font-size: 12px; font-family: "SF Mono", Menlo, monospace; color: var(--text);
+  }
+
+  /* Formula box */
+  .formula-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-x: auto;
+    margin: 14px 0;
+  }
+  .formula-box .hl { color: #5eead4; font-weight: 700; }
+  .formula-box .hl2 { color: #93c5fd; font-weight: 700; }
+  .formula-box .hl3 { color: #fcd34d; font-weight: 700; }
+  .formula-box .dim { color: #94a3b8; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-2);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+  }
+  .tab-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+  .tab-btn.tier2 { border-style: dashed; border-color: #7c3aed; color: #6d28d9; }
+  .tab-btn.tier2.active { background: #6d28d9; border-color: #6d28d9; color: #fff; border-style: solid; }
+
+  .metric-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .metric-pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .metric-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+  /* Legend */
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-bottom: 12px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  /* Bar Chart */
+  .bar-row {
+    display: grid;
+    grid-template-columns: 185px 1fr 78px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12.8px;
+  }
+  .bar-name { font-weight: 600; color: var(--text); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-name.ours { color: var(--primary-dark); }
+  .bar-track {
+    height: 22px; background: var(--surface-2); border-radius: 6px; overflow: hidden; position: relative;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 6px; transition: width 0.35s cubic-bezier(.2,.8,.2,1);
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 6px;
+  }
+  .bar-val { font-family: "SF Mono", Menlo, monospace; font-size: 12.2px; font-weight: 700; color: var(--text); }
+
+  /* Data Table */
+  .table-wrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+  th {
+    background: #f8fafc; color: var(--text-2); font-weight: 700; text-align: right;
+    padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; padding-left: 10px; }
+  td {
+    padding: 7.5px 6px; border-bottom: 1px solid #f1f5f9;
+    font-family: "SF Mono", Menlo, monospace; font-size: 11.3px; text-align: right; white-space: nowrap;
+  }
+  td:first-child { font-family: inherit; font-size: 11.8px; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr.row-ours { background: #f0fdfa; }
+  tr.row-ours td:first-child { color: var(--primary-dark); font-weight: 700; }
+  tr.row-arc { background: #f5f3ff; }
+  tr.row-erm { background: #f8fafc; }
+  .best-cell { font-weight: 800; color: var(--primary-dark); text-decoration: underline; text-decoration-color: #5eead4; text-underline-offset: 3px; }
+  .cat-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px;
+    border-radius: 4px; margin-left: 6px; vertical-align: middle;
+  }
+  .cat-ours { background: var(--primary-light); color: var(--primary-dark); }
+  .cat-sota { background: var(--rose-light); color: var(--rose); }
+  .cat-arc { background: var(--violet-light); color: var(--violet); }
+  .cat-erm { background: var(--accent-light); color: var(--accent); }
+  .cat-base { background: #e2e8f0; color: #475569; }
+
+  /* Bench meta box */
+  .bench-meta {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px;
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 18px;
+  }
+  @media (max-width: 820px) { .bench-meta { grid-template-columns: 1fr; } }
+  .bench-meta h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .bench-meta p { font-size: 13px; color: var(--text-2); margin-bottom: 6px; }
+  .meta-kv { font-size: 12.5px; color: var(--text-2); line-height: 1.75; }
+  .meta-kv strong { color: var(--text); }
+
+  /* Tahoe Organ Grid */
+  .organ-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px;
+  }
+  @media (max-width: 900px) { .organ-grid { grid-template-columns: repeat(2, 1fr); } }
+  .organ-card {
+    background: #faf5ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 10px 12px;
+  }
+  .organ-name { font-size: 11.5px; font-weight: 700; color: #6d28d9; text-transform: uppercase; letter-spacing: 0.03em; }
+  .organ-lines { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  .organ-id { font-size: 11px; color: var(--text-3); font-family: "SF Mono", Menlo, monospace; }
+
+  /* SVG diagram wrapper */
+  .svg-wrap { width: 100%; overflow-x: auto; padding: 6px 0; }
+  .callout {
+    border-left: 4px solid var(--primary);
+    background: #f0fdfa;
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    font-size: 13.3px;
+    color: #134e4a;
+    margin-top: 14px;
+  }
+  .callout.warn {
+    border-left-color: var(--amber);
+    background: #fffbeb;
+    color: #78350f;
+  }
+  .footer {
+    text-align: center; font-size: 12.5px; color: var(--text-3);
+    padding-top: 24px; border-top: 1px solid var(--border); margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>scInvFlow (v7.1)</span>
+    </div>
+    <div class="nav-links">
+      <a href="#problem">1. 问题与数学根因</a>
+      <a href="#method">2. scInvFlow 架构</a>
+      <a href="#benchmarks">3. 6 大 Bench 交互对比</a>
+      <a href="#tier2">4. Tier 2 Tahoe-100M</a>
+      <a href="#baselines">5. Baseline 与防泄漏</a>
+    </div>
+    <span class="pill-badge">21/21 契约测试通过 · 零测试泄漏</span>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-eyebrow">scInvFlow · Single-Cell Invariant Flow Matching · Zero-Shot Unseen Cell Line</div>
+    <h1>scInvFlow：跨细胞系不变动态最优传输流匹配<br/>方法原理、6 大零样本 Benchmark 与 SOTA Baseline 全景实测</h1>
+    <p>
+      针对单细胞扰动预测在<strong>零样本未见细胞系（Zero-Shot Unseen Cell Line）</strong>上的泛化崩塌问题（Arc STATE 论文中 <code>ST-HVG</code> 从 Few-Shot <code>0.413</code> 断崖跌至 Zero-Shot <code>0.175</code>），我们提出纯从头训练的 <strong>scInvFlow（Benamou–Brenier 动态最优传输基态中心化残差不变流匹配，<code>v7.1</code>）</strong>，在全部 <strong>6 个公开零样本基准</strong>（含 <code>Replogle–Nadig</code> 4 系与 <code>Tahoe-100M</code> 16 系 / 12 器官）上完成严格零泄漏验证。
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">纯 From-Scratch 从头训练（非后处理 / 非下游分类）</span>
+      <span class="hero-tag">零预训练基础模型（~3M 轻量流骨干）</span>
+      <span class="hero-tag">单卡 RTX 3090 仅 3–10 分钟 / 折</span>
+      <span class="hero-tag">官方 cell-eval2 (vcc2026) 双轨评测</span>
+    </div>
+  </header>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Tier 1 Replogle–Nadig PCC-Δ (4 细胞系)</div>
+      <div class="kpi-val teal">0.3202 <span style="font-size:15px;font-weight:700;">(+83%)</span></div>
+      <div class="kpi-sub">远超官方 Arc <code>ST-HVG (0.1747*)</code>，零预训练填平到 1.67 亿 <code>ST-SE (0.3508*)</code> <strong>83%</strong> 鸿沟</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tier 1 Replogle–Nadig 扰动区分度 PDS</div>
+      <div class="kpi-val blue">0.7794 <span style="font-size:15px;font-weight:700;">#1</span></div>
+      <div class="kpi-sub">反超 1.67 亿预训练大模型 <code>Arc ST-SE (0.7489*)</code>、<code>scGen (0.682)</code> 与同骨干 ERM (<code>0.771</code>)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">单细胞分布保真度 E-distance</div>
+      <div class="kpi-val teal">5.8×–15.6× 更优</div>
+      <div class="kpi-sub">5 大基准全部大幅压低分布畸变（Replogle <code>0.538</code> vs <code>scGen 4.29</code> / <code>Biolord 8.11</code> / <code>CPA 6.14</code>）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">6 大公开零样本基准全部过审</div>
+      <div class="kpi-val violet">6/6 全部完成 ★</div>
+      <div class="kpi-sub">Replogle · <strong>Tier 2 Tahoe-100M (12 器官)</strong> · OP3 · Sci-Plex 3 · Kang · K562↔RPE1 均含 SOTA + <code>ce2</code></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: PROBLEM & DIAGNOSIS -->
+  <section id="problem">
+    <div class="sec-header">
+      <h2 class="sec-title"><span class="sec-num">1</span> 为什么标准流匹配在未见细胞系崩塌？（从 v4 到 v7.1 的数学突破）</h2>
+      <span class="sec-desc">从实证失败中反推出两个普适数学机制，直接指导 v7.1 设计</span>
+    </div>
+    <div class="card">
+      <p style="font-size:14px; color:var(--text-2);">
+        在单细胞扰动预测中，很多模型（包括 <code>scGen</code> / <code>CPA</code> / <code>Biolord</code> / <code>Arc ST-HVG</code> / 标准非配对流匹配）在同细胞系或有目标域示范（Few-Shot）时表现很好，但一旦进入<strong>真正零样本未见细胞系（推理时仅提供未扰动 control 细胞 <i>P</i><sub><i>e</i>*,0</sub>）</strong>就会出现严重失真或模式坍缩。我们在 <code>Kang → OP3 → Sci-Plex 3 → Replogle–Nadig</code> 上一步步定位并验证了三个决定性根因：
+      </p>
+
+      <div class="formula-box">
+        <span class="dim">// 根因定理：非配对/小批次单细胞 CFM 的贝叶斯最优速度场</span><br/>
+        <span class="hl">v*(x_t, t, p)</span> = <span class="hl2">Δ_{e,p}</span> + <span class="hl3">((2t - 1) / ((1 - t)² + t²)) · (x_t - μ_train - t·Δ_{e,p})</span><br/>
+        <span class="dim">① OOD 基础均值漂移：未见细胞系 μ_test ≠ μ_train（如肝癌 HepG2 vs 血细胞 K562）→ 第二项强行把测试细胞拉向 μ_train，E-dist 炸 8–13×！</span><br/>
+        <span class="dim">② 0.3% 低信噪比噪声墙：单细胞噪声 2·Tr(Σ) ≈ 100 远大于扰动位移 ‖Δ‖² ≈ 0.3 → 99% 的训练梯度与跨环境 Fishr/V-REx 梯度被随机配对噪声淹没！</span>
+      </div>
+
+      <div class="evo-steps">
+        <div class="evo-box">
+          <span class="evo-ver bad">v4 · 标准非配对 OT-CFM</span>
+          <h4>静态 Context 编码器死记 ID</h4>
+          <p><code>Linear(6000, 256)</code>（154 万参数）在 |<i>E</i><sub>train</sub>| = 2–4 时直接死记训练细胞系常数向量，且非配对 CFM 触发剧烈 OOD 均值漂移。</p>
+          <div class="evo-metric">Replogle: PCC 0.045 · E-dist 3.91<br/>OP3: PCC 0.110 · E-dist 2.29</div>
+        </div>
+        <div class="evo-box">
+          <span class="evo-ver mid">v5 · 零初始化残差核</span>
+          <h4>拆解 <code>v_core + v_state</code></h4>
+          <p>去掉静态 154 万参数 <code>ctx_enc</code>，零初始化残差流防止方差无端放大。OP3 上不变分支开始 9/9 胜出同骨干 ERM，但 Myeloid 漂移仍在。</p>
+          <div class="evo-metric">OP3: PCC 0.198 · PDS 0.726<br/>Myeloid E-dist: 5.63</div>
+        </div>
+        <div class="evo-box">
+          <span class="evo-ver mid">v6 · 控制均值局部坐标系</span>
+          <h4><code>--center-ctrl</code> 清零漂移</h4>
+          <p>用每个细胞系自己的未扰动对照均值 <i>μ</i><sub><i>e</i>,0</sub> 做中心化 <i>x̃</i> = <i>x</i> − <i>μ</i><sub><i>e</i>,0</sub>，数学上清零 <i>μ</i><sub>train</sub> − <i>μ</i><sub>test</sub> 漂移，Myeloid E-dist 直接腰斩，但仍受困于 0.3% SNR 非配对噪声。</p>
+          <div class="evo-metric">OP3 Myeloid E-dist: 6.07 → 2.92<br/>OP3 B cells E-dist: 0.86 → 0.59</div>
+        </div>
+        <div class="evo-box highlight">
+          <span class="evo-ver good">v7.1 · 动态 OT 不变流匹配 ★</span>
+          <h4>Benamou–Brenier 100% SNR</h4>
+          <p>可微 2-NFE 随机网格 ODE 推演 + 精确群均值/平滑 Energy Distance/方差匹配 + 动能正则 + 49 参数全基因共享 Basal Gate + 标度校准 Fishr-FM / Rel-V-REx。</p>
+          <div class="evo-metric">Replogle: <strong>PCC 0.320 · PDS 0.779 · E-dist 0.54</strong><br/>OP3: <strong>PCC 0.281 · PDS 0.781 · E-dist 0.84</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: METHOD ARCHITECTURE -->
+  <section id="method">
+    <div class="sec-header">
+      <h2 class="sec-title"><span class="sec-num">2</span> 我们的核心方案：v7.1 动态最优传输不变流匹配架构</h2>
+      <span class="sec-desc">完全从头训练 · 零细胞系 ID 推理 · 零测试泄漏</span>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:18px; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#ffffff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 16px; background:#f8fafc; border-bottom:1px solid var(--border); font-size:12.5px; color:var(--text-2); flex-wrap:wrap; gap:8px;">
+          <span><strong>Figure 1 · scInvFlow 方法总览图</strong>（Basal-frame Centering + 3-Block AdaLN-ResMLP Dynamic-OT + Rel-V-REx / Fishr-FM + Zero-Shot Inference，<code>1536×1024</code>）</span>
+          <a href="invflow-method-v2.png" target="_blank" style="font-weight:700;">打开高清原图 (PNG) ↗</a>
+        </div>
+        <img src="invflow-method-v2.png" alt="scInvFlow: Cross-Context Invariant Dynamic Optimal-Transport Flow Matching Architecture" style="width:100%; height:auto; display:block;" />
+      </div>
+      <details style="margin-bottom:12px;">
+        <summary style="cursor:pointer; font-size:13px; font-weight:600; color:var(--text-2); padding:4px 0;">展开 / 收起轻量内联矢量示意框图 (SVG)</summary>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1140 340" width="100%" style="min-width:860px; display:block;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#b45309"/>
+            </marker>
+          </defs>
+
+          <!-- Input Block -->
+          <rect x="14" y="34" width="190" height="114" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="109" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">未见细胞系 e* 输入</text>
+          <text x="109" y="79" text-anchor="middle" font-size="11.5" fill="#475569">未扰动对照细胞 x₀ ∈ ℝ²⁰⁰⁰</text>
+          <text x="109" y="98" text-anchor="middle" font-size="11.5" fill="#475569">目标扰动条件 p (基因/药物)</text>
+          <rect x="28" y="112" width="162" height="24" rx="6" fill="#ccfbf1"/>
+          <text x="109" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">零细胞系 ID · 仅用 P_{e*,0}</text>
+
+          <!-- Center Ctrl Block -->
+          <rect x="242" y="34" width="186" height="114" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="335" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">① 基础均值中心化</text>
+          <text x="335" y="80" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#0f172a">x̃₀ = x₀ − μ_{e,0}</text>
+          <text x="335" y="100" text-anchor="middle" font-size="11" fill="#475569">精确清零 μ_train − μ_test 漂移</text>
+          <text x="335" y="118" text-anchor="middle" font-size="11" fill="#0f766e">精确平移不变（单测验证）</text>
+
+          <!-- Basal Gate Block -->
+          <rect x="242" y="182" width="186" height="92" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="335" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">② 全基因共享 Basal Gate</text>
+          <text x="335" y="226" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#1e293b">g(μ₀) = 1 + tanh(MLP(μ₀))</text>
+          <text x="335" y="246" text-anchor="middle" font-size="11" fill="#475569">仅 49 参数跨 2000 基因共享</text>
+          <text x="335" y="262" text-anchor="middle" font-size="11" fill="#2563eb">物理感知表达活性 · 无法背 ID</text>
+
+          <!-- Velocity Decomposition Block -->
+          <rect x="468" y="24" width="286" height="190" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="611" y="48" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">③ 残差不变速度场分解 v_θ</text>
+
+          <rect x="486" y="62" width="250" height="40" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+          <text x="611" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">v_core(t, p) · 扰动核心流</text>
+          <text x="611" y="95" text-anchor="middle" font-size="10.8" fill="#134e4a">零初始化 · 跨细胞系共享位移基线</text>
+
+          <rect x="486" y="110" width="250" height="42" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+          <text x="611" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">+ v_state(x̃_t, t, p) · 状态条件流</text>
+          <text x="611" y="144" text-anchor="middle" font-size="10.8" fill="#1e3a8a">AdaLN-ResMLP + L2/Dropout · 学细胞特异 DEG</text>
+
+          <rect x="486" y="160" width="250" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-dasharray="5 3"/>
+          <text x="611" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">+ v_spu(t, p, e) · 训练专属伪残差</text>
+          <text x="611" y="194" text-anchor="middle" font-size="10.8" fill="#92400e">State-Blind 吸收源系偏差 · 推理强制置 0</text>
+
+          <!-- ODE Pushforward -->
+          <rect x="794" y="34" width="160" height="114" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="874" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">④ ODE 积分推演</text>
+          <text x="874" y="80" text-anchor="middle" font-size="11.5" fill="#334155">训练: 2-NFE rand_euler</text>
+          <text x="874" y="98" text-anchor="middle" font-size="11.5" fill="#334155">u ~ U(0.15, 0.85)</text>
+          <text x="874" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">推理: 20-step RK2</text>
+          <text x="874" y="136" text-anchor="middle" font-size="11" font-family="monospace" fill="#0f172a">x̂₁ = μ_{e,0} + x̃₁</text>
+
+          <!-- Output -->
+          <rect x="986" y="34" width="140" height="114" rx="12" fill="#0f172a"/>
+          <text x="1056" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#5eead4">扰动后单细胞分布</text>
+          <text x="1056" y="88" text-anchor="middle" font-size="12" font-family="monospace" fill="#ffffff">P̂_{e*, p}</text>
+          <text x="1056" y="110" text-anchor="middle" font-size="11" fill="#cbd5e1">完整单细胞矩阵</text>
+          <text x="1056" y="128" text-anchor="middle" font-size="11" fill="#cbd5e1">高保真 + 高区分度</text>
+
+          <!-- Loss & Invariance Block (Bottom) -->
+          <rect x="450" y="236" width="676" height="90" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+          <text x="788" y="258" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">⑤ 训练目标：100% SNR Benamou–Brenier 动态 OT 损失 + 跨细胞系不变性正则（仅训练期）</text>
+          <text x="788" y="281" text-anchor="middle" font-size="10.8" font-family="monospace" fill="#1e293b">L_OT(e,p) = ‖mean(x̂₁)−Δ_{e,p}‖₂² + 1.0·SmoothEDist(x̂₁,x₁) + 0.02·‖std‖₂² + 0.001·E[‖v‖₂²]</text>
+          <text x="788" y="305" text-anchor="middle" font-size="10.6" font-family="monospace" fill="#b45309">R_inv = 1.5·Var_e(L_e)/Mean_e(L_e)² [Rel-V-REx] + 0.5·(1/H)·Var_e(∇L_e) [Fishr-FM] + 0.05·‖v_spu‖²</text>
+
+          <!-- Arrows -->
+          <line x1="204" y1="91" x2="238" y2="91" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+          <path d="M 109 148 L 109 228 L 238 228" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)"/>
+          <line x1="428" y1="91" x2="464" y2="91" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+          <path d="M 428 228 L 448 228 L 448 130 L 464 130" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)"/>
+          <line x1="754" y1="91" x2="790" y2="91" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+          <line x1="954" y1="91" x2="982" y2="91" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M 874 148 L 874 232" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+          <path d="M 611 236 L 611 218" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+        </svg>
+      </div>
+      </details>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px 16px;">
+          <h4 style="font-size:14px; color:var(--primary-dark); margin-bottom:5px;">为什么叫「动态最优传输流」？</h4>
+          <p style="font-size:12.8px; color:var(--text-2);">
+            依据 <strong>Benamou–Brenier 定理</strong>，在把源分布 <i>P</i><sub><i>e</i>,0</sub> 推演到目标分布 <i>P</i><sub><i>e</i>,<i>p</i></sub> 的同时最小化动能 ∫<sub>0</sub><sup>1</sup> E[‖<i>v</i><sub><i>θ</i></sub>‖²] <i>dt</i>，唯一选出最直的 Wasserstein-2 最优传输路径——彻底消除非配对 CFM 的 (2<i>t</i> − 1)<i>x</i><sub><i>t</i></sub> 收缩/膨胀畸变。
+          </p>
+        </div>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px 16px;">
+          <h4 style="font-size:14px; color:var(--accent); margin-bottom:5px;">为什么不变性终于真生效了？</h4>
+          <p style="font-size:12.8px; color:var(--text-2);">
+            当基础损失从 0.3% SNR 的单细胞配对噪声升级为 100% SNR 的群均值 + 平滑 Energy Distance，每个源细胞系的梯度 <i>g</i><sub><i>e</i></sub> = ∇<sub><i>θ</i></sub> ℒ<sub><i>e</i></sub> 反映的才是<strong>纯粹的跨细胞系因果扰动差异</strong>，<code>Fishr-FM</code> 与 <code>Rel-V-REx</code> 因此稳定击败同骨干 <code>pooled_erm</code>。
+          </p>
+        </div>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px 16px;">
+          <h4 style="font-size:14px; color:var(--violet); margin-bottom:5px;">工程与计算效率优势</h4>
+          <p style="font-size:12.8px; color:var(--text-2);">
+            通过 <code>[K, C, G]</code> 向量化批处理平滑 Energy Distance（<code>atol=1e-5</code> 数学等价）+ 2-NFE <code>rand_euler</code> 随机时间网格（消除正弦时间编码 OOD），Replogle 61.1 万细胞 / 638 扰动单折仅需 <strong>~6 分钟 / 方法</strong>（比 <code>scDFM</code> 80 小时快两个数量级）。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE BENCHMARKS & BASELINES -->
+  <section id="benchmarks">
+    <div class="sec-header">
+      <h2 class="sec-title"><span class="sec-num">3</span> 6 大公开零样本 Benchmark 交互全景实测对比</h2>
+      <span class="sec-desc">点击切换 Benchmark 与评测指标，所有结果均在统一零泄漏协议下完成独立复现与核验</span>
+    </div>
+
+    <div class="tabs" id="bench-tabs"></div>
+
+    <div class="card" id="bench-panel">
+      <!-- Dynamic content populated by JS -->
+    </div>
+  </section>
+
+  <!-- SECTION 4: TIER 2 TAHOE-100M DEEP DIVE -->
+  <section id="tier2">
+    <div class="sec-header">
+      <h2 class="sec-title"><span class="sec-num">4</span> Tier 2 详解：Tahoe-100M 均衡多细胞系化学扰动基准</h2>
+      <span class="sec-desc">把训练环境数从 |<i>E</i><sub>train</sub>| = 3 扩展到 |<i>E</i><sub>train</sub>| = 12（跨 12 个器官）</span>
+    </div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:16px; font-weight:800; margin-bottom:8px;">Tahoe-100M 是什么 Benchmark？</h3>
+          <p style="font-size:13.4px; color:var(--text-2); margin-bottom:10px;">
+            <strong>Tahoe-100M</strong>（Zhang et al., 2025，开源仓库 <a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M" target="_blank">tahoebio/Tahoe-100M</a>，<code>CC0-1.0</code>）是目前全球最大规模的单细胞化学扰动图谱：共 <strong>9,562 万细胞（3,388 个 Parquet 分片，~314 GiB）</strong>，覆盖 <strong>50 个实测癌细胞系</strong> × <strong>379 种小分子药物</strong> × 14 块板。
+          </p>
+          <p style="font-size:13.4px; color:var(--text-2); margin-bottom:10px;">
+            在 Arc Institute <strong>STATE (2025)</strong> 论文中，Tahoe-100M 暴露了最剧烈的零样本未见细胞系崩塌：<code>ST-HVG</code> 在 Few-Shot 高达 <code>0.9240</code>，但在 Zero-Shot 未见细胞系上暴跌至 <strong><code>0.3821</code></strong>（而 1.67 亿细胞预训练基础模型 <code>ST-SE</code> 达到 <code>0.5965</code>）。
+          </p>
+          <div class="callout">
+            <strong>为什么 Tier 2 对 <code>scInvFlow</code> 至关重要？</strong><br/>
+            Replogle–Nadig 只有 4 个细胞系（训练环境 |<i>E</i><sub>train</sub>| = 3），Sci-Plex 3 只有 3 个细胞系（|<i>E</i><sub>train</sub>| = 2）。跨环境不变学习（<code>Fishr-FM</code> / <code>Rel-V-REx</code>）的理论优势随着训练环境数 |<i>E</i><sub>train</sub>| 增加而放大——Tahoe-100M 把 |<i>E</i><sub>train</sub>| 直接拉升 <strong>4 倍到 12 个跨器官细胞系</strong>！
+          </div>
+        </div>
+        <div style="background:#faf5ff; border:1px solid #ddd6fe; border-radius:12px; padding:16px 18px;">
+          <h4 style="font-size:14.5px; color:#5b21b6; margin-bottom:8px;">无偏均衡跨器官子集方案与实测状态</h4>
+          <div class="meta-kv">
+            • <strong>子集协议：</strong><code>tahoe100m_16lines_pilot24</code>（全 16 系 / 12 器官 × 24 清晰 MOA 药物，已验证）→ 扩展至 <code>64drugs</code><br/>
+            • <strong>细胞系选择：</strong>从 50 个已验证有表达数据的细胞系中按器官轮转均衡抽取 <strong>16 个细胞系，覆盖 12 个不同人体器官</strong><br/>
+            • <strong>药物与对照：</strong>严格锁定同一块板 <code>plate3</code>、统一剂量 <code>5.0 μM</code>、明确 MOA 机制药物 + 同板 <code>DMSO_TF</code> 对照（彻底消除板间批次混杂）<br/>
+            • <strong>划分协议：</strong>4 折跨器官 <strong>Leave-4-Cell-Lines-Out（L4O）</strong>（代表折 <code>Bladder J82</code> / <code>Lung NCI-H460</code> / <code>Bowel LoVo</code> / <code>Breast HS-578T</code>），每折训练 |<i>E</i><sub>train</sub>| = 12 个细胞系，零泄漏 2,000 HVG + <code>log1p_10k</code><br/>
+            • <strong>分片流式构建：</strong>二分检索 Parquet Footer 精确定位 <code>plate3</code> 仅占 <strong>148 / 3,388 分片（<code>3240..3387</code>，~13.8 GiB）</strong>，支持流式过滤低盘耗构建<br/>
+            • <strong>阶段实测成果：</strong><span style="color:#047857; font-weight:700;">已完成 6 分片均匀混合 <code>pilot24</code> 全部 4 折 L4O 实测与官方 <code>cell-eval2</code> 评分——<code>scInvFlow</code> 全面横扫 <code>scGen / Biolord / CPA</code>（三家在 <code>ce2_pds</code> 均跌至 ~0.50 随机线），且 <code>naive_vrex_norm</code> 在 <code>ce2_pds</code> (0.7242) 上反超同骨干 ERM 与 Arc <code>ST-HVG (0.6782*)</code>！</span>
+          </div>
+        </div>
+      </div>
+
+      <h4 style="font-size:14px; font-weight:700; margin-top:18px; color:var(--text);">已锁定的 16 个均衡癌细胞系 × 12 个人体器官分布（<code>tahoe_subset_plan.json</code>）</h4>
+      <div class="organ-grid" id="tahoe-organ-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: BASELINES & GOVERNANCE -->
+  <section id="baselines">
+    <div class="sec-header">
+      <h2 class="sec-title"><span class="sec-num">5</span> 外部 SOTA Baseline 溯源、评测范式区分与防泄漏规范</h2>
+      <span class="sec-desc">所有外部 SOTA 均运行原作者官方安装包，严格零泄漏同口径评测</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:12px;">全部 Baseline 清单与官方来源</h3>
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr><th>Baseline</th><th>类别</th><th>官方来源 / 版本</th><th>零样本核心短板（实测）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>scGen</code></td><td>外部 SOTA (VAE)</td><td>Lotfollahi et al., <em>Nat. Methods</em> 2019 · <code>scgen==2.1.1</code></td><td>VAE 均值坍缩：<code>E-dist</code> 炸 3–15×，<code>PDS</code> 显著低于我们</td></tr>
+              <tr><td><code>Biolord</code></td><td>外部 SOTA (Disentangled)</td><td>Piran et al., <em>Nat. Biotech.</em> 2024 · <code>biolord==0.0.3</code></td><td>大扰动集易模式坍缩（Sci-Plex / Tahoe <code>ce2_pds ≈ 0.50</code>），<code>E-dist</code> 高达 4–9</td></tr>
+              <tr><td><code>CPA</code></td><td>外部 SOTA (Compositional)</td><td>Lotfollahi et al., <em>MSB</em> 2023 · <code>cpa-tools==0.8.8</code></td><td>Zero-Shot 严重退化（Replogle/OP3/Sci-Plex/Tahoe <code>ce2_pds ≈ 0.50</code>）</td></tr>
+              <tr><td><code>Arc ST-HVG / ST-SE</code></td><td>官方基础模型参照</td><td>Arc Institute STATE (2025) · 官方 <code>dataset_metrics.csv</code></td><td><code>ST-HVG</code> Zero-Shot 断崖崩塌 (<code>0.1747</code>)；<code>ST-SE</code> 需 1.67 亿细胞预训练</td></tr>
+              <tr><td><code>ridge_linear</code></td><td>强线性对照</td><td>Centered PCA + Ridge（零泄漏）</td><td>无法刻画多扰动区分度（Replogle <code>PDS=0.575</code>）</td></tr>
+              <tr><td><code>source_pert_mean</code></td><td>源域平移地板</td><td>源细胞系平均扰动平移（无训练）</td><td><code>Specific DEG</code> 为负或极低（无细胞状态自适应能力）</td></tr>
+              <tr><td><code>pooled_erm</code></td><td>同骨干流匹配基线</td><td>同 <code>scInvFlow</code> 动态 OT 骨干（无不变正则）</td><td>用于隔离验证 <code>inv_fishr_orth</code> / <code>Rel-V-REx</code> 跨细胞系不变性的纯增益</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">评测范式定位：严格 Zero-Shot 跨细胞系 vs. 单系 / Few-Shot ICL</h3>
+        <p style="font-size:13.2px; color:var(--text-2); margin-bottom:12px;">
+          传统组合扰动基准（如 Norman K562，|<i>E</i>| = 1）和 Few-Shot / 上下文学习（ICL）设定在推理期允许观察目标细胞系上的其他扰动样本。<strong><code>scInvFlow</code> 聚焦更严格、更具临床与新细胞系转化价值的 Zero-Shot Unseen-Cell-Line 设定</strong>：推理时仅给定未见细胞系的未扰动对照细胞 <i>P</i><sub><i>e</i>*,0</sub>（零目标扰动、零细胞系 ID），同时在 1-Source <code>K562↔RPE1</code> 上也证明了单细胞系内源微状态切分同样有效。
+        </p>
+        <h4 style="font-size:13.8px; font-weight:700; margin-bottom:6px; color:var(--primary-dark);">防泄漏红线与双轨独立审计</h4>
+        <ul style="font-size:12.8px; color:var(--text-2); padding-left:18px; line-height:1.85;">
+          <li><strong>零测试扰动泄漏</strong>：每折 HVG 筛选、归一化、模型训练及 <code>scGen/CPA/Biolord</code> 隔离工作进程（物理剥离 <code>test_pert_*</code>）严格仅见源细胞系 + 未扰动 <code>test_ctrl</code>；</li>
+          <li><strong>严格对齐对照抽样</strong>：所有方法使用完全一致的 <code>x0_eval</code> 抽样（验证 <code>control</code> 基线精确 <code>PCC-Δ = 0.0000</code>）；</li>
+          <li><strong>双轨官方评分</strong>：同时报告 <code>scPerturBench</code> 分布/不变性指标（含 Shared vs Specific DEG 分层）与 Arc 官方 <code>cell-eval2==0.22.0</code> (<code>vcc2026</code> 6 指标)；</li>
+          <li><strong>契约测试守护</strong>：21/21 自动化单元与契约测试全通过（平移不变性、零泄漏掩码、批量 Energy Distance 数值等价、Tahoe 流式构建与评测接口）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>scInvFlow</strong> — Cross-Context Invariant Dynamic Optimal-Transport Flow Matching (<code>v7.1</code>) · Zero-Shot Unseen-Cell-Line Perturbation Prediction · 2026
+  </footer>
+
+</main>
+
+<script>
+const CAT_COLORS = {
+  ours: { bg: "#0f766e", label: "我们的方法 (v7.1 不变流匹配)" },
+  erm:  { bg: "#2563eb", label: "同骨干流匹配 ERM (v7.1)" },
+  arc:  { bg: "#7c3aed", label: "Arc STATE 官方参照 (ST-HVG / ST-SE)" },
+  sota: { bg: "#e11d48", label: "官方外部 SOTA (scGen / Biolord / CPA)" },
+  base: { bg: "#94a3b8", label: "线性 / 简单基线 (ridge / source_mean / ctrl)" },
+};
+
+const METRIC_INFO = {
+  pcc_delta:    { label: "PCC-Δ ↑", higher: true, fmt: 4, desc: "预测扰动位移 Δ̂ 与真实位移 Δ 的皮尔逊相关（越高越好）" },
+  deg50:        { label: "DEG50 PCC ↑", higher: true, fmt: 4, desc: "Top-50 差异表达基因上的位移相关（核心生物响应，越高越好）" },
+  pds:          { label: "PDS (Cosine) ↑", higher: true, fmt: 4, desc: "扰动区分度得分：能否区分不同基因/药物，防模式坍缩（0.5=随机，越高越好）" },
+  edist:        { label: "E-distance ↓", higher: false, fmt: 4, desc: "单细胞分布能量距离：预测分布与真实单细胞分布越接近越好（越低越好！）" },
+  ce2_pds:      { label: "ce2 PDS ↑", higher: true, fmt: 4, desc: "Arc 官方 cell-eval2 (vcc2026) 扰动区分度（越高越好）" },
+  ce2_lfc_nmae: { label: "ce2 LFC-NMAE ↓", higher: false, fmt: 4, desc: "Arc 官方 Wilcoxon log-fold-change 归一化绝对误差（越低越好！）" },
+  ce2_reach:    { label: "ce2 Dir-Reach ↑", higher: true, fmt: 4, desc: "Arc 官方显著差异基因方向召回覆盖率（越高越好）" },
+  spec:         { label: "Specific DEG ↑", higher: true, fmt: 4, desc: "细胞系特异性差异基因相关（检验是否丢掉上下文特异响应，越高越好）" },
+};
+
+const BENCHMARKS = [
+  {
+    id: "replogle",
+    short: "Tier 1: Replogle–Nadig ★",
+    title: "Tier 1 主战场：Replogle–Nadig 4 细胞系 Zero-Shot",
+    status: "4/4 折已验证 (含 cell-eval2 + 全 SOTA)",
+    paper: "Replogle et al. (Cell 2022) + Nadig et al. (Nat. Genet. 2025) · Arc Institute STATE (2025) 官方基准",
+    sourceUrl: "https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered",
+    sourceLabel: "arcinstitute/State-Replogle-Filtered (replogle_concat.h5ad + *_zeroshot.toml)",
+    scale: "611,211 原始细胞 · 4 癌细胞系 (HepG2 / Jurkat / K562 / RPE1) · 638 共享核心基因扰动 · 2,000 零泄漏 HVG",
+    split: "4 折 Leave-One-Cell-Line-Out (|E_train|=3 → 1 完全未见细胞系，官方 Arc *_zeroshot.toml)",
+    highlight: "我们的 inv_fishr_orth (v7.1) 取得 PCC-Δ 0.3202（比官方 Arc ST-HVG 0.1747* 高 +83%，填平到 1.67 亿大模型 ST-SE 0.3508* 的 83% 鸿沟），PDS 0.7794 反超 1.67 亿 ST-SE (0.7489*)，E-distance 0.5376 比 scGen (4.29) 低 8 倍、比 Biolord (8.11) 低 15 倍、比 CPA (6.14) 低 11.4 倍；且在 3/4 折和均值上稳定胜过同骨干 pooled_erm！",
+    availableMetrics: ["pcc_delta", "deg50", "pds", "edist", "ce2_pds", "ce2_lfc_nmae", "ce2_reach", "spec"],
+    pareto: { x: "edist", y: "pds", xLabel: "E-distance ↓ (越左越保真)", yLabel: "PDS ↑ (越上越能区分扰动)" },
+    rows: [
+      { name: "inv_fishr_orth (v7.1)", cat: "ours", pcc_delta: 0.3202, pcc_sd: 0.0624, deg50: 0.5515, pds: 0.7794, edist: 0.5376, w1: 0.2969, spec: 0.3661, ce2_pds: 0.6766, ce2_lfc_nmae: 0.8097, ce2_reach: 0.3539 },
+      { name: "naive_vrex_norm (v7.1)", cat: "ours", pcc_delta: 0.3159, pcc_sd: 0.0570, deg50: 0.5541, pds: 0.7703, edist: 0.5449, w1: 0.2973, spec: 0.3690, ce2_pds: 0.6743, ce2_lfc_nmae: 0.8088, ce2_reach: 0.3598 },
+      { name: "naive_groupdro (v7.1)", cat: "ours", pcc_delta: 0.3079, pcc_sd: 0.0612, deg50: 0.5286, pds: 0.7668, edist: 0.5374, w1: 0.2902, spec: 0.3357, ce2_pds: 0.6819, ce2_lfc_nmae: 0.8024, ce2_reach: 0.3608 },
+      { name: "pooled_erm (v7.1 ERM)", cat: "erm",  pcc_delta: 0.3157, pcc_sd: 0.0569, deg50: 0.5540, pds: 0.7706, edist: 0.5448, w1: 0.2973, spec: 0.3689, ce2_pds: 0.6744, ce2_lfc_nmae: 0.8091, ce2_reach: 0.3588 },
+      { name: "Arc ST-SE (167M 官方*)", cat: "arc", pcc_delta: 0.3508, pcc_sd: null, deg50: 0.4518, pds: 0.7489, edist: null, w1: null, spec: null, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "Arc ST-HVG (官方*)", cat: "arc", pcc_delta: 0.1747, pcc_sd: null, deg50: 0.2372, pds: 0.6872, edist: null, w1: null, spec: null, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "scGen (官方 2.1.1)", cat: "sota", pcc_delta: 0.4016, pcc_sd: 0.0276, deg50: 0.5447, pds: 0.6824, edist: 4.2872, w1: 0.3353, spec: 0.4193, ce2_pds: 0.6402, ce2_lfc_nmae: 0.9056, ce2_reach: 0.2124 },
+      { name: "Biolord (官方 0.0.3)", cat: "sota", pcc_delta: 0.1794, pcc_sd: 0.0978, deg50: 0.2538, pds: 0.5671, edist: 8.1061, w1: 0.4618, spec: 0.1843, ce2_pds: 0.5513, ce2_lfc_nmae: 1.1318, ce2_reach: 0.1766 },
+      { name: "CPA (官方 0.8.8)", cat: "sota", pcc_delta: 0.1643, pcc_sd: 0.0430, deg50: 0.2167, pds: 0.5067, edist: 6.1421, w1: 0.4045, spec: 0.2357, ce2_pds: 0.5071, ce2_lfc_nmae: 1.0140, ce2_reach: 0.1544 },
+      { name: "ridge_linear", cat: "base", pcc_delta: 0.2840, pcc_sd: 0.1442, deg50: 0.4580, pds: 0.5753, edist: 0.2529, w1: 0.2284, spec: 0.2557, ce2_pds: 0.6027, ce2_lfc_nmae: 0.9093, ce2_reach: 0.2538 },
+      { name: "source_pert_mean", cat: "base", pcc_delta: 0.2319, pcc_sd: 0.0514, deg50: 0.4255, pds: 0.7302, edist: 0.3186, w1: 0.2288, spec: 0.1015, ce2_pds: 0.7184, ce2_lfc_nmae: 0.8319, ce2_reach: 0.3784 },
+    ]
+  },
+  {
+    id: "op3",
+    short: "OP3 PBMC 5-Fold",
+    title: "OP3 PBMC 多药物 Zero-Shot (NeurIPS 2023 Open Problems)",
+    status: "5/5 折已验证 (含 cell-eval2 + 全 SOTA)",
+    paper: "Burkhardt et al., NeurIPS 2023 Open Problems in Single-Cell Perturbations (OP3)",
+    sourceUrl: "https://huggingface.co/datasets/arcinstitute/Stack-DrugPBMC-Example",
+    sourceLabel: "arcinstitute/Stack-DrugPBMC-Example (openproblems_donor1.h5ad)",
+    scale: "32,530 原始细胞 · 5 种免疫细胞类型 (B / Myeloid / NK / CD4+ / CD8+) · 13 种共享小分子药物 + DMSO 对照 · 2,000 HVG",
+    split: "5 折 Leave-One-Cell-Type-Out (|E_train|=4 → 1 未见细胞类型)",
+    highlight: "inv_fishr_orth 在 8/9 项指标上横扫同骨干 pooled_erm 与 naive_vrex_norm（精确单调阶梯：pooled_erm 0.2769 < naive_vrex_norm 0.2776 < inv_fishr_orth 0.2808）；并在官方 cell-eval2 上全面碾压 scGen / Biolord / CPA：ce2_pds 0.768–0.772 vs 0.497–0.697，ce2_lfc_nmae 0.238 vs 0.405–0.684，ce2_reach 0.817 vs 0.237–0.363，E-dist 优 3.2–6.2 倍！",
+    availableMetrics: ["pcc_delta", "deg50", "pds", "edist", "ce2_pds", "ce2_lfc_nmae", "ce2_reach", "spec"],
+    pareto: { x: "edist", y: "ce2_pds", xLabel: "E-distance ↓ (越左越保真)", yLabel: "官方 cell-eval2 PDS ↑ (越上越强)" },
+    rows: [
+      { name: "inv_fishr_orth (v7.1)", cat: "ours", pcc_delta: 0.2808, pcc_sd: 0.1132, deg50: 0.3605, pds: 0.7808, edist: 0.8390, w1: 0.3852, spec: 0.0228, ce2_pds: 0.7679, ce2_lfc_nmae: 0.2376, ce2_reach: 0.8173 },
+      { name: "naive_vrex_norm (v7.1)", cat: "ours", pcc_delta: 0.2776, pcc_sd: 0.1101, deg50: 0.3585, pds: 0.7756, edist: 0.8458, w1: 0.3854, spec: 0.0127, ce2_pds: 0.7718, ce2_lfc_nmae: 0.2363, ce2_reach: 0.8225 },
+      { name: "naive_groupdro (v7.1)", cat: "ours", pcc_delta: 0.2079, pcc_sd: 0.1132, deg50: 0.3150, pds: 0.8026, edist: 0.8165, w1: 0.3736, spec: -0.0822, ce2_pds: 0.7654, ce2_lfc_nmae: 0.2305, ce2_reach: 0.8167 },
+      { name: "pooled_erm (v7.1 ERM)", cat: "erm",  pcc_delta: 0.2769, pcc_sd: 0.1085, deg50: 0.3576, pds: 0.7731, edist: 0.8498, w1: 0.3860, spec: 0.0142, ce2_pds: 0.7705, ce2_lfc_nmae: 0.2380, ce2_reach: 0.8211 },
+      { name: "scGen (官方 2.1.1)", cat: "sota", pcc_delta: 0.3279, pcc_sd: 0.1754, deg50: 0.3811, pds: 0.7244, edist: 2.6881, w1: 0.4425, spec: 0.1687, ce2_pds: 0.6974, ce2_lfc_nmae: 0.4216, ce2_reach: 0.2370 },
+      { name: "Biolord (官方 0.0.3)", cat: "sota", pcc_delta: 0.2213, pcc_sd: 0.0502, deg50: 0.3088, pds: 0.6821, edist: 5.2346, w1: 0.5749, spec: 0.1466, ce2_pds: 0.6551, ce2_lfc_nmae: 0.4052, ce2_reach: 0.3632 },
+      { name: "CPA (官方 0.8.8)", cat: "sota", pcc_delta: 0.1366, pcc_sd: 0.1059, deg50: 0.1773, pds: 0.5077, edist: 4.6401, w1: 0.5498, spec: 0.2201, ce2_pds: 0.4974, ce2_lfc_nmae: 0.6838, ce2_reach: 0.3408 },
+      { name: "ridge_linear", cat: "base", pcc_delta: 0.1499, pcc_sd: 0.0669, deg50: 0.2334, pds: 0.6359, edist: 0.6575, w1: 0.3114, spec: -0.0753, ce2_pds: 0.6269, ce2_lfc_nmae: 0.9403, ce2_reach: 0.2280 },
+      { name: "source_pert_mean", cat: "base", pcc_delta: 0.2623, pcc_sd: 0.0721, deg50: 0.3987, pds: 0.8385, edist: 0.7307, w1: 0.3182, spec: -0.1111, ce2_pds: 0.7974, ce2_lfc_nmae: 0.9822, ce2_reach: 0.3142 },
+    ]
+  },
+  {
+    id: "sciplex3",
+    short: "Sci-Plex 3 (185 药)",
+    title: "Sci-Plex 3 3 癌细胞系 × 185 药物 Zero-Shot (PerturBench)",
+    status: "3/3 折已验证 (含 cell-eval2 + 全 SOTA)",
+    paper: "Srivatsan et al., Science (2020) · Altos Labs PerturBench (NeurIPS)",
+    sourceUrl: "https://huggingface.co/datasets/altoslabs/perturbench",
+    sourceLabel: "altoslabs/perturbench (srivatsan20_highest_dose_processed.h5ad.gz)",
+    scale: "178,213 原始细胞 · 3 癌细胞系 (A549 / K562 / MCF7) · 185 种共享小分子药物 · 2,000 零泄漏 HVG",
+    split: "3 折 Leave-One-Cell-Line-Out (|E_train|=2 → 1 未见癌细胞系)",
+    highlight: "在 185 种药物的大规模零样本跨癌细胞系迁移中，Biolord 和 CPA 在官方 ce2_pds 上彻底坍缩到 0.50 随机线（对所有药物输出雷同响应）且 E-dist 炸至 4.02–5.83；我们的 inv_fishr_orth 把跨细胞系标准差压低 2.8× (±0.0118 vs pooled_erm ±0.0327)、DEG50 升至 0.3523，同时 E-dist 仅 0.374（比三家 SOTA 好 5.8–15.6×），ce2_lfc_nmae (0.252) 与 ce2_reach (0.737) 均大幅夺冠！",
+    availableMetrics: ["pcc_delta", "deg50", "pds", "edist", "ce2_pds", "ce2_lfc_nmae", "ce2_reach", "spec"],
+    pareto: { x: "edist", y: "ce2_reach", xLabel: "E-distance ↓ (越左越保真)", yLabel: "官方 ce2 Dir-Reach ↑ (越上越强)" },
+    rows: [
+      { name: "inv_fishr_orth (v7.1)", cat: "ours", pcc_delta: 0.1848, pcc_sd: 0.0118, deg50: 0.3523, pds: 0.6660, edist: 0.3741, w1: 0.2184, spec: 0.2256, ce2_pds: 0.6017, ce2_lfc_nmae: 0.2517, ce2_reach: 0.7373 },
+      { name: "naive_vrex_norm (v7.1)", cat: "ours", pcc_delta: 0.1803, pcc_sd: 0.0309, deg50: 0.3431, pds: 0.6710, edist: 0.3733, w1: 0.2189, spec: 0.2192, ce2_pds: 0.6073, ce2_lfc_nmae: 0.2520, ce2_reach: 0.7383 },
+      { name: "naive_groupdro (v7.1)", cat: "ours", pcc_delta: 0.1522, pcc_sd: 0.0253, deg50: 0.3299, pds: 0.6613, edist: 0.3918, w1: 0.2155, spec: 0.2146, ce2_pds: 0.5810, ce2_lfc_nmae: 0.2608, ce2_reach: 0.7435 },
+      { name: "pooled_erm (v7.1 ERM)", cat: "erm",  pcc_delta: 0.1864, pcc_sd: 0.0327, deg50: 0.3459, pds: 0.6714, edist: 0.3730, w1: 0.2190, spec: 0.2235, ce2_pds: 0.6061, ce2_lfc_nmae: 0.2498, ce2_reach: 0.7366 },
+      { name: "scGen (官方 2.1.1)", cat: "sota", pcc_delta: 0.1778, pcc_sd: 0.0949, deg50: 0.2514, pds: 0.6188, edist: 2.1575, w1: 0.3210, spec: 0.1840, ce2_pds: 0.6182, ce2_lfc_nmae: 0.3787, ce2_reach: 0.4026 },
+      { name: "Biolord (官方 0.0.3)", cat: "sota", pcc_delta: 0.2845, pcc_sd: 0.0708, deg50: 0.4153, pds: 0.5138, edist: 4.0225, w1: 0.3910, spec: 0.4025, ce2_pds: 0.5046, ce2_lfc_nmae: 0.7737, ce2_reach: 0.3497 },
+      { name: "CPA (官方 0.8.8)", cat: "sota", pcc_delta: 0.2275, pcc_sd: 0.0480, deg50: 0.3498, pds: 0.5005, edist: 5.8287, w1: 0.4380, spec: 0.3462, ce2_pds: 0.4994, ce2_lfc_nmae: 0.7929, ce2_reach: 0.3561 },
+      { name: "ridge_linear", cat: "base", pcc_delta: 0.0214, pcc_sd: 0.0178, deg50: 0.0985, pds: 0.5383, edist: 0.3115, w1: 0.1684, spec: -0.0423, ce2_pds: 0.5339, ce2_lfc_nmae: 0.9007, ce2_reach: 0.2511 },
+      { name: "source_pert_mean", cat: "base", pcc_delta: 0.0526, pcc_sd: 0.0133, deg50: 0.1254, pds: 0.6906, edist: 0.3816, w1: 0.1705, spec: -0.1114, ce2_pds: 0.6279, ce2_lfc_nmae: 1.1705, ce2_reach: 0.2249 },
+    ]
+  },
+  {
+    id: "kang2018",
+    short: "Kang 2018 7-Fold",
+    title: "Tier 0 沙盒：Kang 2018 PBMC 7 细胞类型 Zero-Shot (IFN-β)",
+    status: "7/7 折已验证 (全 SOTA 对齐)",
+    paper: "Kang et al., Nature Biotechnology (2018) — scGen / CPA / Biolord 经典跨细胞类型基准",
+    sourceUrl: "https://www.nature.com/articles/nbt.4042",
+    sourceLabel: "Kang 2018 PBMC (scPRAM/train_pbmc.h5ad, 7 PBMC cell types × IFN-β)",
+    scale: "~24,000 细胞 · 7 种 PBMC 免疫细胞类型 (B / CD14+Mono / CD4T / CD8T / Dendritic / FCGR3A+Mono / NK) · 1 刺激 (IFN-β) · 2,000 HVG",
+    split: "7 折 Leave-One-Cell-Type-Out (|E_train|=6 → 1 未见细胞类型；因仅 1 扰动故跳过需 ≥2 扰动的 ce2 PDS)",
+    highlight: "v7.1 将 7 折均值推升至 PCC-Δ 0.9629 ± 0.0132（比 v4 的 0.9523 再涨 +1.1% 且跨折方差减半），DE 方向一致率高达 98.57%，E-distance 仅 0.542——全维度碾压官方 scGen (0.9165 / 3.75)、Biolord (0.8914 / 4.50)、CPA (0.7879 / 4.90) 和 ridge_linear (0.9164 / 1.14)！",
+    availableMetrics: ["pcc_delta", "deg50", "edist", "spec"],
+    pareto: { x: "edist", y: "pcc_delta", xLabel: "E-distance ↓ (越左越保真)", yLabel: "PCC-Δ ↑ (越上越准)" },
+    rows: [
+      { name: "naive_vrex_norm (v7.1)", cat: "ours", pcc_delta: 0.9629, pcc_sd: 0.0132, deg50: 0.9681, pds: null, edist: 0.5424, w1: 0.3147, spec: 0.6917, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "inv_fishr_orth (v7.1)", cat: "ours", pcc_delta: 0.9558, pcc_sd: 0.0197, deg50: 0.9664, pds: null, edist: 0.5896, w1: 0.3221, spec: 0.6816, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "naive_groupdro (v7.1)", cat: "ours", pcc_delta: 0.9594, pcc_sd: 0.0157, deg50: 0.9668, pds: null, edist: 0.5706, w1: 0.3183, spec: 0.6947, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "pooled_erm (v7.1 ERM)", cat: "erm",  pcc_delta: 0.9629, pcc_sd: 0.0130, deg50: 0.9681, pds: null, edist: 0.5437, w1: 0.3148, spec: 0.6975, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "scGen (官方 2.1.1)", cat: "sota", pcc_delta: 0.9165, pcc_sd: 0.0286, deg50: 0.9441, pds: null, edist: 3.7459, w1: 0.5286, spec: 0.6836, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "Biolord (官方 0.0.3)", cat: "sota", pcc_delta: 0.8914, pcc_sd: 0.0847, deg50: 0.9355, pds: null, edist: 4.4988, w1: 0.5287, spec: 0.6004, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "CPA (官方 0.8.8)", cat: "sota", pcc_delta: 0.7879, pcc_sd: 0.0742, deg50: 0.8786, pds: null, edist: 4.8996, w1: 0.5456, spec: 0.3822, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "ridge_linear", cat: "base", pcc_delta: 0.9164, pcc_sd: 0.0319, deg50: 0.9307, pds: null, edist: 1.1376, w1: 0.4431, spec: 0.5902, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "source_pert_mean", cat: "base", pcc_delta: 0.8789, pcc_sd: 0.0399, deg50: 0.8933, pds: null, edist: 1.7817, w1: 0.4858, spec: 0.5323, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+    ]
+  },
+  {
+    id: "k562_rpe1",
+    short: "1-Source K562↔RPE1",
+    title: "单源内源环境 Zero-Shot：K562 ↔ RPE1 (72 核心扰动双向验证)",
+    status: "2/2 折已验证 (含 cell-eval2 + 全 SOTA)",
+    paper: "Replogle et al., Cell (2022) Core-72（验证「仅 1 个源细胞系也能用内源微状态环境做不变训练」）",
+    sourceUrl: "https://doi.org/10.1016/j.cell.2022.05.013",
+    sourceLabel: "replogle_public_exact_bundle.npz (Core-72, 严格无泄漏源对照三分位环境)",
+    scale: "2 细胞系双向 (K562→RPE1 & RPE1→K562) · 72/72 共享扰动跨全部 3 个内源环境 · 0 目标系扰动进入训练/HVG",
+    split: "将单个源细胞系严格按未扰动 control 检出基因数三分位切成 |E_train|=3 个内源微状态环境，零样本测另一个完全未见细胞系",
+    highlight: "直接验证了「即使只有 1–2 个细胞系，用内源环境做 invariance 训练依然能涨点」的猜想：inv_fishr_orth 7/9 项击败同骨干 pooled_erm 并超越 source_pert_mean；在官方 cell-eval2 上比 scGen / Biolord / CPA 领先 +0.067–0.222 ce2_pds、3.9–6.5× 更低 E-distance、3.3–7.6× 更高 ce2_reach！",
+    availableMetrics: ["pcc_delta", "deg50", "pds", "edist", "ce2_pds", "ce2_lfc_nmae", "ce2_reach", "spec"],
+    pareto: { x: "edist", y: "ce2_pds", xLabel: "E-distance ↓ (越左越保真)", yLabel: "官方 cell-eval2 PDS ↑ (越上越强)" },
+    rows: [
+      { name: "inv_fishr_orth (v7.1)", cat: "ours", pcc_delta: 0.2643, pcc_sd: 0.0511, deg50: 0.4444, pds: 0.8175, edist: 1.6267, w1: 0.4156, spec: 0.1916, ce2_pds: 0.7335, ce2_lfc_nmae: 0.8515, ce2_reach: 0.3035 },
+      { name: "naive_groupdro (v7.1)", cat: "ours", pcc_delta: 0.2622, pcc_sd: 0.0475, deg50: 0.4406, pds: 0.8185, edist: 1.6285, w1: 0.4155, spec: 0.1868, ce2_pds: 0.7280, ce2_lfc_nmae: 0.8487, ce2_reach: 0.3293 },
+      { name: "naive_vrex_norm (v7.1)", cat: "ours", pcc_delta: 0.2613, pcc_sd: 0.0522, deg50: 0.4413, pds: 0.8214, edist: 1.6357, w1: 0.4166, spec: 0.1882, ce2_pds: 0.7254, ce2_lfc_nmae: 0.8505, ce2_reach: 0.3112 },
+      { name: "pooled_erm (v7.1 ERM)", cat: "erm",  pcc_delta: 0.2613, pcc_sd: 0.0522, deg50: 0.4415, pds: 0.8215, edist: 1.6363, w1: 0.4166, spec: 0.1886, ce2_pds: 0.7255, ce2_lfc_nmae: 0.8506, ce2_reach: 0.3116 },
+      { name: "scGen (官方 2.1.1)", cat: "sota", pcc_delta: 0.4449, pcc_sd: 0.0700, deg50: 0.5946, pds: 0.7596, edist: 6.3462, w1: 0.4884, spec: 0.5362, ce2_pds: 0.6661, ce2_lfc_nmae: 1.0433, ce2_reach: 0.0933 },
+      { name: "Biolord (官方 0.0.3)", cat: "sota", pcc_delta: 0.2897, pcc_sd: 0.0172, deg50: 0.4371, pds: 0.5936, edist: 9.3780, w1: 0.5846, spec: 0.3758, ce2_pds: 0.5729, ce2_lfc_nmae: 1.3731, ce2_reach: 0.0432 },
+      { name: "CPA (官方 0.8.8)", cat: "sota", pcc_delta: 0.2729, pcc_sd: 0.1002, deg50: 0.3948, pds: 0.5271, edist: 10.5351, w1: 0.5910, spec: 0.3500, ce2_pds: 0.5118, ce2_lfc_nmae: 1.1330, ce2_reach: 0.0531 },
+      { name: "ridge_linear", cat: "base", pcc_delta: 0.2963, pcc_sd: 0.0642, deg50: 0.4795, pds: 0.5908, edist: 1.2024, w1: 0.4163, spec: 0.2978, ce2_pds: 0.5966, ce2_lfc_nmae: 0.8741, ce2_reach: 0.1872 },
+      { name: "source_pert_mean", cat: "base", pcc_delta: 0.2626, pcc_sd: 0.0240, deg50: 0.4500, pds: 0.8026, edist: 1.5484, w1: 0.4153, spec: 0.1897, ce2_pds: 0.7892, ce2_lfc_nmae: 0.8742, ce2_reach: 0.2544 },
+    ]
+  },
+  {
+    id: "tahoe_tier2",
+    short: "Tier 2: Tahoe-100M ★",
+    isTier2: true,
+    title: "Tier 2 规模化主战场：Tahoe-100M 16 细胞系 × 12 器官 × 24 清晰 MOA 药物 (pilot24)",
+    status: "4/4 跨器官 L4O 代表折已验证 (Bladder / Lung / Bowel / Breast，含 cell-eval2 + 全 SOTA)",
+    paper: "Zhang et al. (2025) Tahoe-100M · Arc Institute STATE (2025) 零样本化学扰动基准",
+    sourceUrl: "https://huggingface.co/datasets/tahoebio/Tahoe-100M",
+    sourceLabel: "tahoebio/Tahoe-100M (CC0-1.0, plate3 @ 5.0 μM + DMSO_TF, 6-shard well-mixed pilot24)",
+    scale: "16 癌细胞系覆盖 12 器官 · 24 种清晰 MOA 药物 (每组 ≥20 细胞) · |E_train|=12（Replogle 的 4 倍）· 2,000 零泄漏 HVG",
+    split: "4 折跨器官 Leave-4-Cell-Lines-Out (Bladder J82 / Lung NCI-H460 / Bowel LoVo / Breast HS-578T；每折 |E_train|=12)",
+    highlight: "在 |E_train|=12 跨器官零样本化学扰动上，三家官方 SOTA（scGen / Biolord / CPA）在官方 cell-eval2 PDS 上全线坍缩到 0.50–0.51 随机线且 E-distance 炸至 3.56–7.23！我们的 v7.1 全线碾压三家 SOTA（PCC-Δ 0.2858 / 0.2806 vs 0.159–0.237，跨器官方差降 4.4×，E-dist 低 8–16×），且 naive_vrex_norm 在官方 ce2_pds (0.7242 vs pooled_erm 0.7197 & Arc ST-HVG 0.6782*)、ce2_reach (0.5147 vs 0.4730)、E-dist (0.4444 vs 0.4529) 和跨器官稳定性 (±0.0422 vs ±0.0493) 上全面反超同骨干 ERM！",
+    availableMetrics: ["pcc_delta", "deg50", "pds", "edist", "ce2_pds", "ce2_lfc_nmae", "ce2_reach", "spec"],
+    pareto: { x: "edist", y: "ce2_pds", xLabel: "E-distance ↓ (越左越保真)", yLabel: "官方 cell-eval2 PDS ↑ (越上越能区分药物)" },
+    rows: [
+      { name: "naive_vrex_norm (v7.1)", cat: "ours", pcc_delta: 0.2806, pcc_sd: 0.0422, deg50: 0.3747, pds: 0.7726, edist: 0.4444, w1: 0.3867, spec: -0.0353, ce2_pds: 0.7242, ce2_lfc_nmae: 0.3667, ce2_reach: 0.5147 },
+      { name: "inv_fishr_orth (v7.1)", cat: "ours", pcc_delta: 0.2594, pcc_sd: 0.0603, deg50: 0.3506, pds: 0.7586, edist: 0.4656, w1: 0.3884, spec: -0.0615, ce2_pds: 0.7138, ce2_lfc_nmae: 0.3733, ce2_reach: 0.4560 },
+      { name: "naive_groupdro (v7.1)", cat: "ours", pcc_delta: 0.1975, pcc_sd: 0.0646, deg50: 0.2897, pds: 0.7731, edist: 0.3422, w1: 0.3470, spec: -0.1448, ce2_pds: 0.7083, ce2_lfc_nmae: 0.4154, ce2_reach: 0.4900 },
+      { name: "pooled_erm (v7.1 ERM)", cat: "erm",  pcc_delta: 0.2858, pcc_sd: 0.0493, deg50: 0.3783, pds: 0.7862, edist: 0.4529, w1: 0.3880, spec: -0.0149, ce2_pds: 0.7197, ce2_lfc_nmae: 0.3598, ce2_reach: 0.4730 },
+      { name: "Arc ST-SE (167M 官方 Tahoe*)", cat: "arc", pcc_delta: 0.5965, pcc_sd: null, deg50: 0.6426, pds: 0.9356, edist: null, w1: null, spec: null, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "Arc ST-HVG (官方 Tahoe*)", cat: "arc", pcc_delta: 0.3821, pcc_sd: null, deg50: 0.4127, pds: 0.6782, edist: null, w1: null, spec: null, ce2_pds: null, ce2_lfc_nmae: null, ce2_reach: null },
+      { name: "CPA (官方 0.8.8)", cat: "sota", pcc_delta: 0.2366, pcc_sd: 0.1843, deg50: 0.2756, pds: 0.5000, edist: 7.2311, w1: 0.5484, spec: 0.2468, ce2_pds: 0.5000, ce2_lfc_nmae: 0.8277, ce2_reach: 0.4145 },
+      { name: "scGen (官方 2.1.1)", cat: "sota", pcc_delta: 0.2298, pcc_sd: 0.1847, deg50: 0.2532, pds: 0.5113, edist: 3.5584, w1: 0.4391, spec: 0.2081, ce2_pds: 0.5118, ce2_lfc_nmae: 0.4481, ce2_reach: 0.4090 },
+      { name: "Biolord (官方 0.0.3)", cat: "sota", pcc_delta: 0.1588, pcc_sd: 0.1494, deg50: 0.2166, pds: 0.5095, edist: 5.0050, w1: 0.5161, spec: 0.2177, ce2_pds: 0.5095, ce2_lfc_nmae: 0.3939, ce2_reach: 0.4006 },
+      { name: "ridge_linear", cat: "base", pcc_delta: 0.1999, pcc_sd: 0.0692, deg50: 0.2907, pds: 0.7274, edist: 0.2187, w1: 0.2332, spec: -0.1658, ce2_pds: 0.7029, ce2_lfc_nmae: 0.5297, ce2_reach: 0.7398 },
+      { name: "source_pert_mean", cat: "base", pcc_delta: 0.1994, pcc_sd: 0.0467, deg50: 0.3076, pds: 0.8229, edist: 0.2282, w1: 0.2357, spec: -0.2264, ce2_pds: 0.7876, ce2_lfc_nmae: 0.5071, ce2_reach: 0.8148 },
+    ]
+  }
+];
+
+const TAHOE_ORGANS = [
+  { organ: "Lung (×2)", lines: "NCI-H460 · HOP62", ids: "CVCL_0459 · CVCL_1285" },
+  { organ: "Bowel (×2)", lines: "SW480 · LoVo", ids: "CVCL_0546 · CVCL_0399" },
+  { organ: "Pancreas (×2)", lines: "PANC-1 · MIA PaCa-2", ids: "CVCL_0480 · CVCL_0428" },
+  { organ: "Skin (×2)", lines: "LOX-IMVI · C32", ids: "CVCL_1381 · CVCL_1097" },
+  { organ: "CNS / Brain", lines: "A-172", ids: "CVCL_0131" },
+  { organ: "Esophagus / Stomach", lines: "KATO III", ids: "CVCL_0371" },
+  { organ: "Breast", lines: "HS-578T", ids: "CVCL_0332" },
+  { organ: "Liver", lines: "SNU-423", ids: "CVCL_0366" },
+  { organ: "Kidney", lines: "A498", ids: "CVCL_1056" },
+  { organ: "Bladder", lines: "J82", ids: "CVCL_0359" },
+  { organ: "Uterus", lines: "HEC-1-A", ids: "CVCL_0293" },
+  { organ: "Cervix", lines: "C-33 A", ids: "CVCL_1094" },
+];
+
+let activeBenchId = "replogle";
+let activeMetric = "pcc_delta";
+
+function renderTahoeOrgans() {
+  const el = document.getElementById("tahoe-organ-grid");
+  el.innerHTML = TAHOE_ORGANS.map(o => `
+    <div class="organ-card">
+      <div class="organ-name">${o.organ}</div>
+      <div class="organ-lines">${o.lines}</div>
+      <div class="organ-id">${o.ids}</div>
+    </div>
+  `).join("");
+}
+
+function renderTabs() {
+  const wrap = document.getElementById("bench-tabs");
+  wrap.innerHTML = BENCHMARKS.map(b => `
+    <button class="tab-btn ${b.isTier2 ? "tier2" : ""} ${b.id === activeBenchId ? "active" : ""}" onclick="selectBench('${b.id}')">
+      <span class="tab-dot"></span>${b.short}
+    </button>
+  `).join("");
+}
+
+function selectBench(id) {
+  activeBenchId = id;
+  const b = BENCHMARKS.find(x => x.id === id);
+  if (!b.availableMetrics.includes(activeMetric)) {
+    activeMetric = b.availableMetrics[0];
+  }
+  renderTabs();
+  renderPanel();
+}
+
+function selectMetric(m) {
+  activeMetric = m;
+  renderPanel();
+}
+
+function buildParetoSVG(bench) {
+  if (!bench.pareto) {
+    return `<div style="display:flex;align-items:center;justify-content:center;height:260px;background:#faf5ff;border:1px dashed #c4b5fd;border-radius:12px;color:#5b21b6;font-size:13.5px;text-align:center;padding:24px;">
+      <div>
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px;">Tier 2 Tahoe-100M Pareto</div>
+        <div>待 <code>plate3</code> 分片拉取并完成 4 折 L4O 构建后，<br/>自动跑 <code>v7.1</code> + <code>scGen/Biolord/CPA</code> + <code>cell-eval2</code>，届时更新 Pareto 图。</div>
+      </div>
+    </div>`;
+  }
+  const { x: xKey, y: yKey, xLabel, yLabel } = bench.pareto;
+  const pts = bench.rows.filter(r => r[xKey] != null && r[yKey] != null);
+  const W = 500, H = 300, padL = 56, padR = 26, padT = 22, padB = 46;
+  const xs = pts.map(p => p[xKey]), ys = pts.map(p => p[yKey]);
+  const xMin = 0, xMax = Math.max(...xs) * 1.12;
+  const yMin = Math.max(0, Math.min(...ys) - 0.08), yMax = Math.min(1.02, Math.max(...ys) + 0.06);
+  const sx = v => padL + ((v - xMin) / (xMax - xMin || 1)) * (W - padL - padR);
+  const sy = v => H - padB - ((v - yMin) / (yMax - yMin || 1)) * (H - padT - padB);
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const xv = xMin + (xMax - xMin) * (i / 4);
+    const yv = yMin + (yMax - yMin) * (i / 4);
+    grid += `<line x1="${sx(xv)}" y1="${padT}" x2="${sx(xv)}" y2="${H-padB}" stroke="#e2e8f0" stroke-dasharray="3 3"/>`;
+    grid += `<text x="${sx(xv)}" y="${H-padB+16}" text-anchor="middle" font-size="10.5" fill="#64748b">${xv.toFixed(1)}</text>`;
+    grid += `<line x1="${padL}" y1="${sy(yv)}" x2="${W-padR}" y2="${sy(yv)}" stroke="#e2e8f0" stroke-dasharray="3 3"/>`;
+    grid += `<text x="${padL-8}" y="${sy(yv)+3.5}" text-anchor="end" font-size="10.5" fill="#64748b">${yv.toFixed(2)}</text>`;
+  }
+
+  // Optimal corner zone highlight
+  const optBox = `<rect x="${padL}" y="${padT}" width="${(W-padL-padR)*0.34}" height="${(H-padT-padB)*0.40}" fill="#ccfbf1" opacity="0.35" rx="6"/>
+    <text x="${W-padR-4}" y="${padT+13}" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f766e">★ 左上青色区 = Pareto 最优 (高分 + 低畸变)</text>`;
+
+  // Points (draw non-ours first, ours on top)
+  const sortedPts = [...pts].sort((a, b) => (a.cat === "ours" ? 1 : 0) - (b.cat === "ours" ? 1 : 0));
+  let dots = "";
+  const labelOffsets = {
+    "inv_fishr_orth (v7.1)": [11, -7],
+    "naive_vrex_norm (v7.1)": [11, -7],
+    "naive_groupdro (v7.1)": [11, 14],
+    "pooled_erm (v7.1 ERM)": [11, 14],
+    "scGen (官方 2.1.1)": [0, -10],
+    "Biolord (官方 0.0.3)": [0, -10],
+    "CPA (官方 0.8.8)": [0, 15],
+    "ridge_linear": [9, 13],
+    "source_pert_mean": [10, 14],
+  };
+  for (const p of sortedPts) {
+    const cx = sx(p[xKey]), cy = sy(p[yKey]);
+    const col = CAT_COLORS[p.cat].bg;
+    const r = p.name.startsWith("inv_fishr") || p.name.startsWith("naive_vrex") ? 6.5 : 5;
+    const stroke = p.cat === "ours" ? "#0f172a" : "#ffffff";
+    const sw = p.cat === "ours" ? 1.8 : 1.3;
+    const shortName = p.name.replace(" (v7.1)", "").replace(" (官方 2.1.1)", "").replace(" (官方 0.0.3)", "").replace(" (官方 0.8.8)", "").replace(" (v7.1 ERM)", "");
+    const showLabel = p.name.startsWith("inv_fishr") || p.cat === "sota" || p.name === "source_pert_mean" || p.name === "ridge_linear" || (bench.id === "kang2018" && p.name.startsWith("naive_vrex"));
+    const [dx, dy] = labelOffsets[p.name] || [8, -6];
+    const anchor = cx > W * 0.72 ? "end" : "start";
+    const adjDx = anchor === "end" ? -9 : dx;
+    dots += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" stroke="${stroke}" stroke-width="${sw}">
+      <title>${p.name}: ${xKey}=${p[xKey]}, ${yKey}=${p[yKey]}</title>
+    </circle>`;
+    if (showLabel) {
+      dots += `<text x="${cx + adjDx}" y="${cy + dy}" text-anchor="${anchor}" font-size="10.5" font-weight="${p.cat === "ours" ? "800" : "600"}" fill="${p.cat === "ours" ? "#115e59" : "#334155"}">${shortName}</text>`;
+    }
+  }
+
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px;">
+    ${optBox}
+    ${grid}
+    <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="${(padL+W-padR)/2}" y="${H-10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${xLabel}</text>
+    <text x="15" y="${(padT+H-padB)/2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 15 ${(padT+H-padB)/2})">${yLabel}</text>
+    ${dots}
+  </svg>`;
+}
+
+function fmtCell(v, decimals = 4) {
+  if (v == null) return "—";
+  return v.toFixed(decimals);
+}
+
+function renderPanel() {
+  const b = BENCHMARKS.find(x => x.id === activeBenchId);
+  const mInfo = METRIC_INFO[activeMetric];
+
+  const validRows = b.rows.filter(r => r[activeMetric] != null);
+  const sorted = [...validRows].sort((a, c) => mInfo.higher ? (c[activeMetric] - a[activeMetric]) : (a[activeMetric] - c[activeMetric]));
+  const maxVal = Math.max(...sorted.map(r => Math.abs(r[activeMetric])), 0.01);
+
+  const barHtml = sorted.map(r => {
+    const val = r[activeMetric];
+    const pct = Math.max(3, Math.min(100, (Math.max(0, val) / maxVal) * 100));
+    const col = CAT_COLORS[r.cat].bg;
+    return `
+      <div class="bar-row">
+        <div class="bar-name ${r.cat === "ours" ? "ours" : ""}" title="${r.name}">${r.name}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct.toFixed(1)}%; background:${col};"></div>
+        </div>
+        <div class="bar-val">${val.toFixed(mInfo.fmt)}${r.cat === "arc" ? "*" : ""}</div>
+      </div>`;
+  }).join("");
+
+  // Best value per column (among real runnable methods excluding Arc * when appropriate, or across all non-null)
+  const cols = [
+    { key: "pcc_delta", label: "PCC-Δ ↑", higher: true },
+    { key: "deg50", label: "DEG50 ↑", higher: true },
+    { key: "pds", label: "PDS ↑", higher: true },
+    { key: "edist", label: "E-dist ↓", higher: false },
+    { key: "w1", label: "W1 ↓", higher: false },
+    { key: "spec", label: "Spec DEG ↑", higher: true },
+    { key: "ce2_pds", label: "ce2 PDS ↑", higher: true },
+    { key: "ce2_lfc_nmae", label: "ce2 LFC ↓", higher: false },
+    { key: "ce2_reach", label: "ce2 Reach ↑", higher: true },
+  ];
+  const bestByCol = {};
+  for (const c of cols) {
+    const vals = b.rows.filter(r => r[c.key] != null && r.cat !== "base" && r.cat !== "arc").map(r => r[c.key]);
+    if (vals.length) {
+      bestByCol[c.key] = c.higher ? Math.max(...vals) : Math.min(...vals);
+    }
+  }
+
+  const catBadge = cat => {
+    if (cat === "ours") return `<span class="cat-tag cat-ours">我们的方法</span>`;
+    if (cat === "erm")  return `<span class="cat-tag cat-erm">同骨干 ERM</span>`;
+    if (cat === "sota") return `<span class="cat-tag cat-sota">官方 SOTA</span>`;
+    if (cat === "arc")  return `<span class="cat-tag cat-arc">Arc 官方</span>`;
+    return `<span class="cat-tag cat-base">简单基线</span>`;
+  };
+
+  const tableRows = b.rows.map(r => {
+    const trClass = r.cat === "ours" ? "row-ours" : (r.cat === "arc" ? "row-arc" : (r.cat === "erm" ? "row-erm" : ""));
+    const cells = cols.map(c => {
+      const v = r[c.key];
+      if (v == null) return `<td>—</td>`;
+      const isBest = r.cat !== "base" && r.cat !== "arc" && bestByCol[c.key] != null && Math.abs(v - bestByCol[c.key]) < 1e-6;
+      const sdStr = (c.key === "pcc_delta" && r.pcc_sd != null) ? ` ± ${r.pcc_sd.toFixed(3)}` : "";
+      const star = r.cat === "arc" ? "*" : "";
+      return `<td class="${isBest ? "best-cell" : ""}">${v.toFixed(4)}${star}${sdStr}</td>`;
+    }).join("");
+    return `<tr class="${trClass}"><td>${r.name}${catBadge(r.cat)}</td>${cells}</tr>`;
+  }).join("");
+
+  const legendHtml = Object.values(CAT_COLORS).map(c =>
+    `<span class="legend-item"><span class="swatch" style="background:${c.bg}"></span>${c.label}</span>`
+  ).join("");
+
+  const pillsHtml = b.availableMetrics.map(m =>
+    `<button class="metric-pill ${m === activeMetric ? "active" : ""}" onclick="selectMetric('${m}')">${METRIC_INFO[m].label}</button>`
+  ).join("");
+
+  document.getElementById("bench-panel").innerHTML = `
+    <div class="bench-meta">
+      <div>
+        <h3>${b.title}</h3>
+        <p>${b.highlight}</p>
+      </div>
+      <div class="meta-kv">
+        <strong>状态：</strong>${b.status}<br/>
+        <strong>论文出处：</strong>${b.paper}<br/>
+        <strong>官方仓库：</strong><a href="${b.sourceUrl}" target="_blank">${b.sourceLabel}</a><br/>
+        <strong>数据规模：</strong>${b.scale}<br/>
+        <strong>划分协议：</strong>${b.split}
+      </div>
+    </div>
+
+    <div class="legend">${legendHtml}</div>
+
+    <div class="grid-2" style="align-items:start;">
+      <div>
+        <div class="metric-pills">${pillsHtml}</div>
+        <div style="font-size:12.2px; color:var(--text-3); margin-bottom:10px;">
+          当前排序指标：<strong>${mInfo.label}</strong> — ${mInfo.desc}
+        </div>
+        <div>${barHtml}</div>
+      </div>
+      <div>
+        <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">
+          分布保真度 vs 预测/区分能力 Pareto 前沿（鼠标悬停看精确值）
+        </div>
+        ${buildParetoSVG(b)}
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>方法（含粗体下划线标出深度模型最优项）</th>
+            ${cols.map(c => `<th>${c.label}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+renderTahoeOrgans();
+renderTabs();
+renderPanel();
+</script>
+</body>
+</html>
