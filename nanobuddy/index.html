@@ -2518,18 +2518,18 @@ dialog::backdrop {
         </figure>
         <figure class="paper-fig-card" id="funnel-figure">
           <div class="paper-fig-head">
-            <span><strong>多指标怎么一起变好（Expl.·GLP-1R）</strong></span>
-            <a href="fig-multimetric-funnel.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <span><strong>五项结构指标一起收紧（GFP Task B · 矢量 SVG 真实数据）</strong></span>
+            <a href="fig-multimetric-valley.svg" target="_blank" rel="noopener">查看矢量原图 (SVG) ↗</a>
           </div>
           <img
-            src="fig-multimetric-funnel.png"
-            width="1672"
-            height="941"
+            src="fig-multimetric-valley.svg"
+            width="1280"
+            height="650"
             loading="lazy"
-            alt="Expl.·GLP-1R 多指标倒置雨伞收敛图：左图对比初代分位、NanoBuddy 精修分位和谷底最优候选，右图展示最优谱系从 G0 到 G3 #101 的变化。"
+            alt="GFP Task B 五指标 3D 抛物面收敛图（真实 ESMFold2 数据）：a 展示完整 NanoBuddy 从 G0·B1 到 G4·B20 的单谱系收敛，b 对比历史 RFD4 精修与最佳初代 Cfresh_t152_0。"
           />
           <figcaption class="paper-fig-cap">
-            把几个结构指标画成倒置雨伞的骨架，越靠近底部中心说明各项读数越理想。左图对比了初代分位、NanoBuddy 精修分位和最优候选（<code>ipSAE 0.897</code>、<code>ipTM 0.942</code>、<code>pLDDT 94.7</code>、<code>ΔSASA 2,310 Å²</code>）；右图展示最优谱系从 G0 走到 G3（<code>#101</code>，姿态 RMSD 从 1.57 Å 降到 0.44 Å）的变化。圆环间距为立体示意，数值均来自真实冻结记录。
+            每条曲线都是 12 月 9 日 GFP Task B 实测记录里的单条候选，按真实 <code>ESMFold2</code> 读数直接投影到 3D 抛物面上（越靠近谷底星标各项指标越好，<code>Pose RMSD</code> 用对数刻度）。<strong>a</strong> 是完整 NanoBuddy 的单条亲代–子代主线（<code>b01-s5 → b02-s2 → b06-s3 → b20-s4</code>），<code>Pose RMSD</code> 从 <code>55.64 Å</code> 收紧到 <code>1.05 Å</code>，<code>ipSAE</code> 从 <code>0.000</code> 升至 <code>0.450</code>，<code>ipTM</code> 从 <code>0.310</code> 升至 <code>0.787</code>，<code>pLDDT</code> 从 <code>78.5</code> 升至 <code>89.9</code>（初代 <code>ΔSASA 1,869 Å²</code> 是未对接上的非特异贴合，对接到位后稳定在 <code>1,707 Å²</code>）。<strong>b</strong> 以 200 条历史 RFD4 初代里的最高分 <code>Cfresh_t152_0</code> 为橙色虚线基准，早期子代 <code>R1</code> 还在外圈，但 <code>R5·G2</code> 和全局最优 <code>R6 Frontier</code>（<code>ipSAE 0.867</code>、<code>ipTM 0.923</code>、<code>pLDDT 93.8</code>、<code>RMSD 0.86 Å</code>、<code>ΔSASA 1,567 Å²</code>）在全部五项指标上都收进了亲代以内。
           </figcaption>
         </figure>
         <figure class="paper-fig-card" id="gfp-dec9-figure">
