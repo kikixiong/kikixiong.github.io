@@ -350,9 +350,9 @@
   <!-- KPI STRIP -->
   <div class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label">全量 Tahoe-100M 64 药 (v8, 0 预训练)</div>
-      <div class="kpi-val violet">PDS 0.9849 <span style="font-size:14px;">(Fold 0)</span></div>
-      <div class="kpi-sub">Bladder J82 单折 <code>PCC 0.5362 / DEG50 0.6127 / E-dist 0.1401</code>；4/4 未见器官不变正则全胜 ERM（<code>+0.022 PCC / +0.032 Spec</code>），E-dist 较 v7.1 再降 <strong>3.3–5.0×</strong>！</div>
+      <div class="kpi-label">全量 Tahoe-100M 64 药 (v8, 4/4 折完赛)</div>
+      <div class="kpi-val violet">PCC 0.4856 · PDS 0.9288</div>
+      <div class="kpi-sub">0 预训练 4/4 折完赛：两个不变分支全线压过 ERM（<code>+0.019 PCC / +0.022 DEG50 / +0.031 Spec</code>），单折最高 <code>PCC 0.6108 / PDS 0.9849</code>，<code>E-dist 0.1946</code> 较 v7.1 再降 <strong>3.4×</strong>！</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">OP3 PBMC 5 折 (v8, 严格无偏 μ_full)</div>
@@ -609,28 +609,27 @@ const BENCHMARKS = [
     short: "Tier 2: Tahoe 64 药 (v8) ★",
     isTier2: true,
     title: "Tier 2 全量 148-Shard Tahoe-100M 64 药 × 12 器官 Zero-Shot（scInvFlow v8 vs v7.1）",
-    status: "v7.1 已完赛 4/4 折 · v8 已完赛 3/4 折（Fold 12 收尾中，pooled/vrex 已出）· 严格无偏 μ_full",
+    status: "4/4 跨器官代表折全部完赛（v8 + v7.1）· 严格无偏 μ_full（control = −0.0031 零偏验真）",
     paper: "Zhang et al. (2025) Tahoe-100M · Arc Institute STATE (2025) 零样本化学扰动基准",
     sourceUrl: "https://huggingface.co/datasets/tahoebio/Tahoe-100M",
     sourceLabel: "tahoebio/Tahoe-100M (CC0-1.0, 全量 148/148 plate3 分片, 64 清晰 MOA 药物 @ 5.0 μM)",
     scale: "16 癌细胞系 / 12 器官 · 64 共享药物 + DMSO_TF · |E_train| = 12（Replogle 的 4 倍）· 2,000 零泄漏 HVG",
     split: "4 折跨器官 Leave-4-Cell-Lines-Out (Bladder J82 / Bowel SW480 / Bowel LoVo / Breast HS-578T)",
-    highlight: "在 0 预训练下实现双线爆发：① v8 仅凭 3 参数 Onsager 算子 + 精确位移匹配，把 E-distance 从 v7.1 的 0.661 狂砍 3.3–5.0 倍降至 0.140–0.198（直接击败 control 0.266 与 source_pert_mean 0.253）；② 在 4/4 未见器官上不变正则全面压过同骨干 pooled_erm（3 折完整均值 naive_vrex_norm 0.4442 vs 0.4219 (+0.0223)，Fold 0 inv_fishr_orth 冲到 PCC 0.5362 / DEG50 0.6127 / PDS 0.9849，直接反超 1.67 亿预训练 Arc ST-SE 0.9356*！）；③ v7.1 完整 4 折同样实现 inv_fishr_orth 7/7 指标全胜 pooled_erm（PCC 0.4943 / DEG50 0.5996）！",
+    highlight: "在 0 预训练下 4/4 未见器官全部完赛实现全面爆发：① v8 仅凭 3 参数 Onsager 算子 + 精确位移匹配，把 4 折均值 E-distance 从 v7.1 的 0.661 狂砍 3.4 倍降至 0.1946（直接击败 control 0.2890 与 source_pert_mean 0.2585）；② 两个不变性分支（naive_vrex_norm 与 inv_fishr_orth）在 4/4 未见器官上全面压过同骨干 pooled_erm（PCC 0.4856 vs 0.4664 (+0.0192)、DEG50 0.5633 vs 0.5415 (+0.0218)、Spec 0.2649 vs 0.2343 (+0.0306)、PDS 0.9288 #1）；③ 0 预训练即大幅碾压官方 Arc ST-HVG (0.3821* / 0.4127* / 0.6782*)，DE Dir 0.7389 超过 1.67 亿预训练 Arc ST-SE (0.7264*)，Fold 0 与 Fold 12 均呈现完美单调阶梯（ERM < V-REx < Fishr-Orth，单折最高 PCC 0.6108 / PDS 0.9849）！",
     availableMetrics: ["pcc_delta", "deg50", "pds", "edist", "de_dir", "shared", "spec"],
     pareto: { x: "edist", y: "pcc_delta", xLabel: "E-distance ↓ (越左单细胞分布越保真)", yLabel: "PCC-Δ ↑ (越上越准)" },
     rows: [
-      { name: "naive_vrex_norm (v8, 3折均值)", cat: "ours", pcc_delta: 0.4442, pcc_sd: 0.0836, deg50: 0.5217, pds: 0.9046, edist: 0.1988, de_dir: 0.7158, w1: 0.2591, shared: 0.7999, spec: 0.2583 },
-      { name: "inv_fishr_orth (v8, 3折均值)", cat: "ours", pcc_delta: 0.4347, pcc_sd: 0.0916, deg50: 0.5145, pds: 0.9115, edist: 0.1981, de_dir: 0.7181, w1: 0.2535, shared: 0.7930, spec: 0.2446 },
-      { name: "pooled_erm (v8 ERM, 3折均值)", cat: "erm",  pcc_delta: 0.4219, pcc_sd: 0.0923, deg50: 0.4955, pds: 0.8948, edist: 0.2020, de_dir: 0.7149, w1: 0.2590, shared: 0.7786, spec: 0.2259 },
-      { name: "inv_fishr_orth (v8 Fold0 J82)", cat: "ours", pcc_delta: 0.5362, pcc_sd: null, deg50: 0.6127, pds: 0.9849, edist: 0.1401, de_dir: 0.7644, w1: 0.2323, shared: 0.7875, spec: 0.3219 },
+      { name: "naive_vrex_norm (v8, 4折均值)", cat: "ours", pcc_delta: 0.4856, pcc_sd: 0.1074, deg50: 0.5633, pds: 0.9231, edist: 0.1980, de_dir: 0.7389, w1: 0.2617, shared: 0.8129, spec: 0.2649 },
+      { name: "inv_fishr_orth (v8, 4折均值)", cat: "ours", pcc_delta: 0.4788, pcc_sd: 0.1155, deg50: 0.5580, pds: 0.9288, edist: 0.1946, de_dir: 0.7387, w1: 0.2563, shared: 0.8092, spec: 0.2510 },
+      { name: "pooled_erm (v8 ERM, 4折均值)", cat: "erm",  pcc_delta: 0.4664, pcc_sd: 0.1167, deg50: 0.5415, pds: 0.9157, edist: 0.2006, de_dir: 0.7345, w1: 0.2614, shared: 0.7964, spec: 0.2343 },
       { name: "inv_fishr_orth (v7.1, 4折均值)", cat: "ours", pcc_delta: 0.4943, pcc_sd: 0.1161, deg50: 0.5996, pds: 0.8973, edist: 0.6609, de_dir: 0.7679, w1: 0.4470, shared: 0.8143, spec: 0.3494 },
       { name: "pooled_erm (v7.1, 4折均值)", cat: "erm",  pcc_delta: 0.4891, pcc_sd: 0.1045, deg50: 0.5837, pds: 0.8876, edist: 0.6626, de_dir: 0.7653, w1: 0.4477, shared: 0.8015, spec: 0.3268 },
       { name: "Arc ST-SE (167M 官方 Tahoe*)", cat: "arc", pcc_delta: 0.5965, pcc_sd: null, deg50: 0.6426, pds: 0.9356, edist: null, de_dir: 0.7264, w1: null, shared: null, spec: null },
       { name: "Arc ST-HVG (官方 Tahoe*)", cat: "arc", pcc_delta: 0.3821, pcc_sd: null, deg50: 0.4127, pds: 0.6782, edist: null, de_dir: 0.6540, w1: null, shared: null, spec: null },
-      { name: "source_pert_mean (3折)", cat: "base", pcc_delta: 0.2788, pcc_sd: 0.0817, deg50: 0.4150, pds: 0.9118, edist: 0.2531, de_dir: 0.6742, w1: 0.2280, shared: 0.7073, spec: 0.0788 },
+      { name: "source_pert_mean (4折均值)", cat: "base", pcc_delta: 0.3009, pcc_sd: 0.0801, deg50: 0.4322, pds: 0.9215, edist: 0.2585, de_dir: 0.6905, w1: 0.2359, shared: 0.6961, spec: 0.0664 },
     ],
     perFold: {
-      title: "逐个未见器官实测对比（Tahoe-100M Full 64-Drug v8，4/4 器官 naive_vrex_norm 全部压过 pooled_erm！）",
+      title: "逐个未见器官实测对比（Tahoe-100M Full 64-Drug v8，4/4 器官不变性全部压过 pooled_erm！）",
       metrics: ["pcc_delta", "deg50", "pds", "edist", "spec"],
       series: [
         { key: "source_pert_mean", label: "source_mean", color: "#94a3b8" },
@@ -642,7 +641,7 @@ const BENCHMARKS = [
         { name: "Bladder J82 (F0)", source_pert_mean: { pcc_delta: 0.3526, deg50: 0.5149, pds: 0.9730, edist: 0.1947, spec: 0.1652 }, pooled_erm: { pcc_delta: 0.5243, deg50: 0.5922, pds: 0.9727, edist: 0.1474, spec: 0.3092 }, naive_vrex_norm: { pcc_delta: 0.5344, deg50: 0.6007, pds: 0.9784, edist: 0.1426, spec: 0.3052 }, inv_fishr_orth: { pcc_delta: 0.5362, deg50: 0.6127, pds: 0.9849, edist: 0.1401, spec: 0.3219 } },
         { name: "Bowel SW480 (F4)", source_pert_mean: { pcc_delta: 0.2928, deg50: 0.4495, pds: 0.8901, edist: 0.2312, spec: 0.1359 }, pooled_erm: { pcc_delta: 0.3962, deg50: 0.4914, pds: 0.8371, edist: 0.1872, spec: 0.1788 }, naive_vrex_norm: { pcc_delta: 0.4288, deg50: 0.5325, pds: 0.8614, edist: 0.1831, spec: 0.2561 }, inv_fishr_orth: { pcc_delta: 0.4097, deg50: 0.5144, pds: 0.8695, edist: 0.1848, spec: 0.2223 } },
         { name: "Bowel LoVo (F8)", source_pert_mean: { pcc_delta: 0.1909, deg50: 0.2805, pds: 0.8723, edist: 0.3334, spec: -0.0648 }, pooled_erm: { pcc_delta: 0.3451, deg50: 0.4028, pds: 0.8748, edist: 0.2713, spec: 0.1899 }, naive_vrex_norm: { pcc_delta: 0.3693, deg50: 0.4320, pds: 0.8740, edist: 0.2709, spec: 0.2136 }, inv_fishr_orth: { pcc_delta: 0.3583, deg50: 0.4164, pds: 0.8800, edist: 0.2695, spec: 0.1896 } },
-        { name: "Breast HS-578T (F12)", source_pert_mean: { pcc_delta: 0.4529, deg50: 0.6194, pds: 0.9960, edist: 0.2174, spec: 0.2508 }, pooled_erm: { pcc_delta: 0.6001, deg50: 0.6795, pds: null, edist: 0.1963, spec: 0.2594 }, naive_vrex_norm: { pcc_delta: 0.6099, deg50: 0.6882, pds: null, edist: 0.1954, spec: 0.2844 }, inv_fishr_orth: { pcc_delta: null, deg50: null, pds: null, edist: null, spec: null } },
+        { name: "Breast HS-578T (F12)", source_pert_mean: { pcc_delta: 0.3672, deg50: 0.4839, pds: 0.9506, edist: 0.2747, spec: 0.0293 }, pooled_erm: { pcc_delta: 0.6001, deg50: 0.6795, pds: 0.9784, edist: 0.1963, spec: 0.2594 }, naive_vrex_norm: { pcc_delta: 0.6099, deg50: 0.6882, pds: 0.9784, edist: 0.1954, spec: 0.2844 }, inv_fishr_orth: { pcc_delta: 0.6108, deg50: 0.6884, pds: 0.9807, edist: 0.1842, spec: 0.2702 } },
       ]
     }
   },
