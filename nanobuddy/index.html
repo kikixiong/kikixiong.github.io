@@ -2151,6 +2151,79 @@ dialog::backdrop {
 .board-single .iteration-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 9px; }
 .board-single .iteration-card { margin: 0; }
 .board-single .iteration-more { margin-top: 8px; }
+
+.paper-fig-card {
+  margin: 18px 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(21, 45, 40, .04);
+}
+.paper-fig-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 16px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.paper-fig-head strong { color: var(--ink); font-weight: 650; }
+.paper-fig-head a { color: var(--green); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.paper-fig-head a:hover { text-decoration: underline; }
+.paper-fig-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+}
+.paper-fig-cap {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.paper-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin: 8px 0 22px;
+}
+.paper-overview-grid .paper-fig-card { margin: 0; }
+.paper-overview-copy > h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.paper-overview-copy > h3:not(:first-child) {
+  margin-top: 20px;
+}
+.motivation-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.motivation-points li {
+  padding: 10px 14px;
+  border-left: 3px solid var(--green);
+  background: var(--soft);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.motivation-points li b { color: var(--ink); }
+@media (max-width: 920px) {
+  .paper-overview-grid { grid-template-columns: 1fr; }
+  .paper-overview-grid .paper-fig-card { max-width: 460px; }
+}
 </style>
   </head>
   <body>
@@ -2224,14 +2297,56 @@ dialog::backdrop {
       <section id="framework" class="section" aria-labelledby="framework-title">
         <div class="section-heading">
           <h2 id="framework-title">当前生成与精修方案</h2>
-          <p>12 月 8 日更新 · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/docs/in-silico-bench.md">Bench 版本 6bb0a13</a></p>
+          <p>12 月 9 日更新 · <a href="#architecture-figure">多智能体架构图</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/docs/in-silico-bench.md">Bench 版本 6bb0a13</a></p>
         </div>
-        <h3 id="analyzer-loop">从初代到下一轮</h3>
-        <ol class="feedback-steps">
-          <li><b>生成初代。</b>设计 LLM 根据抗原热点、框架和允许变化的 CDR 提交候选；RFD4 对照用抗原结构和框架生成 VHH 及设计姿态。任务 A 保留同靶点亲本的 FR，任务 B 使用外部框架。<a href="#formal-benchmark">两项任务的输入范围</a></li>
-          <li><b>读反馈，选父代和动作。</b>ESMFold2 给出界面置信度、热点接触和姿态读数。Analyzer 可结合直接亲本、同根历史及剩余预算选动作。GFP adaptive 每轮执行一种方法，同一谱系可跨轮组合使用。</li>
-          <li><b>配对复评。</b>ESMFold2 Standard 用相同设置重跑子代和直接亲本。记录配对变化、采样数和复折叠数，再决定继续这条谱系、保留亲本，或转向别的父代。</li>
-        </ol>
+        <figure class="paper-fig-card" id="architecture-figure">
+          <div class="paper-fig-head">
+            <span><strong>Figure 2 · NanoBuddy 多智能体 RSI 闭环架构与三层评估防火墙</strong>（先验隔离 · 顺时针六步闭环 · 长短不一分叉谱系 DAG · 盲评防火墙）</span>
+            <a href="fig2-architecture.png" target="_blank" rel="noopener">打开高清原图 (PNG) ↗</a>
+          </div>
+          <img
+            src="fig2-architecture.png"
+            width="1586"
+            height="992"
+            loading="eager"
+            alt="NanoBuddy 多智能体递归自我改进（RSI）系统架构图：左侧任务 A/B 先验隔离适配器，中间顺时针六步闭环围绕多根分叉探索的不可变谱系 DAG，右侧三层评估防火墙与底栏治理基础设施。"
+          />
+          <figcaption class="paper-fig-cap">
+            <strong>架构总览：</strong><strong>A</strong> 区分固定亲本框架（Task A，遮蔽亲本 CDR 与复合物姿态）与盲法从头设计（Task B，遮蔽全部同靶点已知结合子）。<strong>B</strong> 围绕中央多根、长短不一的不可变探索谱系树 <code>G = (V, E)</code>（同步记录晋级分支、保留的 <code>keep_parent</code> 剪枝叶与前沿节点），按顺时针执行 <strong>1 Generator → 2 Dev Eval → 3 Analyzer → 4 Editor（智能体调度多领域模型）→ 5 Same-Job Co-Refold（亲子同作业配对复评）→ 6 Post-Pair Review</strong>，并支持 <code>reopen_batch</code> 批次反馈回流。<strong>C</strong> 通过三层防火墙将开发迭代与冻结 Top-K 后的盲法 AlphaFold 3 终评严格隔离。
+          </figcaption>
+        </figure>
+        <div class="paper-overview-grid">
+          <figure class="paper-fig-card" id="motivation-figure">
+            <div class="paper-fig-head">
+              <span><strong>Figure 1 · 研究动机与范式对比</strong></span>
+              <a href="fig1-teaser.png" target="_blank" rel="noopener">高清原图 ↗</a>
+            </div>
+            <img
+              src="fig1-teaser.png"
+              width="1086"
+              height="1448"
+              loading="lazy"
+              alt="纳米抗体从头设计动机对比图：上方对比常规 IgG 平面表位与 VHH 延长 CDR3 探入凹陷口袋的生物物理难点，中部对比三类既有计算范式的局限，下方总结 NanoBuddy 多智能体 RSI 与盲评防火墙方案。"
+            />
+            <figcaption class="paper-fig-cap">
+              紧凑单域 VHH 依赖延长的 CDR3 探入凹陷口袋，微小序列改动即可在单体折叠保持完好时破坏结合。NanoBuddy 用先验隔离、配对同作业复评、分叉谱系零删除与三层防火墙闭合从头设计反馈环。
+            </figcaption>
+          </figure>
+          <div class="paper-overview-copy">
+            <h3>为什么需要多智能体 RSI？</h3>
+            <ul class="motivation-points">
+              <li><b>生物物理悬崖：</b>相比 ~150 kDa 常规 IgG，~15 kDa 单域 VHH 将结合能集中在延长的 CDR3 环上，微调易引发折叠与结合姿态解耦。</li>
+              <li><b>既有范式缺口：</b>固定模板突变存在已知结合子先验泄漏；一次性开环采样缺少反馈迭代；单代理指标闭环难以隔离预测器偏移与后代退化。</li>
+              <li><b>NanoBuddy 解法：</b>以机械式 Task A/B 先验掩码、亲子同作业复评（<code>keep_parent</code> 零删除保护）与三层独立评估防火墙，将结构反馈转化为可审计的谱系探索决策。</li>
+            </ul>
+            <h3 id="analyzer-loop">从初代到下一轮</h3>
+            <ol class="feedback-steps">
+              <li><b>生成初代。</b>设计 LLM 根据抗原热点、框架和允许变化的 CDR 提交候选；RFD4 对照用抗原结构和框架生成 VHH 及设计姿态。任务 A 保留同靶点亲本的 FR，任务 B 使用外部框架。<a href="#formal-benchmark">两项任务的输入范围</a></li>
+              <li><b>读反馈，选父代和动作。</b>ESMFold2 给出界面置信度、热点接触和姿态读数。Analyzer 可结合直接亲本、同根历史及剩余预算选动作。GFP adaptive 每轮执行一种方法，同一谱系可跨轮组合使用。</li>
+              <li><b>配对复评。</b>ESMFold2 Standard 用相同设置重跑子代和直接亲本。记录配对变化、采样数和复折叠数，再决定继续这条谱系、保留亲本，或转向别的父代。</li>
+            </ol>
+          </div>
+        </div>
         <div class="flow">
           <article><h4>RFD4 · 重建 CDR</h4><p>在父代姿态上默认重建 CDR3，可放宽长度范围或重建三段 CDR。每轮最多采样 4 条。</p></article>
           <article><h4>SolubleMPNN · 改序列</h4><p>沿用父代骨架，保护 FR 和近接触位点。最多采样 40 条，按模型分数选最多 4 条复评。</p></article>
