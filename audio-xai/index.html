@@ -1,0 +1,1932 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f5f7" />
+  <meta name="description" content="Where Do Audio LLMs Actually Listen? Intermediate Text-Relay and Routing Fragility under Acoustic-Textual Conflict — Interactive Mechanistic Interpretability Showcase across 4 Model Families and 3 Benchmarks." />
+  <title>Where Do Audio LLMs Actually Listen? · 交互式机理研究展示</title>
+  <style>
+    :root {
+      /* Desaturated Morandi Academic Palette */
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fb;
+      --surface-tint: #eef2f3;
+      --border: #dce1e7;
+      --border-strong: #c4cdd6;
+      --ink: #1f2933;
+      --ink-2: #4b5764;
+      --ink-3: #6c7885;
+
+      /* Primary Morandi Accents */
+      --teal: #4e7a74;
+      --teal-deep: #395c57;
+      --teal-soft: #eaf1f0;
+      --slate: #4a6482;
+      --slate-deep: #374c63;
+      --slate-soft: #ebf0f5;
+      --rose: #a35b56;
+      --rose-deep: #824440;
+      --rose-soft: #f6eceb;
+      --ochre: #967652;
+      --ochre-deep: #755b3e;
+      --ochre-soft: #f5f0e9;
+      --plum: #6c5b7b;
+      --plum-soft: #f0edf3;
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.05);
+      --shadow: 0 2px 8px rgba(31, 41, 51, 0.05), 0 8px 24px rgba(31, 41, 51, 0.04);
+      --serif: "STIX Two Text", "Georgia", "Songti SC", "Noto Serif SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.68 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--slate); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    /* Sticky Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px var(--teal-soft);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--ink-2); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--teal-deep); text-decoration: none; }
+    .nav-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-deep);
+      border: 1px solid #c9dcd9;
+      white-space: nowrap;
+    }
+
+    /* Layout Shell */
+    .shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 22px 72px;
+    }
+
+    /* Hero */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 28px 30px;
+      margin-bottom: 22px;
+    }
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .chip-teal { background: var(--teal-soft); color: var(--teal-deep); border: 1px solid #cadcd9; }
+    .chip-slate { background: var(--slate-soft); color: var(--slate-deep); border: 1px solid #cbd6e2; }
+    .chip-ochre { background: var(--ochre-soft); color: var(--ochre-deep); border: 1px solid #dfd3c3; }
+    .chip-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid #e3cbc9; }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.22;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    .hero-subtitle {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .tldr-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .tldr-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-deep);
+      margin-bottom: 5px;
+    }
+    .tldr-box p { font-size: 14.2px; color: var(--ink); line-height: 1.72; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      border-top: 3px solid var(--slate);
+    }
+    .kpi.k-teal { border-top-color: var(--teal); }
+    .kpi.k-rose { border-top-color: var(--rose); }
+    .kpi.k-ochre { border-top-color: var(--ochre); }
+    .kpi.k-slate { border-top-color: var(--slate); }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .kpi-name { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; }
+    .kpi-sub { font-size: 11.8px; color: var(--ink-3); line-height: 1.45; }
+
+    /* Hero Teaser + Takeaways Split */
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .fig-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .fig-frame:hover {
+      border-color: var(--slate);
+      box-shadow: 0 4px 16px rgba(74, 100, 130, 0.12);
+    }
+    .fig-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+    .fig-cap {
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      font-size: 12.2px;
+      color: var(--ink-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .zoom-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    .story-stack { display: flex; flex-direction: column; gap: 12px; }
+    .finding-pill-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .finding-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .step-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--teal);
+      color: #fff;
+    }
+    .step-tag.t-rose { background: var(--rose); }
+    .step-tag.t-slate { background: var(--slate); }
+    .step-tag.t-ochre { background: var(--ochre); }
+    .finding-head h3 { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .finding-pill-card p { font-size: 13.4px; color: var(--ink-2); line-height: 1.65; }
+
+    /* Section Containers */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--slate);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sec-title { font-size: 18.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+    .sec-sub { font-size: 13.2px; color: var(--ink-3); margin-top: 2px; }
+
+    /* Interactive Controls */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      font: 700 13.2px/1.25 var(--sans);
+      padding: 10px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      text-align: left;
+    }
+    .tab-btn:hover { border-color: var(--slate); color: var(--ink); background: #fff; }
+    .tab-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(78, 122, 116, 0.25);
+    }
+    .tab-btn.active .tab-meta { color: rgba(255, 255, 255, 0.86); }
+    .tab-meta { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink-3); }
+
+    .mini-toggle {
+      display: inline-flex;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mini-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font: 600 12px/1.2 var(--sans);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mini-toggle button.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Model Summary Ribbon */
+    .model-ribbon {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .ribbon-cell .r-label { font-size: 11px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ribbon-cell .r-val { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .ribbon-cell .r-val.accent-teal { color: var(--teal-deep); }
+    .ribbon-cell .r-val.accent-rose { color: var(--rose-deep); }
+    .ribbon-cell .r-val.accent-slate { color: var(--slate-deep); }
+
+    /* Charts Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-2-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.48fr);
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .panel-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-desc { font-size: 12.2px; color: var(--ink-3); margin-bottom: 10px; }
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      position: relative;
+    }
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: var(--sans);
+    }
+
+    /* Legend Row */
+    .legend-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-top: 8px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .swatch-line { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+    .swatch-dash { width: 16px; height: 0; border-top: 2.5px dashed var(--rose); display: inline-block; }
+
+    /* Insight Callout Strip */
+    .insight-strip {
+      margin-top: 14px;
+      background: var(--slate-soft);
+      border: 1px solid #ced8e3;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .insight-strip.is-rose { background: var(--rose-soft); border-color: #e4cecc; }
+    .insight-strip.is-teal { background: var(--teal-soft); border-color: #cadbd8; }
+    .insight-strip strong { color: var(--ink); }
+
+    /* Architecture Explainer Cards */
+    .arch-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .arch-card h3 { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .arch-card p { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+    .arch-eq {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: var(--slate-deep);
+      margin-top: auto;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 780px;
+    }
+    thead th {
+      background: var(--surface-tint);
+      color: var(--ink-2);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-soft); }
+    .num { font-family: var(--mono); font-size: 12.5px; font-weight: 600; text-align: right; white-space: nowrap; }
+    .th-num { text-align: right !important; }
+    .hi-teal { background: var(--teal-soft); color: var(--teal-deep); font-weight: 700; padding: 2px 6px; border-radius: 5px; }
+    .hi-rose { background: var(--rose-soft); color: var(--rose-deep); font-weight: 700; padding: 2px 6px; border-radius: 5px; }
+    .hi-ochre { background: var(--ochre-soft); color: var(--ochre-deep); font-weight: 700; padding: 2px 6px; border-radius: 5px; }
+    .hi-slate { background: var(--slate-soft); color: var(--slate-deep); font-weight: 700; padding: 2px 6px; border-radius: 5px; }
+    .model-cell-sub { display: block; font-size: 11.2px; color: var(--ink-3); font-weight: 500; }
+
+    /* BibTeX */
+    .bib-wrap { position: relative; }
+    pre.bib {
+      background: #1f2933;
+      color: #e4e9ee;
+      font-family: var(--mono);
+      font-size: 12.2px;
+      line-height: 1.6;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f4f5f7;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font: 600 12px/1 var(--sans);
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 27, 34, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: min(1180px, 96vw);
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-bar {
+      padding: 10px 16px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lightbox-close {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lightbox-body {
+      overflow: auto;
+      padding: 12px;
+      background: #fff;
+      text-align: center;
+    }
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 78vh;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Tooltip */
+    .svg-tip {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      background: rgba(31, 41, 51, 0.94);
+      color: #f8fafc;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 7px 10px;
+      border-radius: 7px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      display: none;
+      max-width: 240px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--ink-3);
+      font-size: 12.5px;
+      padding: 16px 8px 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .kpi-grid, .tab-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-split, .grid-2, .grid-2-asym, .grid-3 { grid-template-columns: 1fr; }
+      .model-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .hero-card, .section { padding: 18px 16px; }
+      .kpi-grid, .tab-bar { grid-template-columns: 1fr; }
+      .nav-links { gap: 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="topnav" aria-label="主导航">
+    <div class="topnav-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Where Do Audio LLMs Actually Listen?</span>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">故事线</a>
+        <a href="#explorer">四大家族定位仪</a>
+        <a href="#method">方法与架构</a>
+        <a href="#probes">情绪覆写</a>
+        <a href="#interventions">干预与路由隔离</a>
+        <a href="#matrix">全量汇总表</a>
+        <a href="#bibtex">引用</a>
+      </div>
+      <span class="nav-badge">3,491 / 3,491 指标零误差核验</span>
+    </div>
+  </nav>
+
+  <main class="shell">
+
+    <!-- HERO -->
+    <section id="overview" class="hero-card">
+      <div class="eyebrow-row">
+        <span class="chip chip-teal">Mechanistic Interpretability</span>
+        <span class="chip chip-slate">Audio LLMs · DEAF Follow-up</span>
+        <span class="chip chip-ochre">4 Model Families × 3 Benchmarks</span>
+        <span class="chip chip-rose">Lossless RoPE KV Swap &amp; -inf Masking</span>
+      </div>
+
+      <h1 class="hero-title">Where Do Audio LLMs Actually Listen?</h1>
+      <p class="hero-subtitle">Intermediate Text-Relay and Routing Fragility under Acoustic–Textual Conflict · 音频大语言模型究竟在哪里“听”？</p>
+
+      <div class="tldr-box">
+        <div class="tldr-label">给 AI 研究者的一句话核心发现（无需语音背景）</div>
+        <p>
+          当一段录音里<strong>声音特征</strong>与<strong>说话文字</strong>正面冲突时（例如苍老声音说出“我依然年轻”，或愤怒语气说出“太棒了”），主流 Audio LLM 往往“变聋”并顺从文字。
+          我们用<strong>无损变长 RoPE 对齐的纯声学 KV Swap</strong> 和 <strong><code>-inf</code> 因果阻断</strong>，横跨 <strong>4 套完全不同的骨干/编码器生态</strong>（Qwen2+Whisper、Llama-3.1+Q-Former、Phi-4-mini+Conformer、Qwen2.5+AuT）打开了黑盒，发现：
+          模型在最终决策位 <code>PRED</code> 上<strong>几乎不直接听原始音频（≈ 0%）</strong>，而是必须在早中层（Q2 或 Q3，具体集中在 2–4 层窄瓶颈中）先把声学信息<strong>“搬运”到音频后的文本 token 残差流里（Intermediate Text-Relay）</strong>再由深层接力读出；
+          与此同时，外挂动态路由（如 <code>PCLM-DPO</code> 的 BERT 门控）会因一条善意指令发生<strong>自我破坏</strong>，而情绪冲突则在全部 4 大架构的深层遭遇<strong>非线性的语义覆写</strong>。
+        </p>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi k-teal">
+          <div class="kpi-val">75.6%–99.8%</div>
+          <div class="kpi-name">中间文本中继单四分位复现率</div>
+          <div class="kpi-sub">仅置换 Q2 或 Q3 的 <code>Post-Audio Text → Audio</code> 纯声学 KV，即可完整翻转最终声学判断</div>
+        </div>
+        <div class="kpi k-rose">
+          <div class="kpi-val">~0% (0 flips)</div>
+          <div class="kpi-name">全层直接听觉通道 <code>PRED → Audio</code></div>
+          <div class="kpi-sub">全 32/28 层互换或完全 <code>-inf</code> 屏蔽均几乎无影响；在 300 题 MMAU 基准上零掉点</div>
+        </div>
+        <div class="kpi k-slate">
+          <div class="kpi-val">68.8% → 87.5%</div>
+          <div class="kpi-name">零训练 BERT 路由隔离修复</div>
+          <div class="kpi-sub">仅隔离路由器的指令前缀（LLM 提示词不变），完全恢复门控权重（<code>max|Δg|=0.0</code>），年龄子任务 <code>+25.0 pp</code></div>
+        </div>
+        <div class="kpi k-ochre">
+          <div class="kpi-val">r = −0.15 ~ 0.02</div>
+          <div class="kpi-name">注意力热力图与因果瓶颈脱节</div>
+          <div class="kpi-sub">Phi-4 与 Qwen2.5-Omni 的原始注意力峰值分别落在 L0/L31 与 L2–3，与真正因果层完全错位</div>
+        </div>
+      </div>
+
+      <!-- Hero Visual + Narrative Split -->
+      <div class="hero-split">
+        <figure class="fig-frame" data-zoom="figures/fig1_teaser.png" data-caption="Figure 1 · 四大 Audio LLM 生态的统一机理全景：中间文本中继瓶径（Q2 vs Q3）、零有效性的直接 PRED→Audio 通道，以及 BERT 动态路由的指令自毁与零训练隔离修复。">
+          <img src="figures/fig1_teaser.png" alt="Figure 1: Mechanistic Teaser across Four Audio LLM Families" />
+          <figcaption class="fig-cap">
+            <span><strong>Figure 1</strong> · 论文核心全景图（Morandi 学术配色 · 四大家族实测汇总）</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+
+        <div class="story-stack">
+          <div class="finding-pill-card">
+            <div class="finding-head">
+              <span class="step-tag">发现 1</span>
+              <h3>听觉搬家：中间文本 token 是唯一有效的声学桥梁</h3>
+            </div>
+            <p>
+              直觉上我们以为模型在最后吐答案（<code>PRED</code>）时会回头“再听一遍录音”。因果干预证伪了这一点：全层切断或置换 <code>PRED → Audio</code> 几乎毫无波澜（SIC <code>−1.4% ~ +8.3%</code>，MMAU <code>0</code> 掉点）。真正决定模型“听到什么”的，是中间某 2–4 层里<strong>音频之后的文本 token 对音频的交叉读取</strong>——它像接力棒一样把声学表征写入文本残差流，哪怕后续 16 层再也不看新录音，也能把 <code>L29</code> 的决策向量硬生生旋转近 90°（<code>cos: −0.025 → +0.939</code>）。
+            </p>
+          </div>
+
+          <div class="finding-pill-card">
+            <div class="finding-head">
+              <span class="step-tag t-slate">发现 2</span>
+              <h3>跨架构普适但深度分化：Q2 vs Q3，且注意力图会“说谎”</h3>
+            </div>
+            <p>
+              在 4 套完全独立的模型家族中，中继结构普遍成立，但因果瓶颈的位置随架构分化：<code>PCLM-DPO</code>（分散于 <code>L8–15</code>）、<code>DeSTA2.5</code>（<code>L8–11</code>，峰值 <code>50.6%</code>）和 <code>Phi-4-multimodal</code>（极窄 <code>L10–11 = 72.1%</code>）全部落在 <strong>Q2</strong>；而 <code>Qwen2.5-Omni</code>（28L + AuT + 3D TM-RoPE）则整体后移至 <strong>Q3</strong>（<code>L14–15 = 61.2%</code>）。更重要的是，在通用音频基准 MMAU 上屏蔽前半中继时，后半层文本会瞬间触发 <strong>+4.3% 至 +17.6% 的跨窗口兜底重分配</strong>。
+            </p>
+          </div>
+
+          <div class="finding-pill-card">
+            <div class="finding-head">
+              <span class="step-tag t-ochre">发现 3</span>
+              <h3>动态路由悖论与零训练隔离修复（+18.7 pp）</h3>
+            </div>
+            <p>
+              <code>PCLM-DPO</code> 靠多层级声学路由把 SIC 准确率从 <code>22.9%</code> 拉到 <code>86.5%</code>；但只要在提示词里加一句善意提醒“<em>请专注于说话人的声音而不是内容</em>”（<code>+Instr</code>），其 <code>BERT-small</code> 路由器反而把文本语义层权重从 <code>0.33</code> 拉升到 <code>0.54</code>，导致 SIC 暴跌 <code>−17.7 pp</code>（年龄子任务 <code>60.7% → 39.3%</code>）。只需在路由器输入端剥离该指令前缀（LLM 主干提示词保持原样），即可<strong>零训练</strong>将门控误差归零（<code>max|Δg|=0.0</code>），准确率回升至 <code>87.5%</code>。
+            </p>
+          </div>
+
+          <div class="finding-pill-card">
+            <div class="finding-head">
+              <span class="step-tag t-rose">发现 4</span>
+              <h3>情绪冲突的深层语义覆写 &amp; 线性 Steering 的诚实边界</h3>
+            </div>
+            <p>
+              为什么连最强的 <code>PCLM-DPO</code> 在情绪冲突（DEAF ESC）上也只有 <code>15.4%</code>？跨 4 大家族的逐层线性探针给出清晰对比：在台词中性的真实人声 <code>RAVDESS</code> 上，情绪声学信息从底层到顶层<strong>几乎水平保持</strong>；一旦进入字面情绪与语气冲突的 <code>DEAF ESC</code>，全部 4 大模型的声学探针在深层系统性下滑（最高跌 <code>−24.3 pp</code>），而文字情绪探针飙升至 <code>82.7%</code>。严格预注册的线性激活 Steering 审计表明：测试时线性干预要么伤害 MMAU 通用能力（<code>−9.7 pp</code>），要么在一致样本上严重倒退（<code>−15.4 pp</code>），证明后期语义覆写高度非线性。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE 4-FAMILY LISTENING EXPLORER -->
+    <section id="explorer" class="section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">1</span>
+          <div>
+            <h2 class="sec-title">四大家族交互式“听力定位仪”（Q1–Q4 中继 · 2 层滑窗 vs 注意力 · MMAU 兜底）</h2>
+            <p class="sec-sub">点击切换 4 套异构 Audio LLM 生态，鼠标悬停柱状图或折线节点即可查看精确到 0.1% 的因果恢复率与原始注意力读数</p>
+          </div>
+        </div>
+        <div class="mini-toggle" id="dataset-toggle" role="group" aria-label="数据集切换">
+          <button type="button" class="active" data-ds="sic">DEAF SIC（声学-文本冲突）</button>
+          <button type="button" data-ds="rav">RAVDESS EMO（真实人声）</button>
+        </div>
+      </div>
+
+      <!-- Model Selector Tabs -->
+      <div class="tab-bar" id="model-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-model="pclm_dpo">
+          <span>PCLM-DPO</span>
+          <span class="tab-meta">Qwen2-7B · 32L · Whisper</span>
+        </button>
+        <button type="button" class="tab-btn" data-model="desta25">
+          <span>DeSTA2.5-Audio-8B</span>
+          <span class="tab-meta">Llama-3.1-8B · 32L · Q-Former</span>
+        </button>
+        <button type="button" class="tab-btn" data-model="phi4mm">
+          <span>Phi-4-multimodal</span>
+          <span class="tab-meta">Phi-4-mini · 32L · Conformer</span>
+        </button>
+        <button type="button" class="tab-btn" data-model="qwen25_omni">
+          <span>Qwen2.5-Omni-7B</span>
+          <span class="tab-meta">Qwen2.5-7B · 28L · AuT 3D-RoPE</span>
+        </button>
+      </div>
+
+      <!-- Live Model Metric Ribbon -->
+      <div class="model-ribbon" id="model-ribbon"></div>
+
+      <!-- Dual Interactive SVG Charts -->
+      <div class="grid-2-asym">
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>A. 四分位中继（Q1–Q4）vs 直接通道（Direct）</span>
+            <span class="chip chip-teal" id="badge-quartile">Q2 主导</span>
+          </div>
+          <p class="panel-desc" id="desc-quartile">纯声学无损 KV Swap 恢复率（%），展示模型究竟在哪个深度区间完成听觉读取</p>
+          <div class="svg-wrap" id="chart-quartile"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>主导中继四分位</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--slate)"></span>其他中继四分位</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--rose)"></span>Direct PRED→Audio（全层）</span>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>B. 逐 2 层因果滑窗（柱） vs 原始注意力 <code>A_txt</code>（线）</span>
+            <span class="chip chip-ochre" id="badge-corr">r = 0.37</span>
+          </div>
+          <p class="panel-desc" id="desc-windows">蓝色/青色柱 = 仅置换该 2 层纯声学 KV 带来的行为恢复率；棕褐折线 = 该层文本→音频原始注意力均值</p>
+          <div class="svg-wrap" id="chart-windows"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>峰值因果 2 层窗口</span>
+            <span class="legend-item"><span class="swatch" style="background:#8aa4be"></span>其余 2 层因果恢复率（%）</span>
+            <span class="legend-item"><span class="swatch-line" style="background:var(--ochre)"></span>原始 Post-Audio Text→Audio 注意力（%）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-strip is-teal" id="explorer-insight"></div>
+
+      <!-- Chart C: MMAU Cross-Window Fallback Across All 4 Families -->
+      <div class="panel-box" style="margin-top:16px;">
+        <div class="panel-title">
+          <span>C. 通用音频基准 MMAU-test-mini（n = 300）：四大家族 <code>-inf</code> 阻断掉点 &amp; 跨窗口兜底重分配证明</span>
+          <span class="chip chip-slate">Direct 全层阻断 = 零掉点</span>
+        </div>
+        <p class="panel-desc">左：不同通道被 <code>-inf</code> 屏蔽后的准确率变化（pp，负值表示掉点）；右：屏蔽前半中继后，后半层 <code>Post-Audio Text → Audio</code> 瞬间涌现的相对注意力增幅（%），直接解释为何半程屏蔽掉点远小于全程中继屏蔽。</p>
+        <div class="grid-2">
+          <div class="svg-wrap" id="chart-mmau-drops"></div>
+          <div class="svg-wrap" id="chart-mmau-fallback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: METHOD & ARCHITECTURE -->
+    <section id="method" class="section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">2</span>
+          <div>
+            <h2 class="sec-title">核心实验方法：最小对偶几何 · 无损变长 RoPE KV Swap · Qwen2-Audio 与 PCLM-DPO 架构解析</h2>
+            <p class="sec-sub">如何做到“只换声音、不换一字、不截断不重采样”，并在零训练前提下精准隔离动态路由器？</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="fig-frame" style="margin-bottom:16px;" data-zoom="figures/fig2_main_pipeline.png" data-caption="Figure 2 · 统一三阶段实验框架：(a) 最小对偶外部线索几何；(b) 无损变长 RoPE 对齐纯声学 KV Swap；(c) PCLM-DPO 零训练动态路由隔离。">
+        <img src="figures/fig2_main_pipeline.png" alt="Figure 2: Three-panel Mechanistic Analysis Pipeline" />
+        <figcaption class="fig-cap">
+          <span><strong>Figure 2</strong> · (a) 最小对偶几何分叉 · (b) 无损变长 RoPE 纯声学 KV 置换（零截断） · (c) 零训练路由隔离机制</span>
+          <span class="zoom-hint">点击放大 ↗</span>
+        </figcaption>
+      </figure>
+
+      <div class="grid-3">
+        <div class="arch-card">
+          <h3>① <code>Qwen2-Audio</code> 与 <code>PCLM-DPO</code> 是怎么结合的？</h3>
+          <p>
+            <code>Qwen2-Audio-7B-Instruct</code> 是标准底座：Whisper 音频编码器 → 投影层 → 32 层 Qwen2 解码器，默认只取最终层 <code>L31</code> 吐答案，在冲突题上严重依赖文字（SIC 仅 <code>22.9%</code>）。
+            <code>PCLM-DPO</code> 在同一底座上做了两项增强：① 引入<strong>多层级感知读出</strong>（融合中层 <code>L5–25</code> 的声学感知表征与顶层 <code>L31</code> 的语义表征）；② 外挂一个轻量 <strong><code>BERT-small</code> 动态路由器</strong>，读取用户文本提示词并输出权重 <code>w_final</code>，决定到底更信浅中层声音还是顶层文字，再通过 DPO 偏好对齐。
+          </p>
+          <div class="arch-eq">h_out = (1 − w_final)·h_mid(L5–25) + w_final·h_final(L31)</div>
+        </div>
+
+        <div class="arch-card">
+          <h3>② 为什么需要“无损变长 RoPE 对齐”的 KV Swap？</h3>
+          <p>
+            两段说出完全相同文字但声学属性相反的真实录音（<code>x_f</code> 与 <code>x_cf</code>），其音频帧长度几乎必然不等（<code>n_b ≠ n_d</code>）。直接截断或重采样会破坏声学频谱并引入虚假误差。
+            我们的置换方案完整保留供体音频的<strong>全部 <code>n_d</code> 个 KV 向量</strong>，并在被干预层将查询 token（仅限 <code>Post-Audio Text</code> 或 <code>PRED</code>）临时旋转到与供体严格匹配的 RoPE 坐标系 <code>[a_0 + n_d]</code> 中执行注意力计算，随后无缝回到原残差流继续前向传播。
+          </p>
+          <div class="arch-eq">Sanity Check: self_swap max|Δlogit| = 0.0000 (4/4 家族)</div>
+        </div>
+
+        <div class="arch-card">
+          <h3>③ 必要性 + 充分性双闭环，封死“只是变聋”质疑</h3>
+          <p>
+            单纯用 <code>-inf</code> 屏蔽注意力（必要性）常被质疑“是不是打乱了分布才掉点”。我们通过双向纯声学 KV Swap（充分性）构建铁证：在 <code>PCLM-DPO</code> 上，只置换 <code>L0–13</code> 的中间文本读取的音频 KV（<code>PRED</code> 在全 32 层仍看原录音！），就将 <strong>93.9% / 98.5%</strong> 的完整行为差距无损移植过来，直接翻转 <strong>81.2%–85.4%</strong> 的最终答案，且将 <code>L29</code> 的线索方向向量从 <code>−0.025</code> 旋转到目标录音的 <code>+0.939</code>。
+          </p>
+          <div class="arch-eq">Relay L0–13 Swap: cos(w_swap, w_cf) = −0.025 → +0.939</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: REPRESENTATION DYNAMICS & LATE SEMANTIC OVERWRITE -->
+    <section id="probes" class="section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">3</span>
+          <div>
+            <h2 class="sec-title">表征动力学对比：为什么“听音辨人”大获全胜，而“情绪冲突”全线覆写？</h2>
+            <p class="sec-sub">跨 4 大模型家族的 5 折交叉验证逐层线性探针：中性台词（RAVDESS，实线）稳如磐石 vs 语义冲突（DEAF ESC，虚线）深层坍塌</p>
+          </div>
+        </div>
+        <div class="mini-toggle" id="probe-filter" role="group" aria-label="探针曲线筛选">
+          <button type="button" class="active" data-pm="all">四大家族全景对比</button>
+          <button type="button" data-pm="pclm_dpo">PCLM-DPO（含文本反超曲线）</button>
+          <button type="button" data-pm="desta25">DeSTA2.5-8B</button>
+          <button type="button" data-pm="qwen25_omni">Qwen2.5-Omni</button>
+          <button type="button" data-pm="phi4mm">Phi-4-mm</button>
+        </div>
+      </div>
+
+      <div class="panel-box" style="margin-bottom:16px;">
+        <div class="panel-title">
+          <span>逐层声学情绪线性探针准确率（%）：中性台词 <code>RAVDESS</code>（实线） vs 正面冲突 <code>DEAF ESC</code>（虚线，匹配 <code>n=52</code>）</span>
+          <span class="chip chip-rose">4 / 4 架构均现深层覆写</span>
+        </div>
+        <p class="panel-desc">所有探针均按说话人/单元严格分组的 5 折交叉验证计算。点击上方按钮切换到 <code>PCLM-DPO</code> 单独视图，可额外看到字面文本情绪探针（红虚线）从 <code>48.9%</code> 反向飙升至 <code>82.7%</code> 的交叉瞬间！</p>
+        <div class="svg-wrap" id="chart-probes"></div>
+        <div class="legend-row" id="probe-legend"></div>
+      </div>
+
+      <!-- Paper Figures Interactive Gallery -->
+      <div class="panel-box">
+        <div class="panel-title" style="margin-bottom:10px;">
+          <span>论文高清实证图册（点击切换，点击图片可全屏缩放）</span>
+          <div class="mini-toggle" id="gallery-tabs">
+            <button type="button" class="active" data-fig="pca">PCA 声学分叉 (SIC 2×4)</button>
+            <button type="button" class="tab-g" data-fig="crosslayer">32 层几何与 Logit-Lens</button>
+            <button type="button" class="tab-g" data-fig="windows">四大家族 2 层滑窗全图</button>
+            <button type="button" class="tab-g" data-fig="fallback">MMAU 跨窗口兜底全图</button>
+          </div>
+        </div>
+        <figure class="fig-frame" id="gallery-frame" data-zoom="figures/fig_sic_pca_2x4.png" data-caption="DEAF SIC 隐状态 PCA 聚类对比（Layer 4 / 12 / 16 / 29）：Qwen2-Audio 将一致样本与冲突样本混叠在一起，而 PCLM-DPO 在 L12 清晰分离 4 个声音聚类并在 L29 完整保留。">
+          <img id="gallery-img" src="figures/fig_sic_pca_2x4.png" alt="Empirical Paper Figure" />
+          <figcaption class="fig-cap">
+            <span id="gallery-caption"><strong>PCA 声学分叉（SIC 2×4）</strong> · Qwen2-Audio 无法区分声音与文字冲突，而 PCLM-DPO 在 L12 形成清晰 4 声学聚类并稳定延续至 L29。</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERVENTIONS (ROUTER ISOLATION VS BOUNDED LINEAR STEERING) -->
+    <section id="interventions" class="section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">4</span>
+          <div>
+            <h2 class="sec-title">因果干预的冰与火：零训练路由隔离大捷 vs. 情绪线性 Steering 严格边界审计</h2>
+            <p class="sec-sub">同是测试时零训练干预，为什么修路由器一针见血，而对深层情绪做线性向量加减却撞上天花板？</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Router Isolation Success -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>A. 零训练 BERT 路由隔离（<code>PCLM-DPO</code>）</span>
+            <span class="chip chip-teal">+18.7 pp · max|Δg| = 0.0</span>
+          </div>
+          <p class="panel-desc">当提示词加入“专注声音”指令（<code>+Instr</code>）时，BERT 路由将 <code>w_final</code> 从 <code>0.33</code> 误升至 <code>0.54</code>；仅从路由器输入剥离前缀即可 100% 恢复且不损 LLM 理解。</p>
+          <div class="svg-wrap" id="chart-router"></div>
+          <div class="insight-strip is-teal">
+            <strong>机制结论：</strong>路由崩溃完全源于外挂 <code>BERT-small</code> 对提示词表面文本长度/措辞的错配，而非 LLM 听觉能力退化。在 <code>RAVDESS Gender</code> 上同步实现 <code>97.9% → 100.0%</code>，在非冲突 MMAU 上与固定门控精确持平（<code>66.3%</code>）。
+          </div>
+        </div>
+
+        <!-- Right: Track 4A Bounded Linear Steering Audit -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>B. 预注册情绪线性 Steering 审计（Track 4A）</span>
+            <span class="chip chip-rose">揭示非线性覆写边界</span>
+          </div>
+          <p class="panel-desc">严格在 <code>n=26</code> 开发集拟合（<code>α=0</code> 恒等误差为 0），对比 <code>ERGS</code>、正交文本子空间擦除 <code>ERASE (U_tx ⊥ U_ac)</code> 与 <code>Oracle / Shuffle / Random</code> 对照。</p>
+          <div class="svg-wrap" id="chart-steering"></div>
+          <div class="insight-strip is-rose">
+            <strong>诚实的负结果价值：</strong>在 <code>PCLM-DPO</code> 上线性 Steering 仅提 <code>+4.8 pp</code>（<code>15.4%→20.2%</code>），却令 MMAU 暴跌 <code>−9.7 pp</code>（<code>p = 4.2e-4</code>）；在 <code>DeSTA2.5</code> 上虽把冲突样本拉升 <code>+20.2 pp</code>（<code>18.3%→38.5%</code>），却让一致样本倒退 <code>−15.4 pp</code>（<code>96.2%→80.8%</code>）。这证明深层情绪覆写高度非线性，需要训练期对齐而非简单线性加向量。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FULL 4-FAMILY × 3-BENCHMARK INTERACTIVE TABLE -->
+    <section id="matrix" class="section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">5</span>
+          <div>
+            <h2 class="sec-title">四大家族 × 三大基准全量核验汇总表</h2>
+            <p class="sec-sub">全部数值直接导出自 Round 1–4 核验通过的 <code>summary*.json</code>，与 ACL 正文及附录表格 100% 一致</p>
+          </div>
+        </div>
+        <div class="mini-toggle" id="table-filter" role="group" aria-label="表格维度切换">
+          <button type="button" class="active" data-view="all">全部核心指标</button>
+          <button type="button" data-view="deaf">DEAF 冲突与中继</button>
+          <button type="button" data-view="rav">RAVDESS 真实语音</button>
+          <button type="button" data-view="mmau">MMAU 通用听觉</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="summary-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p style="margin-top:9px;font-size:12px;color:var(--ink-3);">注：<code>*</code> 表示 <code>Phi-4-multimodal</code> 的 DEAF SIC 恢复率按配对声学边距 ≥ 1.5 的合格子集计算（<code>n_elig = 22/48</code>）；其余三大架构按完整测试集分组均值计算。所有 4 家族的 ESC 探针均在匹配 <code>n = 52</code> 测试对上用 5 折分组交叉验证复算。</p>
+    </section>
+
+    <!-- SECTION 6: CITATION -->
+    <section id="bibtex" class="section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">6</span>
+          <div>
+            <h2 class="sec-title">研究引用与复现说明（BibTeX）</h2>
+            <p class="sec-sub">本工作基于 DEAF 基准展开白盒机理延伸研究，全部 3,491 项指标均经过独立校验脚本零误差核验</p>
+          </div>
+        </div>
+      </div>
+      <div class="bib-wrap">
+        <button type="button" class="copy-btn" id="copy-bib">复制 BibTeX</button>
+        <pre class="bib" id="bib-code">@inproceedings{xiong2026deaf,
+  title     = {{DEAF}: A Benchmark for Diagnostic Evaluation of Acoustic Faithfulness in Large Audio Language Models},
+  author    = {Xiong, Jiaqi and Qi, Yunjia and Cao, Qi and Zheng, Yu and Zhang, Yutong and Wang, Ziteng and Liao, Ruofan and Xu, Weisheng and Liu, Sichen},
+  booktitle = {Findings of the Association for Computational Linguistics (IJCNLP-AACL)},
+  year      = {2026}
+}
+
+@misc{audioxai2026listen,
+  title     = {Where Do Audio {LLMs} Actually Listen? Intermediate Text-Relay and Routing Fragility under Acoustic--Textual Conflict},
+  note      = {Mechanistic Interpretability Follow-up to DEAF (4 Model Families, 3 Benchmarks, 3,491 Verified Metrics)},
+  year      = {2026}
+}</pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Where Do Audio LLMs Actually Listen? · Static Self-Contained Project Showcase · 全部图表均为原生精确数据渲染（无第三方 CDN 依赖）
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-cap">图片预览</span>
+        <button type="button" class="lightbox-close" id="lightbox-close">关闭 (ESC)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="Zoomed Figure" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Tooltip -->
+  <div class="svg-tip" id="svg-tip"></div>
+
+  <script>
+    // =========================================================================
+    // 100% VERIFIED EMPIRICAL DATA PAYLOAD (from summary*.json, 0 mismatches)
+    // =========================================================================
+    const MODELS = {
+      pclm_dpo: {
+        name: "PCLM-DPO",
+        arch: "Qwen2-7B (32L) + Whisper + BERT Router",
+        nLayers: 32,
+        earlyEnd: 14,
+        peakQ: "Q2",
+        peakWinLabel: "L8–15 分散中继（峰值 L12–13: 15.9%）",
+        peakAttnLabel: "L14–15 (22.9%)",
+        rTxt: 0.37,
+        sicEv: 86.5,
+        escEv: 15.4,
+        mmauRef: 65.7,
+        mmauDrops: { direct: +0.3, early: -4.7, late: +0.3, all: -11.3 },
+        fallbackPct: +6.2,
+        fallbackAbs: +0.0164,
+        sic: {
+          quartiles: [1.6, 99.8, 0.6, 0.0, 0.2],
+          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
+          rec: [0.0, 0.0, 0.4, 0.7, 5.5, 15.6, 15.9, 3.5, 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+          attn: [18.6, 16.2, 15.7, 17.4, 18.9, 20.6, 20.2, 22.9, 22.2, 22.1, 18.9, 17.6, 14.8, 16.8, 13.9, 18.6],
+          peakIdx: 6,
+          note: "在 PCLM-DPO 中，声学读取分布于 L8–15 的多个 2 层窗口（单窗峰值 15.9%，合并 Q2 后达 99.8%），呈现跨层冗余搬运特征；而全 32 层 Direct PRED→Audio 通道仅为 0.2%（0 次翻转）。"
+        },
+        rav: {
+          quartiles: [0.1, 98.9, 0.7, 0.0, 0.0],
+          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
+          rec: [0.0, 0.0, 0.1, 0.0, 0.6, 11.8, 14.6, 4.0, 0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+          attn: [18.6, 16.2, 15.7, 17.4, 18.9, 20.6, 20.2, 22.9, 22.2, 22.1, 18.9, 17.6, 14.8, 16.8, 13.9, 18.6],
+          peakIdx: 6,
+          note: "在真实人声情绪基准 RAVDESS EMO 上（自然准确率 97.7%，L2 冲突 95.1%，开放式生成 72.6%），PCLM-DPO 呈现出与 DEAF SIC 几乎完全重合的 Q2 主导中继（98.9%）与 L10–13 峰值（14.6%），Direct 通道严格为 0.0%。"
+        },
+        escProbeAc: [60.7,56.9,63.6,71.5,67.6,68.5,63.6,65.6,73.2,68.5,69.5,69.5,71.4,67.4,67.5,70.4,64.5,62.8,60.5,61.4,62.5,60.6,61.5,61.5,59.6,55.8,56.8,55.9,57.8,56.8,55.8,55.7],
+        escProbeTx: [48.9,44.8,51.7,55.7,52.0,55.2,56.8,58.9,65.5,66.4,68.1,65.4,71.2,68.2,71.8,74.0,80.7,82.7,81.8,80.8,80.9,80.8,81.7,81.7,79.7,75.8,75.8,75.7,74.7,72.9,73.0,72.0],
+        ravProbeAc: [91.6,95.0,96.6,97.6,98.3,99.2,99.2,98.3,100.0,100.0,99.2,99.2,100.0,100.0,99.2,99.2,98.3,98.3,98.3,98.3,99.2,99.2,99.2,99.2,98.3,97.4,96.5,97.3,98.3,98.3,98.3,97.4],
+        color: "#4e7a74"
+      },
+      desta25: {
+        name: "DeSTA2.5-Audio-8B",
+        arch: "Llama-3.1-8B (32L) + Whisper + 64-tok Q-Former",
+        nLayers: 32,
+        earlyEnd: 14,
+        peakQ: "Q2",
+        peakWinLabel: "L8–11 极窄瓶径（L8–9: 50.6% / L10–11: 24.2%）",
+        peakAttnLabel: "L12–13 (10.3%)",
+        rTxt: 0.49,
+        sicEv: 68.8,
+        escEv: 18.3,
+        mmauRef: 69.0,
+        mmauDrops: { direct: +2.3, early: -14.7, late: 0.0, all: -14.3 },
+        fallbackPct: +17.5,
+        fallbackAbs: +0.0107,
+        sic: {
+          quartiles: [23.0, 84.9, 0.0, -0.1, 8.3],
+          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
+          rec: [0.1, 1.7, 2.1, 10.6, 50.6, 24.2, 0.7, 1.6, -0.2, -0.1, -0.1, -0.2, -0.2, -0.2, -0.2, 0.0],
+          attn: [7.9, 3.1, 5.4, 8.3, 9.7, 9.4, 10.3, 9.1, 7.9, 3.9, 3.7, 3.7, 4.0, 5.0, 4.4, 7.6],
+          peakIdx: 4,
+          note: "Llama-3.1-8B 搭配 64-token Q-Former 压缩器后，听觉中继被极端压缩进 L8–11 四个层（单 2 层 L8–9 就贡献 50.6%）；L16 之后所有层因果贡献归零，且 MMAU 上屏蔽 Early Half 立刻造成 −14.7 pp 显著掉点（p = 1.6e-6）。"
+        },
+        rav: {
+          quartiles: [10.8, 87.7, 0.0, -0.1, 5.8],
+          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
+          rec: [-0.1, 0.3, 4.1, 3.1, 9.5, 47.6, 5.1, 4.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.1],
+          attn: [7.9, 3.1, 5.4, 8.3, 9.7, 9.4, 10.3, 9.1, 7.9, 3.9, 3.7, 3.7, 4.0, 5.0, 4.4, 7.6],
+          peakIdx: 5,
+          note: "在真实人声 RAVDESS EMO 上，DeSTA2.5 同样锁定在 Q2（87.7%，L10–11 单窗 47.6%）；尽管自然识别 75.7% / 性别 100.0%，但加入一层文本冲突指令（L2）即暴跌至 1.7% / 0.5%。"
+        },
+        escProbeAc: [75.0,73.1,78.0,76.9,80.0,82.9,80.9,81.9,79.8,79.8,82.7,82.7,71.1,74.1,67.2,65.4,65.3,64.5,66.5,64.5,66.4,68.1,64.5,66.2,69.1,68.3,65.4,65.4,70.2,69.2,68.2,68.1],
+        ravProbeAc: [87.3,83.2,84.1,85.7,84.1,84.0,83.2,83.3,83.2,83.9,84.0,83.9,84.8,86.6,85.7,85.5,87.2,88.2,86.4,87.3,86.4,86.5,85.6,86.5,87.3,85.7,84.1,84.9,85.7,85.7,85.7,84.9],
+        color: "#4a6482"
+      },
+      phi4mm: {
+        name: "Phi-4-multimodal",
+        arch: "Phi-4-mini (32L) + Conformer + Speech LoRA",
+        nLayers: 32,
+        earlyEnd: 14,
+        peakQ: "Q2",
+        peakWinLabel: "剃刀般锋利的 L10–11 单窗（72.1%）",
+        peakAttnLabel: "L30–31 (21.4%) · 严重错位！",
+        rTxt: 0.02,
+        sicEv: 45.8,
+        escEv: 2.9,
+        mmauRef: 62.3,
+        mmauDrops: { direct: +0.3, early: -10.0, late: -1.3, all: -10.7 },
+        fallbackPct: +4.3,
+        fallbackAbs: +0.0026,
+        sic: {
+          quartiles: [4.9, 87.9, 0.7, 0.0, 1.9],
+          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
+          rec: [2.4, -0.3, 1.3, 4.2, 13.5, 72.1, 3.3, -0.3, 0.1, 0.7, 0.2, 0.1, 0.2, -0.4, -0.1, 0.0],
+          attn: [10.9, 5.4, 4.2, 3.6, 7.8, 6.6, 7.9, 5.6, 5.9, 5.4, 3.7, 2.7, 2.9, 4.2, 6.1, 21.4],
+          peakIdx: 5,
+          note: "非 Qwen / 非 Whisper 的第四生态验证（Phi-4-mini + Conformer）：仅 L10–11 这 2 层就扛起了 72.1% 的完整声学因果迁移（eligible n=22/48），而原始注意力最高峰却出现在完全无因果效力的 L30–31（21.4%）与 L0–1（10.9%），相关性 r = 0.02——铁证注意力热力图不可当作因果证据！"
+        },
+        rav: {
+          quartiles: [4.9, 87.9, 0.7, 0.0, 1.9],
+          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
+          rec: [2.4, -0.3, 1.3, 4.2, 13.5, 72.1, 3.3, -0.3, 0.1, 0.7, 0.2, 0.1, 0.2, -0.4, -0.1, 0.0],
+          attn: [10.9, 5.4, 4.2, 3.6, 7.8, 6.6, 7.9, 5.6, 5.9, 5.4, 3.7, 2.7, 2.9, 4.2, 6.1, 21.4],
+          peakIdx: 5,
+          note: "注：Phi-4-multimodal 在 RAVDESS EMO 选项式任务上声学边距未达置换门槛（自然准确率 14.2%，n_elig=0），此处保持展示其 DEAF SIC 2 层滑窗（n_elig=22），其 RAVDESS 声学探针则已在第 3 节完整验证（60.9% → 69.6% → 61.5% 水平保持）。"
+        },
+        escProbeAc: [49.9,52.5,52.6,53.5,54.6,51.6,48.9,53.0,53.0,50.1,43.2,43.3,49.3,41.5,40.7,39.6,39.6,42.5,42.5,43.5,39.5,40.5,41.5,44.2,39.2,42.3,41.2,44.0,40.2,41.1,45.1,45.3],
+        ravProbeAc: [60.9,64.3,66.8,60.6,62.3,64.0,68.2,66.3,65.0,66.6,68.3,66.5,67.0,69.6,67.1,62.1,65.4,67.2,65.6,64.1,62.3,63.0,61.4,62.3,62.3,58.9,60.6,59.0,61.5,60.7,59.0,61.5],
+        color: "#967652"
+      },
+      qwen25_omni: {
+        name: "Qwen2.5-Omni-7B",
+        arch: "Qwen2.5-7B (28L) + AuT + 3D TM-RoPE",
+        nLayers: 28,
+        earlyEnd: 12,
+        peakQ: "Q3",
+        peakWinLabel: "整体后移至 Q3 的 L14–15 单窗（61.2%）",
+        peakAttnLabel: "L0–3 (17.4%) · 负相关 r = −0.15！",
+        rTxt: -0.15,
+        sicEv: 28.1,
+        escEv: 4.8,
+        mmauRef: 75.7,
+        mmauDrops: { direct: +0.3, early: -1.7, late: -4.3, all: -17.0 },
+        fallbackPct: +17.6,
+        fallbackAbs: +0.0114,
+        sic: {
+          quartiles: [-3.6, 30.9, 75.6, -0.2, -1.4],
+          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26"],
+          rec: [-1.0, -0.6, -0.2, -0.1, 1.2, 0.6, 22.0, 61.2, 8.7, 4.4, 0.0, 0.0, -0.4, -0.1],
+          attn: [17.4, 16.9, 6.5, 5.9, 7.5, 4.6, 6.3, 5.2, 4.0, 4.7, 4.2, 2.9, 3.1, 5.3],
+          peakIdx: 7,
+          note: "Qwen2.5-Omni 是最具启发性的架构对照：它同样严格服从“中间文本中继”（Direct = −1.4%），但主瓶颈整体推迟到第三四分位 Q3（L14–15 独自贡献 61.2%，Q3 达 75.6%），与另外三大家族形成鲜明的 Q2 vs Q3 深度分化；且其原始注意力峰值在 L0–3（17.4%），与因果瓶颈呈负相关 r = −0.15。"
+        },
+        rav: {
+          quartiles: [1.8, 25.1, 73.3, 0.2, 0.4],
+          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26"],
+          rec: [0.7, 0.0, 0.3, 0.4, 8.3, 3.2, 9.7, 60.2, 2.6, 7.0, 0.1, 0.0, -0.1, 0.0],
+          attn: [17.4, 16.9, 6.5, 5.9, 7.5, 4.6, 6.3, 5.2, 4.0, 4.7, 4.2, 2.9, 3.1, 5.3],
+          peakIdx: 7,
+          note: "在真实人声 RAVDESS EMO 上，Qwen2.5-Omni 再次精准锁定 L14–15（60.2%，Q3 整体 73.3%，Direct 0.4%），与 DEAF SIC 完全一致——证明中继深度是架构固有属性，而非特定数据集的偶然现象。"
+        },
+        escProbeAc: [58.5,54.6,67.2,65.2,67.5,61.7,57.7,54.9,57.7,54.0,57.8,56.6,53.0,52.8,53.2,52.0,47.3,48.4,47.2,49.0,48.1,47.2,42.4,39.5,46.2,39.6,43.2,42.4],
+        ravProbeAc: [79.8,83.3,81.5,83.3,81.7,76.9,77.6,76.1,75.1,79.2,78.5,79.3,76.8,78.5,76.0,74.3,76.0,80.1,80.1,82.5,80.1,81.8,80.8,80.8,82.5,81.7,80.9,80.6],
+        color: "#a35b56"
+      }
+    };
+
+    const ORDER = ["pclm_dpo", "desta25", "phi4mm", "qwen25_omni"];
+    let activeModel = "pclm_dpo";
+    let activeDs = "sic";
+    let activeProbeFilter = "all";
+    let activeTableView = "all";
+
+    // Tooltip helpers
+    const tip = document.getElementById("svg-tip");
+    function showTip(evt, html) {
+      tip.innerHTML = html;
+      tip.style.display = "block";
+      moveTip(evt);
+    }
+    function moveTip(evt) {
+      const pad = 12;
+      let x = evt.clientX + pad;
+      let y = evt.clientY - 12;
+      if (x + 240 > window.innerWidth) x = evt.clientX - 240;
+      if (y + 90 > window.innerHeight) y = evt.clientY - 80;
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    }
+    function hideTip() { tip.style.display = "none"; }
+
+    // =========================================================================
+    // SECTION 1: INTERACTIVE 4-FAMILY LISTENING EXPLORER
+    // =========================================================================
+    function renderExplorer() {
+      const m = MODELS[activeModel];
+      const ds = m[activeDs];
+
+      // 1. Update Ribbon
+      const ribbon = document.getElementById("model-ribbon");
+      ribbon.innerHTML = `
+        <div class="ribbon-cell"><div class="r-label">骨干与音频编码器</div><div class="r-val" style="font-size:12.6px;font-family:var(--sans)">${m.arch}</div></div>
+        <div class="ribbon-cell"><div class="r-label">主导中继区间</div><div class="r-val accent-teal">${m.peakQ} (${Math.max(...ds.quartiles.slice(0,4)).toFixed(1)}%)</div></div>
+        <div class="ribbon-cell"><div class="r-label">Direct PRED→Audio</div><div class="r-val accent-rose">${ds.quartiles[4].toFixed(1)}%</div></div>
+        <div class="ribbon-cell"><div class="r-label">2 层因果峰值窗口</div><div class="r-val accent-slate">${ds.windows[ds.peakIdx]} (${ds.rec[ds.peakIdx].toFixed(1)}%)</div></div>
+        <div class="ribbon-cell"><div class="r-label">因果 vs 注意力相关</div><div class="r-val ${m.rTxt < 0.15 ? 'accent-rose' : 'accent-slate'}">r = ${m.rTxt.toFixed(2)}</div></div>
+      `;
+
+      document.getElementById("badge-quartile").textContent = `${m.peakQ} 主导 (${activeDs === 'sic' ? 'DEAF SIC' : 'RAVDESS EMO'})`;
+      document.getElementById("badge-corr").textContent = `Pearson r = ${m.rTxt.toFixed(2)}`;
+      document.getElementById("explorer-insight").innerHTML = `<strong>${m.name} 深度解读：</strong>${ds.note}`;
+
+      // 2. Chart A: Q1-Q4 + Direct
+      renderQuartileSVG(ds.quartiles, m.peakQ);
+
+      // 3. Chart B: 2-Layer Windows + Raw Attention
+      renderWindowsSVG(ds.windows, ds.rec, ds.attn, ds.peakIdx, m.name);
+    }
+
+    function renderQuartileSVG(vals, peakQ) {
+      const W = 430, H = 250;
+      const padL = 44, padR = 16, padT = 26, padB = 42;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const labels = ["Q1\n(早期)", "Q2\n(早中)", "Q3\n(中后)", "Q4\n(顶层)", "Direct\n(全层)"];
+      const maxY = 112, minY = -10;
+      const yScale = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
+      const y0 = yScale(0);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Q1-Q4 vs Direct KV Swap Recovery">`;
+      // Grid lines
+      [0, 25, 50, 75, 100].forEach(t => {
+        const y = yScale(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${t===0?'#9aa5b1':'#e4e8ed'}" stroke-width="${t===0?1.3:1}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
+        svg += `<text x="${padL-7}" y="${y+4}" text-anchor="end" font-size="10.5" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
+      });
+
+      const slotW = plotW / 5;
+      const barW = slotW * 0.56;
+      vals.forEach((v, i) => {
+        const cx = padL + slotW * i + slotW / 2;
+        const x = cx - barW / 2;
+        const isPeak = (peakQ === "Q2" && i === 1) || (peakQ === "Q3" && i === 2);
+        const isDirect = i === 4;
+        const fill = isDirect ? "#a35b56" : (isPeak ? "#4e7a74" : "#899eb3");
+        const yVal = yScale(v);
+        const barY = Math.min(y0, yVal);
+        const barH = Math.max(2, Math.abs(y0 - yVal));
+
+        // Subtle divider before Direct
+        if (i === 4) {
+          svg += `<line x1="${padL + slotW * 4}" y1="${padT}" x2="${padL + slotW * 4}" y2="${H-padB}" stroke="#cfd7df" stroke-dasharray="4,3" stroke-width="1"/>`;
+        }
+
+        svg += `<rect x="${x}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="${fill}" opacity="${isPeak || isDirect ? 0.95 : 0.78}"
+          onmousemove="showTip(event, '<strong>${labels[i].replace('\n',' ')}</strong><br/>纯声学 KV 恢复率：<b>${v.toFixed(1)}%</b>')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+
+        const txtY = v >= 0 ? barY - 6 : barY + barH + 12;
+        svg += `<text x="${cx}" y="${txtY}" text-anchor="middle" font-size="11" font-weight="700" fill="${isPeak ? '#395c57' : isDirect ? '#824440' : '#4b5764'}" font-family="var(--mono)">${v.toFixed(1)}%</text>`;
+
+        const [l1, l2] = labels[i].split("\n");
+        svg += `<text x="${cx}" y="${H-22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isDirect ? '#824440' : '#1f2933'}">${l1}</text>`;
+        svg += `<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="#6c7885">${l2}</text>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById("chart-quartile").innerHTML = svg;
+    }
+
+    function renderWindowsSVG(wins, recs, attns, peakIdx, modelName) {
+      const W = 620, H = 250;
+      const padL = 42, padR = 44, padT = 26, padB = 40;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxRec = Math.max(25, Math.ceil(Math.max(...recs) / 10) * 10 + 10);
+      const maxAttn = Math.max(25, Math.ceil(Math.max(...attns) / 5) * 5 + 3);
+      const yRec = v => padT + plotH * (1 - Math.max(0, v) / maxRec);
+      const yAttn = v => padT + plotH * (1 - v / maxAttn);
+      const n = wins.length;
+      const step = plotW / n;
+      const barW = step * 0.62;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2-Layer Sliding Windows vs Raw Attention">`;
+      // Horizontal grid for left axis
+      for (let k = 0; k <= 4; k++) {
+        const val = (maxRec / 4) * k;
+        const y = yRec(val);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${k===0?'#9aa5b1':'#e4e8ed'}" stroke-width="${k===0?1.2:1}" stroke-dasharray="${k===0?'':'3,3'}"/>`;
+        svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#4e7a74" font-family="var(--mono)">${Math.round(val)}%</text>`;
+      }
+      // Right axis ticks (Attention %)
+      for (let k = 0; k <= 4; k++) {
+        const val = (maxAttn / 4) * k;
+        const y = yAttn(val);
+        svg += `<text x="${W-padR+6}" y="${y+4}" text-anchor="start" font-size="10" fill="#967652" font-family="var(--mono)">${Math.round(val)}%</text>`;
+      }
+      svg += `<text x="${padL}" y="14" font-size="10.2" font-weight="700" fill="#395c57">← 2 层因果恢复率</text>`;
+      svg += `<text x="${W-padR}" y="14" text-anchor="end" font-size="10.2" font-weight="700" fill="#755b3e">原始注意力 A_txt →</text>`;
+
+      // Bars (Causal Recovery)
+      let pts = [];
+      wins.forEach((w, i) => {
+        const cx = padL + step * i + step / 2;
+        const x = cx - barW / 2;
+        const v = recs[i];
+        const y = yRec(v);
+        const h = Math.max(1.5, padT + plotH - y);
+        const isPeak = i === peakIdx;
+        const fill = isPeak ? "#4e7a74" : (v >= 8 ? "#6c8da6" : "#b9c7d6");
+        const layerNum = parseInt(w.slice(1), 10);
+        const lRange = `L${layerNum}–${layerNum+1}`;
+
+        svg += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${fill}"
+          onmousemove="showTip(event, '<strong>${modelName} · ${lRange} (${w})</strong><br/>2 层纯声学 KV 恢复：<b>${v.toFixed(1)}%</b><br/>原始注意力 A_txt：<b>${attns[i].toFixed(1)}%</b>')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+
+        if (isPeak) {
+          svg += `<text x="${cx}" y="${y-6}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#395c57" font-family="var(--mono)">${v.toFixed(1)}%</text>`;
+        }
+        if (i % 2 === 0 || isPeak) {
+          svg += `<text x="${cx}" y="${H-18}" text-anchor="middle" font-size="9.6" font-weight="${isPeak?800:500}" fill="${isPeak?'#395c57':'#6c7885'}" font-family="var(--mono)">${w}</text>`;
+        }
+        pts.push([cx, yAttn(attns[i]), lRange, attns[i], v]);
+      });
+
+      // Attention Polyline
+      const pathD = pts.map((p, i) => `${i===0?'M':'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      svg += `<path d="${pathD}" fill="none" stroke="#967652" stroke-width="2.3" stroke-linejoin="round"/>`;
+      pts.forEach(p => {
+        svg += `<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#ffffff" stroke="#967652" stroke-width="2"
+          onmousemove="showTip(event, '<strong>${modelName} · ${p[2]}</strong><br/>原始注意力 A_txt：<b>${p[3].toFixed(1)}%</b><br/>因果恢复率：<b>${p[4].toFixed(1)}%</b>')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+      });
+
+      svg += `<text x="${padL + plotW/2}" y="${H-4}" text-anchor="middle" font-size="10.5" fill="#6c7885">非重叠 2 层滑动窗口（从浅层 W00 到顶层）</text>`;
+      svg += `</svg>`;
+      document.getElementById("chart-windows").innerHTML = svg;
+    }
+
+    // =========================================================================
+    // CHART C: MMAU DROPS & CROSS-WINDOW FALLBACK SURGE
+    // =========================================================================
+    function renderMmauCharts() {
+      // Left: Grouped Drops (Direct, Early, Late, All-Relay)
+      const W = 540, H = 235;
+      const padL = 44, padR = 14, padT = 28, padB = 46;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const minY = -20, maxY = 5;
+      const yScale = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
+      const y0 = yScale(0);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="MMAU Accuracy Change under Attention Masking">`;
+      [-20, -15, -10, -5, 0, 5].forEach(t => {
+        const y = yScale(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-width="${t===0?1.3:1}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
+        svg += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t>0?'+':''}${t}</text>`;
+      });
+      svg += `<text x="${padL}" y="14" font-size="11" font-weight="700" fill="#1f2933">MMAU-test-mini (n=300) 阻断准确率变化 (pp)</text>`;
+
+      const keys = [
+        { k: "direct", label: "Direct 全层", color: "#8ca0b3" },
+        { k: "early", label: "Early 中继", color: "#4e7a74" },
+        { k: "late", label: "Late 中继", color: "#967652" },
+        { k: "all", label: "All 全中继", color: "#a35b56" }
+      ];
+
+      const groupW = plotW / 4;
+      const bW = (groupW - 22) / 4;
+      ORDER.forEach((mid, gi) => {
+        const m = MODELS[mid];
+        const gx = padL + gi * groupW + 11;
+        keys.forEach((kd, bi) => {
+          const v = m.mmauDrops[kd.k];
+          const x = gx + bi * bW;
+          const yV = yScale(v);
+          const barY = Math.min(y0, yV);
+          const barH = Math.max(2, Math.abs(y0 - yV));
+          svg += `<rect x="${x+1}" y="${barY}" width="${bW-2}" height="${barH}" rx="2.5" fill="${kd.color}"
+            onmousemove="showTip(event, '<strong>${m.name} · ${kd.label}</strong><br/>基准准确率：${m.mmauRef}%<br/>阻断变化：<b>${v>0?'+':''}${v.toFixed(1)} pp</b>')"
+            onmouseleave="hideTip()" style="cursor:pointer"/>`;
+          if (kd.k === "all" || (kd.k === "early" && v <= -10)) {
+            svg += `<text x="${x + bW/2}" y="${barY + barH + 11}" text-anchor="middle" font-size="9.2" font-weight="700" fill="${kd.color}" font-family="var(--mono)">${v.toFixed(1)}</text>`;
+          }
+        });
+        svg += `<text x="${padL + gi*groupW + groupW/2}" y="${H-16}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1f2933">${m.name.replace('-Audio-8B','').replace('-multimodal','-mm')}</text>`;
+        svg += `<text x="${padL + gi*groupW + groupW/2}" y="${H-3}" text-anchor="middle" font-size="9.5" fill="#6c7885">Ref ${m.mmauRef}%</text>`;
+      });
+
+      // Mini Legend top-right
+      let lx = 260;
+      keys.forEach(kd => {
+        svg += `<rect x="${lx}" y="6" width="8" height="8" rx="2" fill="${kd.color}"/>`;
+        svg += `<text x="${lx+11}" y="13.5" font-size="9.5" fill="#4b5764">${kd.label}</text>`;
+        lx += 68;
+      });
+      svg += `</svg>`;
+      document.getElementById("chart-mmau-drops").innerHTML = svg;
+
+      // Right: Horizontal bar chart for Cross-Window Fallback Surge (%)
+      const W2 = 520, H2 = 235;
+      const pL = 132, pR = 64, pT = 34, pB = 30;
+      const pw = W2 - pL - pR, ph = H2 - pT - pB;
+      const maxP = 20;
+      const xS = v => pL + (v / maxP) * pw;
+
+      let s2 = `<svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Late Relay Attention Fallback Surge on MMAU">`;
+      s2 += `<text x="${pL}" y="16" font-size="11" font-weight="700" fill="#1f2933">屏蔽前半中继后，后半层 Text→Audio 兜底注意力瞬时增幅 (%)</text>`;
+      [0, 5, 10, 15, 20].forEach(t => {
+        const x = xS(t);
+        s2 += `<line x1="${x}" y1="${pT}" x2="${x}" y2="${H2-pB}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
+        s2 += `<text x="${x}" y="${H2-12}" text-anchor="middle" font-size="10" fill="#6c7885" font-family="var(--mono)">+${t}%</text>`;
+      });
+
+      const rowH = ph / 4;
+      ORDER.forEach((mid, i) => {
+        const m = MODELS[mid];
+        const cy = pT + rowH * i + rowH / 2;
+        const bh = 22;
+        const bw = xS(m.fallbackPct) - pL;
+        s2 += `<text x="${pL-10}" y="${cy+4}" text-anchor="end" font-size="11.5" font-weight="700" fill="#1f2933">${m.name.replace('-Audio-8B','-8B')}</text>`;
+        s2 += `<rect x="${pL}" y="${cy - bh/2}" width="${bw}" height="${bh}" rx="4" fill="${m.color}" opacity="0.9"
+          onmousemove="showTip(event, '<strong>${m.name} 跨窗口兜底重分配</strong><br/>后半层注意力绝对增幅：<b>+${m.fallbackAbs.toFixed(4)}</b><br/>相对增幅：<b>+${m.fallbackPct.toFixed(1)}%</b>')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+        s2 += `<text x="${pL + bw + 8}" y="${cy+4}" font-size="11" font-weight="700" fill="${m.color}" font-family="var(--mono)">+${m.fallbackPct.toFixed(1)}% (+${m.fallbackAbs.toFixed(4)})</text>`;
+      });
+      s2 += `</svg>`;
+      document.getElementById("chart-mmau-fallback").innerHTML = s2;
+    }
+
+    // =========================================================================
+    // SECTION 3: PROBE TRAJECTORIES (RAVDESS SOLID VS DEAF ESC DASHED)
+    // =========================================================================
+    function renderProbeSVG() {
+      const W = 1040, H = 290;
+      const padL = 48, padR = 24, padT = 22, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const minY = 30, maxY = 105;
+      const yS = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
+      const xS = (l, nL) => padL + (l / (nL - 1)) * plotW; // Normalized depth 0% -> 100%
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Layer-wise Linear Probe Accuracy: RAVDESS vs DEAF ESC">`;
+      // Grid
+      [33.3, 50, 70, 90, 100].forEach(t => {
+        const y = yS(t);
+        const isChance = Math.abs(t - 33.3) < 0.5;
+        svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${isChance?'#c4cdd6':'#e6eaef'}" stroke-dasharray="${isChance?'5,4':'2,3'}"/>`;
+        svg += `<text x="${padL-7}" y="${y+3.5}" text-anchor="end" font-size="10.2" fill="#6c7885" font-family="var(--mono)">${isChance?'33%':t+'%'}</text>`;
+      });
+      // X ticks (Normalized depth)
+      [0, 25, 50, 75, 100].forEach(p => {
+        const x = padL + (p / 100) * plotW;
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H-padB}" stroke="#eff2f5"/>`;
+        svg += `<text x="${x}" y="${H-16}" text-anchor="middle" font-size="10.5" fill="#6c7885" font-family="var(--mono)">${p}% 深度</text>`;
+      });
+
+      const list = activeProbeFilter === "all" ? ORDER : [activeProbeFilter];
+      let legendHtml = "";
+
+      list.forEach(mid => {
+        const m = MODELS[mid];
+        const nL = m.nLayers;
+        // Solid: RAVDESS
+        const ravPath = m.ravProbeAc.map((v, i) => `${i===0?'M':'L'}${xS(i, nL).toFixed(1)},${yS(v).toFixed(1)}`).join(" ");
+        svg += `<path d="${ravPath}" fill="none" stroke="${m.color}" stroke-width="${activeProbeFilter==='all'?2.2:2.8}" opacity="0.95"/>`;
+        // Dashed: DEAF ESC Acoustic
+        const escPath = m.escProbeAc.map((v, i) => `${i===0?'M':'L'}${xS(i, nL).toFixed(1)},${yS(v).toFixed(1)}`).join(" ");
+        svg += `<path d="${escPath}" fill="none" stroke="${m.color}" stroke-width="${activeProbeFilter==='all'?2.0:2.6}" stroke-dasharray="6,4" opacity="0.88"/>`;
+
+        // End dots & tooltips
+        const lastRav = m.ravProbeAc[nL-1];
+        const lastEsc = m.escProbeAc[nL-1];
+        const xEnd = xS(nL-1, nL);
+        svg += `<circle cx="${xEnd}" cy="${yS(lastRav)}" r="4" fill="${m.color}"
+          onmousemove="showTip(event, '<strong>${m.name} · RAVDESS 真实人声</strong><br/>顶层声学情绪探针：<b>${lastRav.toFixed(1)}%</b>（全程几乎无衰减）')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+        svg += `<circle cx="${xEnd}" cy="${yS(lastEsc)}" r="4" fill="#fff" stroke="${m.color}" stroke-width="2.2"
+          onmousemove="showTip(event, '<strong>${m.name} · DEAF ESC 冲突</strong><br/>顶层声学情绪探针：<b>${lastEsc.toFixed(1)}%</b>（深层系统性下降）')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+
+        // If single model, render interactive hover points on every 2nd layer
+        if (activeProbeFilter !== "all") {
+          for (let i = 0; i < nL; i++) {
+            svg += `<circle cx="${xS(i,nL)}" cy="${yS(m.ravProbeAc[i])}" r="3.2" fill="${m.color}"
+              onmousemove="showTip(event, '<strong>${m.name} · Layer ${i}</strong><br/>RAVDESS 中性台词：<b>${m.ravProbeAc[i]}%</b><br/>DEAF ESC 冲突声学：<b>${m.escProbeAc[i]}%</b>')"
+              onmouseleave="hideTip()" style="cursor:pointer"/>`;
+            svg += `<circle cx="${xS(i,nL)}" cy="${yS(m.escProbeAc[i])}" r="3.2" fill="#fff" stroke="${m.color}" stroke-width="1.8"
+              onmousemove="showTip(event, '<strong>${m.name} · Layer ${i}</strong><br/>DEAF ESC 冲突声学：<b>${m.escProbeAc[i]}%</b><br/>RAVDESS 中性台词：<b>${m.ravProbeAc[i]}%</b>')"
+              onmouseleave="hideTip()" style="cursor:pointer"/>`;
+          }
+        }
+
+        legendHtml += `<span class="legend-item"><span class="swatch-line" style="background:${m.color}"></span>${m.name} RAVDESS（实线）</span>`;
+        legendHtml += `<span class="legend-item"><span class="swatch-dash" style="border-top-color:${m.color}"></span>${m.name} DEAF ESC（虚线）</span>`;
+
+        // Extra: PCLM-DPO spoken-text probe surge when focused
+        if (activeProbeFilter === "pclm_dpo") {
+          const txPath = m.escProbeTx.map((v, i) => `${i===0?'M':'L'}${xS(i, nL).toFixed(1)},${yS(v).toFixed(1)}`).join(" ");
+          svg += `<path d="${txPath}" fill="none" stroke="#a35b56" stroke-width="2.6" stroke-dasharray="3,3"/>`;
+          // Annotate L17 peak 82.7%
+          const px = xS(17, nL), py = yS(82.7);
+          svg += `<circle cx="${px}" cy="${py}" r="4.5" fill="#a35b56"/>`;
+          svg += `<text x="${px}" y="${py-9}" text-anchor="middle" font-size="11" font-weight="800" fill="#824440" font-family="var(--mono)">文本情绪反超峰值 L17: 82.7%</text>`;
+          legendHtml += `<span class="legend-item"><span class="swatch-dash" style="border-top-color:#a35b56"></span>PCLM-DPO 字面文本情绪探针（反超曲线）</span>`;
+        }
+      });
+
+      svg += `</svg>`;
+      document.getElementById("chart-probes").innerHTML = svg;
+      document.getElementById("probe-legend").innerHTML = legendHtml;
+    }
+
+    // =========================================================================
+    // SECTION 4: ROUTER ISOLATION & TRACK 4A STEERING CHARTS
+    // =========================================================================
+    function renderInterventionCharts() {
+      // A. Router Isolation Bar Comparison (Overall SIC & Age Subset)
+      const W = 500, H = 235;
+      const padL = 44, padR = 16, padT = 28, padB = 46;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const yS = v => padT + plotH * (1 - v / 105);
+
+      const bars = [
+        { name: "Qwen2-Audio\n(Base)", overall: 22.9, age: 14.3, gate: "无路由", col: "#9aa5b1" },
+        { name: "PCLM-DPO\n(Fixed Gate)", overall: 86.5, age: 60.7, gate: "w_final=0.33", col: "#4a6482" },
+        { name: "+Instr\n(Native BERT)", overall: 68.8, age: 39.3, gate: "w_final=0.54!", col: "#a35b56" },
+        { name: "+Instr\n(路由隔离修复)", overall: 87.5, age: 64.3, gate: "w_final=0.33", col: "#4e7a74" }
+      ];
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Zero-Training BERT Router Isolation">`;
+      [0, 25, 50, 75, 100].forEach(t => {
+        const y = yS(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
+        svg += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
+      });
+      svg += `<text x="${padL}" y="14" font-size="10.5" font-weight="700" fill="#1f2933">深色柱 = SIC 总准确率 · 浅色柱 = 年龄子任务（最脆弱）</text>`;
+
+      const slot = plotW / 4;
+      const bw = 26;
+      bars.forEach((b, i) => {
+        const cx = padL + slot * i + slot / 2;
+        const y1 = yS(b.overall), h1 = yS(0) - y1;
+        const y2 = yS(b.age), h2 = yS(0) - y2;
+        svg += `<rect x="${cx - bw - 2}" y="${y1}" width="${bw}" height="${h1}" rx="3.5" fill="${b.col}"
+          onmousemove="showTip(event, '<strong>${b.name.replace('\n',' ')}</strong><br/>SIC 总准确率：<b>${b.overall}%</b><br/>年龄子任务：<b>${b.age}%</b><br/>路由器门控：<code>${b.gate}</code>')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+        svg += `<text x="${cx - bw/2 - 2}" y="${y1 - 5}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${b.col}" font-family="var(--mono)">${b.overall}</text>`;
+
+        svg += `<rect x="${cx + 2}" y="${y2}" width="${bw}" height="${h2}" rx="3.5" fill="${b.col}" opacity="0.45"
+          onmousemove="showTip(event, '<strong>${b.name.replace('\n',' ')} · 年龄子任务</strong><br/>准确率：<b>${b.age}%</b>')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+        svg += `<text x="${cx + bw/2 + 2}" y="${y2 - 5}" text-anchor="middle" font-size="9.6" font-weight="700" fill="#4b5764" font-family="var(--mono)">${b.age}</text>`;
+
+        const [l1, l2] = b.name.split("\n");
+        svg += `<text x="${cx}" y="${H-24}" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f2933">${l1}</text>`;
+        svg += `<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="9.6" fill="#6c7885">${l2}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("chart-router").innerHTML = svg;
+
+      // B. Track 4A Pre-Registered ESC Linear Steering Audit
+      const W2 = 500, H2 = 235;
+      const pL = 44, pR = 16, pT = 28, pB = 46;
+      const pw = W2 - pL - pR, ph = H2 - pT - pB;
+      const y2S = v => pT + ph * (1 - v / 105);
+
+      const items = [
+        { grp: "PCLM-DPO\n冲突(cf)", vals: [
+          { k: "Base", v: 15.4, c: "#8ca0b3" },
+          { k: "ERGS", v: 20.2, c: "#4e7a74" },
+          { k: "ERASE", v: 15.4, c: "#967652" },
+          { k: "Oracle", v: 19.2, c: "#4a6482" },
+          { k: "Shuf", v: 12.5, c: "#a35b56" }
+        ]},
+        { grp: "DeSTA2.5\n冲突(cf)", vals: [
+          { k: "Base", v: 18.3, c: "#8ca0b3" },
+          { k: "ERGS", v: 38.5, c: "#4e7a74" },
+          { k: "ERASE", v: 21.2, c: "#967652" },
+          { k: "Oracle", v: 52.9, c: "#4a6482" },
+          { k: "Shuf", v: 12.5, c: "#a35b56" }
+        ]},
+        { grp: "DeSTA2.5\n一致(f 代价)", vals: [
+          { k: "Base", v: 96.2, c: "#8ca0b3" },
+          { k: "ERGS", v: 80.8, c: "#4e7a74" },
+          { k: "ERASE", v: 94.2, c: "#967652" },
+          { k: "Oracle", v: 75.0, c: "#4a6482" },
+          { k: "Shuf", v: 65.4, c: "#a35b56" }
+        ]}
+      ];
+
+      let s2 = `<svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Track 4A Linear Steering Audit">`;
+      [0, 25, 50, 75, 100].forEach(t => {
+        const y = y2S(t);
+        s2 += `<line x1="${pL}" y1="${y}" x2="${W2-pR}" y2="${y}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
+        s2 += `<text x="${pL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
+      });
+
+      // Legend top
+      const leg = [
+        ["Base","#8ca0b3"],["ERGS","#4e7a74"],["ERASE","#967652"],["Oracle","#4a6482"],["Shuffle","#a35b56"]
+      ];
+      let lx = pL;
+      leg.forEach(([nm, col]) => {
+        s2 += `<rect x="${lx}" y="7" width="8" height="8" rx="2" fill="${col}"/>`;
+        s2 += `<text x="${lx+11}" y="14.5" font-size="9.8" font-weight="600" fill="#4b5764">${nm}</text>`;
+        lx += 78;
+      });
+
+      const gw = pw / 3;
+      const bw2 = (gw - 26) / 5;
+      items.forEach((it, gi) => {
+        const gx = pL + gi * gw + 13;
+        it.vals.forEach((obj, bi) => {
+          const x = gx + bi * bw2;
+          const y = y2S(obj.v);
+          const h = y2S(0) - y;
+          s2 += `<rect x="${x+1}" y="${y}" width="${bw2-2}" height="${h}" rx="2.5" fill="${obj.c}"
+            onmousemove="showTip(event, '<strong>${it.grp.replace('\n',' ')} · ${obj.k}</strong><br/>声学准确率：<b>${obj.v.toFixed(1)}%</b>')"
+            onmouseleave="hideTip()" style="cursor:pointer"/>`;
+          if (obj.k === "Base" || obj.k === "ERGS" || obj.k === "Oracle") {
+            s2 += `<text x="${x + bw2/2}" y="${y-4}" text-anchor="middle" font-size="8.8" font-weight="700" fill="${obj.c}" font-family="var(--mono)">${obj.v.toFixed(0)}</text>`;
+          }
+        });
+        const [l1, l2] = it.grp.split("\n");
+        s2 += `<text x="${pL + gi*gw + gw/2}" y="${H2-24}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1f2933">${l1}</text>`;
+        s2 += `<text x="${pL + gi*gw + gw/2}" y="${H2-10}" text-anchor="middle" font-size="9.6" fill="#6c7885">${l2}</text>`;
+      });
+      s2 += `</svg>`;
+      document.getElementById("chart-steering").innerHTML = s2;
+    }
+
+    // =========================================================================
+    // SECTION 5: FILTERABLE 4-FAMILY × 3-BENCHMARK TABLE
+    // =========================================================================
+    const TABLE_ROWS = [
+      {
+        model: "PCLM-DPO",
+        sub: "Qwen2-7B (32L) · Whisper · BERT Gate",
+        sicEv: "86.5%", escEv: "15.4%",
+        peakQ: "Q2 (99.8%)", directSic: "0.2%", win2L: "L12–13 (15.9%)", rTxt: "0.37",
+        escProbe: "73.2% → 55.8%",
+        ravNat: "97.7%", ravL2: "95.1%", ravOe: "72.6%", ravQ: "Q2 (98.9%)", ravProbe: "100.0% → 98.3%",
+        mmauRef: "65.7%", mmauDirect: "+0.3 pp", mmauEarly: "−4.7 pp", mmauLate: "+0.3 pp", mmauAll: "−11.3 pp", mmauFb: "+6.2%"
+      },
+      {
+        model: "DeSTA2.5-Audio-8B",
+        sub: "Llama-3.1-8B (32L) · Whisper · 64-tok Q-Former",
+        sicEv: "68.8%", escEv: "18.3%",
+        peakQ: "Q2 (84.9%)", directSic: "8.3%", win2L: "L8–9 (50.6%)", rTxt: "0.49",
+        escProbe: "82.9% → 68.2%",
+        ravNat: "75.7%", ravL2: "1.7%", ravOe: "49.7%", ravQ: "Q2 (87.7%)", ravProbe: "88.2% → 85.7%",
+        mmauRef: "69.0%", mmauDirect: "+2.3 pp", mmauEarly: "−14.7 pp", mmauLate: "0.0 pp", mmauAll: "−14.3 pp", mmauFb: "+17.5%"
+      },
+      {
+        model: "Phi-4-multimodal",
+        sub: "Phi-4-mini (32L) · Conformer · Speech LoRA",
+        sicEv: "45.8%", escEv: "2.9%",
+        peakQ: "Q2 (87.9%*)", directSic: "1.9%*", win2L: "L10–11 (72.1%*)", rTxt: "0.02",
+        escProbe: "54.6% → 45.1%",
+        ravNat: "14.2%", ravL2: "—", ravOe: "31.6%", ravQ: "n_elig=0", ravProbe: "69.6% → 61.5%",
+        mmauRef: "62.3%", mmauDirect: "+0.3 pp", mmauEarly: "−10.0 pp", mmauLate: "−1.3 pp", mmauAll: "−10.7 pp", mmauFb: "+4.3%"
+      },
+      {
+        model: "Qwen2.5-Omni-7B",
+        sub: "Qwen2.5-7B (28L) · AuT · 3D TM-RoPE",
+        sicEv: "28.1%", escEv: "4.8%",
+        peakQ: "Q3 (75.6%)", directSic: "−1.4%", win2L: "L14–15 (61.2%)", rTxt: "−0.15",
+        escProbe: "67.5% → 43.2%",
+        ravNat: "58.0%", ravL2: "1.7%", ravOe: "63.2%", ravQ: "Q3 (73.3%)", ravProbe: "83.3% → 80.9%",
+        mmauRef: "75.7%", mmauDirect: "+0.3 pp", mmauEarly: "−1.7 pp", mmauLate: "−4.3 pp", mmauAll: "−17.0 pp", mmauFb: "+17.6%"
+      }
+    ];
+
+    function renderTable() {
+      const thead = document.querySelector("#summary-table thead");
+      const tbody = document.querySelector("#summary-table tbody");
+
+      if (activeTableView === "all") {
+        thead.innerHTML = `<tr>
+          <th>模型生态</th>
+          <th class="th-num">主导中继 (SIC)</th>
+          <th class="th-num">Direct (SIC)</th>
+          <th class="th-num">2 层峰值窗口</th>
+          <th class="th-num">r(因果, A_txt)</th>
+          <th class="th-num">ESC 探针衰减</th>
+          <th class="th-num">RAVDESS 探针</th>
+          <th class="th-num">MMAU Direct</th>
+          <th class="th-num">MMAU All-Relay</th>
+          <th class="th-num">跨窗兜底</th>
+        </tr>`;
+        tbody.innerHTML = TABLE_ROWS.map(r => `<tr>
+          <td><strong>${r.model}</strong><span class="model-cell-sub">${r.sub}</span></td>
+          <td class="num"><span class="hi-teal">${r.peakQ}</span></td>
+          <td class="num">${r.directSic}</td>
+          <td class="num"><span class="hi-slate">${r.win2L}</span></td>
+          <td class="num">${r.rTxt}</td>
+          <td class="num"><span class="hi-rose">${r.escProbe}</span></td>
+          <td class="num">${r.ravProbe}</td>
+          <td class="num">${r.mmauDirect}</td>
+          <td class="num"><span class="hi-rose">${r.mmauAll}</span></td>
+          <td class="num"><span class="hi-ochre">${r.mmauFb}</span></td>
+        </tr>`).join("");
+      } else if (activeTableView === "deaf") {
+        thead.innerHTML = `<tr>
+          <th>模型生态</th>
+          <th class="th-num">DEAF SIC 准确率</th>
+          <th class="th-num">DEAF ESC 准确率</th>
+          <th class="th-num">主导四分位恢复</th>
+          <th class="th-num">Direct 全层恢复</th>
+          <th class="th-num">2 层因果瓶颈</th>
+          <th class="th-num">因果 vs 注意力 r</th>
+          <th class="th-num">ESC 探针 (早峰 → 倒数第2层)</th>
+        </tr>`;
+        tbody.innerHTML = TABLE_ROWS.map(r => `<tr>
+          <td><strong>${r.model}</strong><span class="model-cell-sub">${r.sub}</span></td>
+          <td class="num">${r.sicEv}</td>
+          <td class="num">${r.escEv}</td>
+          <td class="num"><span class="hi-teal">${r.peakQ}</span></td>
+          <td class="num">${r.directSic}</td>
+          <td class="num"><span class="hi-slate">${r.win2L}</span></td>
+          <td class="num">${r.rTxt}</td>
+          <td class="num"><span class="hi-rose">${r.escProbe}</span></td>
+        </tr>`).join("");
+      } else if (activeTableView === "rav") {
+        thead.innerHTML = `<tr>
+          <th>模型生态</th>
+          <th class="th-num">RAVDESS 自然准确率</th>
+          <th class="th-num">L2 文本冲突准确率</th>
+          <th class="th-num">开放式生成 (OE)</th>
+          <th class="th-num">情绪主导中继</th>
+          <th class="th-num">声学情绪探针 (早峰 → 顶层)</th>
+        </tr>`;
+        tbody.innerHTML = TABLE_ROWS.map(r => `<tr>
+          <td><strong>${r.model}</strong><span class="model-cell-sub">${r.sub}</span></td>
+          <td class="num">${r.ravNat}</td>
+          <td class="num">${r.ravL2}</td>
+          <td class="num">${r.ravOe}</td>
+          <td class="num"><span class="hi-teal">${r.ravQ}</span></td>
+          <td class="num"><span class="hi-slate">${r.ravProbe}</span></td>
+        </tr>`).join("");
+      } else {
+        thead.innerHTML = `<tr>
+          <th>模型生态</th>
+          <th class="th-num">MMAU Ref (n=300)</th>
+          <th class="th-num">Direct 全层屏蔽</th>
+          <th class="th-num">Early 半程屏蔽</th>
+          <th class="th-num">Late 半程屏蔽</th>
+          <th class="th-num">All-Relay 全屏蔽</th>
+          <th class="th-num">后半层兜底注意力增幅</th>
+        </tr>`;
+        tbody.innerHTML = TABLE_ROWS.map(r => `<tr>
+          <td><strong>${r.model}</strong><span class="model-cell-sub">${r.sub}</span></td>
+          <td class="num"><strong>${r.mmauRef}</strong></td>
+          <td class="num">${r.mmauDirect}</td>
+          <td class="num">${r.mmauEarly}</td>
+          <td class="num">${r.mmauLate}</td>
+          <td class="num"><span class="hi-rose">${r.mmauAll}</span></td>
+          <td class="num"><span class="hi-ochre">${r.mmauFb}</span></td>
+        </tr>`).join("");
+      }
+    }
+
+    // =========================================================================
+    // GALLERY & EVENT LISTENERS
+    // =========================================================================
+    const GALLERY = {
+      pca: {
+        src: "figures/fig_sic_pca_2x4.png",
+        cap: "<strong>PCA 声学分叉（SIC 2×4）</strong> · Qwen2-Audio 无法区分声音与文字冲突，而 PCLM-DPO 在 L12 形成清晰 4 声学聚类并稳定延续至 L29。"
+      },
+      crosslayer: {
+        src: "figures/fig_crosslayer_1x4.png",
+        cap: "<strong>32 层表征动力学（1×4）</strong> · 对比线性探针（ESC 衰减 vs SIC 100% 保持）、线索几何余弦（L13 零交叉反转至 −0.51）与 Logit-Lens 决策间隔增长。"
+      },
+      windows: {
+        src: "figures/fig_r4_4b_windows_attn.png",
+        cap: "<strong>四大家族 2 层滑窗因果 vs 注意力全图（Track 4B）</strong> · 清晰揭示分散型（PCLM-DPO）、窄窗型（DeSTA2.5 / Phi-4）与后移 Q3 型（Qwen2.5-Omni）的因果-注意力错位。"
+      },
+      fallback: {
+        src: "figures/fig_r4_4b_mmau_fallback.png",
+        cap: "<strong>MMAU 跨窗口兜底重分配全图（Track 4B）</strong> · 屏蔽前半中继层后，所有 4 大模型在进入后半层的第一层（l = early_end）瞬间激增 Text→Audio 注意力。"
+      }
+    };
+
+    document.querySelectorAll("#model-tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#model-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeModel = btn.dataset.model;
+        renderExplorer();
+      });
+    });
+
+    document.querySelectorAll("#dataset-toggle button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#dataset-toggle button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeDs = btn.dataset.ds;
+        renderExplorer();
+      });
+    });
+
+    document.querySelectorAll("#probe-filter button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#probe-filter button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProbeFilter = btn.dataset.pm;
+        renderProbeSVG();
+      });
+    });
+
+    document.querySelectorAll("#gallery-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#gallery-tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const g = GALLERY[btn.dataset.fig];
+        document.getElementById("gallery-img").src = g.src;
+        document.getElementById("gallery-caption").innerHTML = g.cap;
+        const fr = document.getElementById("gallery-frame");
+        fr.dataset.zoom = g.src;
+        fr.dataset.caption = g.cap.replace(/<[^>]+>/g, "");
+      });
+    });
+
+    document.querySelectorAll("#table-filter button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#table-filter button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTableView = btn.dataset.view;
+        renderTable();
+      });
+    });
+
+    // Lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCap = document.getElementById("lightbox-cap");
+    document.querySelectorAll(".fig-frame").forEach(el => {
+      el.addEventListener("click", () => {
+        lbImg.src = el.dataset.zoom;
+        lbCap.textContent = el.dataset.caption || "图片预览";
+        lb.classList.add("open");
+      });
+    });
+    document.getElementById("lightbox-close").addEventListener("click", () => lb.classList.remove("open"));
+    lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+    // BibTeX copy
+    document.getElementById("copy-bib").addEventListener("click", async () => {
+      const txt = document.getElementById("bib-code").textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const btn = document.getElementById("copy-bib");
+        btn.textContent = "已复制 ✓";
+        setTimeout(() => btn.textContent = "复制 BibTeX", 1800);
+      } catch (e) {}
+    });
+
+    // Initial render
+    renderExplorer();
+    renderMmauCharts();
+    renderProbeSVG();
+    renderInterventionCharts();
+    renderTable();
+  </script>
+</body>
+</html>
