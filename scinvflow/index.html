@@ -621,7 +621,7 @@
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
               <li><strong>跨环境规模定律（左，3 Seeds 均值 ± SD）：</strong>固定测试细胞系，仅增加训练细胞系数 <code>|E_train| = 2 → 4 → 8 → 12</code>，<code>pooled_erm</code> 3 种子零样本 <code>PCC-Δ</code> 从 <code>0.2859 ± 0.0203 → 0.3936 ± 0.0032 → 0.4434 ± 0.0111 → 0.4829 ± 0.0059</code> 单调拉升 <strong>+0.1970</strong>，<code>E-dist</code> 从 <code>0.3133 ± 0.0126 → 0.1978 ± 0.0007</code> 骤降，<code>Spec DEG</code> 翻倍以上（<code>0.1106 → 0.2572</code>）；<code>naive_vrex_norm</code> 同步跃升（<code>0.2814 → 0.4777</code>），且在严格未见器官 <strong>Fold 12 (Breast HS-578T)</strong> 上 <strong>3/3 种子</strong>全胜 <code>pooled_erm</code>（<code>+0.0004 / +0.0196 / +0.0187</code> PCC-Δ；<code>+0.011 / +0.034 / +0.041</code> Spec DEG）。</li>
-              <li><strong>为什么小环境数不变性持平、大环境未见器官爆发？（右）：</strong>在 <code>|E|=2..4</code>（对应 Sci-Plex 3、Replogle、OP3）时环境方差估计噪声大，不变正则与 ERM 接近；修复 <code>Fishr-FM</code> 覆盖主扰动头 <code>core_net[-1]</code> 后，在 <code>|E|=12</code> 真正<strong>未见器官 Fold 0 (Bladder J82)</strong> 上呈现严格单调阶梯（seed 42）：<code>ERM 0.5316 &lt; Rel-V-REx 0.5417 &lt; Fishr-Core 0.5502</code>（<code>Spec DEG 0.3176</code>、<code>E-dist 0.1376</code> 刷新纪录！）。</li>
+              <li><strong>为什么小环境数不变性持平、大环境未见器官爆发？（右）：</strong>在 <code>|E|=2..4</code>（对应 Sci-Plex 3、Replogle、OP3）时环境方差估计噪声大，不变正则与 ERM 接近；修复 <code>Fishr-FM</code> 覆盖主扰动头 <code>core_net[-1]</code> 后，在 <strong>Tahoe 前 8/16 细胞系（Folds 0..7, seed 42）</strong>上实现 <strong>5/5 指标全胜</strong>（<code>inv_fishr_core</code>: PCC <code>0.4679</code> · DEG50 <code>0.5441</code> · PDS <code>0.9009</code> · E-dist <code>0.2224</code> · Spec <code>0.2748</code> vs. ERM <code>0.4621 / 0.2298</code> &amp; V-REx <code>0.4634 / 0.2341</code>），在严格<strong>未见器官 Fold 0 (Bladder J82)</strong> 上呈严格单调阶梯：<code>ERM 0.5316 &lt; Rel-V-REx 0.5417 &lt; Fishr-Core 0.5502</code>（<code>Spec DEG 0.3176</code>、<code>E-dist 0.1376</code> 刷新纪录！）。</li>
             </ul>
           </figcaption>
         </div>
@@ -717,7 +717,7 @@
             </div>
             <div class="archive-item">
               <strong>v8-P0（已完成 &amp; 在跑扩充）</strong>
-              <p>已完成：OP3 &amp; Tahoe 双 7/7 留一消融、三大基准 13/13 折公平早停 <code>Arc ST-HVG</code>、<strong>OP3 / Tahoe (10 方法) &amp; Replogle (7 核心方法) 4/4 折官方 <code>cell-eval2</code></strong>、<strong>Tahoe 环境数缩放 3 seeds (42/43/44) 均值±SD</strong>、三大基准 NFE 消融、核心头 <code>Fishr-Core</code> 修复验证。<br />在跑扩充：Replogle 外部 VAE SOTA (<code>scGen / Biolord / CPA</code>) 官方 <code>cell-eval2</code>、Tahoe 16/16 全量细胞系 × 3 seeds 显著性检验。</p>
+              <p>已完成：OP3 &amp; Tahoe 双 7/7 留一消融、三大基准 13/13 折公平早停 <code>Arc ST-HVG</code>、<strong>OP3 / Tahoe / Replogle 三大基准 10 方法官方 <code>cell-eval2</code> 全部收官</strong>、<strong>OP3 &amp; Sci-Plex 3 同代 ~3M ML Flow/OT 基线完成</strong>、<strong>Tahoe 环境数缩放 3 seeds 均值±SD 与 8/16 <code>Fishr-Core</code> 5/5 全胜</strong>、三大基准 NFE 消融。<br />在跑扩充：Tahoe Folds 8..15（收官 16/16 全量细胞系 × 3 seeds 检验）。</p>
             </div>
           </div>
         </div>
@@ -792,21 +792,21 @@
         },
         {
           id: 'op3',
-          tab: 'OP3 PBMC (含官方 cell-eval2)',
-          status: '10 方法全齐 · 官方 cell-eval2 已收官',
+          tab: 'OP3 PBMC (含 cell-eval2 + 同代 Flow)',
+          status: '13 方法全齐 · 官方 cell-eval2 + 同代 ~3M Flow 基线已收官',
           name: 'OP3 PBMC 5-Fold',
           fullname: '5 immune cell types (B · Myeloid · NK · CD4+ T · CD8+ T) · 15 drugs · LOTO',
           finding:
-            '在全部 10 种方法同台对比中，scInvFlow v8 在无偏 PCC-Δ (0.3572)、单细胞 E-dist (0.6326)、官方 cell-eval2 LFC-NMAE (0.3047，比 Arc ST-HVG 低 4.2×) 以及方向覆盖度 Dir-Reach (0.8220，比所有其他学习模型高 2.4×) 全面断层第一。',
+            '在全部 13 种方法（含经典 VAE、53M Arc ST-HVG 与同代 ~3M Flow/OT 基线 OT-CFM / MFM-DeepSets / CellFlow-PCA50）同台对比中，scInvFlow v8 在无偏 PCC-Δ (0.3572，较 OT-CFM 0.2412 高 +48%、较 MFM 0.2102 高 +70%)、单细胞 E-dist (0.6326)、官方 cell-eval2 LFC-NMAE (0.3047) 与 Dir-Reach (0.8220) 全面断层第一。',
           caveat:
-            '跨谱系最难折 Myeloid（髓系 vs 淋巴系）上：scGen 崩至 0.0429、Arc ST-HVG 仅 0.1099 (E-dist 21.67)，而 scInvFlow v8 凭借 3 参数 Onsager 协方差算子稳拿 0.3966 (E-dist 1.81)。',
+            '跨谱系最难折 Myeloid 上：scGen 崩至 0.0429、Arc ST-HVG 仅 0.1099 (E-dist 21.67)、同代 OT-CFM / MFM / CellFlow-PCA50 分别仅 0.1897 / 0.1769 / 0.1506（且三者 Spec DEG 全为负值），而 scInvFlow v8 凭借 3 参数 Onsager 协方差算子稳拿 0.3967 (E-dist 1.81)；另 Sci-Plex 3 上 v8 (0.0652) 同样全面压制 CellFlow-PCA50 (0.0082) / OT-CFM (-0.0060) / MFM (-0.0182)。',
           stats: [
-            { val: '0.3572', label: 'v8 5 折无偏 PCC-Δ（Arc ST-HVG 仅 0.2123）' },
+            { val: '0.3572', label: 'v8 5 折 PCC-Δ（胜 OT-CFM 0.2412 · MFM 0.2102）' },
             { val: '0.3047', label: '官方 cell-eval2 LFC-NMAE ↓（全场 #1）' },
-            { val: '0.8220', label: '官方 cell-eval2 Dir-Reach ↑（其他学习法 ≤0.34）' }
+            { val: '0.8220', label: '官方 cell-eval2 Dir-Reach ↑（其他学习法 ≤0.35）' }
           ],
-          cohort: '5 折留一免疫细胞类型（4 训练细胞类型 → 1 未见细胞类型）；全部 10 方法均已完成严格无偏 μ_full 与官方 Arc cell-eval2 (vcc2026) 完整评测。',
-          chartTitle: 'OP3 PBMC 5 折：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓ 对比',
+          cohort: '5 折留一免疫细胞类型（4 训练细胞类型 → 1 未见细胞类型）；10 个基准方法含完整官方 cell-eval2 (vcc2026)，另增 3 个同参数量 (~3M) 同代 Flow/OT 基线严格同台对照。',
+          chartTitle: 'OP3 PBMC 5 折（含同代 ~3M Flow/OT 基线）：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓',
           rightMetricLabel: 'E-distance ↓（越低越好）',
           rightDecimals: 3,
           chartRows: [
@@ -814,9 +814,12 @@
             { name: 'scInvFlow v8 (V-REx, 3M)', pcc: 0.3522, rightVal: 0.6446, kind: 'ours' },
             { name: 'source_pert_mean', pcc: 0.2876, rightVal: 0.7305, kind: 'base' },
             { name: 'scGen (100 ep)', pcc: 0.2657, rightVal: 2.7594, kind: 'sota' },
+            { name: 'OT-CFM (2.89M, Tong TMLR\'24)', pcc: 0.2412, rightVal: 0.8081, kind: 'sota' },
             { name: 'Arc ST-HVG (53M, Oracle)', pcc: 0.2123, rightVal: 7.2733, kind: 'arc' },
             { name: 'Biolord (64d, 100 ep)', pcc: 0.2106, rightVal: 4.8309, kind: 'sota' },
+            { name: 'MFM-DeepSets (3.11M, ICLR\'25)', pcc: 0.2102, rightVal: 0.8637, kind: 'sota' },
             { name: 'ridge_linear', pcc: 0.1854, rightVal: 0.6552, kind: 'base' },
+            { name: 'CellFlow-PCA50 (3.00M, OT-FM)', pcc: 0.1653, rightVal: 2.2711, kind: 'sota' },
             { name: 'CPA (dose=0, 100 ep)', pcc: 0.0928, rightVal: 4.8310, kind: 'sota' }
           ],
           cols: ['方法', 'PCC-Δ ↑', 'E-dist ↓', 'ce2 PDS ↑', 'ce2 MSE ↓', 'ce2 LFC-NMAE ↓', 'ce2 Dir-Reach ↑'],
@@ -826,30 +829,33 @@
             { name: 'scInvFlow v8 (inv_fishr_orth)', badge: '3M', btype: 'ours', vals: ['0.3499', '0.6455', '0.8000', '1.1107', '0.3063', '0.8054'], ours: true },
             { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.2876', '0.7305', '0.8513', '1.1580', '0.8630', '0.4517'] },
             { name: 'scGen (100 ep, 验真收敛)', badge: 'SOTA', btype: 'sota', vals: ['0.2657', '2.7594', '0.7038', '1.1057', '0.4196', '0.2384'] },
+            { name: 'OT-CFM (2.89M, raw gene)', badge: 'Flow基线', btype: 'sota', vals: ['0.2412', '0.8081', '—', '—', '—', '—'] },
             { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.2123', '7.2733', '0.6192', '14.4698', '1.2682', '0.3419'] },
             { name: 'Biolord (n_latent=64, 100 ep)', badge: 'SOTA', btype: 'sota', vals: ['0.2106', '4.8309', '0.6385', '1.3218', '0.3737', '0.3118'] },
+            { name: 'MFM-DeepSets (3.11M, ICLR\'25)', badge: 'Flow基线', btype: 'sota', vals: ['0.2102', '0.8637', '—', '—', '—', '—'] },
             { name: 'ridge_linear', badge: '线性基线', btype: 'base', vals: ['0.1854', '0.6552', '0.6295', '1.0286', '0.8146', '0.3489'] },
+            { name: 'CellFlow-PCA50 (3.00M, OT-FM)', badge: 'Flow基线', btype: 'sota', vals: ['0.1653', '2.2711', '—', '—', '—', '—'] },
             { name: 'CPA (修复 dose=0.0, 100 ep)', badge: 'SOTA', btype: 'sota', vals: ['0.0928', '4.8310', '0.5128', '1.9332', '0.6682', '0.3321'] },
             { name: 'control', badge: '无偏基准', btype: 'base', vals: ['-0.0110', '0.6446', '0.5000', '1.0439', '1.2525', '0.0387'] }
           ]
         },
         {
           id: 'replogle',
-          tab: 'Replogle–Nadig (638 基因 · 含 cell-eval2)',
-          status: '7 核心方法官方 cell-eval2 4/4 折已齐 · 外部 VAE 扩充中',
+          tab: 'Replogle–Nadig (638 基因 · 10 方法全齐)',
+          status: '10 方法全齐 · 官方 cell-eval2 4/4 折已收官',
           name: 'Replogle–Nadig 4-Fold',
           fullname: '4 cancer cell lines (HepG2 · Jurkat · K562 · RPE1) · 638 CRISPRi perturbations · 2,000 HVG',
           finding:
-            '在 638 个基因敲低扰动 4/4 折官方 Arc cell-eval2 (vcc2026) 同台评测中，3M scInvFlow v8 全面领跑结构与表达准确性：inv_fishr_orth (NFE=40) 夺得 ce2 PDS 全场第一（0.7278 vs. source 0.7050 / Arc ST-HVG 0.5779），naive_vrex_norm 夺得 ce2 LFC-NMAE 第一（0.8062）且 ce2 Dir-Reach 达 0.4286（比 Arc ST-HVG 0.2606 高 +64.5%），NFE=2 步法更实现 0.2511 PCC-Δ 与 0.2662 E-dist。',
+            '在 638 个基因敲低扰动 4/4 折 10 方法完整官方 Arc cell-eval2 (vcc2026) 同台评测中，3M scInvFlow v8 全面领跑：inv_fishr_orth (NFE=40) 夺得 ce2 PDS 全场第一（0.7278 vs. scGen 0.6250 / ST-HVG 0.5779 / ridge 0.5766），naive_vrex_norm 夺得 ce2 LFC-NMAE 第一（0.8062）且 ce2 Dir-Reach 达 0.4286（为 scGen/Biolord/CPA 的 2.0–2.7×），NFE=2 更实现 0.2511 PCC-Δ 与 0.2662 E-dist。',
           caveat:
-            '岭回归 ridge_linear 凭借极强幅度收缩拿到 0.2524 PCC-Δ 与 0.8961 ce2 MSE，但扰动区分度与方向覆盖度严重坍缩（PDS 0.5760、ce2 PDS 0.5766、ce2 Dir-Reach 0.3066，远低于 v8 的 0.7487 / 0.7278 / 0.4286）。此外因 |E_train|=3，小环境 ERM 与不变正则差距微小（0.2432 → 0.2441）；scGen/Biolord/CPA 完整 cell-eval2 仍在扩充。',
+            '岭回归 ridge_linear 凭借极强幅度收缩拿到 0.2524 PCC-Δ 与 0.8961 ce2 MSE，但扰动区分度与方向覆盖度严重坍缩（PDS 0.5760、ce2 PDS 0.5766、ce2 Dir-Reach 0.3066，远低于 v8 的 0.7487 / 0.7278 / 0.4286）；三大经典 VAE（scGen / Biolord / CPA）E-distance 高达 4.31–7.87（比 v8 高 16–29×）。',
           stats: [
-            { val: '0.7278', label: '官方 ce2 PDS ↑ 全场 #1（ST-HVG 0.5779 · ridge 0.5766）' },
-            { val: '0.4286', label: '官方 ce2 Dir-Reach ↑（ST-HVG 0.2606 · ridge 0.3066）' },
-            { val: '0.2662', label: 'NFE=2 单细胞 E-dist ↓（比 Arc ST-HVG 低 12.6×）' }
+            { val: '0.7278', label: '官方 ce2 PDS ↑ 全场 #1（scGen 0.6250 · ST-HVG 0.5779）' },
+            { val: '0.4286', label: '官方 ce2 Dir-Reach ↑（scGen 0.2129 · Biolord 0.1619）' },
+            { val: '0.2662', label: 'NFE=2 单细胞 E-dist ↓（比 ST-HVG/VAE 低 12.6–29.6×）' }
           ],
-          cohort: '4 折留一细胞系零样本（3 训练细胞系 → 1 未见细胞系）；7 核心方法已完成 4/4 折严格无偏 μ_full 与官方 Arc cell-eval2 (vcc2026) 评测；Arc ST-HVG 取 500..8000 步 Oracle 峰值。',
-          chartTitle: 'Replogle–Nadig 4 折 (638 扰动)：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓',
+          cohort: '4 折留一细胞系零样本（3 训练细胞系 → 1 未见细胞系）；全部 10 个对比方法均已完成 4/4 折严格无偏 μ_full 与官方 Arc cell-eval2 (vcc2026) 完整评测；Arc ST-HVG 取 500..8000 步 Oracle 峰值。',
+          chartTitle: 'Replogle–Nadig 4 折 (10 方法全齐)：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓',
           rightMetricLabel: 'E-distance ↓（越低越好）',
           rightDecimals: 3,
           chartRows: [
@@ -858,9 +864,10 @@
             { name: 'scInvFlow v8 (Fishr, NFE=40)', pcc: 0.2441, rightVal: 0.2737, kind: 'ours' },
             { name: 'scInvFlow v8 (ERM, NFE=40)', pcc: 0.2432, rightVal: 0.2815, kind: 'ours' },
             { name: 'source_pert_mean', pcc: 0.2360, rightVal: 0.2949, kind: 'base' },
-            { name: 'scGen (μ_full 审计)', pcc: 0.1794, rightVal: 4.2872, kind: 'sota' },
+            { name: 'scGen (4/4 折实测)', pcc: 0.2245, rightVal: 4.3096, kind: 'sota' },
+            { name: 'Biolord (4/4 折实测)', pcc: 0.1111, rightVal: 7.8701, kind: 'sota' },
             { name: 'Arc ST-HVG (53M, Oracle)', pcc: 0.1059, rightVal: 3.3617, kind: 'arc' },
-            { name: 'Biolord (μ_full 审计)', pcc: 0.0811, rightVal: 8.1061, kind: 'sota' }
+            { name: 'CPA (dose=0, 4/4 折)', pcc: 0.0232, rightVal: 6.1670, kind: 'sota' }
           ],
           cols: ['方法', 'PCC-Δ ↑', 'E-dist ↓', 'ce2 PDS ↑', 'ce2 MSE ↓', 'ce2 LFC-NMAE ↓', 'ce2 Dir-Reach ↑'],
           rows: [
@@ -870,7 +877,10 @@
             { name: 'scInvFlow v8 (inv_fishr_orth · NFE=2)', badge: '2-step', btype: 'ours', vals: ['0.2511', '0.2662', '—', '—', '—', '—'], ours: true },
             { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.2360', '0.2949', '0.7050', '1.0141', '0.8196', '0.4404'] },
             { name: 'ridge_linear (PDS 坍缩 0.5760)', badge: '线性基线', btype: 'base', vals: ['0.2524', '0.2321', '0.5766', '0.8961', '0.8988', '0.3066'] },
+            { name: 'scGen (4/4 折, 验真收敛)', badge: 'SOTA', btype: 'sota', vals: ['0.2245', '4.3096', '0.6250', '0.9835', '0.8898', '0.2129'] },
+            { name: 'Biolord (4/4 折, 验真收敛)', badge: 'SOTA', btype: 'sota', vals: ['0.1111', '7.8701', '0.5057', '1.5592', '0.9961', '0.1619'] },
             { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.1059', '3.3617', '0.5779', '14.6267', '1.2680', '0.2606'] },
+            { name: 'CPA (修复 dose=0.0, 4/4 折)', badge: 'SOTA', btype: 'sota', vals: ['0.0232', '6.1670', '0.5140', '3.3631', '1.0273', '0.1579'] },
             { name: 'control (无扰动对照校验)', badge: '无偏基准', btype: 'base', vals: ['0.0306', '0.2740', '0.5000', '1.0844', '0.9975', '0.1384'] }
           ]
         },
