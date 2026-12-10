@@ -2532,22 +2532,6 @@ dialog::backdrop {
             <strong>a</strong> 统计每推进一个评估槽位，累积产出多少条<strong>四项全部过线</strong>（<code>ipSAE ≥ 0.50</code>、<code>ipTM ≥ 0.70</code>、<code>pLDDT ≥ 85</code>、<code>RMSD ≤ 2.0 Å</code>）的候选——所有曲线严格从 <code>0</code> 起步：<code>B·GFP</code> 与 <code>A·EGFR</code> 在 100 槽内均产出 <code>50</code> 条（<code>X·GLP-1R</code> 150 槽产出 <code>58</code> 条），而一次性 RFD4 初代在 <code>B·GFP</code> 上的四项过线率只有 <code>3.0%</code>（<code>6/200</code>，每 100 槽约 <code>3</code> 条，产出相差 <code>16.7×</code>）。<strong>b</strong> 汇总成对审计的严格联合通过率：除 <code>B·GFP</code>（<code>3.0% → 50.0%</code>）外，按 OpenAI 图 18 五项硬条件（含三个 CDR 主链 <code>RMSD ≤ 2.0 Å</code>），<code>A·IL-4Rα</code> 从 <code>0/198 (0.0%)</code> 升至 <code>13/100 (13.0%)</code>，<code>B·IL-4Rα</code> 从 <code>1/198 (0.5%)</code> 升至 <code>7/76 (9.2%)</code>。
           </figcaption>
         </figure>
-        <figure class="paper-fig-card" id="comeback-figure">
-          <div class="paper-fig-head">
-            <span><strong>单条真实谱系从亲代起点同步爬升（四项指标同图核对）</strong></span>
-            <a href="fig-lineage-comebacks.png" target="_blank" rel="noopener">查看原图 ↗</a>
-          </div>
-          <img
-            src="fig-lineage-comebacks.png"
-            width="3803"
-            height="2587"
-            loading="lazy"
-            alt="四个靶点单条真实亲代-子代谱系的四指标同步爬升图：完整 NanoBuddy B·GFP、A·IL-4Rα、X·GLP-1R、A·EGFR 同图展示 ipSAE、ipTM、pLDDT 与对数坐标 Pose RMSD。"
-          />
-          <figcaption class="paper-fig-cap">
-            不拿全池极值作参照，而是追踪真实单条亲代–子代主线从各自的 <code>G0</code> 起点跨代演化的完整四项指标（左轴 <code>ipSAE</code>、<code>ipTM</code>、<code>pLDDT/100</code> 越高越好；右轴橙色虚线 <code>Pose RMSD</code> 对数刻度越低越好）。<strong>a</strong> 完整 NanoBuddy <code>B·GFP</code> 从 <code>0.000 ipSAE / 55.64 Å</code> 爬升至 <code>G4 0.450 / 1.05 Å</code>；<strong>b</strong> <code>A·IL-4Rα</code> 把原本不及格的 <code>G0 #2</code>（<code>0.284 / 7.26 Å</code>）在三代内推进到四项全过线的 <code>G3 #83</code>（<code>0.686 / 1.43 Å</code>）；<strong>c</strong> <code>X·GLP-1R</code> 中游种子 <code>#4</code>（<code>0.537</code>）逆袭至 <code>0.897 / 0.44 Å</code>；<strong>d</strong> <code>A·EGFR</code> 从 <code>G0 #5</code> 到 <code>G2 #52</code> 四项指标全部单调改善。
-          </figcaption>
-        </figure>
         <figure class="paper-fig-card" id="valley-svg-figure">
           <div class="paper-fig-head">
             <span><strong>五项结构指标一起收紧（GFP Task B · 真实数据纯矢量 SVG）</strong></span>
@@ -2583,19 +2567,19 @@ dialog::backdrop {
         <figure class="paper-fig-card" id="gfp-dec9-figure">
           <div class="paper-fig-head">
             <span><strong>12 月 9 日 · GFP Task B 实测分布（112 条已评 / 50 条提名）</strong></span>
-            <a href="gfp-task-b-score-distributions-20261209.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <a href="fig-gfp-dec9-distributions.png" target="_blank" rel="noopener">查看原图 ↗</a>
           </div>
           <img
-            src="gfp-task-b-score-distributions-20261209.png"
-            width="2400"
-            height="1120"
+            src="fig-gfp-dec9-distributions.png"
+            width="4209"
+            height="2044"
             loading="lazy"
-            alt="12 月 9 日 GFP Task B 全池与 50 提名的五项 ESMFold2 指标累积分布曲线。"
+            alt="12 月 9 日 GFP Task B 全池与 50 提名的五项 ESMFold2 指标云雨分布图：半小提琴密度、逐条候选散点、四分位箱线与算术均值菱形标记。"
           />
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
               <li><strong>实测结果：</strong>在不给任何同靶点结合子的 GFP 任务上，完整 NanoBuddy（LLM 生成初代，Raven 调度 LLM 或 RFD4 精修）跑满 125 次尝试，得到 112 条去重序列并冻结 50 条提名。同取 50 条对比，NanoBuddy 平均链对 <code>ipTM</code> 为 <strong>0.460</strong>、平均姿态 RMSD 为 <strong>13.02 Å</strong>，优于历史 RFD4 初代（0.371 / 36.65 Å）；最优谱系经四代把零分初代改到 <strong>0.450</strong> <code>ipSAE</code>、<strong>0.787</strong> <code>ipTM</code> 和 <strong>1.05 Å</strong> RMSD。</li>
-              <li><strong>对照边界：</strong>历史 RFD4 精修组在同规则 50 提名下均值更高（0.772 <code>ipSAE</code> / 2.06 Å）；三组起始生成器与预算不同，独立复评和 AF3 终评待补。</li>
+              <li><strong>读图与边界：</strong>每列同时给出核密度轮廓、真实单条候选散点、Q25–Q75 箱线与算术均值（顶部数字及菱形标记；姿态 RMSD 为对数坐标，虚线为 <code>2.0 Å</code> 参照线）。历史 RFD4 精修组在同规则 50 提名下均值更高（0.772 <code>ipSAE</code> / 2.06 Å）；三组起始生成器与预算不同，独立复评和 AF3 终评待补。</li>
             </ul>
           </figcaption>
         </figure>
