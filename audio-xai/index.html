@@ -699,7 +699,7 @@
           当一段录音里<strong>声音特征</strong>与<strong>说话文字</strong>正面冲突时（例如苍老声音说出“我依然年轻”，或愤怒语气说出“太棒了”），主流 Audio LLM 往往“变聋”并顺从文字。
           我们用<strong>无损变长 RoPE 对齐的纯声学 KV Swap</strong> 和 <strong><code>-inf</code> 因果阻断</strong>，横跨 <strong>4 套完全不同的骨干/编码器生态</strong>（Qwen2+Whisper、Llama-3.1+Q-Former、Phi-4-mini+Conformer、Qwen2.5+AuT）打开了黑盒，发现：
           模型在最终决策位 <code>PRED</code> 上<strong>几乎不直接听原始音频（≈ 0%）</strong>，而是必须在早中层（Q2 或 Q3，具体集中在 2–4 层窄瓶颈中）先把声学信息<strong>“搬运”到音频后的文本 token 残差流里（Intermediate Text-Relay）</strong>再由深层接力读出；
-          与此同时，外挂动态路由（如 <code>PCLM-DPO</code> 的 BERT 门控）会因一条善意指令发生<strong>自我破坏</strong>，而情绪冲突则在全部 4 大架构的深层遭遇<strong>非线性的语义覆写</strong>。
+          与此同时，外挂动态路由（如 <code>PCLM-DPO</code> 的 BERT 门控）会因一条善意指令发生<strong>自我破坏</strong>，而情绪冲突则在全部 4 大架构的深层伴随<strong>声学探针系统性衰减</strong>，且两类预注册线性干预均存在明显代价。
         </p>
       </div>
 
@@ -711,9 +711,9 @@
           <div class="kpi-sub">仅置换 Q2 或 Q3 的 <code>Post-Audio Text → Audio</code> 纯声学 KV，即可完整翻转最终声学判断</div>
         </div>
         <div class="kpi k-rose">
-          <div class="kpi-val">~0% (0 flips)</div>
-          <div class="kpi-name">全层直接听觉通道 <code>PRED → Audio</code></div>
-          <div class="kpi-sub">全 32/28 层互换或完全 <code>-inf</code> 屏蔽均几乎无影响；在 300 题 MMAU 基准上零掉点</div>
+          <div class="kpi-val">≤8.3% · 无掉点</div>
+          <div class="kpi-name">直接听觉通道 <code>PRED → Audio</code></div>
+          <div class="kpi-sub">SIC 全层置换仅 −1.4%~8.3%（PCLM-DPO 0% 翻转）；在 300 题 MMAU 上未现掉点（+0.3~+2.3 pp）；部分 ESC 单元仍留非零边际</div>
         </div>
         <div class="kpi k-slate">
           <div class="kpi-val">68.8% → 87.5%</div>
@@ -1001,7 +1001,7 @@
           <p class="panel-desc">严格在 <code>n=26</code> 开发集拟合（<code>α=0</code> 恒等误差为 0），对比 <code>ERGS</code>、正交文本子空间擦除 <code>ERASE (U_tx ⊥ U_ac)</code> 与 <code>Oracle / Shuffle / Random</code> 对照。</p>
           <div class="svg-wrap" id="chart-steering"></div>
           <div class="insight-strip is-rose">
-            <strong>诚实的负结果价值：</strong>在 <code>PCLM-DPO</code> 上线性 Steering 仅提 <code>+4.8 pp</code>（<code>15.4%→20.2%</code>），却令 MMAU 暴跌 <code>−9.7 pp</code>（<code>p = 4.2e-4</code>）；在 <code>DeSTA2.5</code> 上虽把冲突样本拉升 <code>+20.2 pp</code>（<code>18.3%→38.5%</code>），却让一致样本倒退 <code>−15.4 pp</code>（<code>96.2%→80.8%</code>）。这证明深层情绪覆写高度非线性，需要训练期对齐而非简单线性加向量。
+            <strong>诚实的负结果价值：</strong>在 <code>PCLM-DPO</code> 上线性 Steering 仅提 <code>+4.8 pp</code>（<code>15.4%→20.2%</code>），却令 MMAU 暴跌 <code>−9.7 pp</code>（<code>p = 4.2e-4</code>）；在 <code>DeSTA2.5</code> 上虽把冲突样本拉升 <code>+20.2 pp</code>（<code>18.3%→38.5%</code>），却让一致样本倒退 <code>−15.4 pp</code>（<code>96.2%→80.8%</code>）。这表明上述两种测试时线性干预均未通过无损标准，凸显了更精细上游或训练期干预的必要性。
           </div>
         </div>
       </div>
