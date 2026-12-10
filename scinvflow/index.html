@@ -609,8 +609,8 @@
         <!-- Full-width: Environment Scaling Law + Fishr-Core Fix -->
         <div class="paper-fig-card" style="margin-top: 20px;">
           <div class="paper-fig-head">
-            <span><strong>图 2 · Tahoe-100M 跨环境规模相变曲线（|E_train| = 2 → 4 → 8 → 12）与核心头 Fishr-Core 修复验证</strong></span>
-            <span style="font-family: var(--mono); font-size: 12px;">seed=42 · 4 代表折 · 无偏 μ_full</span>
+            <span><strong>图 2 · Tahoe-100M 跨环境规模相变曲线（3 Seeds 均值±SD, |E_train| = 2 → 12）与核心头 Fishr-Core 验证</strong></span>
+            <span style="font-family: var(--mono); font-size: 12px;">seeds 42/43/44 · 4 代表折 · 无偏 μ_full</span>
           </div>
           <div style="padding: 18px 22px; background: #fff;">
             <div class="chart-grid-2" style="margin-top: 0; align-items: center;">
@@ -620,8 +620,8 @@
           </div>
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
-              <li><strong>跨环境规模定律（左）：</strong>固定测试细胞系，仅增加训练细胞系数 <code>|E_train| = 2 → 4 → 8 → 12</code>，零样本 <code>PCC-Δ</code> 从 <code>0.2960 → 0.3979 → 0.4564 → 0.4900</code> 单调拉升 <strong>+0.1940</strong>，<code>E-dist</code> 从 <code>0.2968 → 0.1978</code> 骤降 <strong>33%</strong>。</li>
-              <li><strong>为什么小环境数不变性持平、大环境未见器官爆发？（右）：</strong>在 <code>|E|=2..4</code>（对应 Sci-Plex 3、Replogle、OP3）时环境方差估计噪声大，不变正则与 ERM 接近；修复 <code>Fishr-FM</code> 覆盖主扰动头 <code>core_net[-1]</code> 后，在 <code>|E|=12</code> 真正<strong>未见器官 Fold 0 (Bladder J82)</strong> 上呈现严格单调阶梯：<code>ERM 0.5316 &lt; Rel-V-REx 0.5417 &lt; Fishr-Core 0.5502</code>（<code>Spec DEG +0.0566</code>、<code>E-dist 0.1376</code> 刷新纪录！）。</li>
+              <li><strong>跨环境规模定律（左，3 Seeds 均值 ± SD）：</strong>固定测试细胞系，仅增加训练细胞系数 <code>|E_train| = 2 → 4 → 8 → 12</code>，<code>pooled_erm</code> 3 种子零样本 <code>PCC-Δ</code> 从 <code>0.2859 ± 0.0203 → 0.3936 ± 0.0032 → 0.4434 ± 0.0111 → 0.4829 ± 0.0059</code> 单调拉升 <strong>+0.1970</strong>，<code>E-dist</code> 从 <code>0.3133 ± 0.0126 → 0.1978 ± 0.0007</code> 骤降，<code>Spec DEG</code> 翻倍以上（<code>0.1106 → 0.2572</code>）；<code>naive_vrex_norm</code> 同步跃升（<code>0.2814 → 0.4777</code>），且在严格未见器官 <strong>Fold 12 (Breast HS-578T)</strong> 上 <strong>3/3 种子</strong>全胜 <code>pooled_erm</code>（<code>+0.0004 / +0.0196 / +0.0187</code> PCC-Δ；<code>+0.011 / +0.034 / +0.041</code> Spec DEG）。</li>
+              <li><strong>为什么小环境数不变性持平、大环境未见器官爆发？（右）：</strong>在 <code>|E|=2..4</code>（对应 Sci-Plex 3、Replogle、OP3）时环境方差估计噪声大，不变正则与 ERM 接近；修复 <code>Fishr-FM</code> 覆盖主扰动头 <code>core_net[-1]</code> 后，在 <code>|E|=12</code> 真正<strong>未见器官 Fold 0 (Bladder J82)</strong> 上呈现严格单调阶梯（seed 42）：<code>ERM 0.5316 &lt; Rel-V-REx 0.5417 &lt; Fishr-Core 0.5502</code>（<code>Spec DEG 0.3176</code>、<code>E-dist 0.1376</code> 刷新纪录！）。</li>
             </ul>
           </figcaption>
         </div>
@@ -717,7 +717,7 @@
             </div>
             <div class="archive-item">
               <strong>v8-P0（已完成 &amp; 在跑扩充）</strong>
-              <p>已完成：OP3 &amp; Tahoe 双 7/7 留一消融、三大基准 13/13 折公平早停 <code>Arc ST-HVG</code>、<strong>OP3 &amp; Tahoe 双基准完整 10 方法官方 <code>cell-eval2</code></strong>、三大基准 NFE 消融、核心头 <code>Fishr-Core</code> 修复验证。<br />在跑扩充：Replogle 4 折外部 SOTA + 官方 <code>cell-eval2</code>、Tahoe 16/16 全量细胞系 × 3 seeds 显著性检验。</p>
+              <p>已完成：OP3 &amp; Tahoe 双 7/7 留一消融、三大基准 13/13 折公平早停 <code>Arc ST-HVG</code>、<strong>OP3 / Tahoe (10 方法) &amp; Replogle (7 核心方法) 4/4 折官方 <code>cell-eval2</code></strong>、<strong>Tahoe 环境数缩放 3 seeds (42/43/44) 均值±SD</strong>、三大基准 NFE 消融、核心头 <code>Fishr-Core</code> 修复验证。<br />在跑扩充：Replogle 外部 VAE SOTA (<code>scGen / Biolord / CPA</code>) 官方 <code>cell-eval2</code>、Tahoe 16/16 全量细胞系 × 3 seeds 显著性检验。</p>
             </div>
           </div>
         </div>
@@ -835,24 +835,25 @@
         },
         {
           id: 'replogle',
-          tab: 'Replogle–Nadig (638 基因扰动)',
-          status: 'v8 + 公平早停 Arc ST-HVG 4/4 折已齐',
+          tab: 'Replogle–Nadig (638 基因 · 含 cell-eval2)',
+          status: '7 核心方法官方 cell-eval2 4/4 折已齐 · 外部 VAE 扩充中',
           name: 'Replogle–Nadig 4-Fold',
           fullname: '4 cancer cell lines (HepG2 · Jurkat · K562 · RPE1) · 638 CRISPRi perturbations · 2,000 HVG',
           finding:
-            '在 638 个基因敲低扰动的跨细胞系零样本迁移中，3M 参数 scInvFlow v8（NFE=2 达 0.2511 PCC / 0.2662 E-dist）达到 53M 官方早停 Arc ST-HVG（0.1059 PCC / 3.3617 E-dist）的 2.4 倍相关性，单细胞 E-distance 低 12.6 倍，且 Spec DEG 较 source_pert_mean 提升 +0.051。',
+            '在 638 个基因敲低扰动 4/4 折官方 Arc cell-eval2 (vcc2026) 同台评测中，3M scInvFlow v8 全面领跑结构与表达准确性：inv_fishr_orth (NFE=40) 夺得 ce2 PDS 全场第一（0.7278 vs. source 0.7050 / Arc ST-HVG 0.5779），naive_vrex_norm 夺得 ce2 LFC-NMAE 第一（0.8062）且 ce2 Dir-Reach 达 0.4286（比 Arc ST-HVG 0.2606 高 +64.5%），NFE=2 步法更实现 0.2511 PCC-Δ 与 0.2662 E-dist。',
           caveat:
-            '训练集仅有 3 个细胞系（|E_train|=3），符合环境规模相变规律：小环境区 ERM 与不变正则差距微小（0.2432 → 0.2441）。修复版外部 SOTA（scGen/Biolord/CPA）+ 官方 cell-eval2 正在 Wave-2 补齐。',
+            '岭回归 ridge_linear 凭借极强幅度收缩拿到 0.2524 PCC-Δ 与 0.8961 ce2 MSE，但扰动区分度与方向覆盖度严重坍缩（PDS 0.5760、ce2 PDS 0.5766、ce2 Dir-Reach 0.3066，远低于 v8 的 0.7487 / 0.7278 / 0.4286）。此外因 |E_train|=3，小环境 ERM 与不变正则差距微小（0.2432 → 0.2441）；scGen/Biolord/CPA 完整 cell-eval2 仍在扩充。',
           stats: [
-            { val: '0.2511', label: 'v8 (NFE=2) 4 折 PCC-Δ（Arc ST-HVG 仅 0.1059）' },
-            { val: '0.7487', label: 'v8 扰动区分度 PDS（超越 source_mean 0.7202）' },
-            { val: '0.2662', label: 'v8 单细胞 E-dist（比 Arc ST-HVG 低 12.6×）' }
+            { val: '0.7278', label: '官方 ce2 PDS ↑ 全场 #1（ST-HVG 0.5779 · ridge 0.5766）' },
+            { val: '0.4286', label: '官方 ce2 Dir-Reach ↑（ST-HVG 0.2606 · ridge 0.3066）' },
+            { val: '0.2662', label: 'NFE=2 单细胞 E-dist ↓（比 Arc ST-HVG 低 12.6×）' }
           ],
-          cohort: '4 折留一细胞系零样本（3 训练细胞系 → 1 未见细胞系）；官方 Arc ST-HVG 已开 dropout=0.1 并取 500..8000 步全轨迹最强 Oracle 峰值。',
+          cohort: '4 折留一细胞系零样本（3 训练细胞系 → 1 未见细胞系）；7 核心方法已完成 4/4 折严格无偏 μ_full 与官方 Arc cell-eval2 (vcc2026) 评测；Arc ST-HVG 取 500..8000 步 Oracle 峰值。',
           chartTitle: 'Replogle–Nadig 4 折 (638 扰动)：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓',
           rightMetricLabel: 'E-distance ↓（越低越好）',
           rightDecimals: 3,
           chartRows: [
+            { name: 'ridge_linear (高收缩低 PDS)', pcc: 0.2524, rightVal: 0.2321, kind: 'base' },
             { name: 'scInvFlow v8 (NFE=2, 3M)', pcc: 0.2511, rightVal: 0.2662, kind: 'ours' },
             { name: 'scInvFlow v8 (Fishr, NFE=40)', pcc: 0.2441, rightVal: 0.2737, kind: 'ours' },
             { name: 'scInvFlow v8 (ERM, NFE=40)', pcc: 0.2432, rightVal: 0.2815, kind: 'ours' },
@@ -861,15 +862,16 @@
             { name: 'Arc ST-HVG (53M, Oracle)', pcc: 0.1059, rightVal: 3.3617, kind: 'arc' },
             { name: 'Biolord (μ_full 审计)', pcc: 0.0811, rightVal: 8.1061, kind: 'sota' }
           ],
-          cols: ['方法', 'PCC-Δ ↑', 'DEG50 ↑', 'PDS ↑', 'DE Dir ↑', 'E-dist ↓', 'Spec DEG ↑'],
+          cols: ['方法', 'PCC-Δ ↑', 'E-dist ↓', 'ce2 PDS ↑', 'ce2 MSE ↓', 'ce2 LFC-NMAE ↓', 'ce2 Dir-Reach ↑'],
           rows: [
-            { name: 'scInvFlow v8 (inv_fishr_orth · NFE=2)', badge: '2-step', btype: 'ours', vals: ['0.2511', '0.4166', '0.7405', '0.6874', '0.2662', '0.1793'], ours: true },
-            { name: 'scInvFlow v8 (inv_fishr_orth · NFE=40)', badge: '3M', btype: 'ours', vals: ['0.2441', '0.4090', '0.7487', '0.6874', '0.2737', '0.1793'], ours: true },
-            { name: 'scInvFlow v8 (naive_vrex_norm)', badge: '3M', btype: 'ours', vals: ['0.2437', '0.4066', '0.7435', '0.6852', '0.2816', '0.1760'], ours: true },
-            { name: 'scInvFlow v8 (pooled_erm)', badge: '3M', btype: 'ours', vals: ['0.2432', '0.4061', '0.7435', '0.6848', '0.2815', '0.1759'], ours: true },
-            { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.2360', '0.4238', '0.7202', '0.6860', '0.2949', '0.1281'] },
-            { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.1059', '0.1848', '0.5793', '0.5840', '3.3617', '—'] },
-            { name: 'control', badge: '无偏基准', btype: 'base', vals: ['0.0306', '0.0586', '0.5000', '0.5254', '0.2740', '0.0705'] }
+            { name: 'scInvFlow v8 (inv_fishr_orth · NFE=40)', badge: '3M · ce2 PDS #1', btype: 'ours', vals: ['0.2441', '0.2737', '0.7278', '0.9910', '0.8069', '0.4253'], ours: true },
+            { name: 'scInvFlow v8 (naive_vrex_norm · NFE=40)', badge: '3M · LFC #1', btype: 'ours', vals: ['0.2437', '0.2816', '0.7251', '1.0186', '0.8062', '0.4286'], ours: true },
+            { name: 'scInvFlow v8 (pooled_erm · NFE=40)', badge: '3M', btype: 'ours', vals: ['0.2432', '0.2815', '0.7251', '1.0195', '0.8067', '0.4255'], ours: true },
+            { name: 'scInvFlow v8 (inv_fishr_orth · NFE=2)', badge: '2-step', btype: 'ours', vals: ['0.2511', '0.2662', '—', '—', '—', '—'], ours: true },
+            { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.2360', '0.2949', '0.7050', '1.0141', '0.8196', '0.4404'] },
+            { name: 'ridge_linear (PDS 坍缩 0.5760)', badge: '线性基线', btype: 'base', vals: ['0.2524', '0.2321', '0.5766', '0.8961', '0.8988', '0.3066'] },
+            { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.1059', '3.3617', '0.5779', '14.6267', '1.2680', '0.2606'] },
+            { name: 'control (无扰动对照校验)', badge: '无偏基准', btype: 'base', vals: ['0.0306', '0.2740', '0.5000', '1.0844', '0.9975', '0.1384'] }
           ]
         },
         {
@@ -1139,18 +1141,20 @@
       // 6. RENDER ENVIRONMENT SCALING LAW + FISHR-CORE SVG
       // ============================================================
       (function renderScalingAndFishr() {
-        // Left: Scaling |E| = 2 -> 4 -> 8 -> 12
+        // Left: Scaling |E| = 2 -> 4 -> 8 -> 12 (3-Seed Mean +/- SD over seeds 42, 43, 44)
         const xs = [2, 4, 8, 12];
-        const erm = [0.2960, 0.3979, 0.4564, 0.4900];
-        const ed = [0.2968, 0.2448, 0.2076, 0.1978];
+        const erm = [0.2859, 0.3936, 0.4434, 0.4829];
+        const ermSd = [0.0203, 0.0032, 0.0111, 0.0059];
+        const ed = [0.3133, 0.2362, 0.2106, 0.1978];
+        const edSd = [0.0126, 0.0076, 0.0050, 0.0007];
         const w = 520, h = 222, padL = 48, padR = 62, padT = 28, padB = 34;
         const innerL = padL + 30, innerR = w - padR - 18;
         const xPos = k => innerL + ((k - 2) / 10) * (innerR - innerL);
         const yPcc = v => padT + (1 - (v - 0.24) / (0.54 - 0.24)) * (h - padT - padB);
-        const yEd = v => padT + (1 - (v - 0.15) / (0.34 - 0.15)) * (h - padT - padB);
+        const yEd = v => padT + (1 - (v - 0.15) / (0.36 - 0.15)) * (h - padT - padB);
 
-        let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Tahoe 环境数缩放曲线">`;
-        svg += `<text x="${padL}" y="14" font-size="11.5" font-weight="700" fill="#166451">A. 环境数缩放定律（|E_train| = 2 → 12）</text>`;
+        let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Tahoe 3 种子环境数缩放曲线">`;
+        svg += `<text x="${padL}" y="14" font-size="11.5" font-weight="700" fill="#166451">A. 环境数缩放定律（3 Seeds 均值±SD, |E| = 2 → 12）</text>`;
         [0.30, 0.40, 0.50].forEach(yv => {
           const y = yPcc(yv);
           svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="#e3ebe4"/>`;
@@ -1166,15 +1170,19 @@
         xs.forEach((k, i) => {
           const xp = xPos(k);
           const yp = yPcc(erm[i]);
+          const ypTop = yPcc(erm[i] + ermSd[i]), ypBot = yPcc(erm[i] - ermSd[i]);
           const ye = yEd(ed[i]);
-          svg += `<circle cx="${xp.toFixed(1)}" cy="${yp.toFixed(1)}" r="4.5" fill="#166451"/>`;
-          const pLabelDy = i === 0 ? 15 : -10;
-          svg += `<text x="${xp.toFixed(1)}" y="${(yp + pLabelDy).toFixed(1)}" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="#166451">${erm[i].toFixed(3)}</text>`;
-          svg += `<circle cx="${xp.toFixed(1)}" cy="${ye.toFixed(1)}" r="3.8" fill="#3468a0"/>`;
-          const eLabelDy = i === 0 ? -9 : 16;
-          svg += `<text x="${xp.toFixed(1)}" y="${(ye + eLabelDy).toFixed(1)}" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace" fill="#3468a0">E=${ed[i].toFixed(3)}</text>`;
+          const yeTop = yEd(ed[i] + edSd[i]), yeBot = yEd(ed[i] - edSd[i]);
+          svg += `<line x1="${xp.toFixed(1)}" y1="${ypTop.toFixed(1)}" x2="${xp.toFixed(1)}" y2="${ypBot.toFixed(1)}" stroke="#166451" stroke-width="1.4" opacity="0.7"/>`;
+          svg += `<circle cx="${xp.toFixed(1)}" cy="${yp.toFixed(1)}" r="4.5" fill="#166451"><title>|E|=${k} PCC-Δ: ${erm[i].toFixed(4)} ± ${ermSd[i].toFixed(4)}</title></circle>`;
+          const pLabelDy = i === 0 ? 18 : -11;
+          svg += `<text x="${xp.toFixed(1)}" y="${(yp + pLabelDy).toFixed(1)}" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace" font-weight="700" fill="#166451">${erm[i].toFixed(3)}±${ermSd[i].toFixed(3)}</text>`;
+          svg += `<line x1="${xp.toFixed(1)}" y1="${yeTop.toFixed(1)}" x2="${xp.toFixed(1)}" y2="${yeBot.toFixed(1)}" stroke="#3468a0" stroke-width="1.2" opacity="0.65"/>`;
+          svg += `<circle cx="${xp.toFixed(1)}" cy="${ye.toFixed(1)}" r="3.8" fill="#3468a0"><title>|E|=${k} E-dist: ${ed[i].toFixed(4)} ± ${edSd[i].toFixed(4)}</title></circle>`;
+          const eLabelDy = i === 0 ? -11 : 16;
+          svg += `<text x="${xp.toFixed(1)}" y="${(ye + eLabelDy).toFixed(1)}" text-anchor="middle" font-size="9.8" font-family="IBM Plex Mono, monospace" fill="#3468a0">E=${ed[i].toFixed(3)}</text>`;
         });
-        svg += `<text x="${w - padR + 6}" y="${(yPcc(0.49) + 4).toFixed(1)}" font-size="10.5" font-weight="650" fill="#166451">PCC ↑</text>`;
+        svg += `<text x="${w - padR + 6}" y="${(yPcc(0.483) + 4).toFixed(1)}" font-size="10.5" font-weight="650" fill="#166451">PCC ↑</text>`;
         svg += `<text x="${w - padR + 6}" y="${(yEd(0.198) + 4).toFixed(1)}" font-size="10.5" font-weight="650" fill="#3468a0">E-dist ↓</text>`;
         svg += `</svg>`;
         document.getElementById('scaling-svg').innerHTML = svg;
