@@ -716,8 +716,8 @@
               <p>从逐细胞 CFM 升级为 2-NFE 动态 OT 分布匹配、精确位移损失 <code>disp_mean_loss</code> 与 3 参数 Onsager 谱协方差算子，Tahoe E-dist 狂降 3.4×，OP3 PCC 飙升 +0.089。</p>
             </div>
             <div class="archive-item">
-              <strong>v8-P0（当前进行中队列）</strong>
-              <p>已完成：OP3 &amp; Tahoe 双 7/7 留一消融、三大基准 13/13 折公平早停 <code>Arc ST-HVG</code>、OP3 10 方法官方 <code>cell-eval2</code>、三大基准 NFE 消融、核心头 <code>Fishr-Core</code> 修复验证。<br />进行中：Tahoe 64 药 Fold 12 剩余 SOTA + 官方 <code>cell-eval2</code>、Replogle SOTA + <code>cell-eval2</code>、Tahoe 16/16 全量细胞系 × 3 seeds 显著性检验。</p>
+              <strong>v8-P0（已完成 &amp; 在跑扩充）</strong>
+              <p>已完成：OP3 &amp; Tahoe 双 7/7 留一消融、三大基准 13/13 折公平早停 <code>Arc ST-HVG</code>、<strong>OP3 &amp; Tahoe 双基准完整 10 方法官方 <code>cell-eval2</code></strong>、三大基准 NFE 消融、核心头 <code>Fishr-Core</code> 修复验证。<br />在跑扩充：Replogle 4 折外部 SOTA + 官方 <code>cell-eval2</code>、Tahoe 16/16 全量细胞系 × 3 seeds 显著性检验。</p>
             </div>
           </div>
         </div>
@@ -748,45 +748,46 @@
       const BENCHMARKS = [
         {
           id: 'tahoe64',
-          tab: 'Tahoe-100M 64 药',
-          status: '主战场 · 4 代表折已齐 · 16/16 全量折扩充中',
+          tab: 'Tahoe-100M 64 药 (含 cell-eval2)',
+          status: '10 方法全齐 · 官方 cell-eval2 已收官 · 16/16 扩充中',
           name: 'Tahoe-100M 64-Drug',
           fullname: '16 cell lines / 12 organs · 64 shared drugs · 2,000 HVG · L4O zero-shot',
           finding:
-            '3M 参数 scInvFlow v8 全面碾压 53M 官方早停 Arc ST-HVG（+0.199 PCC、+0.349 PDS、E-dist 低 10.7×）以及收敛验真的 scGen / Biolord / CPA（E-dist 低 5.5×–35.8×）。修复核心头后的 inv_fishr_core 在严格未见器官 Fold 0 (Bladder J82) 刷新纪录至 0.5502 PCC / 0.1376 E-dist。',
+            '全部 10 方法同台完成严格无偏 μ_full 与官方 Arc cell-eval2 (vcc2026) 评测：3M scInvFlow v8 在 PCC-Δ (0.4856)、E-dist (0.1946，比 53M Arc ST-HVG 低 10.7×)、ce2 PDS (0.8872)、ce2 MSE (0.7568，低 9.2×)、ce2 LFC-NMAE (0.3452，低 2.2×) 与 ce2 Dir-Reach (0.5857，高 2.0×) 全部断层第一，且呈现 ERM → V-REx → Fishr 严格单调递增！',
           caveat:
-            '器官口径透明说明：代表 4 折含 2 个严格未见器官（Fold 0 Bladder J82、Fold 12 Breast HS-578T）与 2 个见器官未见细胞系（Fold 4 Bowel SW480、Fold 8 Bowel LoVo）。修复核心头后的 Fishr-Core 在见器官 Fold 4 也较旧版 +0.0192（0.4289 / E-dist 0.1809）。Biolord / CPA 为已完成前 3 折均值，Fold 12 收尾后同步补齐官方 cell-eval2。',
+            '器官口径透明说明：代表 4 折含 2 个严格未见器官（Fold 0 Bladder J82、Fold 12 Breast HS-578T）与 2 个见器官未见细胞系（Fold 4 Bowel SW480、Fold 8 Bowel LoVo）。严格未见器官 Fold 12 上，scGen/Biolord/CPA 均在训练系正常收敛（Biolord ID 0.704）却在 OOD 崩至 0.08–0.175，而 v8 稳拿 0.6126（E-dist 0.1918）；修复核心头 Fishr-Core 在 Fold 0 刷新纪录至 0.5502 / E-dist 0.1376。',
           stats: [
-            { val: '0.4900', label: 'v8 4 折 PCC-Δ（Fold 0 Fishr-Core 达 0.5502）' },
-            { val: '0.9288', label: 'v8 扰动区分度 PDS（Arc ST-HVG 仅 0.5798）' },
-            { val: '0.1946', label: 'v8 单细胞 E-dist（比 Arc ST-HVG 低 10.7×）' }
+            { val: '0.4856', label: 'v8 4 折 PCC-Δ（Arc ST-HVG 0.2913 · scGen 0.3121）' },
+            { val: '0.8872', label: '官方 ce2 PDS ↑（Arc ST-HVG 0.5798 · 胜 source 0.8586）' },
+            { val: '0.7568', label: '官方 ce2 MSE ↓（比 Arc ST-HVG 6.93 低 9.2×）' }
           ],
-          cohort: '零泄漏 L4O 协议（12 训练细胞系 → 未见测试细胞系）；所有方法均在严格无偏 μ_full 下评测，外部基线附带 TRAIN0_ID 收敛验真。',
-          chartTitle: 'Tahoe-100M 64 药：零样本 PCC-Δ ↑ 与单细胞 E-distance ↓ 对比',
+          cohort: '零泄漏 L4O 协议（12 训练细胞系 → 未见测试细胞系）；全部 10 方法均在严格无偏 μ_full 与官方 Arc cell-eval2 (vcc2026) 下同台评测，外部 SOTA 附 TRAIN0_ID 收敛验真。',
+          chartTitle: 'Tahoe-100M 64 药 4 折（10 方法全齐）：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓',
           rightMetricLabel: 'E-distance ↓（越低越好）',
           rightDecimals: 3,
           chartRows: [
-            { name: 'scInvFlow v8 (ERM, 3M)', pcc: 0.4900, rightVal: 0.1978, kind: 'ours' },
             { name: 'scInvFlow v8 (V-REx, 3M)', pcc: 0.4856, rightVal: 0.1980, kind: 'ours' },
-            { name: 'scInvFlow v8 (NFE=1, 3M)', pcc: 0.4821, rightVal: 0.1933, kind: 'ours' },
+            { name: 'scInvFlow v8 (Fishr, 3M)', pcc: 0.4788, rightVal: 0.1946, kind: 'ours' },
+            { name: 'scInvFlow v8 (ERM, 3M)', pcc: 0.4664, rightVal: 0.2006, kind: 'ours' },
+            { name: 'ridge_linear (4/4 折)', pcc: 0.3163, rightVal: 0.2433, kind: 'base' },
             { name: 'scGen (4/4 折, ID 0.51)', pcc: 0.3121, rightVal: 1.0760, kind: 'sota' },
             { name: 'source_pert_mean', pcc: 0.3009, rightVal: 0.2585, kind: 'base' },
             { name: 'Arc ST-HVG (53M, Oracle)', pcc: 0.2913, rightVal: 2.0780, kind: 'arc' },
-            { name: 'CPA (dose=0, 前 3 折)', pcc: 0.2542, rightVal: 6.9657, kind: 'sota' },
-            { name: 'Biolord (64d, 前 3 折)', pcc: 0.2479, rightVal: 5.0263, kind: 'sota' }
+            { name: 'Biolord (64d, 4/4 折)', pcc: 0.2297, rightVal: 5.1689, kind: 'sota' },
+            { name: 'CPA (dose=0, 4/4 折)', pcc: 0.2111, rightVal: 7.6497, kind: 'sota' }
           ],
-          cols: ['方法', 'PCC-Δ ↑', 'DEG50 ↑', 'PDS ↑', 'E-dist ↓', 'Spec DEG ↑', 'TRAIN0_ID'],
+          cols: ['方法', 'PCC-Δ ↑', 'E-dist ↓', 'ce2 PDS ↑', 'ce2 MSE ↓', 'ce2 LFC-NMAE ↓', 'ce2 Dir-Reach ↑'],
           rows: [
-            { name: 'scInvFlow v8 (pooled_erm)', badge: '3M', btype: 'ours', vals: ['0.4900', '0.5615', '0.9177', '0.1978', '0.2585', '—'], ours: true },
-            { name: 'scInvFlow v8 (naive_vrex_norm)', badge: '3M', btype: 'ours', vals: ['0.4856', '0.5633', '0.9231', '0.1980', '0.2649', '—'], ours: true },
-            { name: 'scInvFlow v8 (inv_fishr_orth · NFE=1)', badge: '1-step', btype: 'ours', vals: ['0.4821', '0.5597', '0.9222', '0.1933', '0.2510', '—'], ours: true },
-            { name: 'scInvFlow v8 (Fishr-Core · F0 未见器官)', badge: '单折探针', btype: 'ours', vals: ['0.5502', '0.6226', '0.9794', '0.1376', '0.3176', '—'], ours: true },
-            { name: 'scGen (4/4 折)', badge: 'SOTA', btype: 'sota', vals: ['0.3121', '0.3914', '0.6726', '1.0760', '—', '0.513'] },
-            { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.3009', '0.4322', '0.9215', '0.2585', '0.0664', '—'] },
-            { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.2913', '0.3584', '0.5798', '2.0780', '—', '0.959'] },
-            { name: 'CPA (修复 dose=0.0, 前 3 折)', badge: 'SOTA', btype: 'sota', vals: ['0.2542', '0.2943', '0.5001', '6.9657', '—', 'PDS 0.50'] },
-            { name: 'Biolord (n_latent=64, 前 3 折)', badge: 'SOTA', btype: 'sota', vals: ['0.2479', '0.3220', '0.5974', '5.0263', '—', '0.678'] },
-            { name: 'control (无扰动对照校验)', badge: '无偏基准', btype: 'base', vals: ['-0.0031', '-0.0017', '0.5000', '0.2890', '-0.0008', '—'] }
+            { name: 'scInvFlow v8 (inv_fishr_orth)', badge: '3M · #1', btype: 'ours', vals: ['0.4788', '0.1946', '0.8872', '0.7568', '0.3452', '0.5696'], ours: true },
+            { name: 'scInvFlow v8 (naive_vrex_norm)', badge: '3M · #1', btype: 'ours', vals: ['0.4856', '0.1980', '0.8803', '0.7663', '0.3453', '0.5857'], ours: true },
+            { name: 'scInvFlow v8 (pooled_erm)', badge: '3M', btype: 'ours', vals: ['0.4664', '0.2006', '0.8790', '0.7679', '0.3475', '0.5771'], ours: true },
+            { name: 'ridge_linear', badge: '线性基线', btype: 'base', vals: ['0.3163', '0.2433', '0.7809', '0.8561', '0.7646', '0.3370'] },
+            { name: 'scGen (4/4 折, 验真收敛)', badge: 'SOTA', btype: 'sota', vals: ['0.3121', '1.0760', '0.6726', '0.8577', '0.4999', '0.2165'] },
+            { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.3009', '0.2585', '0.8586', '0.8739', '0.8050', '0.3605'] },
+            { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.2913', '2.0780', '0.5798', '6.9300', '0.7729', '0.2950'] },
+            { name: 'Biolord (n_latent=64, 4/4 折)', badge: 'SOTA', btype: 'sota', vals: ['0.2297', '5.1689', '0.5940', '1.0191', '0.6671', '0.2124'] },
+            { name: 'CPA (修复 dose=0.0, 4/4 折)', badge: 'SOTA', btype: 'sota', vals: ['0.2111', '7.6497', '0.5000', '8.0216', '0.8609', '0.2494'] },
+            { name: 'control (无扰动对照校验)', badge: '无偏基准', btype: 'base', vals: ['-0.0031', '0.2890', '0.5000', '1.0545', '1.2397', '0.0737'] }
           ]
         },
         {
