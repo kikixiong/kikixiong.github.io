@@ -2305,25 +2305,25 @@ dialog::backdrop {
       <section id="framework" class="section" aria-labelledby="framework-title">
         <div class="section-heading">
           <h2 id="framework-title">当前生成与精修方案</h2>
-          <p>12 月 9 日更新 · <a href="#architecture-figure">系统总览图</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a> · <a href="https://github.com/kikixiong/nanobuddy/blob/6bb0a13e5302ea043e8fc2a77589ff466ffb2c83/docs/in-silico-bench.md">Bench 版本 6bb0a13</a></p>
+          <p>12 月 10 日更新 · <a href="#architecture-figure">系统总览图</a> · <a href="#dec10-strategy">等预算闭环升级</a> · <a href="#phase3-external-figure">外部基准实测</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a></p>
         </div>
         <figure class="paper-fig-card" id="architecture-figure">
           <div class="paper-fig-head">
-            <span><strong>系统总览：任务隔离、多智能体迭代与独立终评</strong></span>
+            <span><strong>系统总览：任务隔离、等预算闭环迭代与留出验证防火墙</strong></span>
             <a href="fig2-architecture.png" target="_blank" rel="noopener">查看原图 ↗</a>
           </div>
           <img
             src="fig2-architecture.png"
-            width="1586"
+            width="1585"
             height="992"
             loading="eager"
-            alt="NanoBuddy 系统流程图：左侧区分 Task A 固定框架与 Task B 从头设计输入限制，中间顺时针展示生成、评估、分析、编辑、同批复评与晋级/保留循环以及谱系树和多指标优化，右侧为三层评估隔离。"
+            alt="NanoBuddy 等预算闭环架构图：左侧为完整构建体与 t=0 FR|CDR 边界扫描及 Task A/B 先验隔离，中间顺时针展示生成、评估、在线 TargetPlaybook 与 NegativeMemory 分析、多算子编辑与姿态门控双亲交叉、同批复评与晋级/剪枝循环，右侧为多样性上限冻结与 heldout_v4 三模型独立终评。"
           />
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
-              <li><strong>左（A）输入隔离：</strong>Task A 只提供亲本框架、隐藏亲本 CDR 和复合物姿态；Task B 不提供任何同靶点已知结合子，做盲法从头设计。</li>
-              <li><strong>中（B）迭代环路：</strong>生成、ESMFold2 复评、Analyzer 决策（选亲或带反馈重开批次 <code>reopen_batch</code>）、Editor 调用领域模型修改、亲子同批复评与晋级/保留（<code>keep_parent</code>）连成循环；中间同步记录分叉谱系与几项核心结构指标的变化。</li>
-              <li><strong>右（C）评估隔离：</strong>开发期打分与最终评测分开，冻结 Top-K 提名后再交给 AlphaFold 3 独立盲评。</li>
+              <li><strong>左（A）完整构建体与输入隔离：</strong>全部采用无截断完整抗原结构，消耗 GPU 名额前先做 <code>t=0</code> <code>FR|CDR</code> 边界 N-糖基化风险扫描；Task A 锁定亲本 FR 隐藏 CDR 与姿态，Task B 屏蔽全部同靶点结合子。</li>
+              <li><strong>中（B）等预算闭环环路：</strong>同批 <code>ESMFold2</code> 复评叠加上游结构保真与成药性门控；<code>Analyzer</code> 仅从当前实验臂历史更新零泄漏在线 <code>TargetPlaybook</code>（2×2 姿态–热点路由）和 <code>NegativeMemory</code> 失败剪枝；<code>Editor</code> 调用领域模型并支持同胞姿态门控双亲交叉（确定性 CDR 嫁接或 LLM 嵌合合成）；中间同步维护含交叉汇聚与剪枝标记的谱系 DAG 及多指标收敛示意。</li>
+              <li><strong>右（C）留出防火墙（<code>heldout_v4</code>）：</strong>按根多样性上限冻结 Top-K 提名，零反馈回流，独立跑 <code>ESMFold2+Ant-MSA</code>、<code>AlphaFold 3+Dual-MSA</code> 与 <code>OpenDDE+Ant-MSA</code> 三路正交终评。</li>
             </ul>
           </figcaption>
         </figure>
@@ -2364,6 +2364,18 @@ dialog::backdrop {
           <article><h4>SolubleMPNN · 改序列</h4><p>沿用父代骨架，保护 FR 和近接触位点。最多采样 40 条，按模型分数选最多 4 条复评。</p></article>
           <article><h4>LLM · 单点编辑</h4><p>读取父代序列、CDR 范围和同根反馈，在允许的位置提出一次替换，同时记录理由。</p></article>
         </div>
+        <h3 id="dec10-strategy">12 月 10 日策略升级：等预算闭环与零泄漏留出校准</h3>
+        <p class="framework-note">为把历史多靶点规律变成可单独消融的在线策略，新版本在严格等预算契约下（<code>B = 100</code> 次尝试、<code>max_refolds = 100</code>、零预算外父代复评、共享 SHA-256 <code>patch_pool.json</code>）对比 <code>oneshot_rfd4</code>、<code>fixed_rfd4_refine</code> 与 <code>nanobuddy_enhanced</code>，并默认启用完整无截断抗原构建体（GFP 227 aa、IL-4Rα 198 aa、EGFR 609 aa、GLP-1R ECD 101 aa）和结构防作弊门控（<code>target_fit_A ≤ 3.0 Å</code>、<code>overlap_atoms ≤ 5</code>）。</p>
+        <div class="flow">
+          <article><h4>在线 TargetPlaybook（零泄漏）</h4><p>仅从当前实验臂已评分波次更新。消耗 GPU 前先做 <code>t=0</code> <code>FR|CDR</code> 交界 N-糖基化预警（补齐孤立 CDR 扫描漏检的 93.9% 边界风险）；在线按 2×2 姿态–热点路由（锁定姿态且有热点走 <code>cdr3_only</code>/MPNN，漂移或零热点切 <code>all_cdrs</code> 重采样），叠加成药性门槛与 &gt;90% 连续 CDR 查重拦截。</p></article>
+          <article><h4>NegativeMemory 失败剪枝</h4><p>取消会误杀 100% 深代有效命中的刚性 G3/20% 截断，改用四层证据治理：构建体保真黑名单、8 Å 3D 表位枯竭剪枝、弱根早停（<code>ipSAE &lt; 0.15</code> 且首波无突破）与 <code>(parent, op)</code> 禁忌表（历史回放可回收 22.6%–53.6% 槽位且对 ≥0.50 命中零损），配停滞关闭、软访问阻尼及终评根份额上限 30%。</p></article>
+          <article><h4>姿态门控双亲交叉</h4><p>基于 1,875 对结构对齐，87.4% 直接同胞与 90.3% 同根分支保持同一结合姿态（≤4.0 Å）。据此设立三区门控（≤4 Å 绿区允许、4–8 Å 黄区警告 LLM 合成、&gt;8 Å 红区拒绝），支持零 GPU 确定性互补 CDR 嫁接（Mode A）与 Playbook 引导的 LLM 嵌合合成（Mode B）。</p></article>
+        </div>
+        <details class="method-detail" id="dec10-calibration">
+          <summary>查看 7 组留出校准（uncalibrated:heldout_v4）、8 项消融开关与 Phase 2 完整构建体运行状态</summary>
+          <p><strong>AF3 历史零通过根因定位：</strong>7 组 × 14 个完整复合物 × 3 种子校准证实，此前 AF3 零通过源于<strong>双链均缺 MSA</strong>（无 MSA 抗原 RMSD 19.81 Å、0/4 阳性；仅补抗原 MSA 后 VHH pLDDT 塌缩至 51.26，仍 0/4；补齐双链 MSA 后恢复 2/4 晶体阳性含 cutoff 后 <code>8K4Q</code> 0.6005、4/4 负对照拒绝、2/5 设计通过）。同时 <code>esmfold2_ant_msa</code> 在全部 14 个完整复合物上取得 AUROC <strong>0.8438</strong>（3/4 晶体阳性、4/4 负对照拒绝、5/5 设计通过），<code>opendde_ant_msa</code> 在 ≤512 token 靶点上达 AUROC <strong>1.0000</strong>，200-aa 错折叠诱饵在完整 GFP 上 7 组中位 ipSAE 全归零。</p>
+          <p><strong>冻结协议与消融：</strong>据此冻结 <code>uncalibrated:heldout_v4</code>（主评 <code>ESMFold2 + 抗原 MSA</code>、正交 <code>AF3 + 双链 MSA</code>、≤512 token 高区分度 <code>OpenDDE + 抗原 MSA</code>），并开放 8 项正交单机制消融开关（<code>--no-multimetric</code>、<code>--no-keep-parent</code>、<code>--single-operator</code>、<code>--no-early-stop</code>、<code>--no-liability-repair</code>、<code>--no-target-playbook</code>、<code>--no-crossover</code>、<code>--no-failure-pruning</code>）。完整 GFP（<code>3K1K:A 3–229</code>）与完整 IL-4Rα（<code>8K4Q:A 3–200</code>）的 3 臂等预算真机运行正在进行中，结果待全部完成后补填，严禁预填。</p>
+        </details>
         <h3 id="affinity-policy">亲和力在选亲时怎么用？</h3>
         <p class="framework-note">先看姿态能否复现，再看指定热点、双向较小 ipSAE 和链对 ipTM。PRODIGY 根据复合物姿态估算 <i>K</i><sub>D</sub>；姿态和界面证据相近时，可用它辅助比较。GFP、MBP 后续筛选和精修均跳过 MochiBind。</p>
         <details class="method-detail" id="affinity-evidence">
@@ -2498,8 +2510,50 @@ dialog::backdrop {
       <section id="experiments" class="section" aria-labelledby="experiments-title">
         <div class="section-heading">
           <h2 id="experiments-title">实验结果与亲子谱系</h2>
-          <p>包含 12 月 9 日 GFP Task B 实测与 V1 多靶点精修曲线 · 谱系数据截点 <time id="lineage-cutoff"></time> · <a class="case-link" href="#run-progress">查看各条件进度</a></p>
+          <p>包含 12 月 10 日 Phase 3 外部基准实测（FoldBench-AB VHH / ProtDBench）、12 月 9 日 GFP Task B 与 V1 多靶点精修 · 谱系数据截点 <time id="lineage-cutoff"></time> · <a class="case-link" href="#run-progress">查看各条件进度</a></p>
         </div>
+        <figure class="paper-fig-card" id="phase3-external-figure">
+          <div class="paper-fig-head">
+            <span><strong>12 月 10 日 · 外部基准实测：FoldBench-AB VHH（41 靶点）与 ProtDBench（5 靶点）</strong></span>
+            <a href="fig-phase3-external-bench.png" target="_blank" rel="noopener">查看原图 ↗</a>
+          </div>
+          <img
+            src="fig-phase3-external-bench.png"
+            width="4128"
+            height="1726"
+            loading="lazy"
+            alt="Phase 3 外部领域模型基准对比图：左图展示 FoldBench-AB VHH 41 靶点 287 结构上 NanoBuddy 零真值多引擎重排超越单引擎 MSA-AF3 并达到 Oracle-287 过线天花板；右图展示 ProtDBench 等预算 +20 设计在 PDL1 MSA+template AF3 与 Boltz-2.2.1 难靶点上的留出提升。"
+          />
+          <figcaption class="paper-fig-cap">
+            <ul class="paper-fig-list">
+              <li><strong>Track B · FoldBench-AB VHH（41 靶点 / 287 结构，287/287 通过零真值泄漏审计）：</strong>NanoBuddy 零真值多引擎重排（<code>Boltz-2.2.1</code> + <code>ESMFold2</code> + <code>MSA-AF3</code>）把 <code>DockQ ≥ 0.23</code> 拉到 <strong>20/41（48.78%）</strong>，直接追平 <code>Oracle-287</code> 过线天花板（100%），在 <code>≥0.49</code>（<strong>46.34%</strong> vs 43.90%）、<code>≥0.80</code>（<strong>29.27%</strong> vs 24.39%）与 Mean DockQ（<strong>0.4123</strong> vs 0.3805）上全线领先单跑 <code>MSA-AF3</code>（其中 10 个靶点双引擎均过、8 个仅靠 <code>MSA-AF3</code> 救回、2 个仅靠 <code>Boltz-2.2.1</code> 救回）。</li>
+              <li><strong>Track A · 防泄漏 AF3 MSA 通道（<code>af3_msa</code>）：</strong>补齐单链 <code>jackhmmer</code> MSA 后，<code>PDL1</code> target pLDDT 从 43.0–52.2 升至 <strong>88.1–89.3</strong>（<code>iPAE_min</code> 22.17 → 8.90 Å），3-VHH <code>DockQ ≥ 0.23</code> 从 0/3 升至 2/3，并完成全部 41/41 靶点（82/82 链）单链 MSA 检索。</li>
+              <li><strong>Track C · ProtDBench 等预算从头设计（5 靶点，+20 预算，锁靶链 50/50 零失配）：</strong>独立 <code>Boltz-2.2.1</code> 留出终评（20/20）在严格三门槛上打平（3/10 vs 3/10），但连续指标在 4/5 靶点明显占优（<code>IL7RA</code> ipTM <strong>0.772 vs 0.419</strong> / RMSD 3.01 vs 23.93 Å；<code>TrkA</code> ipTM <strong>0.623 vs 0.418</strong> / RMSD 1.60–2.52 vs 18.39 Å；同时如实记录 <code>SC2RBD</code> poly-A 塌缩失败案例）。在 <code>PDL1</code> 独立 <code>MSA+template AF3</code> 留出终评（4/4）中，NanoBuddy 两条设计在 <strong>pTM（0.925 vs 0.880）、ipTM（0.905 vs 0.830）、ranking（0.915 vs 0.840）、iPAE（0.835 vs 1.245 Å）与 ipSAE（0.797 vs 0.628）</strong>五项指标上全部优于同预算纯 RFD4（4/4 RMSD ≤ 1.65 Å，零冲突）。</li>
+              <li><strong>客观看“能否打过 AlphaFold 3”与当前边界：</strong>结构预测上，NanoBuddy 并非取代 AF3 底座，而是靠多引擎互补 + 零真值重排在 41 靶点 VHH 基准上实测超越单跑 <code>MSA-AF3</code>（48.78% vs 43.90%）；蛋白设计上，AF3 是评估器而非生成器，NanoBuddy 在 <code>PDL1</code> 独立 <code>MSA-AF3</code> 终评上全面领先同预算纯 RFD4，但目前仅完成单轮 +20 迭代，ProtDBench 其余 4 靶点 <code>MSA-AF3</code> 终评、<code>OpenDDE</code> 容器适配与湿实验验证仍待补充。</li>
+            </ul>
+            <div style="overflow-x:auto; margin-top:12px;">
+              <table style="width:100%; border-collapse:collapse; table-layout:auto; font-size:0.86rem; line-height:1.45;">
+                <caption style="caption-side:top; text-align:left; font-weight:700; color:#1f2937; margin-bottom:6px;">FoldBench-AB VHH（41 个可运行标准 20AA 靶点，287 个结构）零真值重排对比</caption>
+                <thead>
+                  <tr style="border-top:1.5px solid #1f2937; border-bottom:1px solid #cbd5e1; background:#f8fafc;">
+                    <th scope="col" style="text-align:left; padding:7px 10px;">对比臂</th>
+                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">DockQ ≥ 0.23</th>
+                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">DockQ ≥ 0.49</th>
+                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">DockQ ≥ 0.80</th>
+                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">Mean DockQ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #e5e7eb;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">ESMFold2 Top-1（单序列，1 采样）</th><td style="text-align:right; padding:6px 10px; white-space:nowrap;">0/41 (0.00%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">0/41 (0.00%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">0/41 (0.00%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">0.0606</td></tr>
+                  <tr style="border-bottom:1px solid #e5e7eb;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">Boltz-2.2.1 Top-1（单序列，3 采样）</th><td style="text-align:right; padding:6px 10px; white-space:nowrap;">12/41 (29.27%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">11/41 (26.83%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">5/41 (12.20%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">0.2349</td></tr>
+                  <tr style="border-bottom:1px solid #e5e7eb;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">MSA-AF3 Top-1（单链 MSA，3 采样）</th><td style="text-align:right; padding:6px 10px; white-space:nowrap;">18/41 (43.90%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">18/41 (43.90%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">10/41 (24.39%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">0.3805</td></tr>
+                  <tr style="border-bottom:1px solid #cbd5e1; background:#f5f3ff;"><th scope="row" style="text-align:left; font-weight:700; color:#4c35c4; padding:7px 10px;">NanoBuddy 零真值重排（v1）</th><td style="text-align:right; font-weight:700; color:#4c35c4; padding:7px 10px; white-space:nowrap;">20/41 (48.78%)</td><td style="text-align:right; font-weight:700; color:#4c35c4; padding:7px 10px; white-space:nowrap;">19/41 (46.34%)</td><td style="text-align:right; font-weight:700; color:#4c35c4; padding:7px 10px; white-space:nowrap;">12/41 (29.27%)</td><td style="text-align:right; font-weight:700; color:#4c35c4; padding:7px 10px; white-space:nowrap;">0.4123</td></tr>
+                  <tr style="border-bottom:1.5px solid #1f2937; color:#475569;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">Oracle-287（max DockQ 天花板）</th><td style="text-align:right; padding:6px 10px; white-space:nowrap;">20/41 (48.78%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">20/41 (48.78%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">14/41 (34.15%)</td><td style="text-align:right; padding:6px 10px; white-space:nowrap;">0.4538</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figcaption>
+        </figure>
         <figure class="paper-fig-card" id="trajectories-figure">
           <div class="paper-fig-head">
             <span><strong>多指标过线轨迹与分布整体抬升（中位数 / Q75）</strong></span>
