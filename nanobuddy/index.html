@@ -621,6 +621,51 @@ td:nth-child(2) {
   font-weight: inherit;
   color: inherit;
 }
+.recomb-map-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.recomb-map-table th:nth-child(1) { width: 19%; }
+.recomb-map-table th:nth-child(2) { width: 25%; }
+.recomb-map-table th:nth-child(3) { width: 43%; }
+.recomb-map-table th:nth-child(4) { width: 13%; }
+.recomb-map-table td:nth-child(2) {
+  font-weight: inherit;
+  color: inherit;
+}
+.recomb-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.recomb-pill--done {
+  background: #e8f5f1;
+  color: #0f6d5a;
+  border: 1px solid #b5dfd3;
+}
+.recomb-pill--done-violet {
+  background: #ede9fe;
+  color: #4c35c4;
+  border: 1px solid #c7bcfa;
+}
+.recomb-pill--inspired {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+.recomb-pill--inspired-teal {
+  background: #e6f4f1;
+  color: #115e59;
+  border: 1px solid #99d6ca;
+}
 .evidence {
   margin-top: 8px;
   color: var(--muted);
@@ -2323,7 +2368,7 @@ dialog::backdrop {
       <section id="framework" class="section" aria-labelledby="framework-title">
         <div class="section-heading">
           <h2 id="framework-title">当前生成与精修方案</h2>
-          <p>12 月 10 日更新 · <a href="#architecture-figure">系统总览图</a> · <a href="#dec10-strategy">等预算闭环升级</a> · <a href="#phase3-external-figure">外部基准实测</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a></p>
+          <p>12 月 10 日更新 · <a href="#architecture-figure">系统总览图</a> · <a href="#dec10-strategy">等预算闭环升级</a> · <a href="#se-agent-inspiration">迭代策略借鉴 (SE-Agent)</a> · <a href="#phase3-external-figure">外部基准实测</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a></p>
         </div>
         <figure class="paper-fig-card" id="architecture-figure">
           <div class="paper-fig-head">
@@ -2332,15 +2377,15 @@ dialog::backdrop {
           </div>
           <img
             src="fig2-architecture.png"
-            width="1585"
+            width="1586"
             height="992"
             loading="eager"
-            alt="NanoBuddy 等预算闭环架构图：左侧为完整构建体与 t=0 FR|CDR 边界扫描及 Task A/B 先验隔离，中间顺时针展示生成、评估、在线 TargetPlaybook 与 NegativeMemory 分析、多算子编辑与姿态门控双亲交叉、同批复评与晋级/剪枝循环，右侧为多样性上限冻结与 heldout_v4 三模型独立终评。"
+            alt="NanoBuddy 等预算闭环架构图：左侧为完整构建体与 t=0 FR|CDR 边界扫描及 Task A/B 先验隔离，中间顺时针展示生成、评估、在线 TargetPlaybook 与 NegativeMemory 分析、多算子编辑与跨谱系重组（Crossover / Transfer / Restructure）、同批复评与晋级/剪枝循环，右侧为多样性上限冻结与 heldout_v4 三模型独立终评。"
           />
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
               <li><strong>左（A）完整构建体与输入隔离：</strong>全部采用无截断完整抗原结构，消耗 GPU 名额前先做 <code>t=0</code> <code>FR|CDR</code> 边界 N-糖基化风险扫描；Task A 锁定亲本 FR 隐藏 CDR 与姿态，Task B 屏蔽全部同靶点结合子。</li>
-              <li><strong>中（B）等预算闭环环路：</strong>同批 <code>ESMFold2</code> 复评叠加上游结构保真与成药性门控；<code>Analyzer</code> 仅从当前实验臂历史更新零泄漏在线 <code>TargetPlaybook</code>（2×2 姿态–热点路由）和 <code>NegativeMemory</code> 失败剪枝；<code>Editor</code> 调用领域模型并支持同胞姿态门控双亲交叉（确定性 CDR 嫁接或 LLM 嵌合合成）；中间同步维护含交叉汇聚与剪枝标记的谱系 DAG 及多指标收敛示意。</li>
+              <li><strong>中（B）等预算闭环环路：</strong>同批 <code>ESMFold2</code> 复评叠加上游结构保真与成药性门控；<code>Analyzer</code> 仅从当前实验臂历史更新零泄漏在线 <code>TargetPlaybook</code>（2×2 姿态–热点路由）和 <code>NegativeMemory</code> 失败剪枝；<code>Editor &amp; Recombination</code> 除局部 CDR 编辑外，结合姿态门控 <strong>Crossover</strong>（双亲交叉）并借鉴 <a href="#se-agent-inspiration">SE-Agent（arXiv:2508.02085）</a> 拓展 <strong>Transfer</strong>（跨谱系经验迁移）与 <strong>Restructure</strong>（全池诊断重构）；中心同步维护含交叉、迁移与剪枝/重构标记的谱系 DAG 及多指标收敛示意。</li>
               <li><strong>右（C）留出防火墙（<code>heldout_v4</code>）：</strong>按根多样性上限冻结 Top-K 提名，零反馈回流，独立跑 <code>ESMFold2+Ant-MSA</code>、<code>AlphaFold 3+Dual-MSA</code> 与 <code>OpenDDE+Ant-MSA</code> 三路正交终评。</li>
             </ul>
           </figcaption>
@@ -2387,8 +2432,73 @@ dialog::backdrop {
         <div class="flow">
           <article><h4>在线 TargetPlaybook（零泄漏）</h4><p>仅从当前实验臂已评分波次更新。消耗 GPU 前先做 <code>t=0</code> <code>FR|CDR</code> 交界 N-糖基化预警（补齐孤立 CDR 扫描漏检的 93.9% 边界风险）；在线按 2×2 姿态–热点路由（锁定姿态且有热点走 <code>cdr3_only</code>/MPNN，漂移或零热点切 <code>all_cdrs</code> 重采样），叠加成药性门槛与 &gt;90% 连续 CDR 查重拦截。</p></article>
           <article><h4>NegativeMemory 失败剪枝</h4><p>取消会误杀 100% 深代有效命中的刚性 G3/20% 截断，改用四层证据治理：构建体保真黑名单、8 Å 3D 表位枯竭剪枝、弱根早停（<code>ipSAE &lt; 0.15</code> 且首波无突破）与 <code>(parent, op)</code> 禁忌表（历史回放可回收 22.6%–53.6% 槽位且对 ≥0.50 命中零损），配停滞关闭、软访问阻尼及终评根份额上限 30%。</p></article>
-          <article><h4>姿态门控双亲交叉</h4><p>基于 1,875 对结构对齐，87.4% 直接同胞与 90.3% 同根分支保持同一结合姿态（≤4.0 Å）。据此设立三区门控（≤4 Å 绿区允许、4–8 Å 黄区警告 LLM 合成、&gt;8 Å 红区拒绝），支持零 GPU 确定性互补 CDR 嫁接（Mode A）与 Playbook 引导的 LLM 嵌合合成（Mode B）。</p></article>
+          <article><h4>跨谱系重组：Crossover / Transfer / Restructure</h4><p>基于 1,875 对结构对齐，87.4% 直接同胞与 90.3% 同根分支保持同一结合姿态（≤4.0 Å）。<strong>Crossover</strong> 已按三区姿态门控（≤4 Å 绿区 / 4–8 Å 黄区 / &gt;8 Å 红区）实装零 GPU 互补 CDR 嫁接与 LLM 嵌合合成；进一步借鉴 SE-Agent（<a href="https://arxiv.org/pdf/2508.02085" target="_blank" rel="noopener">arXiv:2508.02085</a>）拓展 <strong>Transfer</strong>（优势参考谱系模体定向迁移）与 <strong>Restructure</strong>（全池诊断跳出局部最优重构）。</p></article>
         </div>
+        <figure class="paper-fig-card" id="se-agent-inspiration" style="margin-top:16px;">
+          <div class="paper-fig-head">
+            <span><strong>方法借鉴与迭代演进 · 轨迹级重组算子（Inspired by SE-Agent, arXiv:2508.02085）</strong></span>
+            <a href="https://arxiv.org/pdf/2508.02085" target="_blank" rel="noopener">原文 PDF (arXiv:2508.02085) ↗</a>
+          </div>
+          <img
+            src="fig-se-agent-reference.png"
+            width="1684"
+            height="869"
+            loading="lazy"
+            alt="SE-Agent (Lin et al., arXiv:2508.02085) Figure 1 原论文框架图：展示 Revision（单轨迹反思修正）、Trajectory Pool（轨迹池）、Refinement（规则与 Agent 联合评估更新）以及 Recombination（Crossover 双轨迹交叉、Transfer 参考轨迹迁移、Restructure 全池重构）三种跨轨迹进化算子。"
+          />
+          <figcaption class="paper-fig-cap">
+            <p style="margin:0 0 10px;">
+              <strong>文献回顾与灵感来源（Inspired from <a href="https://arxiv.org/pdf/2508.02085" target="_blank" rel="noopener">SE-Agent, Lin et al., arXiv:2508.02085</a>）：</strong>
+              单路径迭代或纯温度采样容易反复落回同质化的局部最优。SE-Agent 提出在完整轨迹池（Trajectory Pool）上循环执行 <em>Revision</em>、<em>Recombination（Crossover / Transfer / Restructure）</em> 与 <em>Refinement</em>，通过跨轨迹信息交换跳出局部陷阱。NanoBuddy 把这一思路迁移到纳米抗体（VHH）谱系演进中：每条“轨迹”对应一条亲本→子代精修谱系，除已落地的姿态门控 <strong>Crossover</strong> 外，同步引入 <strong>Transfer</strong> 与 <strong>Restructure</strong> 形成完整的跨谱系重组算子族：
+            </p>
+            <div style="overflow-x:auto;">
+              <table class="recomb-map-table">
+                <caption style="caption-side:top; text-align:left; font-weight:700; color:#1f2937; margin-bottom:6px;">SE-Agent（arXiv:2508.02085）轨迹进化算子 → NanoBuddy 纳米抗体谱系迭代对照</caption>
+                <thead>
+                  <tr style="border-top:1.5px solid #1f2937; border-bottom:1px solid #cbd5e1; background:#f8fafc;">
+                    <th scope="col" style="text-align:left; padding:7px 10px;">算子（SE-Agent）</th>
+                    <th scope="col" style="text-align:left; padding:7px 10px;">原论文机制</th>
+                    <th scope="col" style="text-align:left; padding:7px 10px;">NanoBuddy VHH 迭代落地与借鉴</th>
+                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">当前状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #e5e7eb;">
+                    <th scope="row" style="text-align:left; font-weight:700; color:#334155; padding:8px 10px;">Revision<br/><span style="font-weight:400; font-size:0.78rem; color:#64748b;">单轨迹局部修正</span></th>
+                    <td style="text-align:left; font-weight:400; color:#475569; padding:8px 10px;">定位单条轨迹关键分歧点，通过反思与局部突变修正弱步骤</td>
+                    <td style="text-align:left; font-weight:400; color:#1f2937; padding:8px 10px;">按 2×2 姿态–热点路由调用 <code>RFD4</code> / <code>SolubleMPNN</code> / <code>LLM</code> 单点改写 CDR，配同批亲子复评与 <code>keep_parent</code> 回退</td>
+                    <td style="text-align:right; padding:8px 10px;"><span class="recomb-pill recomb-pill--done">已实装</span></td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #e5e7eb; background:#f5f3ff;">
+                    <th scope="row" style="text-align:left; font-weight:700; color:#4c35c4; padding:8px 10px;">Crossover<br/><span style="font-weight:400; font-size:0.78rem; color:#6d28d9;">双亲交叉重组</span></th>
+                    <td style="text-align:left; font-weight:400; color:#475569; padding:8px 10px;">抽取两条互补轨迹的高分片段交叉拼接，继承双亲优势</td>
+                    <td style="text-align:left; font-weight:400; color:#1f2937; padding:8px 10px;">三区姿态门控双亲交叉：零 GPU 确定性互补 CDR1/2+CDR3 嫁接（<code>crossover_graft</code>）与 <code>TargetPlaybook</code> 引导的 LLM 嵌合合成（<code>crossover_llm_synth</code>）</td>
+                    <td style="text-align:right; padding:8px 10px;"><span class="recomb-pill recomb-pill--done-violet">已实装</span></td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #e5e7eb;">
+                    <th scope="row" style="text-align:left; font-weight:700; color:#b45309; padding:8px 10px;">Transfer<br/><span style="font-weight:400; font-size:0.78rem; color:#92400e;">跨谱系经验迁移</span></th>
+                    <td style="text-align:left; font-weight:400; color:#475569; padding:8px 10px;">从多条高分参考轨迹中提炼有效策略，定向迁移以强化欠佳轨迹</td>
+                    <td style="text-align:left; font-weight:400; color:#1f2937; padding:8px 10px;">选取“骨架稳、姿态对但界面弱或含风险位点”的潜力分支，从高分参考谱系（Reference Lineages）迁移已验证的热点接触模体、CDR3 电荷/长度规律或成药修复模式</td>
+                    <td style="text-align:right; padding:8px 10px;"><span class="recomb-pill recomb-pill--inspired">借鉴拓展中</span></td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #e5e7eb;">
+                    <th scope="row" style="text-align:left; font-weight:700; color:#0f766e; padding:8px 10px;">Restructure<br/><span style="font-weight:400; font-size:0.78rem; color:#115e59;">全池诊断重构</span></th>
+                    <td style="text-align:left; font-weight:400; color:#475569; padding:8px 10px;">大范围采样轨迹池并做全局归纳，重构全新路径以跳出局部最优</td>
+                    <td style="text-align:left; font-weight:400; color:#1f2937; padding:8px 10px;">当深代分支（G3–G5）平台停滞或姿态漂移时，综合当前臂全池 <code>TargetPlaybook</code> 偏好与 <code>NegativeMemory</code> 失败排除（过密芳香环、交界糖基化、poly-A 塌缩）重构新根与 <code>all_cdrs</code> 全局重采样</td>
+                    <td style="text-align:right; padding:8px 10px;"><span class="recomb-pill recomb-pill--inspired-teal">借鉴拓展中</span></td>
+                  </tr>
+                  <tr style="border-bottom:1.5px solid #1f2937;">
+                    <th scope="row" style="text-align:left; font-weight:700; color:#334155; padding:8px 10px;">Refinement<br/><span style="font-weight:400; font-size:0.78rem; color:#64748b;">评估筛选与池更新</span></th>
+                    <td style="text-align:left; font-weight:400; color:#475569; padding:8px 10px;">规则检查 + Agent 评分联合更新轨迹池，兼顾得分与多样性</td>
+                    <td style="text-align:left; font-weight:400; color:#1f2937; padding:8px 10px;">全长保真与成药硬门控 + 同批 <code>ESMFold2</code> 配对晋级 + 软访问阻尼与 30% 根份额上限，冻结后送 <code>heldout_v4</code> 防火墙盲评</td>
+                    <td style="text-align:right; padding:8px 10px;"><span class="recomb-pill recomb-pill--done">已实装</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p style="margin:6px 0 0; font-size:0.78rem; color:#64748b;">参考来源：Jiaye Lin et al., <em>SE-Agent: Self-Evolution Trajectory Optimization in Multi-Step Reasoning with LLM-Based Agents</em>, <a href="https://arxiv.org/pdf/2508.02085" target="_blank" rel="noopener">arXiv:2508.02085</a> (2025), Figure 1。上表严格区分当前已实装算子与基于该工作借鉴拓展中的下一步迭代能力。</p>
+            </div>
+          </figcaption>
+        </figure>
         <details class="method-detail" id="dec10-calibration">
           <summary>查看 7 组留出校准（uncalibrated:heldout_v4）、8 项消融开关与 Phase 2 完整构建体运行状态</summary>
           <p><strong>AF3 历史零通过根因定位：</strong>7 组 × 14 个完整复合物 × 3 种子校准证实，此前 AF3 零通过源于<strong>双链均缺 MSA</strong>（无 MSA 抗原 RMSD 19.81 Å、0/4 阳性；仅补抗原 MSA 后 VHH pLDDT 塌缩至 51.26，仍 0/4；补齐双链 MSA 后恢复 2/4 晶体阳性含 cutoff 后 <code>8K4Q</code> 0.6005、4/4 负对照拒绝、2/5 设计通过）。同时 <code>esmfold2_ant_msa</code> 在全部 14 个完整复合物上取得 AUROC <strong>0.8438</strong>（3/4 晶体阳性、4/4 负对照拒绝、5/5 设计通过），<code>opendde_ant_msa</code> 在 ≤512 token 靶点上达 AUROC <strong>1.0000</strong>，200-aa 错折叠诱饵在完整 GFP 上 7 组中位 ipSAE 全归零。</p>
