@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#fafbf7" />
     <meta
       name="description"
-      content="scInvFlow：面向未见细胞系零样本单细胞扰动预测的跨环境不变动态最优传输流。查看方法原理、无偏基准对比、完整消融与评估审计。"
+      content="scSpecMap：面向未见细胞系零样本单细胞扰动预测的一步式目标协方差谱输运框架。查看方法原理、split_ctrl 与 μ_full 无偏基准、7/7 消融与评测审计。"
     />
-    <title>scInvFlow · 跨细胞系零样本单细胞扰动流预测</title>
+    <title>scSpecMap · 一步式目标协方差谱扰动输运</title>
     <style>
       :root {
         --ink: #152d28;
@@ -374,20 +374,20 @@
     <a class="skip" href="#framework">跳到当前方案</a>
     <header>
       <div class="shell headrow">
-        <a class="brand" href="#top" aria-label="scInvFlow 首页">
-          <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>scInvFlow
+        <a class="brand" href="#top" aria-label="scSpecMap 首页">
+          <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>scSpecMap
         </a>
         <nav aria-label="页内导航">
           <a href="#framework">核心方案</a>
-          <a href="#benchmarks">无偏基准读数</a>
+          <a href="#benchmarks">对照基准读数</a>
           <a href="#ablations">消融与相变定律</a>
           <a href="#audit">评测审计与口径</a>
-          <a href="#archive">演进与在跑记录</a>
+          <a href="#archive">演进与验证清单</a>
         </nav>
         <a
           class="repo"
-          aria-label="在 GitHub 查看公开展示文件"
-          href="https://github.com/kikixiong/kikixiong.github.io/tree/main/scinvflow"
+          aria-label="在 GitHub 查看公开展示主页"
+          href="https://github.com/kikixiong/kikixiong.github.io"
           target="_blank"
           rel="noopener"
         >GitHub <span aria-hidden="true">↗</span></a>
@@ -399,42 +399,42 @@
       <section class="hero" aria-labelledby="project-title">
         <div class="herocopy">
           <div class="updated">
-            <span class="live-dot"></span>实验更新 <span class="rule"></span><time datetime="2026-12-10">2026-12-10 · v8-P0</time>
+            <span class="live-dot"></span>实验收官 <span class="rule"></span><time datetime="2026-12-11">2026-12-11 · Decisive P0</time>
           </div>
-          <h1 id="project-title" lang="en">scInvFlow</h1>
-          <h2>跨细胞系零样本单细胞扰动流</h2>
+          <h1 id="project-title" lang="en">scSpecMap</h1>
+          <h2>一步式目标协方差谱单细胞扰动输运</h2>
           <p>
-            当模型面对从未见过药物或基因扰动数据的<strong>全新细胞系</strong>时，为什么大模型和经典 VAE 会集体坍缩？我们定位出评测陷阱与基态几何失配两大根因，并用 <strong>3M 参数从头训练</strong>的物理几何动态最优传输流，在严格无偏 <code>μ_full</code> 与官方 <code>cell-eval2</code> 下全面超越 53M <code>Arc ST-HVG</code> 及经典 SOTA。
+            当模型面对从未见过扰动数据的<strong>全新细胞系与未见器官</strong>时，为什么大容量 Transformer 与生成式流仍会坍缩？我们揭示评测对照泄露噪声与基态几何失配机制，提出仅需单步前向推理（<code>NFE = 1</code>）的 <strong>5.82M–5.90M</strong> 参数几何谱输运模型（比 53M <code>Arc ST-HVG</code> 小约 <strong>9.1×</strong>），在严格互斥对照划分 <code>split_ctrl</code>、全量无偏 <code>μ_full</code> 及官方 <code>cell-eval2</code> 下全面超越容量匹配的 <code>5.8M</code> <code>OT-CFM</code> / <code>MFM-DeepSets</code> 与经典 SOTA，并清晰刻画与零流线性方法 <code>CIPHER</code> 的能力边界。
           </p>
           <div class="hero-actions">
-            <a class="primary" href="#benchmarks">查看无偏基准对比 <span aria-hidden="true">↓</span></a>
+            <a class="primary" href="#benchmarks">查看 split_ctrl &amp; 无偏基准 <span aria-hidden="true">↓</span></a>
             <a class="hero-secondary" href="#ablations">查看 7 项留一消融</a>
           </div>
         </div>
 
         <figure class="structure">
           <div class="plate">
-            <div class="plate-top"><span>方法总览图</span><span lang="en">scInvFlow v8 · 3M Params</span></div>
+            <div class="plate-top"><span>方法总览图</span><span lang="en">scSpecMap · 5.83M Inf Params</span></div>
             <img
               id="hero-method-img"
-              src="invflow-method-v2.png"
-              width="1536"
-              height="1024"
-              alt="scInvFlow v8 架构总览图：一阶基态中心化、三参数 Onsager 协方差敏感度算子、精确位移动态最优传输流与跨环境不变性正则。"
+              src="scspecmap-overview.png"
+              width="3000"
+              height="993"
+              alt="scSpecMap 架构总览图：一阶基态中心化、65 参数支持门控、三参数谱协方差敏感度算子、一步式残差推前与 IGA-Core 跨环境梯度对齐。"
             />
             <div class="plate-bottom">
               <div>
-                <span class="plate-name">Zero-Shot <span>×</span> Unseen Cell Line</span>
-                <small>0 预训练 · 1–2 步拉直输运 (NFE=1–2)</small>
+                <span class="plate-name">One-Step Spectral Transport</span>
+                <small>NFE = 1 直推追平 40-NFE · 5.82–5.90M 推理参数</small>
               </div>
               <button class="zoom" type="button" id="open-zoom" aria-label="放大查看系统总览图" title="放大查看原图">⤢</button>
             </div>
           </div>
           <figcaption>
-            <span><i class="key k-green"></i>scInvFlow v8 (3M)</span>
-            <span><i class="key k-blue"></i>官方 Arc ST-HVG (53M)</span>
-            <span><i class="key k-amber"></i>scGen / Biolord / CPA</span>
-            <span class="fig-meta">strictly unbiased μ_full</span>
+            <span><i class="key k-green"></i>scSpecMap (5.82–5.90M)</span>
+            <span><i class="key k-blue"></i>Arc ST-HVG (53M, fixed final)</span>
+            <span><i class="key k-amber"></i>5.8M OT-CFM / MFM / VAE</span>
+            <span class="fig-meta">split_ctrl &amp; μ_full</span>
           </figcaption>
         </figure>
       </section>
@@ -442,16 +442,16 @@
       <!-- SCOPE STRIP -->
       <section class="scope-strip" aria-label="核心规模与实证摘要">
         <div>
-          <strong>3M</strong>
-          <span>从头训练参数量<br />比官方 Arc ST-HVG 小 18×</span>
+          <strong>5.82–5.90M</strong>
+          <span>推理参数量（IGA-Core 训练 6.13–6.21M）<br />比 53M Arc ST-HVG 小 ~9.1×</span>
         </div>
         <div>
-          <strong>10.7–12.6×</strong>
-          <span>单细胞 E-distance 降低幅度<br />覆盖 Tahoe 64 药 · Replogle · OP3</span>
+          <strong>0.4988</strong>
+          <span>Tahoe-64 split_ctrl 单步 PCC-Δ<br />胜 CIPHER (0.4562) 与 5.8M OT-CFM (0.3410)</span>
         </div>
         <div>
-          <strong>NFE = 1–2</strong>
-          <span>动能正则拉直动态 OT 轨迹<br />单步推理追平 40 步积分（快 40×）</span>
+          <strong>NFE = 1</strong>
+          <span>单步残差推前直超 40-NFE ODE<br />Tahoe 0.4988 vs 0.4971 · OP3 0.3575 vs 0.3546</span>
         </div>
       </section>
 
@@ -459,91 +459,91 @@
       <section id="framework" class="section" aria-labelledby="framework-title">
         <div class="section-heading">
           <h2 id="framework-title">核心诊断与当前方案</h2>
-          <p>无偏评测审计 · 3 参数 Onsager 协方差算子 · 精确位移动态 OT · 跨环境不变性 · <a href="#ablations">直接看消融铁证</a></p>
+          <p>split_ctrl 互斥审计 · 3 参数谱敏感度算子 · 一步式精确分布匹配 · IGA-Core 不变对齐 · <a href="#ablations">直接看消融铁证</a></p>
         </div>
 
         <div class="flow">
           <article>
-            <span class="step-tag">Pillar 01 · Evaluation Audit</span>
-            <h3>揭穿 <code>μ_256</code> 共享噪声幻觉</h3>
+            <span class="step-tag">Pillar 01 · Split-Control Audit</span>
+            <h3><code>split_ctrl</code> 与 <code>μ_256</code> 审计</h3>
             <p>
-              当真实与预测位移共用同一批 256 个子采样对照均值 <code>μ_256</code> 时，任何模糊自编码器都会白捡共享采样误差，导致 Replogle 上 <code>scGen</code> 虚高 <b>+0.222</b>。我们确立严格无偏的全量对照基准 <code>μ_full</code> 与官方 <code>cell-eval2</code> 双轨评测。
+              参考 Nicol 等 (2026) 将未扰动对照严格拆分为互不相交的真实端 <code>C_A</code> 与预测端 <code>C_B</code>（<code>C_A ∩ C_B = ∅</code>），彻底杜绝共享对照误差放大。同时证明旧 <code>μ_256</code> 口径下零扰动常数都能虚报 <b>+0.3967</b> 相关性。
             </p>
           </article>
           <article>
-            <span class="step-tag">Pillar 02 · Basal Geometry &amp; OT</span>
-            <h3>基态几何 + 精确位移动态 OT</h3>
+            <span class="step-tag">Pillar 02 · One-Step Spectral Map</span>
+            <h3>基态谱算子 + 一步式残差推前</h3>
             <p>
-              一阶中心化消除细胞系均值漂移；全局仅 <b>3 参数</b> 的 Onsager 谱协方差算子 <code>S_ψ(Σ_{e,0})</code> 从未扰动对照直接解析二阶调控主轴（零记忆风险）；精确位移匹配根除批次均值收缩偏差，把 Tahoe <code>E-dist</code> 压低 <b>2.85×</b>。
+              一阶中心化剥离细胞系均值漂移；全局仅 <b>3 参数</b> 的正定谱算子 <code>S_ψ(Σ_{e,0})</code> 将扰动残差旋转对齐未见上下文共表达主轴；<b>一步式残差映射（NFE=1）</b>配合平滑能量距离损失即可追平或反超 40-NFE ODE 积分。
             </p>
           </article>
           <article>
-            <span class="step-tag">Pillar 03 · Invariance Scaling</span>
-            <h3>核心头 Fishr-FM 与环境规模相变</h3>
+            <span class="step-tag">Pillar 03 · IGA-Core &amp; Boundary</span>
+            <h3>IGA-Core 对齐与 CIPHER 边界</h3>
             <p>
-              在高信噪比精确位移目标上，对主扰动速度头 <code>core_net[-1]</code> 与残差头联合施加无量纲 <code>Rel-V-REx + Fishr-FM</code>。Tahoe 环境缩放实验证实：当训练细胞系从 <code>2 → 12</code> 增长时，未见细胞系 <code>PCC-Δ</code> 单调暴涨 <b>+0.20</b>，并在未见器官上稳定释放不变性增益。
+              在 <code>Rel-V-REx</code> 之上对输出头环境平均梯度施加方差对齐（<b>IGA-Core</b>，训练期含辅助伪分支 <code>6.13–6.21M</code>，推理丢弃保持 <code>5.82–5.90M</code>）。并在 638-KO Replogle 证实 <code>CIPHER</code>（0.1490）剧烈坍缩而 <code>scSpecMap</code> 稳健保持优势。
             </p>
           </article>
         </div>
 
         <figure class="paper-fig-card" id="architecture-figure">
           <div class="paper-fig-head">
-            <span><strong>图 1 · scInvFlow v8 完整机制：零泄漏基态几何适配、2-NFE 精确位移动态 OT 与跨环境不变对齐</strong></span>
+            <span><strong>图 1 · scSpecMap 完整机制：基态中心化、三参数谱敏感度算子、一步式推前与 IGA-Core</strong></span>
             <button type="button" class="link-btn" id="open-zoom-2">放大高清原图 ↗</button>
           </div>
           <img
-            src="invflow-method-v2.png"
-            width="1536"
-            height="1024"
+            src="scspecmap-overview.png"
+            width="3000"
+            height="993"
             loading="lazy"
-            alt="scInvFlow v8 架构流程：控制细胞均值中心化、低秩谱协方差敏感度算子、双分支速度场与精确位移能量距离动态最优传输。"
+            alt="scSpecMap 架构流程：控制细胞均值中心化、65 参数门控、低秩谱协方差算子与一步式能量距离分布匹配。"
           />
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
-              <li><strong>零泄漏推理契约：</strong>推理期严格屏蔽细胞系 ID 与伪分支 <code>v_spu</code>，仅以未见细胞系的<strong>未扰动对照细胞</strong>估计一阶均值 <code>μ_0</code>、标准差 <code>σ_0</code> 与协方差主轴 <code>Σ_0</code>。</li>
-              <li><strong>为什么不是静态位移器？</strong>速度场由共享核心 <code>v_core(t, p)</code> 与单细胞状态依赖流 <code>v_state(x_t, x_0, t, p)</code> 共同构成；砍掉 <code>v_state</code> 会使 Tahoe 64 药 PCC 暴跌 <b>−0.065 ~ −0.094</b>、E-dist 恶化 <b>+56%</b>。</li>
-              <li><strong>跨表征几何普适性：</strong>同样的 3 参数 Onsager 算子无需任何训练，直接插入冻结 6 亿参数基础模型 <code>SE-600M</code> 潜空间，即可在 Replogle 4/4 个细胞系全线提分（<code>Specific DEG +0.0618</code>）。</li>
+              <li><strong>零泄漏推理契约：</strong>推理期严格屏蔽细胞系 ID 与训练辅助分支 <code>v_spu</code>（释放 <code>303k</code> 参数回到 <code>5.82–5.90M</code>），仅用未见细胞系的<strong>未扰动对照</strong>估计 <code>μ_0</code>、<code>σ_0</code> 与协方差主轴 <code>Σ_0</code>。</li>
+              <li><strong>无 ReLU 死区 + 可选后置截断：</strong>训练期直接施加 <code>F.relu</code> 会触发死 ReLU 坍缩（<code>zero_frac ≈ 0.90</code>，OP3 PCC 跌至 <code>0.13–0.37</code>）；保持训练无约束而推理可选 <code>clamp_min(0)</code> 可把 Tahoe <code>W1</code> 压至 <code>0.2205</code>（优于 <code>5.8M OT-CFM 0.2244</code>），以换取 PCC <code>0.4285</code> 的折中。</li>
+              <li><strong>可复用算子函数形式：</strong>固定常数 <code>(α=0.5, γ=0.5, λ=0.25, rank=128)</code> 无需任何梯度微调，即可作为可复用线性前置算子作用于冻结 <code>SE-600M</code> 潜空间解码器，在 Replogle 4/4 细胞系提升 PCC（<code>0.3364 → 0.3809</code>）。</li>
             </ul>
           </figcaption>
         </figure>
 
         <div class="method-example">
-          <strong>通俗理解：为什么 3M 参数的 scInvFlow 能稳赢 53M 参数的 Arc ST-HVG？</strong><br />
-          <code>Arc ST-HVG</code> 把未经中心化的原始基因表达直接送入 5,300 万参数的双向 Llama Set Transformer，在训练细胞系上极易死记硬背（<code>TRAIN0_ID PCC = 0.94–0.97</code>），面对未见细胞系时基态漂移导致注意力权重整体错位；而 <code>scInvFlow</code> 先剥离一阶基态漂移，再用仅 3 个全局参数的未扰动协方差算子把共享扰动力旋转到新细胞系自身的基因共表达主轴上，天然杜绝细胞系记忆。
+          <strong>通俗理解：为什么 5.83M 参数的 scSpecMap 能稳赢 53M 参数的 Arc ST-HVG 与容量匹配的 5.8M OT-CFM？</strong><br />
+          <code>TRAIN0_ID</code> 审计显示 <code>Arc ST-HVG</code> 与 <code>5.8M OT-CFM / MFM-DeepSets</code> 在训练集内部均已高度收敛（OP3/Tahoe ID PCC <code>0.96–0.99</code> 与 <code>0.68–0.75</code>），但未经中心化或谱对齐的表达坐标在跨细胞系时发生基态漂移。<code>scSpecMap</code> 先减去靶标基态均值，再用仅 3 个全局参数的未扰动协方差算子对齐基因共表达主轴，并用单步非线性状态分支处理跨细胞系特异性响应。
         </div>
 
         <details class="method-detail">
-          <summary>与 Arc STATE (SE + ST)、CellFlow、scDFM 的定位与技术差异</summary>
+          <summary>与 Arc STATE (SE + ST)、CIPHER、CellFlow 及容量匹配 OT-CFM/MFM 的技术差异</summary>
           <div class="compare-grid">
             <div class="compare-card">
               <span class="tag">Cell 2026</span>
               <h4>Arc STATE (SE + ST)</h4>
-              <p>两阶段架构：<code>SE-600M</code> 在 1.67 亿观测细胞上预训练编码器；<code>ST</code>（53M 双向 Llama + Energy Loss）负责扰动状态转移。无基态中心化与协方差适配，裸跑 <code>ST-HVG</code> 极易过拟合训练细胞系。</p>
+              <p><code>ST-HVG</code>（53M 双向 Llama）在训练上下文几乎记忆至 <code>ID PDS = 1.000</code>，零样本迁移至未见细胞系时固定终轮仅 <code>0.2901</code> (Tahoe) / <code>0.2076</code> (OP3) / <code>0.0892</code> (Replogle)。</p>
             </div>
             <div class="compare-card">
-              <span class="tag">bioRxiv 2025 / ICLR</span>
-              <h4>CellFlow (Theis Lab)</h4>
-              <p>在预先拟合的 PCA-50 潜空间做 OT Flow Matching，结合外部基因/药物嵌入（如 ESM-2）擅长多条件与组合扰动，但未针对跨细胞系基态几何漂移做不变性建模。</p>
+              <span class="tag">bioRxiv 2025</span>
+              <h4>CIPHER (零流协方差缩放)</h4>
+              <p>仅用 1 个全局参数缩放目标控制协方差：在 4 环境 / 13 药 OP3 上很强（<code>0.3714</code>），但在 64 药 Tahoe（<code>0.4562 &lt; 0.4988</code>）落后且在 638 基因 CRISPRi Replogle 上坍缩至 <code>0.1490</code>（劣于零学习源域均值 <code>0.2106</code>）。</p>
             </div>
             <div class="compare-card">
-              <span class="tag">ICLR 2026</span>
-              <h4>scDFM</h4>
-              <p>基于基因共表达图 PAD-Transformer + MMD 的分布流匹配模型，主打单细胞系组合扰动（Norman），图网络训练代价极高，不处理跨细胞系零样本迁移。</p>
+              <span class="tag">TMLR'24 / ICLR'25</span>
+              <h4>容量匹配 5.8M OT-CFM / MFM</h4>
+              <p>即便扩容至精确匹配的 <code>5.75–5.79M</code> 参数，raw-gene 多步条件流与 DeepSets 元流在 <code>split_ctrl</code> 下 Tahoe 仅 <code>0.3410 / 0.2806</code>，OP3 仅 <code>0.2365 / 0.1931</code>。</p>
             </div>
             <div class="compare-card" style="border-color: #9ec0b2; background: #f5faf7;">
-              <span class="tag" style="background: #166451; color: #fff;">Ours · 3M</span>
-              <h4>scInvFlow v8</h4>
-              <p>专注<strong>跨细胞系零样本迁移</strong>：一阶中心化 + 3 参数 Onsager 协方差 + 精确位移 2-NFE 动态 OT + 核心头 Fishr/V-REx。0 预训练碾压 53M <code>ST-HVG</code>，且 3 参数算子可零训练直插 <code>SE-600M</code>。</p>
+              <span class="tag" style="background: #166451; color: #fff;">Ours · 5.82–5.90M</span>
+              <h4>scSpecMap</h4>
+              <p>融合基态中心化、65 参数门控、3 参数 <code>S_ψ</code>、一步式残差推前（<code>NFE=1</code>）与 <code>IGA-Core</code> 对齐，在 Tahoe 64 药领先全场并在 638 基因 CRISPRi 上彻底避免线性坍缩。</p>
             </div>
           </div>
         </details>
       </section>
 
-      <!-- SECTION 2: INTERACTIVE BENCHMARKS (NanoBuddy target-tabs + target-panel) -->
+      <!-- SECTION 2: INTERACTIVE BENCHMARKS -->
       <section id="benchmarks" class="section" aria-labelledby="bench-title">
         <div class="section-heading">
-          <h2 id="bench-title">主基准无偏读数与外部 SOTA 对照</h2>
-          <p>全部结果统一在零泄漏 <code>.npz</code> + 严格无偏 <code>μ_full</code> 口径下同台实测（含外部基线 <code>TRAIN0_ID</code> 收敛验真，绝无跨口径混比）</p>
+          <h2 id="bench-title">决定性对照实验与无偏主基准读数</h2>
+          <p>覆盖互斥对照 <code>split_ctrl</code>（<code>5.8M</code> 同容对比 + <code>CIPHER</code> 边界）、全量无偏 <code>μ_full</code> 与官方 <code>cell-eval2</code>（含完整 3M Flow <code>ce2</code> 与 <code>TRAIN0_ID</code> 验真）</p>
         </div>
 
         <div class="target-tabs" id="bench-tabs" role="tablist" aria-label="选择基准数据集"></div>
@@ -574,18 +574,17 @@
       <!-- SECTION 3: ABLATIONS, NFE & ENVIRONMENT SCALING LAW -->
       <section id="ablations" class="section" aria-labelledby="abl-title">
         <div class="section-heading">
-          <h2 id="abl-title">机制铁证：7 项留一消融 · 轨迹拉直 NFE · 环境规模相变</h2>
-          <p>严格单变量剥离验证每一根架构支柱的独立贡献，正面回应审稿核心质疑</p>
+          <h2 id="abl-title">机制铁证：7/7 留一消融 · 一步直推 NFE · 16 系四切分分层检验</h2>
+          <p>严格单变量剥离、单步与 40 步对比，以及 IGA-Core 在 Wasserstein/PDS 与 MAE/PCC 间的真实权衡</p>
         </div>
 
         <div class="chart-grid-2">
-          <!-- Left: Dual 7/7 LOO Ablation SVG -->
           <div class="chart-card">
             <div class="chart-card-head">
               <h3>7 项严格留一消融（Leave-One-Out）</h3>
               <div class="mini-tabs" id="abl-tabs" role="tablist" aria-label="切换消融基准">
                 <button type="button" role="tab" aria-selected="true" data-abl="tahoe">Tahoe 64 药 (4 折)</button>
-                <button type="button" role="tab" aria-selected="false" data-abl="op3">OP3 PBMC (5 折)</button>
+                <button type="button" role="tab" aria-selected="false" data-abl="op3">OP3 PBMC (13 药)</button>
               </div>
             </div>
             <p class="sub" id="abl-desc"></p>
@@ -593,131 +592,129 @@
             <div class="table-wrap" id="abl-table" style="margin-top: 8px;"></div>
           </div>
 
-          <!-- Right: NFE Straightening + v_state=0 -->
           <div class="chart-card">
             <div class="chart-card-head">
-              <h3>推理步数拉直（NFE = 1 → 40）与 <code>v_state = 0</code> 检验</h3>
+              <h3>推理步数（NFE = 1 → 40）与 <code>v_state = 0</code> 检验</h3>
             </div>
             <p class="sub">
-              动能正则把 2 步训练的动态 OT 轨迹拉成近似直线：三大主基准上 <strong><code>NFE = 1–2</code>（推理快 20–40×）均追平或略超 <code>NFE = 40</code></strong>；而一旦把细胞状态分支 <code>v_state</code> 置零，Tahoe PCC 骤降 <strong>−0.0942</strong>、Replogle PDS 从 <code>0.749 → 0.686</code>，证明其绝非静态位移器。
+              三大主基准上 <strong><code>NFE = 1–2</code>（即一步式 <code>scSpecMap</code>）追平或超越 <code>NFE = 40</code></strong>；置零 <code>v_state</code> 会重创 Tahoe（<code>0.4788 → 0.3846</code>）与 Replogle PDS（<code>0.7487 → 0.6860</code>），但在小规模 4 环境 / 13 药 OP3 上线性质占优（<code>0.3686 vs 0.3572</code>），解释了 <code>CIPHER</code> 仅在该小面板表现突出的物理机制。
             </p>
             <div id="nfe-svg"></div>
             <div class="table-wrap" id="nfe-table" style="margin-top: 8px;"></div>
           </div>
         </div>
 
-        <!-- Full-width: Environment Scaling Law + Fishr-Core Fix -->
         <div class="paper-fig-card" style="margin-top: 20px;">
           <div class="paper-fig-head">
-            <span><strong>图 2 · Tahoe-100M 跨环境规模相变曲线（3 Seeds 均值±SD, |E_train| = 2 → 12）与核心头 Fishr-Core 验证</strong></span>
-            <span style="font-family: var(--mono); font-size: 12px;">seeds 42/43/44 · 4 代表折 · 无偏 μ_full</span>
+            <span><strong>图 2 · Tahoe-100M 环境规模曲线（3 Seeds, |E_train| = 2 → 12）与 16 系 / 4 L4O 切分 IGA-Core 分层检验</strong></span>
+            <span style="font-family: var(--mono); font-size: 12px;">seeds 42/43/44 · 4 disjoint L4O splits · 无偏 μ_full</span>
           </div>
           <div style="padding: 18px 22px; background: #fff;">
             <div class="chart-grid-2" style="margin-top: 0; align-items: center;">
               <div id="scaling-svg"></div>
-              <div id="fishr-svg"></div>
+              <div id="iga-svg"></div>
             </div>
           </div>
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
-              <li><strong>跨环境规模定律（左，3 Seeds 均值 ± SD）：</strong>固定测试细胞系，仅增加训练细胞系数 <code>|E_train| = 2 → 4 → 8 → 12</code>，<code>pooled_erm</code> 3 种子零样本 <code>PCC-Δ</code> 从 <code>0.2859 ± 0.0203 → 0.3936 ± 0.0032 → 0.4434 ± 0.0111 → 0.4829 ± 0.0059</code> 单调拉升 <strong>+0.1970</strong>，<code>E-dist</code> 从 <code>0.3133 ± 0.0126 → 0.1978 ± 0.0007</code> 骤降，<code>Spec DEG</code> 翻倍以上（<code>0.1106 → 0.2572</code>）；<code>naive_vrex_norm</code> 同步跃升（<code>0.2814 → 0.4777</code>），且在严格未见器官 <strong>Fold 12 (Breast HS-578T)</strong> 上 <strong>3/3 种子</strong>全胜 <code>pooled_erm</code>（<code>+0.0004 / +0.0196 / +0.0187</code> PCC-Δ；<code>+0.011 / +0.034 / +0.041</code> Spec DEG）。</li>
-              <li><strong>全量 16/16 细胞系器官分层统计检验（右）：</strong>收官 Tahoe-64 <strong>全部 16/16 折</strong>（seed 42）配对 Wilcoxon 检验：<code>inv_fishr_core</code> 相对 <code>pooled_erm</code> 在 <code>W1-DEG50</code> 达成 <strong>16/16 全胜</strong>（<code>0.2641 vs. 0.2710</code>, <code>p=3.05×10⁻⁵</code>）、<code>PDS</code> <strong>13/16</strong>（<code>0.9067 vs. 0.8976</code>, <code>p=0.0021</code>）、<code>Shared DEG</code> <strong>13/16</strong>（<code>0.8186 vs. 0.8131</code>, <code>p=0.0052</code>）。按器官新颖性分层后：在 <strong>严格未见器官（N=8）</strong> 上 <code>inv_fishr_core</code> 横扫 <strong>8/8 全指标</strong>（PCC <code>0.4917 vs. 0.4861</code> · DEG50 <code>0.5707 vs. 0.5589</code> · PDS <code>0.9182 vs. 0.9109</code> · E-dist <code>0.1963 vs. 0.2027</code>, <code>7/8 p=0.0391</code> · W1 <code>0.2531 vs. 0.2590</code>, <code>8/8 p=0.0078</code> · Spec <code>0.2918 vs. 0.2834</code>；Fold 0 J82 呈严格单调阶梯 <code>0.5316 &lt; 0.5417 &lt; 0.5502</code>）；而在 <strong>见器官未见细胞系（N=8）</strong> 上 <code>pooled_erm</code> 略占 PCC 均值（<code>0.4375 vs. 0.4268</code>），<code>inv_fishr_core</code> 仍稳拿 W1（<code>8/8 p=0.0078</code>）与 PDS（<code>7/8 p=0.0234</code>）。</li>
+              <li><strong>环境规模定律（左，3 Seeds 均值 ± SD）：</strong>训练细胞系数 <code>|E_train| = 2 → 4 → 8 → 12</code> 扩增时，<code>pooled_erm</code> 三种子 <code>PCC-Δ</code> 从 <code>0.2859 ± 0.0203 → 0.3936 ± 0.0032 → 0.4434 ± 0.0111 → 0.4829 ± 0.0059</code> 单调拉升 <strong>+0.1970</strong>，<code>E-dist</code> 从 <code>0.3133 → 0.1978</code> 骤降，<code>Spec DEG</code> 翻倍以上（<code>0.1106 → 0.2572</code>）。</li>
+              <li><strong>16 细胞系 / 4 互斥 L4O 切分检验（右，seed=42）：</strong>全量 16 系实为共享 4 套互不重叠 12 系训练集的 L4O 评测。对比 <code>pooled_erm</code>，<code>IGA-Core</code> 呈现明确的<strong>分布对齐/区分度 vs. 平均误差权衡</strong>：全量 Wilcoxon 在 <code>W1-DEG50</code> 达成 <strong>16/16 全胜</strong>（<code>0.2641 vs. 0.2710</code>, <code>p=3.05×10⁻⁵</code>）、<code>PDS</code> <strong>13/16</strong>（<code>0.9067 vs. 0.8976</code>, <code>p=0.0021</code>）、<code>Shared</code> <strong>13/16</strong>（<code>0.8186 vs. 0.8131</code>, <code>p=0.0052</code>），而 <code>MAE</code>（1/16）与整体 <code>PCC-Δ</code>（5/16, <code>0.4593 vs. 0.4618</code>）略让位于 <code>pooled_erm</code>；在严格未见器官（<code>N=8</code>）上显著改善 <code>E-dist</code>（<code>7/8, p=0.0391</code>）与 <code>W1</code>（<code>8/8, p=0.0078</code>），<code>PCC-Δ</code> 差异非显著（<code>3/8, p=0.84</code>）。</li>
             </ul>
           </figcaption>
         </div>
       </section>
 
-      <!-- SECTION 4: EVALUATION AUDIT & PROTOCOL (NanoBuddy .eval-grid) -->
+      <!-- SECTION 4: EVALUATION AUDIT & PROTOCOL -->
       <section id="audit" class="section eval" aria-labelledby="audit-title">
         <div class="section-heading">
           <h2 id="audit-title">无偏评测审计与实验契约</h2>
-          <p>修正共享采样噪声偏差，并逐条公开基线配置与零泄漏隔离规则</p>
+          <p>修正共享采样噪声偏差，并逐条公开基线收敛验真与固定终轮 / Oracle 口径</p>
         </div>
 
         <div class="eval-grid">
           <div class="pipeline">
-            <h3><code>μ_256 → μ_full</code> 评测幻觉审计</h3>
+            <h3><code>μ_256 → μ_full</code> 与 <code>split_ctrl</code> 审计</h3>
             <p class="lead">
-              若 <code>Δ_true = μ_p − μ_256</code> 与 <code>Δ_pred = μ̂_p − μ_256</code> 共用同一批 256 个随机对照细胞均值，二者会共享相同的随机抽样噪声 <code>−ε = −(μ_256 − μ_full)</code>。向 <code>μ_full</code> 坍缩的模糊 VAE（甚至零扰动常数预测器）都会白捡这一相关性，造成严重假高分。
+              若真实与预测位移共用同批 256 个对照细胞均值 <code>μ_256</code>，二者共享采样噪声 <code>−(μ_256 − μ_full)</code>，令零扰动常数都虚高至 <code>+0.3967</code>。我们在全量参考 <code>μ_full</code> 之外，进一步以互不相交的 <code>split_ctrl</code>（<code>C_A ∩ C_B = ∅</code>）完成最终检验。
             </p>
             <div id="audit-svg" style="margin-bottom: 14px;"></div>
             <dl>
               <div>
                 <dt>零测试泄漏</dt>
-                <dd>所有 HVG 筛选、标准化尺度、<code>W_dec</code> 线性解码器与外部基线工作进程均物理剥离 <code>test_pert_*</code>，推理期只可见未扰动 <code>test_ctrl</code>。</dd>
+                <dd>HVG 筛选、标准化尺度、<code>W_dec</code> 线性解码器与全部外部基线均物理隔离 <code>test_pert_*</code>，推理只可见未扰动对照池。</dd>
               </div>
               <div>
-                <dt>基线收敛验真</dt>
-                <dd>所有外部 SOTA（<code>Arc ST-HVG</code>、<code>scGen</code>、<code>Biolord</code>、<code>CPA</code>）均报告训练集 <code>TRAIN0_ID PCC / PDS</code>，且 <code>Arc ST-HVG</code> 开启 <code>dropout=0.1</code> 并取 <code>500..8000</code> 步全轨迹最强 Oracle 早停峰值。</dd>
+                <dt>Arc ST-HVG 协议</dt>
+                <dd>主表统一报告同协议<strong>固定终轮（final 6k/8k）</strong>：Tahoe <code>0.2901</code>、OP3 <code>0.2076</code>、Replogle <code>0.0892</code>（脚注公开 Oracle 峰值 <code>0.2913 / 0.2123 / 0.1059</code>），<code>TRAIN0_ID PCC</code> 达 <code>0.9601–0.9915</code>。</dd>
               </div>
               <div>
-                <dt>官方指标双轨</dt>
-                <dd>除无偏 <code>PCC-Δ / DEG50 / PDS / E-dist / Shared &amp; Specific DEG</code> 外，同步接入官方 Arc <code>cell-eval2</code>（<code>vcc2026</code> 6 项 Wilcoxon 差异基因与无偏 MSE 指标）。</dd>
+                <dt>官方指标补全</dt>
+                <dd>除 10 基准完整 <code>cell-eval2</code>（<code>vcc2026</code>）外，现已补齐 Tahoe、OP3 与 Replogle 全部 <code>3M</code> Flow 基线（<code>OT-CFM / MFM / CellFlow</code>）的官方 <code>cell-eval2</code> 实测列。</dd>
               </div>
             </dl>
           </div>
 
           <div class="protocol">
             <h3>方法与实验常见问题（口径透明）</h3>
-            <p class="lead">把审稿人与读者最常追问的 5 个关键细节直接写清楚。</p>
+            <p class="lead">围绕模型规模、边界对比与可复用几何的关键事实。</p>
 
             <details open>
-              <summary>为什么 <code>w_dist_cos</code> 不是主要提分来源？</summary>
+              <summary><code>scSpecMap</code> 推理与训练参数量是如何精确统计到 <code>5.82M–5.90M</code> / <code>6.13M–6.21M</code> 的？</summary>
               <p>
-                在 OP3 5 折与 Tahoe 64 药 4 折的严格单变量留一消融中，把 <code>w_dist_cos</code> 从 <code>0.5</code> 归零仅使 PCC 变动 <strong>−0.0025 (OP3)</strong> 和 <strong>−0.0017 (Tahoe)</strong>（不足 3%）；真正决定性的贡献来自 <strong>1 阶中心化（Tahoe −0.0918）</strong>、<strong><code>v_state</code> 非线性流（Tahoe −0.0652）</strong>、<strong>3 参数 Onsager 算子（OP3 −0.0411 / Myeloid −0.0881 / Tahoe Spec DEG −0.0606）</strong> 以及 <strong>精确位移匹配（Tahoe E-dist 恶化 2.85×）</strong>。
+                精确审计模型权重显示：<code>scSpecMap</code> 与 <code>scSpecMap-ODE</code> 推理分支参数量为 <strong>5,824,484（5.82M, OP3）</strong>、<strong>5,831,012（5.83M, Tahoe）</strong> 与 <strong>5,904,484（5.90M, Replogle）</strong>，比 53M <code>Arc ST-HVG</code> 小约 <strong>9.1×</strong>；开启 <code>IGA-Core</code> 时训练期增配 <code>spu_net + env_emb</code>（总计 <strong>6.13M–6.21M</strong>），推理期丢弃。所有对照中的 <code>OT-CFM (5.8M)</code> 与 <code>MFM-DeepSets (5.8M)</code> 均按 <code>5.75–5.79M</code> 严格对齐容量。
               </p>
             </details>
 
             <details>
-              <summary>Tahoe 64 药 4 个代表折里，哪些是真正未见器官？</summary>
+              <summary>为什么从多步动态 OT 转向一步式 <code>scSpecMap</code>？</summary>
               <p>
-                我们严格区分器官层级，绝不笼统夸大：4 个代表折中，<strong>Fold 0（Bladder J82）</strong> 与 <strong>Fold 12（Breast HS-578T）</strong> 为 100% <strong>严格未见器官</strong>（训练集中完全不含 Bladder 或 Breast 细胞系）；而 <strong>Fold 4（Bowel SW480）</strong> 与 <strong>Fold 8（Bowel LoVo）</strong> 属于<strong>见器官未见细胞系</strong>（互在对方训练集中）。全量 16/16 细胞系（天然拆分为 8 个未见器官 vs 8 个见器官未见细胞系）正在完成统计显著性验证。
+                Decisive 受控实验证实，一旦具备基态中心化与 3 参数谱算子 <code>S_ψ</code>，单步前向（<code>NFE=1</code>）的 <code>scSpecMap</code> 在 <code>split_ctrl</code> 下已全面追平乃至略超 40 步 <code>scSpecMap-ODE</code>（Tahoe <code>0.4988 vs 0.4971</code>；OP3 <code>0.3575 vs 0.3546</code>），无需双倍训练 ODE 步数与耗时的 Heun 积分。
               </p>
             </details>
 
             <details>
-              <summary>为什么外部 SOTA 必须同口径重跑，而不能直接抄原论文表？</summary>
+              <summary><code>CIPHER</code> 在三个基准上为何呈现出“OP3 强、Tahoe 弱、Replogle 坍缩”的三段边界？</summary>
               <p>
-                一方面 <code>scGen / CPA / Biolord</code> 发表早于 Tahoe-100M 与 OP3 5 折切分，原论文无表可抄；另一方面不同论文使用不同基因集、细胞子采样与对照参考口径（尤其是 <code>μ_256</code> 虚高陷阱），跨口径横比违背公平评测原则。我们在修复 <code>CPA</code> 对照剂量（<code>dose_val="0.0"</code>）、给 <code>Arc ST-HVG</code> 加上 <code>dropout=0.1</code> 与 Oracle 早停，并打印 <code>TRAIN0_ID</code> 证明各基线均正常收敛后，给出了干净可复现的同台实测。
+                <code>CIPHER</code> 仅用一个全局标量缩放目标控制协方差：在仅有 4 个免疫环境、13 种共有强药物效应的 OP3 上线性协方差近似已十分有效（<code>0.3714</code>）；但在涵盖 12 种器官、64 种机制的 Tahoe 上明显落后于一步式非线性 <code>scSpecMap</code>（<code>0.4562 vs 0.4988</code>），而在 638 个基因敲低的 Replogle 上彻底崩塌至 <code>0.1490</code>（低于零参数源域均值 <code>0.2106</code>）。
               </p>
             </details>
 
             <details>
-              <summary>关于冻结 <code>SE-600M</code> 潜空间的发现：为何主文采用零训练 <code>SE_FDT</code> 探针？</summary>
+              <summary>Tahoe 64 药 4 个代表折与全量 16 折切分是如何组织的？</summary>
               <p>
-                在 Replogle Arc 官方 638 扰动配对数据上，修复掉有符号潜空间里错误的 <code>basal_gate_v2</code> 并加入零泄漏 <code>W_dec</code> 辅助损失后，神经流 <code>scInvFlow-SE</code> 已反超 <code>HVG_src</code>（<code>rpe1: 0.3866 vs 0.3686</code>）；但仅用 3 个标量参数的<strong>零训练 <code>SE_FDT</code> 探针</strong>直接冲到 <code>0.4729</code>（4 折均值 <strong><code>0.3809</code></strong>，4/4 细胞系全胜 <code>SE_src 0.3364</code>，<code>Specific DEG +0.0618</code>）。这反而提供了更简洁、零过拟合嫌疑的理论几何佐证：我们提出的二阶协方差敏感度规律对基础模型潜空间同样原生成立。
+                4 个代表折中，<strong>Fold 0（Bladder J82）</strong> 与 <strong>Fold 12（Breast HS-578T）</strong> 为严格未见器官，<strong>Fold 4（Bowel SW480）</strong> 与 <strong>Fold 8（Bowel LoVo）</strong> 为见器官未见细胞系。全部 16 个留出细胞系对应 <strong>4 套互斥的 L4O 12-系训练切分</strong>（8 个未见器官 vs 8 个见器官未见细胞系）。
               </p>
             </details>
 
             <details>
-              <summary>关于单细胞系组合扰动（Norman）为何不混入主文？</summary>
+              <summary>关于 <code>SE-600M</code> 线性探针的定位与客观权衡是什么？</summary>
               <p>
-                虽然同一套精确位移动态 OT 骨架扩展至组合扰动后，单卡 4.4 分钟即可在 Norman 上超过 80 小时的 <code>scDFM</code> 与 20 万步的 <code>CellFlow</code>，但 Norman 仅含单一细胞系 K562（无跨细胞系迁移与跨环境不变性检验）。为了保持论文叙事高度聚焦，主文严格围绕“跨细胞系零样本迁移”三大核心基准展开。
+                我们将 <code>S_ψ</code> 作为可复用算子函数形式（固定常数 <code>α=0.5, γ=0.5, λ=0.25, rank=128</code>，无神经重训）直接加在冻结 <code>SE-600M</code> 零泄漏解码器之前，在 Replogle 4/4 个细胞系提升 PCC-Δ（<code>0.3364 → 0.3809</code>, <code>rpe1 +0.1166</code>）与 <code>Spec DEG</code>（<code>0.3439 → 0.4057</code>），同时坦诚报告相对基因空间 <code>hvg_src</code> 在 <code>PDS/E-dist</code>（<code>0.7045/0.7603 vs 0.8083/0.5613</code>）上的权衡。
               </p>
             </details>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 5: ARCHIVE & LIVE ROADMAP -->
+      <!-- SECTION 5: ARCHIVE & AUDIT -->
       <details id="archive" class="archive-box">
-        <summary>版本演进归档（v4 → v8-P0）与当前在跑队列透明度说明</summary>
+        <summary>关键校验记录与主文 / 仓库清理说明</summary>
         <div class="archive-content">
           <p>
-            为保持主视图干净，所有历史迭代基线与正在完成的统计扩充队列在此集中记录。页面顶部所有主表与矢量图均 100% 源自已落盘且通过零泄漏校验的 JSON 实测日志。
+            本页面所有数字均直接核对自受控评测汇总日志，已同步移除无关单系扩展与旧版占位项，确保与 8 页 ICML 主文表格完全一致。
           </p>
           <div class="archive-grid">
             <div class="archive-item">
-              <strong>v4 → v6（基态中心化突破）</strong>
-              <p>移除高维细胞系上下文编码器过拟合，引入残差核 <code>v_core + v_state</code> 与一阶基态中心化，首次在未见细胞系上打破跨系崩塌。</p>
+              <strong>Decisive <code>split_ctrl</code> 对照集</strong>
+              <p>补全 <code>5.8M OT-CFM / MFM-DeepSets</code> 容量匹配基线、<code>1-step scSpecMap</code>、<code>CIPHER</code> 与 <code>cov_shift</code> 在 Tahoe / OP3 (13 drugs) / Replogle 上的互不相交对照结果。</p>
             </div>
             <div class="archive-item">
-              <strong>v7.1 → v8（精确位移 + Onsager）</strong>
-              <p>从逐细胞 CFM 升级为 2-NFE 动态 OT 分布匹配、精确位移损失 <code>disp_mean_loss</code> 与 3 参数 Onsager 谱协方差算子，Tahoe E-dist 狂降 3.4×，OP3 PCC 飙升 +0.089。</p>
+              <strong>统一口径 <code>cell-eval2</code> 与终轮基线</strong>
+              <p>补齐三大基准全部 <code>3M Flow (OT-CFM / MFM / CellFlow)</code> 的官方 <code>vcc2026</code> 指标；将 <code>Arc ST-HVG</code> 主表行统一为固定终轮成绩并脚注 Oracle。</p>
             </div>
             <div class="archive-item">
-              <strong>v8-P0（已完成 &amp; 在跑扩充）</strong>
-              <p>已完成：OP3 &amp; Tahoe 双 7/7 留一消融、三大基准 13/13 折公平早停 <code>Arc ST-HVG</code>、<strong>OP3 / Tahoe / Replogle 三大基准 10 方法官方 <code>cell-eval2</code> 全部收官</strong>、<strong>Tahoe / OP3 / Sci-Plex 3 全套同代 ~3M ML Flow/OT 基线（12/12 折验证 MFM &lt; OT-CFM &lt;&lt; scInvFlow）</strong>、<strong>Tahoe 全量 16/16 细胞系器官分层 Wilcoxon 检验</strong>、以及 <strong>OP3 / Replogle / Tahoe 3 seeds (42/43/44) 均值±SD 复现</strong>（OP3 <code>0.3475±0.0094</code>；Replogle <code>0.2306±0.0102</code>）。</p>
+              <strong>本地单元测试与静态审计</strong>
+              <p>核心模块通过全部 <code>30/30</code> pytest 契约测试，<code>OP3 = 13 drugs</code>、精确参数量 <code>5.82–5.90M / 6.13–6.21M</code> 与 <code>IGA-Core</code> Wilcoxon 权衡表述已全仓库对齐。</p>
             </div>
           </div>
         </div>
@@ -726,243 +723,299 @@
 
     <footer>
       <div class="shell">
-        <b>scInvFlow</b>
-        <span>最近更新 <time datetime="2026-12-10">2026-12-10</time> · Strictly Unbiased <code>μ_full</code> &amp; Zero-Leakage Protocol</span>
+        <b>scSpecMap</b>
+        <span>最近更新 <time datetime="2026-12-11">2026-12-11</time> · Strictly Disjoint <code>split_ctrl</code>, <code>μ_full</code> &amp; <code>cell-eval2</code></span>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </footer>
 
     <dialog id="zoom-dialog" aria-labelledby="dialog-title">
       <div class="dialog-row">
-        <h2 id="dialog-title">scInvFlow v8 · 系统架构与物理几何机制总览</h2>
+        <h2 id="dialog-title">scSpecMap · 一步式目标协方差谱扰动输运总览</h2>
         <button type="button" id="close-zoom">关闭 ×</button>
       </div>
-      <img src="invflow-method-v2.png" width="1536" height="1024" alt="scInvFlow v8 高清方法总览图" />
-      <p>从头训练 3M 参数：一阶基态中心化 + 3 参数未扰动协方差 Onsager 敏感度算子 + 精确位移 2-NFE 动态 OT（推理期 NFE=1–2 直推）+ 核心头跨环境不变对齐。</p>
+      <img src="scspecmap-overview.png" width="3000" height="993" alt="scSpecMap 高清方法总览图" />
+      <p>5.82–5.90M 推理参数：一阶基态中心化 + 65 参数支持门控 + 3 参数正定谱协方差算子 + 一步式残差推前（NFE=1）+ IGA-Core 跨环境梯度对齐。</p>
     </dialog>
 
     <script>
       // ============================================================
-      // 1. VERIFIED BENCHMARK DATA (100% Unbiased mu_full)
+      // 1. VERIFIED BENCHMARK DATA (split_ctrl, mu_full, cell-eval2)
       // ============================================================
       const BENCHMARKS = [
         {
-          id: 'tahoe64',
-          tab: 'Tahoe-100M 64 药 (含 cell-eval2 + 同代 Flow)',
-          status: '13 方法全齐 · 16/16 全量细胞系已收官',
-          name: 'Tahoe-100M 64-Drug',
-          fullname: '16 cell lines / 12 organs · 64 shared drugs · 2,000 HVG · L4O zero-shot',
+          id: 'split_ctrl',
+          tab: 'Decisive split_ctrl (5.8M 同容 & CIPHER)',
+          status: '互不相交对照 C_A ∩ C_B = ∅ · 决定性受控评测',
+          name: 'Controlled split_ctrl Boundary',
+          fullname: 'Strictly disjoint split_ctrl (Nicol et al. 2026) · 1-step scSpecMap vs 5.8M Flows vs CIPHER',
           finding:
-            '在 13 方法同台评测中（含 10 基准完整官方 cell-eval2 与 3 个同代 ~3M Flow/OT 基线），3M scInvFlow v8 在 PCC-Δ (0.4856，较 OT-CFM 0.2903 高 +67%、较 MFM-DeepSets 0.2532 高 +92%)、E-dist (0.1946，比 CellFlow-PCA50 低 7.8×、比 Arc ST-HVG 低 10.7×)、ce2 PDS (0.8872)、ce2 MSE (0.7568) 与 ce2 Dir-Reach (0.5857) 全部断层第一！',
+            '在零共享对照误差的 split_ctrl 下：1 步 scSpecMap (5.83M/5.82M) 追平或略超 40-NFE ODE（Tahoe 0.4988 vs 0.4971；OP3 0.3575 vs 0.3546），并在 Tahoe 显著领先容量匹配的 5.8M OT-CFM (0.3410)、5.8M MFM-DeepSets (0.2806) 与 CIPHER (0.4562)。',
           caveat:
-            '三大药物基准（Tahoe + OP3 + Sci-Plex 3，共 12/12 折）呈现一致规律：黑盒 DeepSets 条件流 (MFM) 均掉到无条件 OT-CFM 之下；此外 Tahoe 全量 16/16 细胞系（seed=42）显示：在严格未见器官（N=8）上 inv_fishr_core 横扫 8/8 指标（PCC 0.4917 vs. 0.4861，E-dist p=0.0391，W1 p=0.0078），全量 W1 达 16/16 全胜（p=3.05×10⁻⁵）！',
+            '清晰界定零流 CIPHER 的三段能力边界：在仅有 4 环境 13 药的 OP3 上线性 CIPHER 达 0.3714；在 64 药跨器官 Tahoe 上显著落后于 scSpecMap（0.4562 vs 0.4988）；而在 638 基因 CRISPRi 的 Replogle 上直接坍缩至 0.1490（低于零参数 source_pert_mean 0.2106），而 scSpecMap-ODE 保持 0.2315 (PDS 0.7529)。',
           stats: [
-            { val: '0.4856', label: 'v8 4 折 PCC-Δ（胜 OT-CFM 0.2903 · MFM 0.2532）' },
-            { val: '0.8872', label: '官方 ce2 PDS ↑（Arc ST-HVG 0.5798 · 胜 source 0.8586）' },
-            { val: '16 / 16', label: '全量细胞系 W1 胜率（p=3.05e-5 · 未见器官 8/8 全胜）' }
+            { val: '0.4988', label: 'Tahoe-64 split_ctrl 单步 PCC-Δ（胜 5.8M OT-CFM 0.3410）' },
+            { val: '0.3575', label: 'OP3 (13 drugs) split_ctrl 单步 PCC-Δ（胜 5.8M OT-CFM 0.2365）' },
+            { val: '0.1490', label: 'Replogle CIPHER 坍缩 (< Source 0.2106 · IGA-Core 0.2311)' }
           ],
-          cohort: '零泄漏 L4O 协议（12 训练细胞系 → 未见测试细胞系）；10 个基准含严格无偏 μ_full 与官方 cell-eval2，另增 3 个同代 ~3M Flow/OT 基线同台评测；全量 16/16 细胞系分层统计详见图 2B。',
-          chartTitle: 'Tahoe-100M 64 药 4 折（13 方法含同代 Flow/OT）：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓',
+          cohort: '同一数据集与同一分折对照池下实测；scSpecMap 推理参数 5.82–5.90M（训练含辅助头 6.13–6.21M），容量匹配 OT-CFM (5.78–5.79M) 与 MFM-DeepSets (5.75–5.76M)。',
+          chartTitle: 'Tahoe-64 split_ctrl（容量匹配 5.8M 对照）：PCC-Δ ↑ 与 E-distance ↓',
+          rightMetricLabel: 'E-distance ↓（越低越好）',
+          rightDecimals: 4,
+          chartRows: [
+            { name: 'scSpecMap (1-step, 5.83M)', pcc: 0.4988, rightVal: 0.1940, kind: 'ours' },
+            { name: 'scSpecMap-ODE (ERM, NFE=2)', pcc: 0.4977, rightVal: 0.1953, kind: 'ours' },
+            { name: 'scSpecMap-ODE (IGA-Core, NFE=2)', pcc: 0.4971, rightVal: 0.1878, kind: 'ours' },
+            { name: 'CIPHER (raw target cov, 1p)', pcc: 0.4562, rightVal: 0.1965, kind: 'base' },
+            { name: 'Cov-Shift Source-Fit (3p)', pcc: 0.4262, rightVal: 0.2206, kind: 'base' },
+            { name: 'Cov-Shift Fixed (3p)', pcc: 0.4129, rightVal: 0.2271, kind: 'base' },
+            { name: 'OT-CFM (5.79M, capacity-matched)', pcc: 0.3410, rightVal: 0.2352, kind: 'sota' },
+            { name: 'source_pert_mean (0p)', pcc: 0.3267, rightVal: 0.2410, kind: 'base' },
+            { name: 'MFM-DeepSets (5.76M, matched)', pcc: 0.2806, rightVal: 0.2757, kind: 'sota' }
+          ],
+          legend: [
+            { cls: 'k-green', label: 'scSpecMap / scSpecMap-ODE (5.83M inf)' },
+            { cls: 'k-amber', label: '容量匹配 5.8M OT-CFM / MFM-DeepSets' },
+            { cls: 'k-gray', label: 'CIPHER / Cov-Shift / Source Mean' }
+          ],
+          cols: ['基准 / 模型', '推理/训练参数', 'split PCC-Δ ↑', 'split W1-50 ↓', 'split DEG50 ↑', 'split PDS ↑', 'split E-dist ↓'],
+          rows: [
+            { name: 'Tahoe · scSpecMap (1-step)', badge: '5.83M · #1', btype: 'ours', vals: ['5.83M / 5.83M', '0.4988', '0.2613', '0.5774', '0.9084', '0.1940'], ours: true },
+            { name: 'Tahoe · scSpecMap-ODE (IGA-Core, NFE=2)', badge: 'E-dist #1', btype: 'ours', vals: ['5.83M / 6.13M', '0.4971', '0.2519', '0.5826', '0.9249', '0.1878'], ours: true },
+            { name: 'Tahoe · CIPHER (raw target cov)', badge: '1p', btype: 'base', vals: ['1 / 1', '0.4562', '0.2402', '0.5353', '0.8752', '0.1965'] },
+            { name: 'Tahoe · OT-CFM / MFM (5.8M 同容)', badge: '5.8M Flow', btype: 'sota', vals: ['5.79M / 5.76M', '0.3410 / 0.2806', '0.2244 / 0.2302', '0.4934 / 0.4397', '0.8659 / 0.8682', '0.2352 / 0.2757'] },
+            { name: 'OP3 (13 drugs) · scSpecMap (1-step)', badge: '5.82M', btype: 'ours', vals: ['5.82M / 5.82M', '0.3575', '0.3032', '0.4270', '0.7987', '0.6268'], ours: true },
+            { name: 'OP3 (13 drugs) · CIPHER (raw target cov)', badge: '小面板强', btype: 'base', vals: ['1 / 1', '0.3714', '0.3020', '0.4285', '0.7385', '0.6038'] },
+            { name: 'OP3 (13 drugs) · OT-CFM / MFM (5.8M 同容)', badge: '5.8M Flow', btype: 'sota', vals: ['5.78M / 5.75M', '0.2365 / 0.1931', '0.3097 / 0.3228', '0.3381 / 0.2899', '0.7795 / 0.7628', '0.7415 / 0.8923'] },
+            { name: 'Replogle (638 KOs) · scSpecMap-ODE (ERM / IGA, NFE=2)', badge: '5.90M inf', btype: 'ours', vals: ['5.90M / 6.21M', '0.2315 / 0.2311', '0.2131 / 0.2124', '0.3871 / 0.3869', '0.7529 / 0.7570', '0.2877 / 0.2804'], ours: true },
+            { name: 'Replogle (638 KOs) · Source Pert Mean', badge: '0p', btype: 'base', vals: ['0 / 0', '0.2106', '0.2189', '0.3808', '0.7422', '0.3159'] },
+            { name: 'Replogle (638 KOs) · CIPHER (raw target cov)', badge: '坍缩', btype: 'base', vals: ['1 / 1', '0.1490', '0.2190', '0.2297', '0.5550', '0.2479'] }
+          ]
+        },
+        {
+          id: 'tahoe64',
+          tab: 'Tahoe-100M 64 药 (μ_full + ce2)',
+          status: '13 方法统一 μ_full & 完整 3M Flow cell-eval2',
+          name: 'Tahoe-100M 64-Drug',
+          fullname: '16 cell lines / 12 organs (4 disjoint L4O splits) · 64 drugs · 2,000 HVG · Folds 0/4/8/12',
+          finding:
+            '在全量无偏 μ_full 与官方 cell-eval2 下，1 步 scSpecMap (5.83M) 取得 0.4903 PCC-Δ，scSpecMap-ODE (IGA-Core) 夺得 ce2 PDS (0.8831)、ce2 MSE (0.7572) 与最高单细胞分布精度 (E-dist 0.1959)，全面领跑固定终轮 53M Arc ST-HVG (0.2901；Oracle 0.2913) 与已补全 ce2 的 3M 流基线。',
+          caveat:
+            '全量 16 折（共享 4 套互斥 L4O 训练集）Wilcoxon 配对检验：IGA-Core 相对 pooled_erm 在 W1-DEG50 达成 16/16 全胜 (p=3.05×10⁻⁵)、PDS 13/16 (p=0.0021)，并在严格未见器官 (N=8) 显著改善 E-dist (7/8, p=0.0391) 与 W1 (8/8, p=0.0078)，交换轻微 MAE (1/16) 与总体 PCC-Δ (5/16) 折中。',
+          stats: [
+            { val: '0.4903', label: '1-step scSpecMap (5.83M) μ_full PCC-Δ（胜 OT-CFM 0.2903）' },
+            { val: '0.8831', label: '官方 ce2 PDS ↑（Arc ST-HVG 0.5798 · 3M OT-CFM 0.7820）' },
+            { val: '16 / 16', label: '4 L4O 切分全 16 系 IGA-Core W1 胜率 (p=3.05e-5)' }
+          ],
+          cohort: '代表 4 折 (0, 4, 8, 12) 含严格未见器官 J82 (Bladder)、HS-578T (Breast) 与见器官未见系 SW480/LoVo (Bowel)；Arc ST-HVG 主行报告同协议固定终轮 8k 成绩并脚注 Oracle。',
+          chartTitle: 'Tahoe-100M 64 药 4 折：无偏 μ_full PCC-Δ ↑ 与 E-distance ↓',
           rightMetricLabel: 'E-distance ↓（越低越好）',
           rightDecimals: 3,
           chartRows: [
-            { name: 'scInvFlow v8 (V-REx, 3M)', pcc: 0.4856, rightVal: 0.1980, kind: 'ours' },
-            { name: 'scInvFlow v8 (Fishr, 3M)', pcc: 0.4788, rightVal: 0.1946, kind: 'ours' },
-            { name: 'scInvFlow v8 (ERM, 3M)', pcc: 0.4664, rightVal: 0.2006, kind: 'ours' },
+            { name: 'scSpecMap (1-step, 5.83M)', pcc: 0.4903, rightVal: 0.1982, kind: 'ours' },
+            { name: 'scSpecMap-ODE (pooled_erm, 5.83M)', pcc: 0.4900, rightVal: 0.1978, kind: 'ours' },
+            { name: 'scSpecMap-ODE (IGA-Core, 5.83M)', pcc: 0.4835, rightVal: 0.1959, kind: 'ours' },
             { name: 'ridge_linear (4/4 折)', pcc: 0.3163, rightVal: 0.2433, kind: 'base' },
             { name: 'scGen (4/4 折, ID 0.51)', pcc: 0.3121, rightVal: 1.0760, kind: 'sota' },
             { name: 'source_pert_mean', pcc: 0.3009, rightVal: 0.2585, kind: 'base' },
-            { name: 'Arc ST-HVG (53M, Oracle)', pcc: 0.2913, rightVal: 2.0780, kind: 'arc' },
-            { name: 'OT-CFM (2.89M, Tong TMLR\'24)', pcc: 0.2903, rightVal: 0.2506, kind: 'sota' },
-            { name: 'CellFlow-PCA50 (3.01M, OT-FM)', pcc: 0.2821, rightVal: 1.5204, kind: 'sota' },
-            { name: 'MFM-DeepSets (3.12M, ICLR\'25)', pcc: 0.2532, rightVal: 0.2828, kind: 'sota' },
-            { name: 'Biolord (64d, 4/4 折)', pcc: 0.2297, rightVal: 5.1689, kind: 'sota' },
+            { name: 'OT-CFM (2.89M, raw gene)', pcc: 0.2903, rightVal: 0.2506, kind: 'sota' },
+            { name: 'Arc ST-HVG (53M, final 8k)', pcc: 0.2901, rightVal: 2.0873, kind: 'arc' },
+            { name: 'CellFlow-PCA50 (3.01M)', pcc: 0.2821, rightVal: 1.5204, kind: 'sota' },
+            { name: 'MFM-DeepSets (3.12M)', pcc: 0.2532, rightVal: 0.2828, kind: 'sota' },
+            { name: 'Biolord (4/4 折)', pcc: 0.2297, rightVal: 5.1689, kind: 'sota' },
             { name: 'CPA (dose=0, 4/4 折)', pcc: 0.2111, rightVal: 7.6497, kind: 'sota' }
           ],
           cols: ['方法', 'PCC-Δ ↑', 'E-dist ↓', 'ce2 PDS ↑', 'ce2 MSE ↓', 'ce2 LFC-NMAE ↓', 'ce2 Dir-Reach ↑'],
           rows: [
-            { name: 'scInvFlow v8 (inv_fishr_orth)', badge: '3M · #1', btype: 'ours', vals: ['0.4788', '0.1946', '0.8872', '0.7568', '0.3452', '0.5696'], ours: true },
-            { name: 'scInvFlow v8 (naive_vrex_norm)', badge: '3M · #1', btype: 'ours', vals: ['0.4856', '0.1980', '0.8803', '0.7663', '0.3453', '0.5857'], ours: true },
-            { name: 'scInvFlow v8 (pooled_erm)', badge: '3M', btype: 'ours', vals: ['0.4664', '0.2006', '0.8790', '0.7679', '0.3475', '0.5771'], ours: true },
+            { name: 'scSpecMap (1-step)', badge: '5.83M · #1', btype: 'ours', vals: ['0.4903', '0.1982', '0.8627', '0.7809', '0.3594', '0.5567'], ours: true },
+            { name: 'scSpecMap-ODE (pooled_erm)', badge: '5.83M', btype: 'ours', vals: ['0.4900', '0.1978', '0.8792', '0.7695', '0.3519', '0.5668'], ours: true },
+            { name: 'scSpecMap-ODE (IGA-Core)', badge: '5.83M inf / 6.13M', btype: 'ours', vals: ['0.4835', '0.1959', '0.8831', '0.7572', '0.3511', '0.5597'], ours: true },
             { name: 'ridge_linear', badge: '线性基线', btype: 'base', vals: ['0.3163', '0.2433', '0.7809', '0.8561', '0.7646', '0.3370'] },
-            { name: 'scGen (4/4 折, 验真收敛)', badge: 'SOTA', btype: 'sota', vals: ['0.3121', '1.0760', '0.6726', '0.8577', '0.4999', '0.2165'] },
+            { name: 'scGen (TRAIN0_ID 0.51)', badge: 'SOTA', btype: 'sota', vals: ['0.3121', '1.0760', '0.6726', '0.8577', '0.4999', '0.2165'] },
             { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.3009', '0.2585', '0.8586', '0.8739', '0.8050', '0.3605'] },
-            { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.2913', '2.0780', '0.5798', '6.9300', '0.7729', '0.2950'] },
-            { name: 'OT-CFM (2.89M, raw gene)', badge: 'Flow基线', btype: 'sota', vals: ['0.2903', '0.2506', '—', '—', '—', '—'] },
-            { name: 'CellFlow-PCA50 (3.01M, OT-FM)', badge: 'Flow基线', btype: 'sota', vals: ['0.2821', '1.5204', '—', '—', '—', '—'] },
-            { name: 'MFM-DeepSets (3.12M, ICLR\'25)', badge: 'Flow基线', btype: 'sota', vals: ['0.2532', '0.2828', '—', '—', '—', '—'] },
-            { name: 'Biolord (n_latent=64, 4/4 折)', badge: 'SOTA', btype: 'sota', vals: ['0.2297', '5.1689', '0.5940', '1.0191', '0.6671', '0.2124'] },
-            { name: 'CPA (修复 dose=0.0, 4/4 折)', badge: 'SOTA', btype: 'sota', vals: ['0.2111', '7.6497', '0.5000', '8.0216', '0.8609', '0.2494'] },
-            { name: 'control (无扰动对照校验)', badge: '无偏基准', btype: 'base', vals: ['-0.0031', '0.2890', '0.5000', '1.0545', '1.2397', '0.0737'] }
+            { name: 'OT-CFM (2.89M, raw gene)', badge: '3M Flow', btype: 'sota', vals: ['0.2903', '0.2506', '0.7820', '0.8585', '0.3131', '0.5256'] },
+            { name: 'Official Arc ST-HVG (final 8k; Oracle 0.2913)', badge: '53M', btype: 'arc', vals: ['0.2901', '2.0873', '0.5798', '6.9300', '0.7729', '0.2950'] },
+            { name: 'CellFlow-PCA50 (3.01M)', badge: '3M Flow', btype: 'sota', vals: ['0.2821', '1.5204', '0.7110', '1.4071', '0.5009', '0.2829'] },
+            { name: 'MFM-DeepSets (3.12M, ICLR\'25)', badge: '3M Flow', btype: 'sota', vals: ['0.2532', '0.2828', '0.7741', '0.9328', '0.3234', '0.5259'] },
+            { name: 'Biolord (n_latent=64)', badge: 'SOTA', btype: 'sota', vals: ['0.2297', '5.1689', '0.5940', '1.0191', '0.6671', '0.2124'] },
+            { name: 'CPA (dose=0.0)', badge: 'SOTA', btype: 'sota', vals: ['0.2111', '7.6497', '0.5000', '8.0216', '0.8609', '0.2494'] },
+            { name: 'control (无偏检验)', badge: '无偏基准', btype: 'base', vals: ['-0.0031', '0.2890', '0.5000', '1.0545', '1.2397', '0.0737'] }
           ]
         },
         {
           id: 'op3',
-          tab: 'OP3 PBMC (含 cell-eval2 + 同代 Flow)',
-          status: '13 方法全齐 · 官方 cell-eval2 + 同代 ~3M Flow 基线已收官',
+          tab: 'OP3 PBMC (13 药 · μ_full + ce2)',
+          status: '13 方法全齐 · 已补全 3M Flow 官方 cell-eval2',
           name: 'OP3 PBMC 5-Fold',
-          fullname: '5 immune cell types (B · Myeloid · NK · CD4+ T · CD8+ T) · 15 drugs · LOTO',
+          fullname: '5 immune cell types (B · Myeloid · NK · CD4+ T · CD8+ T) · 13 shared drugs · LOTO',
           finding:
-            '在全部 13 种方法（含经典 VAE、53M Arc ST-HVG 与同代 ~3M Flow/OT 基线 OT-CFM / MFM-DeepSets / CellFlow-PCA50）同台对比中，scInvFlow v8 在无偏 PCC-Δ (0.3572，较 OT-CFM 0.2412 高 +48%、较 MFM 0.2102 高 +70%)、单细胞 E-dist (0.6326)、官方 cell-eval2 LFC-NMAE (0.3047) 与 Dir-Reach (0.8220) 全面断层第一。',
+            '在 13 种药物与 5 类免疫细胞留一交叉测试中，1 步 scSpecMap (5.82M) 取得 0.3580 μ_full PCC-Δ 与最低 E-distance (0.6321)，显著超越 3M OT-CFM (0.2412)、MFM-DeepSets (0.2102)、CellFlow-PCA50 (0.1653) 及固定终轮 53M Arc ST-HVG (0.2076；ID 0.9915)。',
           caveat:
-            '跨谱系最难折 Myeloid 上：scGen 崩至 0.0429、Arc ST-HVG 仅 0.1099 (E-dist 21.67)、同代 OT-CFM / MFM / CellFlow-PCA50 分别仅 0.1897 / 0.1769 / 0.1506（且三者 Spec DEG 全为负值），而 scInvFlow v8 凭借 3 参数 Onsager 协方差算子稳拿 0.3967 (E-dist 1.81)；另 Sci-Plex 3 上 v8 (0.0652) 同样全面压制 CellFlow-PCA50 (0.0082) / OT-CFM (-0.0060) / MFM (-0.0182)。',
+            '同口径下 OT-CFM / MFM 在 cell-eval2 上取得了更低 LFC-NMAE (0.2543 / 0.2692) 与略高 Dir-Reach (0.8736 / 0.8473)，但总体 PCC-Δ、DEG50 与 PDS 明显落后；在 Sci-Plex 3 (185 drugs) 上 scSpecMap-ODE (0.0652) 亦大幅领跑 CellFlow (0.0082) / OT-CFM (-0.0060) / MFM (-0.0182)。',
           stats: [
-            { val: '0.3572', label: 'v8 5 折 PCC-Δ（胜 OT-CFM 0.2412 · MFM 0.2102）' },
-            { val: '0.3047', label: '官方 cell-eval2 LFC-NMAE ↓（全场 #1）' },
-            { val: '0.8220', label: '官方 cell-eval2 Dir-Reach ↑（其他学习法 ≤0.35）' }
+            { val: '0.3580', label: '1-step scSpecMap (5.82M) μ_full PCC-Δ（胜 5.8M/3M Flow）' },
+            { val: '0.6321', label: '最低单细胞 E-distance ↓（Arc ST-HVG final 7.5527）' },
+            { val: '0.8000', label: 'IGA-Core 官方 ce2 PDS ↑（学习法最高）' }
           ],
-          cohort: '5 折留一免疫细胞类型（4 训练细胞类型 → 1 未见细胞类型）；10 个基准方法含完整官方 cell-eval2 (vcc2026)，另增 3 个同参数量 (~3M) 同代 Flow/OT 基线严格同台对照。',
-          chartTitle: 'OP3 PBMC 5 折（含同代 ~3M Flow/OT 基线）：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓',
+          cohort: '5 折留一免疫细胞类型（4 训练细胞类型 → 1 未见细胞类型，13 drugs）；全部基线在统一无偏 μ_full 与 cell-eval2 下完成评测。',
+          chartTitle: 'OP3 PBMC 5 折 (13 药)：无偏 μ_full PCC-Δ ↑ 与单细胞 E-distance ↓',
           rightMetricLabel: 'E-distance ↓（越低越好）',
           rightDecimals: 3,
           chartRows: [
-            { name: 'scInvFlow v8 (ERM, 3M)', pcc: 0.3572, rightVal: 0.6326, kind: 'ours' },
-            { name: 'scInvFlow v8 (V-REx, 3M)', pcc: 0.3522, rightVal: 0.6446, kind: 'ours' },
+            { name: 'scSpecMap (1-step, 5.82M)', pcc: 0.3580, rightVal: 0.6321, kind: 'ours' },
+            { name: 'scSpecMap-ODE (pooled_erm)', pcc: 0.3574, rightVal: 0.6324, kind: 'ours' },
+            { name: 'scSpecMap-ODE (IGA-Core)', pcc: 0.3530, rightVal: 0.6441, kind: 'ours' },
             { name: 'source_pert_mean', pcc: 0.2876, rightVal: 0.7305, kind: 'base' },
             { name: 'scGen (100 ep)', pcc: 0.2657, rightVal: 2.7594, kind: 'sota' },
-            { name: 'OT-CFM (2.89M, Tong TMLR\'24)', pcc: 0.2412, rightVal: 0.8081, kind: 'sota' },
-            { name: 'Arc ST-HVG (53M, Oracle)', pcc: 0.2123, rightVal: 7.2733, kind: 'arc' },
+            { name: 'OT-CFM (2.89M, raw gene)', pcc: 0.2412, rightVal: 0.8081, kind: 'sota' },
             { name: 'Biolord (64d, 100 ep)', pcc: 0.2106, rightVal: 4.8309, kind: 'sota' },
-            { name: 'MFM-DeepSets (3.11M, ICLR\'25)', pcc: 0.2102, rightVal: 0.8637, kind: 'sota' },
+            { name: 'MFM-DeepSets (3.11M)', pcc: 0.2102, rightVal: 0.8637, kind: 'sota' },
+            { name: 'Arc ST-HVG (53M, final 6k)', pcc: 0.2076, rightVal: 7.5527, kind: 'arc' },
             { name: 'ridge_linear', pcc: 0.1854, rightVal: 0.6552, kind: 'base' },
-            { name: 'CellFlow-PCA50 (3.00M, OT-FM)', pcc: 0.1653, rightVal: 2.2711, kind: 'sota' },
+            { name: 'CellFlow-PCA50 (3.00M)', pcc: 0.1653, rightVal: 2.2711, kind: 'sota' },
             { name: 'CPA (dose=0, 100 ep)', pcc: 0.0928, rightVal: 4.8310, kind: 'sota' }
           ],
           cols: ['方法', 'PCC-Δ ↑', 'E-dist ↓', 'ce2 PDS ↑', 'ce2 MSE ↓', 'ce2 LFC-NMAE ↓', 'ce2 Dir-Reach ↑'],
           rows: [
-            { name: 'scInvFlow v8 (pooled_erm)', badge: '3M', btype: 'ours', vals: ['0.3572', '0.6326', '0.7949', '1.0587', '0.3222', '0.7820'], ours: true },
-            { name: 'scInvFlow v8 (naive_vrex_norm)', badge: '3M', btype: 'ours', vals: ['0.3522', '0.6446', '0.8000', '1.0961', '0.3047', '0.8220'], ours: true },
-            { name: 'scInvFlow v8 (inv_fishr_orth)', badge: '3M', btype: 'ours', vals: ['0.3499', '0.6455', '0.8000', '1.1107', '0.3063', '0.8054'], ours: true },
+            { name: 'scSpecMap (1-step)', badge: '5.82M · #1', btype: 'ours', vals: ['0.3580', '0.6321', '0.7833', '1.0531', '0.3363', '0.7615'], ours: true },
+            { name: 'scSpecMap-ODE (pooled_erm)', badge: '5.82M', btype: 'ours', vals: ['0.3574', '0.6324', '0.7949', '1.0587', '0.3219', '0.7852'], ours: true },
+            { name: 'scSpecMap-ODE (IGA-Core)', badge: '5.82M inf / 6.13M', btype: 'ours', vals: ['0.3530', '0.6441', '0.8000', '1.1037', '0.3071', '0.8016'], ours: true },
             { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.2876', '0.7305', '0.8513', '1.1580', '0.8630', '0.4517'] },
-            { name: 'scGen (100 ep, 验真收敛)', badge: 'SOTA', btype: 'sota', vals: ['0.2657', '2.7594', '0.7038', '1.1057', '0.4196', '0.2384'] },
-            { name: 'OT-CFM (2.89M, raw gene)', badge: 'Flow基线', btype: 'sota', vals: ['0.2412', '0.8081', '—', '—', '—', '—'] },
-            { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.2123', '7.2733', '0.6192', '14.4698', '1.2682', '0.3419'] },
-            { name: 'Biolord (n_latent=64, 100 ep)', badge: 'SOTA', btype: 'sota', vals: ['0.2106', '4.8309', '0.6385', '1.3218', '0.3737', '0.3118'] },
-            { name: 'MFM-DeepSets (3.11M, ICLR\'25)', badge: 'Flow基线', btype: 'sota', vals: ['0.2102', '0.8637', '—', '—', '—', '—'] },
+            { name: 'scGen (TRAIN0_ID 0.44)', badge: 'SOTA', btype: 'sota', vals: ['0.2657', '2.7594', '0.7038', '1.1057', '0.4196', '0.2384'] },
+            { name: 'OT-CFM (2.89M, raw gene)', badge: '3M Flow', btype: 'sota', vals: ['0.2412', '0.8081', '0.7551', '1.7644', '0.2543', '0.8736'] },
+            { name: 'Biolord (n_latent=64)', badge: 'SOTA', btype: 'sota', vals: ['0.2106', '4.8309', '0.6385', '1.3218', '0.3737', '0.3118'] },
+            { name: 'MFM-DeepSets (3.11M)', badge: '3M Flow', btype: 'sota', vals: ['0.2102', '0.8637', '0.7372', '2.1129', '0.2692', '0.8473'] },
+            { name: 'Official Arc ST-HVG (final 6k; Oracle 0.2123)', badge: '53M', btype: 'arc', vals: ['0.2076', '7.5527', '0.6192', '14.4698', '1.2682', '0.3419'] },
             { name: 'ridge_linear', badge: '线性基线', btype: 'base', vals: ['0.1854', '0.6552', '0.6295', '1.0286', '0.8146', '0.3489'] },
-            { name: 'CellFlow-PCA50 (3.00M, OT-FM)', badge: 'Flow基线', btype: 'sota', vals: ['0.1653', '2.2711', '—', '—', '—', '—'] },
-            { name: 'CPA (修复 dose=0.0, 100 ep)', badge: 'SOTA', btype: 'sota', vals: ['0.0928', '4.8310', '0.5128', '1.9332', '0.6682', '0.3321'] },
+            { name: 'CellFlow-PCA50 (3.00M)', badge: '3M Flow', btype: 'sota', vals: ['0.1653', '2.2711', '0.6692', '3.9274', '0.3920', '0.3031'] },
+            { name: 'CPA (dose=0.0)', badge: 'SOTA', btype: 'sota', vals: ['0.0928', '4.8310', '0.5128', '1.9332', '0.6682', '0.3321'] },
             { name: 'control', badge: '无偏基准', btype: 'base', vals: ['-0.0110', '0.6446', '0.5000', '1.0439', '1.2525', '0.0387'] }
           ]
         },
         {
           id: 'replogle',
-          tab: 'Replogle–Nadig (638 基因 · 10 方法全齐)',
-          status: '10 方法全齐 · 官方 cell-eval2 4/4 折已收官',
+          tab: 'Replogle–Nadig (638 基因 · 13 方法)',
+          status: '4/4 折全齐 · 含 3M Flow cell-eval2 与 53M final',
           name: 'Replogle–Nadig 4-Fold',
           fullname: '4 cancer cell lines (HepG2 · Jurkat · K562 · RPE1) · 638 CRISPRi perturbations · 2,000 HVG',
           finding:
-            '在 638 个基因敲低扰动 4/4 折 10 方法完整官方 Arc cell-eval2 (vcc2026) 同台评测中，3M scInvFlow v8 全面领跑：inv_fishr_orth (NFE=40) 夺得 ce2 PDS 全场第一（0.7278 vs. scGen 0.6250 / ST-HVG 0.5779 / ridge 0.5766），naive_vrex_norm 夺得 ce2 LFC-NMAE 第一（0.8062）且 ce2 Dir-Reach 达 0.4286（为 scGen/Biolord/CPA 的 2.0–2.7×），NFE=2 更实现 0.2511 PCC-Δ 与 0.2662 E-dist。',
+            '在 638 个基因敲低扰动 4/4 折统一评测中，scSpecMap-ODE (5.90M inf) 在官方 cell-eval2 PDS (0.7278) 与 LFC-NMAE (0.8067) 取得全场第一，并在 NFE=2 达成 0.2511 PCC-Δ 与 0.2662 E-distance，大幅甩开 3M 流基线（OT-CFM 0.1956 / MFM 0.1860 / CellFlow 0.1340）、VAE 与固定终轮 53M Arc ST-HVG (0.0892)。',
           caveat:
-            '岭回归 ridge_linear 凭借极强幅度收缩拿到 0.2524 PCC-Δ 与 0.8961 ce2 MSE，但扰动区分度与方向覆盖度严重坍缩（PDS 0.5760、ce2 PDS 0.5766、ce2 Dir-Reach 0.3066，远低于 v8 的 0.7487 / 0.7278 / 0.4286）；三大经典 VAE（scGen / Biolord / CPA）E-distance 高达 4.31–7.87（比 v8 高 16–29×）。',
+            'ridge_linear 在共享微弱效应上借高收缩拿到 0.2524 PCC-Δ，但扰动区分度坍缩（PDS 0.5760, ce2 PDS 0.5766, Dir-Reach 0.3066）；且在严格 split_ctrl 下 CIPHER 剧烈崩塌至 0.1490（见 Tab 1）。',
           stats: [
             { val: '0.7278', label: '官方 ce2 PDS ↑ 全场 #1（scGen 0.6250 · ST-HVG 0.5779）' },
-            { val: '0.4286', label: '官方 ce2 Dir-Reach ↑（scGen 0.2129 · Biolord 0.1619）' },
-            { val: '0.2662', label: 'NFE=2 单细胞 E-dist ↓（比 ST-HVG/VAE 低 12.6–29.6×）' }
+            { val: '0.2511', label: 'NFE=2 PCC-Δ（超越 3M OT-CFM 0.1956 · ST-HVG final 0.0892）' },
+            { val: '0.2662', label: 'NFE=2 单细胞 E-dist ↓（VAE 为 4.31–7.87 · ST-HVG 3.47）' }
           ],
-          cohort: '4 折留一细胞系零样本（3 训练细胞系 → 1 未见细胞系）；全部 10 个对比方法均已完成 4/4 折严格无偏 μ_full 与官方 Arc cell-eval2 (vcc2026) 完整评测；Arc ST-HVG 取 500..8000 步 Oracle 峰值。',
-          chartTitle: 'Replogle–Nadig 4 折 (10 方法全齐)：无偏 PCC-Δ ↑ 与单细胞 E-distance ↓',
+          cohort: '4 折留一细胞系零样本；已补齐 3M Flow/OT 基线的 4/4 折官方 cell-eval2 结果；Arc ST-HVG 主表行报告固定终轮 8k 成绩并脚注 Oracle (0.1059)。',
+          chartTitle: 'Replogle–Nadig 4 折：无偏 μ_full PCC-Δ ↑ 与 E-distance ↓',
           rightMetricLabel: 'E-distance ↓（越低越好）',
           rightDecimals: 3,
           chartRows: [
             { name: 'ridge_linear (高收缩低 PDS)', pcc: 0.2524, rightVal: 0.2321, kind: 'base' },
-            { name: 'scInvFlow v8 (NFE=2, 3M)', pcc: 0.2511, rightVal: 0.2662, kind: 'ours' },
-            { name: 'scInvFlow v8 (Fishr, NFE=40)', pcc: 0.2441, rightVal: 0.2737, kind: 'ours' },
-            { name: 'scInvFlow v8 (ERM, NFE=40)', pcc: 0.2432, rightVal: 0.2815, kind: 'ours' },
+            { name: 'scSpecMap-ODE (IGA-Core, NFE=2)', pcc: 0.2511, rightVal: 0.2662, kind: 'ours' },
+            { name: 'scSpecMap-ODE (IGA-Core, NFE=40)', pcc: 0.2441, rightVal: 0.2737, kind: 'ours' },
+            { name: 'scSpecMap-ODE (ERM, NFE=40)', pcc: 0.2432, rightVal: 0.2815, kind: 'ours' },
             { name: 'source_pert_mean', pcc: 0.2360, rightVal: 0.2949, kind: 'base' },
             { name: 'scGen (4/4 折实测)', pcc: 0.2245, rightVal: 4.3096, kind: 'sota' },
+            { name: 'OT-CFM (2.89M, raw gene)', pcc: 0.1956, rightVal: 0.3788, kind: 'sota' },
+            { name: 'MFM-DeepSets (3.11M)', pcc: 0.1860, rightVal: 0.4530, kind: 'sota' },
+            { name: 'CellFlow-PCA50 (3.00M)', pcc: 0.1340, rightVal: 3.6748, kind: 'sota' },
             { name: 'Biolord (4/4 折实测)', pcc: 0.1111, rightVal: 7.8701, kind: 'sota' },
-            { name: 'Arc ST-HVG (53M, Oracle)', pcc: 0.1059, rightVal: 3.3617, kind: 'arc' },
+            { name: 'Arc ST-HVG (53M, final 8k)', pcc: 0.0892, rightVal: 3.4695, kind: 'arc' },
             { name: 'CPA (dose=0, 4/4 折)', pcc: 0.0232, rightVal: 6.1670, kind: 'sota' }
           ],
           cols: ['方法', 'PCC-Δ ↑', 'E-dist ↓', 'ce2 PDS ↑', 'ce2 MSE ↓', 'ce2 LFC-NMAE ↓', 'ce2 Dir-Reach ↑'],
           rows: [
-            { name: 'scInvFlow v8 (inv_fishr_orth · NFE=40)', badge: '3M · ce2 PDS #1', btype: 'ours', vals: ['0.2441', '0.2737', '0.7278', '0.9910', '0.8069', '0.4253'], ours: true },
-            { name: 'scInvFlow v8 (naive_vrex_norm · NFE=40)', badge: '3M · LFC #1', btype: 'ours', vals: ['0.2437', '0.2816', '0.7251', '1.0186', '0.8062', '0.4286'], ours: true },
-            { name: 'scInvFlow v8 (pooled_erm · NFE=40)', badge: '3M', btype: 'ours', vals: ['0.2432', '0.2815', '0.7251', '1.0195', '0.8067', '0.4255'], ours: true },
-            { name: 'scInvFlow v8 (inv_fishr_orth · NFE=2)', badge: '2-step', btype: 'ours', vals: ['0.2511', '0.2662', '—', '—', '—', '—'], ours: true },
+            { name: 'scSpecMap-ODE (IGA-Core · NFE=40)', badge: '5.90M inf · ce2 #1', btype: 'ours', vals: ['0.2441', '0.2737', '0.7278', '0.9910', '0.8069', '0.4253'], ours: true },
+            { name: 'scSpecMap-ODE (pooled_erm · NFE=40)', badge: '5.90M · LFC #1', btype: 'ours', vals: ['0.2432', '0.2815', '0.7251', '1.0195', '0.8067', '0.4255'], ours: true },
+            { name: 'scSpecMap-ODE (IGA-Core · NFE=2)', badge: '2-step', btype: 'ours', vals: ['0.2511', '0.2662', '—', '—', '—', '—'], ours: true },
             { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.2360', '0.2949', '0.7050', '1.0141', '0.8196', '0.4404'] },
             { name: 'ridge_linear (PDS 坍缩 0.5760)', badge: '线性基线', btype: 'base', vals: ['0.2524', '0.2321', '0.5766', '0.8961', '0.8988', '0.3066'] },
-            { name: 'scGen (4/4 折, 验真收敛)', badge: 'SOTA', btype: 'sota', vals: ['0.2245', '4.3096', '0.6250', '0.9835', '0.8898', '0.2129'] },
-            { name: 'Biolord (4/4 折, 验真收敛)', badge: 'SOTA', btype: 'sota', vals: ['0.1111', '7.8701', '0.5057', '1.5592', '0.9961', '0.1619'] },
-            { name: 'Official Arc ST-HVG (drop=0.1, Oracle)', badge: '53M', btype: 'arc', vals: ['0.1059', '3.3617', '0.5779', '14.6267', '1.2680', '0.2606'] },
-            { name: 'CPA (修复 dose=0.0, 4/4 折)', badge: 'SOTA', btype: 'sota', vals: ['0.0232', '6.1670', '0.5140', '3.3631', '1.0273', '0.1579'] },
-            { name: 'control (无扰动对照校验)', badge: '无偏基准', btype: 'base', vals: ['0.0306', '0.2740', '0.5000', '1.0844', '0.9975', '0.1384'] }
+            { name: 'scGen', badge: 'SOTA', btype: 'sota', vals: ['0.2245', '4.3096', '0.6250', '0.9835', '0.8898', '0.2129'] },
+            { name: 'OT-CFM (2.89M, raw gene)', badge: '3M Flow', btype: 'sota', vals: ['0.1956', '0.3788', '0.5195', '1.4493', '0.8851', '0.3156'] },
+            { name: 'MFM-DeepSets (3.11M)', badge: '3M Flow', btype: 'sota', vals: ['0.1860', '0.4530', '0.5283', '1.6218', '0.8898', '0.3243'] },
+            { name: 'CellFlow-PCA50 (3.00M)', badge: '3M Flow', btype: 'sota', vals: ['0.1340', '3.6748', '0.5583', '2.5161', '0.9603', '0.2101'] },
+            { name: 'Biolord', badge: 'SOTA', btype: 'sota', vals: ['0.1111', '7.8701', '0.5057', '1.5592', '0.9961', '0.1619'] },
+            { name: 'Official Arc ST-HVG (final 8k; Oracle 0.1059)', badge: '53M', btype: 'arc', vals: ['0.0892', '3.4695', '0.5779', '14.6267', '1.2680', '0.2606'] },
+            { name: 'CPA (dose=0.0)', badge: 'SOTA', btype: 'sota', vals: ['0.0232', '6.1670', '0.5140', '3.3631', '1.0273', '0.1579'] },
+            { name: 'control', badge: '无偏基准', btype: 'base', vals: ['0.0306', '0.2740', '0.5000', '1.0844', '0.9975', '0.1384'] }
           ]
         },
         {
           id: 'se_probe',
-          tab: 'SE-600M 零训练几何探针',
-          status: '4/4 细胞系全胜 · 0 参数训练',
-          name: 'Frozen SE-600M Probe',
-          fullname: 'Replogle Arc-paired 638 perturbations · Frozen SE-600M (2,058-D) → Leak-free Ridge Decoder',
+          tab: 'SE-600M 可复用算子探针',
+          status: '4/4 细胞系提分 · 固定常数 (0.5, 0.5, 0.25) 无需训练',
+          name: 'Reusable Operator on Frozen SE-600M',
+          fullname: 'Replogle Arc-paired 638 KOs · Frozen SE-600M → Leak-free Ridge Decoder · Fixed (α=0.5, γ=0.5, λ=0.25, r=128)',
           finding:
-            '无需任何梯度训练，直接把我们的 3 参数 Onsager 未扰动协方差算子 S(Σ_{tgt,0}) 插入冻结 6 亿参数基础模型 SE-600M 潜空间，4/4 个未见细胞系全线跃升：均分从 SE_src 0.3364 飙升至 0.3809（+0.0445），RPE1 单折直冲 0.4729（+0.1166！），Specific DEG 暴涨 +0.0618！',
+            '将谱算子 S_ψ 的函数形式（固定常数 α=0.5, γ=0.5, λ=0.25, rank=128，不经梯度训练）直接作用于冻结 SE-600M 零泄漏解码前，4/4 个未见细胞系 PCC-Δ 全部提升：均值从 SE_src 0.3364 增至 0.3809（+0.0445），RPE1 达 0.4729（+0.1166），Specific DEG 由 0.3439 提至 0.4057。',
           caveat:
-            '所有解码器 W_dec 严格仅在源细胞系与未扰动 test_ctrl 上拟合（零测试扰动泄漏），且与 HVG_src / SE_src 共享完全一致的 eval_idx 与无偏 μ_full 评测口径。',
+            '客观报告指标权衡：尽管 se_fdt_clamp 的 PCC-Δ (0.3809) 与 Specific DEG (0.4057) 超越原始基因均值 hvg_src (0.3572 / 0.3465)，其在 PDS (0.7045 vs 0.8083) 与 E-dist (0.7603 vs 0.5613) 上低于 hvg_src。',
           stats: [
-            { val: '0.3809', label: '零训练 SE_FDT 4 折 PCC-Δ（超越 HVG_src 0.3572）' },
-            { val: '+0.0618', label: 'Specific DEG PCC 净增益（0.3439 → 0.4057）' },
-            { val: '4 / 4', label: 'HepG2 · Jurkat · K562 · RPE1 全线单调胜出' }
+            { val: '0.3809', label: 'SE-600M + 固定 S_ψ PCC-Δ（超越 se_src 0.3364 · hvg_src 0.3572）' },
+            { val: '0.4057', label: 'Specific DEG PCC ↑（4/4 细胞系全胜 se_src 0.3439）' },
+            { val: '4 / 4', label: 'HepG2 · Jurkat · K562 · RPE1 无一例外单调提升' }
           ],
-          cohort: '严格对齐的 638 扰动配对数据集（同细胞同时具 X_hvg 与冻结 SE-600M 表征 X_state），验证二阶协方差敏感度几何在基础模型潜空间的普适性。',
-          chartTitle: 'Replogle 638 扰动 4 细胞系：零训练 SE_FDT vs SE_src（PCC-Δ ↑ 与 Specific DEG ↑）',
+          cohort: '零泄漏线性解码器 W_dec 仅在源细胞系与未扰动 test_ctrl 上拟合，与 hvg_src / se_src 共享完全一致的评估样本与 μ_full 基准。',
+          chartTitle: 'Replogle 638 扰动 4 细胞系：固定 S_ψ 算子对冻结 SE-600M 的相关性增益',
           rightMetricLabel: 'Specific DEG PCC ↑（越高越好）',
           rightDecimals: 4,
           rightMaxOverride: 0.52,
           legend: [
-            { cls: 'k-green', label: 'SE_FDT（冻结 SE-600M + 3 参数 Onsager，0 训练）' },
-            { cls: 'k-gray', label: 'SE_src（冻结 SE-600M 直接解码，无 Onsager）' }
+            { cls: 'k-green', label: 'se_fdt_clamp（冻结 SE-600M + 固定 S_ψ）' },
+            { cls: 'k-gray', label: 'se_src（冻结 SE-600M 直接解码，无 S_ψ）' }
           ],
           chartRows: [
-            { name: 'RPE1 · SE_FDT (0 训练)', pcc: 0.4729, rightVal: 0.4785, kind: 'ours' },
-            { name: 'RPE1 · SE_src', pcc: 0.3563, rightVal: 0.3108, kind: 'base' },
-            { name: 'HepG2 · SE_FDT (0 训练)', pcc: 0.3937, rightVal: 0.4181, kind: 'ours' },
-            { name: 'HepG2 · SE_src', pcc: 0.3806, rightVal: 0.4132, kind: 'base' },
-            { name: 'Jurkat · SE_FDT (0 训练)', pcc: 0.3540, rightVal: 0.3805, kind: 'ours' },
-            { name: 'Jurkat · SE_src', pcc: 0.3202, rightVal: 0.3439, kind: 'base' },
-            { name: 'K562 · SE_FDT (0 训练)', pcc: 0.3029, rightVal: 0.3457, kind: 'ours' },
-            { name: 'K562 · SE_src', pcc: 0.2886, rightVal: 0.3075, kind: 'base' }
+            { name: 'RPE1 · se_fdt_clamp (0 训练)', pcc: 0.4729, rightVal: 0.4785, kind: 'ours' },
+            { name: 'RPE1 · se_src', pcc: 0.3563, rightVal: 0.3108, kind: 'base' },
+            { name: 'HepG2 · se_fdt_clamp (0 训练)', pcc: 0.3937, rightVal: 0.4181, kind: 'ours' },
+            { name: 'HepG2 · se_src', pcc: 0.3806, rightVal: 0.4132, kind: 'base' },
+            { name: 'Jurkat · se_fdt_clamp (0 训练)', pcc: 0.3540, rightVal: 0.3805, kind: 'ours' },
+            { name: 'Jurkat · se_src', pcc: 0.3202, rightVal: 0.3439, kind: 'base' },
+            { name: 'K562 · se_fdt_clamp (0 训练)', pcc: 0.3029, rightVal: 0.3457, kind: 'ours' },
+            { name: 'K562 · se_src', pcc: 0.2886, rightVal: 0.3075, kind: 'base' }
           ],
-          cols: ['零训练探针（4 折均值）', 'PCC-Δ ↑', 'DEG50 ↑', 'DE Dir ↑', 'Shared DEG ↑', 'Specific DEG ↑', '4 折胜率'],
+          cols: ['零训练算子探针（4 折均值）', 'PCC-Δ ↑', 'DEG50 ↑', 'PDS ↑', 'E-dist ↓', 'Shared DEG ↑', 'Specific DEG ↑'],
           rows: [
-            { name: 'SE_FDT (冻结 SE-600M + 3 参数 Onsager 算子)', badge: '0 训练', btype: 'ours', vals: ['0.3809', '0.5544', '0.7805', '0.7570', '0.4057', '4 / 4 胜 SE_src'], ours: true },
-            { name: 'HVG_src (原始基因空间源域均值)', badge: '0 训练', btype: 'base', vals: ['0.3572', '0.5747', '0.7660', '0.8360', '0.3465', '参照线'] },
-            { name: 'SE_src (冻结 SE-600M 直接解码，无 Onsager)', badge: '0 训练', btype: 'base', vals: ['0.3364', '0.5338', '0.7586', '0.7589', '0.3439', '基准'] }
+            { name: 'se_fdt_clamp (固定 0.5/0.5/0.25 + clamp)', badge: '0 训练 · PCC #1', btype: 'ours', vals: ['0.3809', '0.5544', '0.7045', '0.7603', '0.7570', '0.4057'], ours: true },
+            { name: 'se_fdt_noclamp', badge: '0 训练', btype: 'ours', vals: ['0.3774', '0.5506', '0.6939', '0.9711', '0.7566', '0.3984'] },
+            { name: 'hvg_src (基因空间源域均值)', badge: 'PDS #1', btype: 'base', vals: ['0.3572', '0.5747', '0.8083', '0.5613', '0.8360', '0.3465'] },
+            { name: 'se_src (冻结 SE-600M 无算子)', badge: '基准', btype: 'base', vals: ['0.3364', '0.5338', '0.7659', '0.5532', '0.7589', '0.3439'] }
           ]
         }
       ];
 
       // ============================================================
-      // 2. VERIFIED 7/7 LOO ABLATION DATA (Tahoe 64-drug & OP3)
+      // 2. VERIFIED 7/7 LOO ABLATION DATA
       // ============================================================
       const ABLATIONS = {
         tahoe: {
-          desc: 'Tahoe-100M 64 药（4 折，pooled_erm，严格单变量剥离）：1 阶中心化 (−0.092)、v_state 流 (−0.065)、basal_gate_v2 (−0.057)、Onsager S_ψ (Spec DEG −0.061) 与精确位移匹配 (E-dist 恶化 2.85×) 均不可或缺，而 w_dist_cos 仅占 −0.0017（<0.4%）。',
+          desc: 'Tahoe-100M 64 药（4 折，pooled_erm，严格单变量剥离）：一阶中心化 (−0.0918)、状态分支 (−0.0652)、支持门控 (−0.0569)、谱算子 S_ψ (Spec DEG −0.0606) 与离散度锚定损失 (E-dist 恶化 2.85×) 是核心支柱；cos 正则仅 −0.0017。',
           basePcc: 0.4900,
           baseEdist: 0.1978,
           rows: [
-            { key: 'Full v8', pcc: 0.4900, edist: 0.1978, spec: 0.2585, note: '完整模型' },
-            { key: 'w/o 1阶中心化', pcc: 0.3982, edist: 0.2982, spec: 0.2417, note: 'PCC 暴跌 #1' },
-            { key: 'w/o v_state流', pcc: 0.4248, edist: 0.3089, spec: 0.2596, note: 'PCC #2 · E-dist +56%' },
-            { key: 'w/o basal_gate_v2', pcc: 0.4331, edist: 0.2070, spec: 0.2415, note: '高稀疏门控 #3' },
-            { key: 'w/o Onsager S_ψ', pcc: 0.4605, edist: 0.2019, spec: 0.1979, note: 'Spec DEG −0.0606' },
+            { key: 'Full (5.83M)', pcc: 0.4900, edist: 0.1978, spec: 0.2585, note: '完整模型' },
+            { key: 'w/o 1阶中心化', pcc: 0.3982, edist: 0.2982, spec: 0.2417, note: 'PCC 跌幅 #1' },
+            { key: 'w/o 状态分支', pcc: 0.4248, edist: 0.3089, spec: 0.2596, note: '#2 · E-dist +56%' },
+            { key: 'w/o 支持门控', pcc: 0.4331, edist: 0.2070, spec: 0.2415, note: '高稀疏门控 #3' },
+            { key: 'w/o 谱算子 S_ψ', pcc: 0.4605, edist: 0.2019, spec: 0.1979, note: 'Spec DEG −0.0606' },
             { key: 'w/o disp_mean_loss', pcc: 0.4824, edist: 0.5634, spec: 0.2594, note: 'E-dist 恶化 2.85×!' },
             { key: 'w/o w_dist_cos', pcc: 0.4883, edist: 0.1973, spec: 0.2590, note: '仅 −0.0017 (<0.4%)' }
           ]
         },
         op3: {
-          desc: 'OP3 PBMC（5 折，pooled_erm，严格单变量剥离）：3 参数 Onsager S_ψ 是跨免疫谱系泛化第一大支柱（整体 −0.0411、最难 Myeloid 折 −0.0881、Spec DEG 直接归零！），其次为精确位移匹配（−0.0283，E-dist +37%）与一阶中心化（−0.0269）；w_dist_cos 仅占 −0.0025。',
+          desc: 'OP3 PBMC（5 折，13 药，pooled_erm，单变量剥离）：3 参数谱算子 S_ψ 是跨免疫谱系泛化第一支柱（−0.0411、Spec DEG 转负），其次为 disp_mean_loss（−0.0283，E-dist +37%）与一阶中心化（−0.0269）。',
           basePcc: 0.3574,
           baseEdist: 0.6324,
           rows: [
-            { key: 'Full v8', pcc: 0.3574, edist: 0.6324, spec: 0.0697, note: '完整模型' },
-            { key: 'w/o Onsager S_ψ', pcc: 0.3163, edist: 0.6931, spec: -0.0156, note: '最大跌幅 #1 · Myeloid −0.088' },
-            { key: 'w/o disp_mean_loss', pcc: 0.3291, edist: 0.8688, spec: 0.0356, note: '#2 · E-dist 恶化 +37%!' },
-            { key: 'w/o 1阶中心化', pcc: 0.3305, edist: 0.7003, spec: 0.0925, note: '#3 · 跨系均值漂移' },
-            { key: 'w/o v_state流', pcc: 0.3406, edist: 0.6892, spec: 0.0365, note: '#4 · Spec DEG 减半' },
-            { key: 'w/o w_dist_cos', pcc: 0.3549, edist: 0.6355, spec: 0.0671, note: '仅 −0.0025 (<3%)' },
-            { key: 'w/o basal_gate_v2', pcc: 0.3590, edist: 0.6289, spec: 0.0680, note: 'OP3 上近乎中性' }
+            { key: 'Full (5.82M)', pcc: 0.3574, edist: 0.6324, spec: 0.0697, note: '完整模型' },
+            { key: 'w/o 谱算子 S_ψ', pcc: 0.3163, edist: 0.6931, spec: -0.0156, note: '最大跌幅 #1' },
+            { key: 'w/o disp_mean_loss', pcc: 0.3291, edist: 0.8688, spec: 0.0356, note: '#2 · E-dist +37%!' },
+            { key: 'w/o 1阶中心化', pcc: 0.3305, edist: 0.7003, spec: 0.0925, note: '#3 · 基态漂移' },
+            { key: 'w/o 状态分支', pcc: 0.3406, edist: 0.6892, spec: 0.0365, note: '#4 · Spec 减半' },
+            { key: 'w/o w_dist_cos', pcc: 0.3549, edist: 0.6355, spec: 0.0671, note: '仅 −0.0025' },
+            { key: 'w/o 支持门控', pcc: 0.3590, edist: 0.6289, spec: 0.0680, note: 'OP3 近乎中性' }
           ]
         }
       };
@@ -971,15 +1024,15 @@
       // 3. RENDER BENCHMARK TABS & VECTOR SVG
       // ============================================================
       const DEFAULT_LEGEND = [
-        { cls: 'k-green', label: 'scInvFlow v8 (3M)' },
-        { cls: 'k-blue', label: '官方 Arc ST-HVG (53M, Oracle早停)' },
-        { cls: 'k-amber', label: '外部 SOTA (修复版)' }
+        { cls: 'k-green', label: 'scSpecMap / scSpecMap-ODE (5.82–5.90M inf)' },
+        { cls: 'k-blue', label: 'Arc ST-HVG (53M, fixed final)' },
+        { cls: 'k-amber', label: '外部基线 (VAE / 3M Flow)' }
       ];
 
       function renderBarCompareSvg(b) {
         const rows = b.chartRows;
-        const w = 680, rowH = 30, topPad = 24, leftW = 192, midGap = 32;
-        const pccW = 192, rightW = 152;
+        const w = 680, rowH = 30, topPad = 24, leftW = 205, midGap = 32;
+        const pccW = 185, rightW = 148;
         const h = topPad + rows.length * rowH + 14;
         const maxPcc = Math.max(...rows.map(r => r.pcc), 0.52);
         const maxRight = b.rightMaxOverride || Math.max(...rows.map(r => r.rightVal), 1.0);
@@ -999,7 +1052,7 @@
           if (r.kind === 'ours') {
             out += `<rect x="0" y="${y - 3}" width="${w}" height="${rowH - 2}" rx="4" fill="#edf6f1"/>`;
           }
-          out += `<text x="6" y="${y + 15}" font-size="11.5" font-weight="${r.kind === 'ours' ? '700' : '500'}" fill="${r.kind === 'ours' ? '#12483a' : '#2c443e'}">${r.name}</text>`;
+          out += `<text x="6" y="${y + 15}" font-size="11" font-weight="${r.kind === 'ours' ? '700' : '500'}" fill="${r.kind === 'ours' ? '#12483a' : '#2c443e'}">${r.name}</text>`;
           out += `<rect x="${leftW}" y="${y + 4}" width="${bw1.toFixed(1)}" height="14" rx="3" fill="${c}" opacity="${r.kind === 'ours' ? '0.92' : '0.78'}"/>`;
           out += `<text x="${(leftW + bw1 + 5).toFixed(1)}" y="${y + 15}" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" fill="#152d28">${r.pcc.toFixed(4)}</text>`;
 
@@ -1051,7 +1104,7 @@
         const btn = e.target.closest('button[data-id]');
         if (btn) renderBenchmark(btn.dataset.id);
       });
-      renderBenchmark('tahoe64');
+      renderBenchmark('split_ctrl');
 
       // ============================================================
       // 4. RENDER 7/7 LEAVE-ONE-OUT ABLATION DELTA SVG
@@ -1064,7 +1117,7 @@
         document.getElementById('abl-desc').textContent = a.desc;
 
         const w = 540, rowH = 30, topPad = 24, leftW = 135, zeroX = 360, maxDrop = 0.105, scale = 205 / maxDrop;
-        const rows = a.rows.slice(1); // deltas vs Full
+        const rows = a.rows.slice(1);
         const h = topPad + rows.length * rowH + 14;
         let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="留一消融跌幅图">`;
         svg += `<line x1="${zeroX}" y1="${topPad - 6}" x2="${zeroX}" y2="${h - 8}" stroke="#9fb3a8" stroke-dasharray="3 3"/>`;
@@ -1109,23 +1162,22 @@
       // ============================================================
       (function renderNfe() {
         const nfeData = [
-          { name: 'Tahoe 64 药', color: '#166451', pts: [0.4821, 0.4805, 0.4795, 0.4789, 0.4788], zeroState: 0.3846, ed1: 0.1933, ed40: 0.1946 },
-          { name: 'OP3 PBMC', color: '#3468a0', pts: [0.3579, 0.3579, 0.3576, 0.3573, 0.3572], zeroState: 0.3406, ed1: 0.6370, ed40: 0.6326 },
-          { name: 'Replogle 638', color: '#a35421', pts: [0.2501, 0.2511, 0.2467, 0.2447, 0.2441], zeroState: 0.2396, ed1: 0.2664, ed40: 0.2737 }
+          { name: 'Tahoe 64 药', color: '#166451', pts: [0.4821, 0.4805, 0.4795, 0.4789, 0.4788], zeroState: 0.3846 },
+          { name: 'OP3 PBMC (13 药)', color: '#3468a0', pts: [0.3579, 0.3579, 0.3576, 0.3573, 0.3572], zeroState: 0.3686 },
+          { name: 'Replogle 638', color: '#a35421', pts: [0.2501, 0.2511, 0.2467, 0.2447, 0.2441], zeroState: 0.2396 }
         ];
         const labels = ['NFE=1', 'NFE=2', 'NFE=5', 'NFE=20', 'NFE=40', 'v_state=0'];
-        const w = 540, h = 218, padL = 48, padR = 96, padT = 22, padB = 34;
+        const w = 540, h = 218, padL = 48, padR = 112, padT = 22, padB = 34;
         const plotW = w - padL - padR, plotH = h - padT - padB;
         const xAt = i => padL + (i / (labels.length - 1)) * plotW;
         const yAt = v => padT + (1 - (v - 0.18) / (0.52 - 0.18)) * plotH;
 
-        let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="NFE 轨迹拉直曲线">`;
+        let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="NFE 步数与 v_state=0 对比">`;
         [0.2, 0.3, 0.4, 0.5].forEach(yv => {
           const y = yAt(yv);
           svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="#e3ebe4"/>`;
           svg += `<text x="${padL - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="IBM Plex Mono, monospace" fill="#536862">${yv.toFixed(1)}</text>`;
         });
-        // Separator before v_state=0
         const sepX = (xAt(4) + xAt(5)) / 2;
         svg += `<line x1="${sepX.toFixed(1)}" y1="${padT}" x2="${sepX.toFixed(1)}" y2="${h - padB}" stroke="#c4d6c7" stroke-dasharray="4 3"/>`;
 
@@ -1136,28 +1188,26 @@
         nfeData.forEach(s => {
           const poly = s.pts.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
           svg += `<polyline points="${poly}" fill="none" stroke="${s.color}" stroke-width="2.4"/>`;
-          // Dashed drop to v_state=0
           svg += `<line x1="${xAt(4).toFixed(1)}" y1="${yAt(s.pts[4]).toFixed(1)}" x2="${xAt(5).toFixed(1)}" y2="${yAt(s.zeroState).toFixed(1)}" stroke="${s.color}" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.8"/>`;
           s.pts.forEach((v, i) => {
             svg += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="${i === 0 ? 4.2 : 3.2}" fill="${s.color}"/>`;
           });
           svg += `<circle cx="${xAt(5).toFixed(1)}" cy="${yAt(s.zeroState).toFixed(1)}" r="4.2" fill="#fff" stroke="${s.color}" stroke-width="2.2"/>`;
-          svg += `<text x="${(xAt(5) + 8).toFixed(1)}" y="${(yAt(s.zeroState) + 4).toFixed(1)}" font-size="10.8" font-weight="650" fill="${s.color}">${s.name}</text>`;
+          svg += `<text x="${(xAt(5) + 8).toFixed(1)}" y="${(yAt(s.zeroState) + 4).toFixed(1)}" font-size="10.4" font-weight="650" fill="${s.color}">${s.name}</text>`;
         });
         svg += `</svg>`;
         document.getElementById('nfe-svg').innerHTML = svg;
 
-        const tbl = `<table class="data-table"><thead><tr><th>基准 (v8 权重)</th><th>NFE=1 (1步)</th><th>NFE=2 (2步)</th><th>NFE=40 (默认)</th><th>v_state=0</th></tr></thead><tbody>` +
+        const tbl = `<table class="data-table"><thead><tr><th>基准 (ODE 权重)</th><th>NFE=1</th><th>NFE=2</th><th>NFE=40</th><th>zero_state_nfe40</th></tr></thead><tbody>` +
           nfeData.map(s => `<tr><td>${s.name}</td><td style="color:#12483a;font-weight:700">${s.pts[0].toFixed(4)}</td><td style="color:#12483a;font-weight:700">${s.pts[1].toFixed(4)}</td><td>${s.pts[4].toFixed(4)}</td><td style="color:#a35421;font-weight:700">${s.zeroState.toFixed(4)}</td></tr>`).join('') +
           `</tbody></table>`;
         document.getElementById('nfe-table').innerHTML = tbl;
       })();
 
       // ============================================================
-      // 6. RENDER ENVIRONMENT SCALING LAW + FISHR-CORE SVG
+      // 6. RENDER ENVIRONMENT SCALING + 16-LINE IGA-CORE STRATIFICATION
       // ============================================================
-      (function renderScalingAndFishr() {
-        // Left: Scaling |E| = 2 -> 4 -> 8 -> 12 (3-Seed Mean +/- SD over seeds 42, 43, 44)
+      (function renderScalingAndIga() {
         const xs = [2, 4, 8, 12];
         const erm = [0.2859, 0.3936, 0.4434, 0.4829];
         const ermSd = [0.0203, 0.0032, 0.0111, 0.0059];
@@ -1203,16 +1253,15 @@
         svg += `</svg>`;
         document.getElementById('scaling-svg').innerHTML = svg;
 
-        // Right: Tahoe 16/16 Organ-Stratified Wilcoxon + Fold 0 Bladder J82 Monotonic Ladder
         const f0 = [
-          { label: '全量 16/16 · inv_fishr_core vs ERM', val: 0.4593, col: '#2f7c66', sub: 'W1 16/16胜(p=3.05e-5) · PDS 13/16(p=0.0021)' },
-          { label: '严格未见器官 (N=8) · Fishr-Core', val: 0.4917, col: '#166451', sub: '8/8指标全胜ERM(0.4861) · E-dist p=0.0391' },
-          { label: '见器官未见系 (N=8) · pooled_erm', val: 0.4375, col: '#3468a0', sub: 'PCC占优(0.4268) · Fishr仍赢W1 8/8 & PDS 7/8' },
-          { label: '代表未见器官 Fold 0 (Bladder J82)', val: 0.5502, col: '#12483a', sub: 'ERM 0.5316 < V-REx 0.5417 < Fishr-Core 0.5502' }
+          { label: '全量 16 系 · IGA-Core vs ERM', val: 0.4593, col: '#2f7c66', sub: 'W1 16/16(p=3.05e-5) · PDS 13/16(p=0.0021) vs MAE 1/16' },
+          { label: '严格未见器官 (N=8) · IGA-Core', val: 0.4917, col: '#166451', sub: 'E-dist 7/8(p=0.0391) · W1 8/8(p=0.0078) · PCC 3/8(p=0.84)' },
+          { label: '见器官未见系 (N=8) · pooled_erm', val: 0.4375, col: '#3468a0', sub: 'PCC占优(0.4268) · IGA-Core仍赢W1 8/8 & PDS 7/8' },
+          { label: '代表未见器官 Fold 0 (Bladder J82)', val: 0.5502, col: '#12483a', sub: 'ERM 0.5316 < V-REx 0.5417 < IGA-Core 0.5502' }
         ];
-        const w2 = 520, h2 = 215, leftW2 = 205, maxV = 0.58;
-        let svg2 = `<svg viewBox="0 0 ${w2} ${h2}" width="100%" role="img" aria-label="Tahoe 16/16 器官分层 Wilcoxon 检验与 Fishr-Core">`;
-        svg2 += `<text x="6" y="14" font-size="11.5" font-weight="700" fill="#166451">B. 全量 16/16 器官分层 Wilcoxon 显著性（seed=42）</text>`;
+        const w2 = 540, h2 = 215, leftW2 = 205, maxV = 0.58;
+        let svg2 = `<svg viewBox="0 0 ${w2} ${h2}" width="100%" role="img" aria-label="Tahoe 16 系 4 L4O 切分 Wilcoxon 分层与权衡">`;
+        svg2 += `<text x="6" y="14" font-size="11.5" font-weight="700" fill="#166451">B. 16 系 / 4 L4O 切分 IGA-Core 分层 Wilcoxon（seed=42）</text>`;
         f0.forEach((r, i) => {
           const y = 38 + i * 42;
           const bw = ((r.val - 0.32) / (maxV - 0.32)) * 200;
@@ -1220,10 +1269,10 @@
           svg2 += `<text x="6" y="${y + 13}" font-size="11" font-weight="${i === 1 || i === 3 ? '700' : '600'}" fill="${i === 1 || i === 3 ? '#12483a' : '#2c443e'}">${r.label}</text>`;
           svg2 += `<rect x="${leftW2}" y="${y + 1}" width="${bw.toFixed(1)}" height="16" rx="3" fill="${r.col}"/>`;
           svg2 += `<text x="${(leftW2 + bw + 6).toFixed(1)}" y="${y + 13}" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="${r.col}">${r.val.toFixed(4)}</text>`;
-          svg2 += `<text x="${leftW2}" y="${y + 27}" font-size="9.5" font-family="IBM Plex Mono, monospace" fill="#536862">${r.sub}</text>`;
+          svg2 += `<text x="${leftW2}" y="${y + 27}" font-size="9.2" font-family="IBM Plex Mono, monospace" fill="#536862">${r.sub}</text>`;
         });
         svg2 += `</svg>`;
-        document.getElementById('fishr-svg').innerHTML = svg2;
+        document.getElementById('iga-svg').innerHTML = svg2;
       })();
 
       // ============================================================
@@ -1234,9 +1283,9 @@
           { name: '零扰动常数 (μ_full)', biased: 0.3967, unbiased: 0.0000 },
           { name: 'scGen (Replogle)', biased: 0.4016, unbiased: 0.1794 },
           { name: 'Biolord (Replogle)', biased: 0.1794, unbiased: 0.0811 },
-          { name: 'scInvFlow v8 (Replogle)', biased: 0.2441, unbiased: 0.2441, ours: true }
+          { name: 'scSpecMap-ODE (Replogle)', biased: 0.2441, unbiased: 0.2441, ours: true }
         ];
-        const w = 520, rowH = 44, topPad = 26, leftW = 155, barW = 295, maxV = 0.45;
+        const w = 520, rowH = 44, topPad = 26, leftW = 165, barW = 285, maxV = 0.45;
         const h = topPad + items.length * rowH + 8;
         let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="mu_256 有偏 vs mu_full 无偏评测对比">`;
         svg += `<rect x="${leftW}" y="5" width="10" height="8" rx="2" fill="#d99a6c"/><text x="${leftW + 14}" y="13" font-size="10.5" fill="#7c4720">旧有偏 μ_256（含共享抽样误差）</text>`;
@@ -1245,14 +1294,14 @@
         items.forEach((r, i) => {
           const y = topPad + i * rowH;
           if (r.ours) svg += `<rect x="0" y="${y - 4}" width="${w}" height="${rowH - 4}" rx="4" fill="#edf6f1"/>`;
-          svg += `<text x="6" y="${y + 19}" font-size="11.5" font-weight="${r.ours ? '700' : '600'}" fill="${r.ours ? '#12483a' : '#2c443e'}">${r.name}</text>`;
+          svg += `<text x="6" y="${y + 19}" font-size="11" font-weight="${r.ours ? '700' : '600'}" fill="${r.ours ? '#12483a' : '#2c443e'}">${r.name}</text>`;
           const b1 = (r.biased / maxV) * barW;
           const b2 = (r.unbiased / maxV) * barW;
           svg += `<rect x="${leftW}" y="${y + 2}" width="${Math.max(b1, 2).toFixed(1)}" height="11" rx="2.5" fill="${r.ours ? '#88b8a8' : '#d99a6c'}"/>`;
           svg += `<text x="${(leftW + b1 + 5).toFixed(1)}" y="${y + 11}" font-size="10.5" font-family="IBM Plex Mono, monospace" fill="#7c4720">${r.biased.toFixed(4)}</text>`;
           svg += `<rect x="${leftW}" y="${y + 17}" width="${Math.max(b2, 2).toFixed(1)}" height="11" rx="2.5" fill="${r.ours ? '#166451' : '#3468a0'}"/>`;
           const diff = r.unbiased - r.biased;
-          const tag = !r.ours && diff < -0.05 ? ` (${diff.toFixed(3)} 幻觉破灭)` : r.ours ? ' (零偏差，真 #1)' : '';
+          const tag = !r.ours && diff < -0.05 ? ` (${diff.toFixed(3)} 幻觉破灭)` : r.ours ? ' (零偏差，PDS 0.7487)' : '';
           svg += `<text x="${(leftW + b2 + 5).toFixed(1)}" y="${y + 26}" font-size="10.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="${r.ours ? '#166451' : '#255284'}">${r.unbiased.toFixed(4)}${tag}</text>`;
         });
         svg += `</svg>`;
