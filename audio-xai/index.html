@@ -669,13 +669,14 @@
       <div class="nav-links">
         <a href="#overview">故事线</a>
         <a href="#explorer">四大家族定位仪</a>
+        <a href="#routing">格式条件路由</a>
         <a href="#method">方法与架构</a>
         <a href="#probes">情绪覆写</a>
-        <a href="#interventions">干预与路由隔离</a>
+        <a href="#interventions">干预与路由分解</a>
         <a href="#matrix">全量汇总表</a>
         <a href="#bibtex">引用</a>
       </div>
-      <span class="nav-badge">3,491 / 3,491 指标零误差核验</span>
+      <span class="nav-badge">Round 1–5 · 4,467 项零误差核验</span>
     </div>
   </nav>
 
@@ -697,39 +698,40 @@
         <div class="tldr-label">给 AI 研究者的一句话核心发现（无需语音背景）</div>
         <p>
           当一段录音里<strong>声音特征</strong>与<strong>说话文字</strong>正面冲突时（例如苍老声音说出“我依然年轻”，或愤怒语气说出“太棒了”），主流 Audio LLM 往往“变聋”并顺从文字。
-          我们用<strong>无损变长 RoPE 对齐的纯声学 KV Swap</strong> 和 <strong><code>-inf</code> 因果阻断</strong>，横跨 <strong>4 套完全不同的骨干/编码器生态</strong>（Qwen2+Whisper、Llama-3.1+Q-Former、Phi-4-mini+Conformer、Qwen2.5+AuT）打开了黑盒，发现：
-          模型在最终决策位 <code>PRED</code> 上<strong>几乎不直接听原始音频（≈ 0%）</strong>，而是必须在早中层（Q2 或 Q3，具体集中在 2–4 层窄瓶颈中）先把声学信息<strong>“搬运”到音频后的文本 token 残差流里（Intermediate Text-Relay）</strong>再由深层接力读出；
-          与此同时，外挂动态路由（如 <code>PCLM-DPO</code> 的 BERT 门控）会因一条善意指令发生<strong>自我破坏</strong>，而情绪冲突则在全部 4 大架构的深层伴随<strong>声学探针系统性衰减</strong>，且两类预注册线性干预均存在明显代价。
+          我们用<strong>无损变长 RoPE 对齐的纯声学 KV Swap</strong> 和 <strong><code>-inf</code> 因果阻断</strong>，横跨 <strong>4 套完全不同的骨干/编码器生态</strong>（Qwen2+Whisper、Llama-3.1+Q-Former、Phi-4-mini+Conformer、Qwen2.5+AuT）打开了黑盒，发现一套<strong>格式条件动态声学路由机制（Format-Conditioned Routing）</strong>：
+          在多选题（MCQ）下，模型在最终决策位 <code>PRED</code> 上<strong>几乎不直接听原始音频（≤ 8.3%）</strong>，而是必须在早中层（Q2 或 Q3，集中于 2–4 层窄瓶颈）先把声学信息<strong>“搬运”到候选选项（options）token 残差流里</strong>（仅置换选项子跨度即复现 <code>93.4% / 84.3%</code>）；
+          而一旦在同一批录音上<strong>移除候选选项</strong>进入无选项开放式生成（OE），早期中继瞬间坍塌（<code>96.2% → 4.8%</code> / <code>89.3% → 14.8%</code>），声学读出下游重路由至 <code>Direct PRED→Audio</code>（飙升至 <code>68.9%</code> / <code>37.7%</code>）与后期中继（<code>26.2%</code> / <code>47.4%</code>）。
+          此外，<code>PCLM-DPO</code> 的 BERT 动态路由会因善意指令把 <code>w_final</code> 从 <code>0.328</code> 拉升至 <code>0.543</code>（单变量即可解释 <code>83.3%</code> 准确率崩塌），而情绪冲突则在全部 4 大架构的深层伴随声学探针衰减与非线性语义覆写。
         </p>
       </div>
 
       <!-- KPI Strip -->
       <div class="kpi-grid">
         <div class="kpi k-teal">
-          <div class="kpi-val">75.6%–99.8%</div>
-          <div class="kpi-name">中间文本中继单四分位复现率</div>
-          <div class="kpi-sub">仅置换 Q2 或 Q3 的 <code>Post-Audio Text → Audio</code> 纯声学 KV，即可完整翻转最终声学判断</div>
+          <div class="kpi-val">93.4% / 84.3%</div>
+          <div class="kpi-name">MCQ 选项子跨度中继绑定</div>
+          <div class="kpi-sub">仅置换早中层 <code>options</code> 子跨度即可复现 93.4%（PCLM-DPO）/ 84.3%（DeSTA2.5），问题与后缀不足 9.3%</div>
         </div>
         <div class="kpi k-rose">
-          <div class="kpi-val">≤8.3% · 无掉点</div>
-          <div class="kpi-name">直接听觉通道 <code>PRED → Audio</code></div>
-          <div class="kpi-sub">SIC 全层置换仅 −1.4%~8.3%（PCLM-DPO 0% 翻转）；在 300 题 MMAU 上未现掉点（+0.3~+2.3 pp）；部分 ESC 单元仍留非零边际</div>
+          <div class="kpi-val">−0.3% → 68.9%</div>
+          <div class="kpi-name">格式条件切换：无选项 OE 直读</div>
+          <div class="kpi-sub">移除候选选项后早期中继骤降（<code>96.2%→4.8%</code>），<code>Direct PRED→Audio</code> 飙升至 68.9%（DeSTA2.5 37.7% + 后期 47.4%）</div>
         </div>
         <div class="kpi k-slate">
-          <div class="kpi-val">68.8% → 87.5%</div>
-          <div class="kpi-name">零训练 BERT 路由隔离修复</div>
-          <div class="kpi-sub">仅隔离路由器的指令前缀（LLM 提示词不变），完全恢复门控权重（<code>max|Δg|=0.0</code>），年龄子任务 <code>+25.0 pp</code></div>
+          <div class="kpi-val">83.3% · +18.7 pp</div>
+          <div class="kpi-name"><code>w_final</code> 单变量归因 &amp; 零训练隔离</div>
+          <div class="kpi-sub">单移 <code>w_final</code>（<code>0.328→0.543</code>）即复现 83.3% 掉点（<code>p=0.0079</code>）；剥离路由器指令前缀即可零训练修复至 87.5%</div>
         </div>
         <div class="kpi k-ochre">
-          <div class="kpi-val">r = −0.15 ~ 0.02</div>
-          <div class="kpi-name">注意力热力图与因果瓶颈脱节</div>
-          <div class="kpi-sub">Phi-4 与 Qwen2.5-Omni 的原始注意力峰值分别落在 L0/L31 与 L2–3，与真正因果层完全错位</div>
+          <div class="kpi-val">61.0% → 54.3%</div>
+          <div class="kpi-name">MMAU <code>L14–19</code> 因果兜底定位</div>
+          <div class="kpi-sub">叠加阻断激增 band <code>L14–19</code> 完整复现 <code>All-Relay 54.3%</code>（<code>p=2.2e-3</code>），而叠加顶层 <code>L26–31</code> 完全无效（<code>60.7%</code>, <code>p=1.0</code>）</div>
         </div>
       </div>
 
       <!-- Hero Visual + Narrative Split -->
       <div class="hero-split">
-        <figure class="fig-frame" data-zoom="figures/fig1_teaser.png" data-caption="Figure 1 · 四大 Audio LLM 生态的统一机理全景：中间文本中继瓶径（Q2 vs Q3）、零有效性的直接 PRED→Audio 通道，以及 BERT 动态路由的指令自毁与零训练隔离修复。">
+        <figure class="fig-frame" data-zoom="figures/fig1_teaser.png" data-caption="Figure 1 · 四大 Audio LLM 生态的统一机理全景：中间文本中继瓶颈（Q2 vs Q3）、格式条件路由切换（MCQ 选项绑定 vs 无选项 OE 直读），以及 BERT 动态路由的自毁与零训练隔离修复。">
           <img src="figures/fig1_teaser.png" alt="Figure 1: Mechanistic Teaser across Four Audio LLM Families" />
           <figcaption class="fig-cap">
             <span><strong>Figure 1</strong> · 论文核心全景图（Morandi 学术配色 · 四大家族实测汇总）</span>
@@ -741,30 +743,30 @@
           <div class="finding-pill-card">
             <div class="finding-head">
               <span class="step-tag">发现 1</span>
-              <h3>听觉搬家：中间文本 token 是唯一有效的声学桥梁</h3>
+              <h3>格式条件路由：MCQ 选项绑定中继 vs. 无选项 OE 直读</h3>
             </div>
             <p>
-              直觉上我们以为模型在最后吐答案（<code>PRED</code>）时会回头“再听一遍录音”。因果干预证伪了这一点：全层切断或置换 <code>PRED → Audio</code> 几乎毫无波澜（SIC <code>−1.4% ~ +8.3%</code>，MMAU <code>0</code> 掉点）。真正决定模型“听到什么”的，是中间某 2–4 层里<strong>音频之后的文本 token 对音频的交叉读取</strong>——它像接力棒一样把声学表征写入文本残差流，哪怕后续 16 层再也不看新录音，也能把 <code>L29</code> 的决策向量硬生生旋转近 90°（<code>cos: −0.025 → +0.939</code>）。
+              在 MCQ 提示词下，<code>PRED → Audio</code> 几乎静默（SIC <code>−1.4% ~ +8.3%</code>），听觉搬运精准聚焦在<strong>候选选项 token</strong>（<code>PCLM-DPO</code> SIC <code>93.4%</code> / ESC <code>70.3%</code>，<code>DeSTA2.5</code> <code>84.3%</code>；双布局 <code>L29</code> 线索余弦从 <code>−0.510</code> 旋转至 <code>+0.910</code>，<code>p=5.0e-5</code>）。一旦在同批录音上<strong>移除候选选项</strong>做开放式生成（OE），<code>L0–13</code> 中继坍塌（<code>PCLM 96.2%→4.8%</code>；<code>DeSTA 89.3%→14.8%</code>），声学读取重新路由至 <code>Direct PRED→Audio</code>（<code>68.9% / 37.7%</code>）与后期中继（<code>26.2% / 47.4%</code>），统一了文献中看似矛盾的定位结论。
             </p>
           </div>
 
           <div class="finding-pill-card">
             <div class="finding-head">
               <span class="step-tag t-slate">发现 2</span>
-              <h3>跨架构普适但深度分化：Q2 vs Q3，且注意力图会“说谎”</h3>
+              <h3>跨架构 Q2 vs Q3 分化 &amp; MMAU <code>L14–19</code> 因果兜底</h3>
             </div>
             <p>
-              在 4 套完全独立的模型家族中，中继结构普遍成立，但因果瓶颈的位置随架构分化：<code>PCLM-DPO</code>（分散于 <code>L8–15</code>）、<code>DeSTA2.5</code>（<code>L8–11</code>，峰值 <code>50.6%</code>）和 <code>Phi-4-multimodal</code>（极窄 <code>L10–11 = 72.1%</code>）全部落在 <strong>Q2</strong>；而 <code>Qwen2.5-Omni</code>（28L + AuT + 3D TM-RoPE）则整体后移至 <strong>Q3</strong>（<code>L14–15 = 61.2%</code>）。更重要的是，在通用音频基准 MMAU 上屏蔽前半中继时，后半层文本会瞬间触发 <strong>+4.3% 至 +17.6% 的跨窗口兜底重分配</strong>。
+              中继结构在 4 套生态中普遍成立，但深度随架构分化：<code>PCLM-DPO</code>（<code>L8–15</code>）、<code>DeSTA2.5</code>（<code>L8–9 = 50.6%</code>）和 <code>Phi-4-multimodal</code>（<code>L10–11 = 72.1%</code>）落在 <strong>Q2</strong>，而 <code>Qwen2.5-Omni</code> 后移至 <strong>Q3</strong>（<code>L14–15 = 61.2%</code>），且注意力热力图与因果窗口相关性仅 <code>r = −0.15 ~ 0.49</code>。在 MMAU（<code>n=300</code>）上叠加阻断激增的后半中继 <code>L14–19</code>，准确率由 <code>61.0%</code> 降至 <code>54.3%</code>（<code>p=2.2e-3</code>），与全中继阻断完全一致；而叠加顶层 <code>L26–31</code> 毫无影响（<code>60.7%</code>, <code>p=1.0</code>）。
             </p>
           </div>
 
           <div class="finding-pill-card">
             <div class="finding-head">
               <span class="step-tag t-ochre">发现 3</span>
-              <h3>动态路由悖论与零训练隔离修复（+18.7 pp）</h3>
+              <h3><code>w_final</code> 单变量路由器自毁与零训练隔离修复（+18.7 pp）</h3>
             </div>
             <p>
-              <code>PCLM-DPO</code> 靠多层级声学路由把 SIC 准确率从 <code>22.9%</code> 拉到 <code>86.5%</code>；但只要在提示词里加一句善意提醒“<em>请专注于说话人的声音而不是内容</em>”（<code>+Instr</code>），其 <code>BERT-small</code> 路由器反而把文本语义层权重从 <code>0.33</code> 拉升到 <code>0.54</code>，导致 SIC 暴跌 <code>−17.7 pp</code>（年龄子任务 <code>60.7% → 39.3%</code>）。只需在路由器输入端剥离该指令前缀（LLM 主干提示词保持原样），即可<strong>零训练</strong>将门控误差归零（<code>max|Δg|=0.0</code>），准确率回升至 <code>87.5%</code>。
+              <code>PCLM-DPO</code> 靠动态路由把 SIC 从 <code>22.9%</code> 提至 <code>86.5%</code>，但加入“<em>专注声音</em>”指令（<code>+Instr</code>）会使 <code>BERT-small</code> 将顶层权重 <code>w_final</code> 从 <code>0.328</code> 拉到 <code>0.543</code>，导致 SIC 跌至 <code>68.8%</code>。单变量因子分解证实：仅把 <code>w_final</code> 推至 <code>0.543</code>（其余权重等比不变）就复现了 <strong>83.3%</strong> 的准确率暴跌（<code>−15.6 pp</code>, <code>p=0.0079</code>）与 <strong>61.6%</strong> 的边距衰减；仅剥离路由器指令前缀即可零训练 100% 恢复至 <code>87.5%</code>。
             </p>
           </div>
 
@@ -774,7 +776,7 @@
               <h3>情绪冲突的深层语义覆写 &amp; 线性 Steering 的诚实边界</h3>
             </div>
             <p>
-              为什么连最强的 <code>PCLM-DPO</code> 在情绪冲突（DEAF ESC）上也只有 <code>15.4%</code>？跨 4 大家族的逐层线性探针给出清晰对比：在台词中性的真实人声 <code>RAVDESS</code> 上，情绪声学信息从底层到顶层<strong>几乎水平保持</strong>；一旦进入字面情绪与语气冲突的 <code>DEAF ESC</code>，全部 4 大模型的声学探针在深层系统性下滑（最高跌 <code>−24.3 pp</code>），而文字情绪探针飙升至 <code>82.7%</code>。严格预注册的线性激活 Steering 审计表明：测试时线性干预要么伤害 MMAU 通用能力（<code>−9.7 pp</code>），要么在一致样本上严重倒退（<code>−15.4 pp</code>），证明后期语义覆写高度非线性。
+              在台词中性的真实人声 <code>RAVDESS</code> 上，4 大家族的声学情绪探针从底层到顶层<strong>几乎水平保持</strong>；一旦进入字面与语气冲突的 <code>DEAF ESC</code>，全部 4 大模型的声学探针在深层系统性下滑（最高跌 <code>−24.3 pp</code>），而文字情绪探针在四大架构中均飙升至 <code>80%–96%</code>。严格预注册的线性激活 Steering 审计表明：测试时线性干预要么伤害 MMAU 通用能力（<code>−9.7 pp</code>），要么在一致样本上严重倒退（<code>−15.4 pp</code>），证明后期语义覆写高度非线性。
             </p>
           </div>
         </div>
@@ -867,11 +869,83 @@
       </div>
     </section>
 
-    <!-- SECTION 2: METHOD & ARCHITECTURE -->
-    <section id="method" class="section">
+    <!-- SECTION 2: FORMAT-CONDITIONED ROUTING (ROUND-5 REVIEWER CLOSURE) -->
+    <section id="routing" class="section">
       <div class="sec-header">
         <div class="sec-title-wrap">
           <span class="sec-num">2</span>
+          <div>
+            <h2 class="sec-title">格式条件动态声学路由：MCQ 选项绑定 vs. 无选项 OE 直读 &amp; MMAU 因果兜底（Round-5）</h2>
+            <p class="sec-sub">四项精密白盒因果实验直接回应“是否仅因 MCQ 模板诱导中继？”并打通几何基线、单变量门控归因与 MMAU 兜底因果链</p>
+          </div>
+        </div>
+        <div class="mini-toggle" id="b1-toggle" role="group" aria-label="B1 子跨度实验切换">
+          <button type="button" class="active" data-b1="pclm_sic">PCLM-DPO SIC (n=48)</button>
+          <button type="button" data-b1="pclm_esc">PCLM-DPO ESC (n=52)</button>
+          <button type="button" data-b1="desta_sic">DeSTA2.5 SIC (n=48)</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <!-- B1: Sub-Span Disentanglement -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>A. B1 子跨度因果解耦（仅置换 <code>L0–13</code> 单段文本 KV）</span>
+            <span class="chip chip-teal" id="badge-b1">options = 93.4%</span>
+          </div>
+          <p class="panel-desc" id="desc-b1">把 <code>Post-Audio Text</code> 精确拆分为问题（<code>question</code>）、候选选项（<code>options</code>）、后缀（<code>suffix</code>）与 <code>transcript</code>（DeSTA2.5），单独置换声学 KV。</p>
+          <div class="svg-wrap" id="chart-b1-subspans"></div>
+          <div class="insight-strip is-teal" id="insight-b1"></div>
+        </div>
+
+        <!-- B2: Optionless OE vs MCQ Routing -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>B. B2 格式条件切换：MCQ vs. 无选项开放式生成（OE, SIC n=48）</span>
+            <span class="chip chip-rose">Direct: −0.3% → 68.9%</span>
+          </div>
+          <p class="panel-desc">在同一批录音上移除全部 A/B 选项与候选词（<code>mass_oe = 0.815 / 0.663</code>），对比早期中继、后期中继与直接 <code>PRED→Audio</code> 通道。</p>
+          <div class="svg-wrap" id="chart-b2-oe"></div>
+          <div class="insight-strip is-rose">
+            <strong>核心突破：</strong>移除候选选项后，<code>L0–13</code> 早中继在 PCLM-DPO 上从 <strong>96.2% → 4.8%</strong>（DeSTA2.5 <strong>89.3% → 14.8%</strong>，elig 24.9%），声学信号重新路由至 <code>Direct PRED→Audio</code>（<strong>68.9% / 37.7%</strong>）与后期中继（<strong>26.2% / 47.4%</strong>），完美解释不同提示格式下的定位差异。
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- B3a: Dual-Layout L29 Geometry -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>C. B3a 双布局（<code>std+mir</code>）L29 线索几何旋转（PCLM-DPO SIC）</span>
+            <span class="chip chip-slate">cos: −0.510 → +0.910</span>
+          </div>
+          <p class="panel-desc">直接对齐正文表 2 的双布局平均线索轴 <code>w_avg(std, mir)</code>（<code>n=48</code>，95% 单元聚类置信区间）。</p>
+          <div class="svg-wrap" id="chart-b3a-dual"></div>
+          <div class="insight-strip">
+            <strong>几何闭环：</strong>仅置换 <code>Relay L0–13</code> 即把 L29 决策线索轴从基线 <code>−0.510 [−0.662, −0.350]</code> 旋转至供体目标 <strong><code>+0.910 [0.883, 0.931]</code></strong>（<code>Δ=+1.420</code>, <code>p=5.0×10⁻⁵</code>）；全 32 层 <code>Direct</code> 置换几乎不动（<code>−0.513</code>, <code>p=0.586</code>，仍与原录音 <code>w_f</code> 保持 <code>+0.976</code>）。
+          </div>
+        </div>
+
+        <!-- B4: MMAU Secondary Targeted Knockout -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>D. B4 MMAU 二阶段靶向阻断（PCLM-DPO, n=300）</span>
+            <span class="chip chip-ochre">L14–19 复现 100% 兜底跌落</span>
+          </div>
+          <p class="panel-desc">在 <code>Early L0–13</code> 之上分别叠加阻断激增中继带 <code>L14–19</code> 与顶层 <code>L26–31</code>，验证 MMAU 跨窗口兜底注意力究竟在何处兑现为因果行为。</p>
+          <div class="svg-wrap" id="chart-b4-mmau2"></div>
+          <div class="insight-strip is-teal">
+            <strong>因果兑现：</strong>叠加激增带 <code>L14–19</code> 使 MMAU 准确率从 <code>61.0%</code> 跌至 <strong><code>54.3%</code></strong>（<code>−6.7 pp</code> vs Early, <code>p=2.2×10⁻³</code>；Music <code>70.0%→56.0%</code>, <code>p=5.2×10⁻⁴</code>），<strong>与 <code>All-Relay L0–31</code>（<code>54.3%</code>）完全重合</strong>；而叠加顶层 <code>L26–31</code> 毫无作用（<code>60.7%</code>, <code>−0.3 pp</code>, <code>p=1.0</code>）。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: METHOD & ARCHITECTURE -->
+    <section id="method" class="section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">3</span>
           <div>
             <h2 class="sec-title">核心实验方法：最小对偶几何 · 无损变长 RoPE KV Swap · Qwen2-Audio 与 PCLM-DPO 架构解析</h2>
             <p class="sec-sub">如何做到“只换声音、不换一字、不截断不重采样”，并在零训练前提下精准隔离动态路由器？</p>
@@ -901,26 +975,26 @@
           <h3>② 为什么需要“无损变长 RoPE 对齐”的 KV Swap？</h3>
           <p>
             两段说出完全相同文字但声学属性相反的真实录音（<code>x_f</code> 与 <code>x_cf</code>），其音频帧长度几乎必然不等（<code>n_b ≠ n_d</code>）。直接截断或重采样会破坏声学频谱并引入虚假误差。
-            我们的置换方案完整保留供体音频的<strong>全部 <code>n_d</code> 个 KV 向量</strong>，并在被干预层将查询 token（仅限 <code>Post-Audio Text</code> 或 <code>PRED</code>）临时旋转到与供体严格匹配的 RoPE 坐标系 <code>[a_0 + n_d]</code> 中执行注意力计算，随后无缝回到原残差流继续前向传播。
+            我们的置换方案完整保留供体音频的<strong>全部 <code>n_d</code> 个 KV 向量</strong>，并在被干预层将查询 token（仅限 <code>Post-Audio Text</code>、特定子跨度或 <code>PRED</code>）临时旋转到与供体严格匹配的 RoPE 坐标系 <code>[a_0 + n_d]</code> 中执行注意力计算，随后无缝回到原残差流继续前向传播。
           </p>
-          <div class="arch-eq">Sanity Check: self_swap max|Δlogit| = 0.0000 (4/4 家族)</div>
+          <div class="arch-eq">Sanity Check: self_swap max|Δlogit| = 0.0000 (4/4 家族 + B1–B4)</div>
         </div>
 
         <div class="arch-card">
           <h3>③ 必要性 + 充分性双闭环，封死“只是变聋”质疑</h3>
           <p>
-            单纯用 <code>-inf</code> 屏蔽注意力（必要性）常被质疑“是不是打乱了分布才掉点”。我们通过双向纯声学 KV Swap（充分性）构建铁证：在 <code>PCLM-DPO</code> 上，只置换 <code>L0–13</code> 的中间文本读取的音频 KV（<code>PRED</code> 在全 32 层仍看原录音！），就将 <strong>93.9% / 98.5%</strong> 的完整行为差距无损移植过来，直接翻转 <strong>81.2%–85.4%</strong> 的最终答案，且将 <code>L29</code> 的线索方向向量从 <code>−0.025</code> 旋转到目标录音的 <code>+0.939</code>。
+            单纯用 <code>-inf</code> 屏蔽注意力（必要性）常被质疑“是不是打乱了分布才掉点”。我们通过双向纯声学 KV Swap（充分性）构建铁证：在 <code>PCLM-DPO</code> 上，只置换 <code>L0–13</code> 的候选选项读取（<code>options_L0_13 = 93.4%</code>，<code>PRED</code> 全 32 层仍看原录音！），就将完整行为差距无损移植过来，且在双布局（<code>std+mir</code>）<code>L29</code> 将线索方向向量从基线 <code>−0.510</code> 旋转至目标录音的 <code>+0.910</code>（<code>p=5.0e-5</code>）。
           </p>
-          <div class="arch-eq">Relay L0–13 Swap: cos(w_swap, w_cf) = −0.025 → +0.939</div>
+          <div class="arch-eq">Dual-Layout L29: cos(w_swap, w_cf) = −0.510 → +0.910</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: REPRESENTATION DYNAMICS & LATE SEMANTIC OVERWRITE -->
+    <!-- SECTION 4: REPRESENTATION DYNAMICS & LATE SEMANTIC OVERWRITE -->
     <section id="probes" class="section">
       <div class="sec-header">
         <div class="sec-title-wrap">
-          <span class="sec-num">3</span>
+          <span class="sec-num">4</span>
           <div>
             <h2 class="sec-title">表征动力学对比：为什么“听音辨人”大获全胜，而“情绪冲突”全线覆写？</h2>
             <p class="sec-sub">跨 4 大模型家族的 5 折交叉验证逐层线性探针：中性台词（RAVDESS，实线）稳如磐石 vs 语义冲突（DEAF ESC，虚线）深层坍塌</p>
@@ -966,29 +1040,32 @@
       </div>
     </section>
 
-    <!-- SECTION 4: INTERVENTIONS (ROUTER ISOLATION VS BOUNDED LINEAR STEERING) -->
+    <!-- SECTION 5: INTERVENTIONS (ROUTER ISOLATION VS BOUNDED LINEAR STEERING) -->
     <section id="interventions" class="section">
       <div class="sec-header">
         <div class="sec-title-wrap">
-          <span class="sec-num">4</span>
+          <span class="sec-num">5</span>
           <div>
-            <h2 class="sec-title">因果干预的冰与火：零训练路由隔离大捷 vs. 情绪线性 Steering 严格边界审计</h2>
-            <p class="sec-sub">同是测试时零训练干预，为什么修路由器一针见血，而对深层情绪做线性向量加减却撞上天花板？</p>
+            <h2 class="sec-title">因果干预的冰与火：<code>w_final</code> 单变量归因与零训练隔离大捷 vs. 情绪线性 Steering 边界审计</h2>
+            <p class="sec-sub">同是测试时零训练干预，为什么修路由器一针见血（83.3% 崩塌由单一标量权重引起），而对深层情绪做线性向量加减却撞上天花板？</p>
           </div>
         </div>
       </div>
 
       <div class="grid-2">
-        <!-- Left: Router Isolation Success -->
+        <!-- Left: Router Isolation Success + B3b w_final Decomposition -->
         <div class="panel-box">
           <div class="panel-title">
-            <span>A. 零训练 BERT 路由隔离（<code>PCLM-DPO</code>）</span>
-            <span class="chip chip-teal">+18.7 pp · max|Δg| = 0.0</span>
+            <span>A. BERT 路由 <code>w_final</code> 单变量归因 &amp; 零训练隔离（<code>PCLM-DPO</code>）</span>
+            <div class="mini-toggle" id="router-toggle" role="group" aria-label="路由图切换">
+              <button type="button" class="active" data-rm="b3b">B3b 单变量分解</button>
+              <button type="button" data-rm="iso">隔离修复对比</button>
+            </div>
           </div>
-          <p class="panel-desc">当提示词加入“专注声音”指令（<code>+Instr</code>）时，BERT 路由将 <code>w_final</code> 从 <code>0.33</code> 误升至 <code>0.54</code>；仅从路由器输入剥离前缀即可 100% 恢复且不损 LLM 理解。</p>
+          <p class="panel-desc" id="desc-router">固定其余门控比例仅把 <code>w_final</code> 推升至 <code>0.543</code>（<code>w_final_only</code>），即可复现 <strong>83.3%</strong> 准确率崩塌（<code>−15.6 pp</code>, <code>p=0.0079</code>）与 <strong>61.6%</strong> 边距损失；<code>non_final_only</code> 无显著准确率下降（<code>p=0.256</code>）。</p>
           <div class="svg-wrap" id="chart-router"></div>
           <div class="insight-strip is-teal">
-            <strong>机制结论：</strong>路由崩溃完全源于外挂 <code>BERT-small</code> 对提示词表面文本长度/措辞的错配，而非 LLM 听觉能力退化。在 <code>RAVDESS Gender</code> 上同步实现 <code>97.9% → 100.0%</code>，在非冲突 MMAU 上与固定门控精确持平（<code>66.3%</code>）。
+            <strong>机制双证：</strong><code>+Instr</code> 崩溃中，单一标量 <code>w_final</code>（<code>0.328→0.543</code>）独立驱动 <code>83.3%</code> 掉点（<code>87.5%→71.9%</code>）与 <code>61.6%</code> 边距跌落（<code>28.65→18.55</code>）；仅从路由器输入端剥离指令前缀即可零训练 100% 恢复至 <code>87.5%</code>，<code>RAVDESS Gender</code> 同步升至 <code>100.0%</code>，MMAU 保持 <code>66.3%</code>。
           </div>
         </div>
 
@@ -1007,18 +1084,19 @@
       </div>
     </section>
 
-    <!-- SECTION 5: FULL 4-FAMILY × 3-BENCHMARK INTERACTIVE TABLE -->
+    <!-- SECTION 6: FULL 4-FAMILY × 3-BENCHMARK INTERACTIVE TABLE -->
     <section id="matrix" class="section">
       <div class="sec-header">
         <div class="sec-title-wrap">
-          <span class="sec-num">5</span>
+          <span class="sec-num">6</span>
           <div>
-            <h2 class="sec-title">四大家族 × 三大基准全量核验汇总表</h2>
-            <p class="sec-sub">全部数值直接导出自 Round 1–4 核验通过的 <code>summary*.json</code>，与 ACL 正文及附录表格 100% 一致</p>
+            <h2 class="sec-title">四大家族 × 三大基准 × Round-5 闭环全量核验汇总表</h2>
+            <p class="sec-sub">全部数值直接导出自 Round 1–5 核验通过的 <code>summary*.json</code>，与 ACL 正文及附录表格 100% 一致</p>
           </div>
         </div>
         <div class="mini-toggle" id="table-filter" role="group" aria-label="表格维度切换">
           <button type="button" class="active" data-view="all">全部核心指标</button>
+          <button type="button" data-view="r5">Round-5 闭环 (B1–B4)</button>
           <button type="button" data-view="deaf">DEAF 冲突与中继</button>
           <button type="button" data-view="rav">RAVDESS 真实语音</button>
           <button type="button" data-view="mmau">MMAU 通用听觉</button>
@@ -1031,17 +1109,17 @@
           <tbody></tbody>
         </table>
       </div>
-      <p style="margin-top:9px;font-size:12px;color:var(--ink-3);">注：<code>*</code> 表示 <code>Phi-4-multimodal</code> 的 DEAF SIC 恢复率按配对声学边距 ≥ 1.5 的合格子集计算（<code>n_elig = 22/48</code>）；其余三大架构按完整测试集分组均值计算。所有 4 家族的 ESC 探针均在匹配 <code>n = 52</code> 测试对上用 5 折分组交叉验证复算。</p>
+      <p style="margin-top:9px;font-size:12px;color:var(--ink-3);">注：<code>*</code> 表示 <code>Phi-4-multimodal</code> 的 DEAF SIC 恢复率按配对声学边距 ≥ 1.5 的合格子集计算（<code>n_elig = 22/48</code>）；Round-5 B1/B2 中 <code>DeSTA2.5</code> 亦给出 <code>n_elig = 37/48</code>（B1）与 <code>n_elig = 26/48</code>（B2 OE）的合格子集对照。所有 4 家族的 ESC 探针均在匹配 <code>n = 52</code> 测试对上用 5 折分组交叉验证复算。</p>
     </section>
 
-    <!-- SECTION 6: CITATION -->
+    <!-- SECTION 7: CITATION -->
     <section id="bibtex" class="section">
       <div class="sec-header">
         <div class="sec-title-wrap">
-          <span class="sec-num">6</span>
+          <span class="sec-num">7</span>
           <div>
             <h2 class="sec-title">研究引用与复现说明（BibTeX）</h2>
-            <p class="sec-sub">本工作基于 DEAF 基准展开白盒机理延伸研究，全部 3,491 项指标均经过独立校验脚本零误差核验</p>
+            <p class="sec-sub">本工作基于 DEAF 基准展开白盒机理延伸研究，全部 4,467 项核验（Round 1–4 3,491 项 + Round-5 976 项）均经过独立校验脚本零误差核验</p>
           </div>
         </div>
       </div>
@@ -1056,7 +1134,7 @@
 
 @misc{audioxai2026listen,
   title     = {Where Do Audio {LLMs} Actually Listen? Intermediate Text-Relay and Routing Fragility under Acoustic--Textual Conflict},
-  note      = {Mechanistic Interpretability Follow-up to DEAF (4 Model Families, 3 Benchmarks, 3,491 Verified Metrics)},
+  note      = {Mechanistic Interpretability Follow-up to DEAF (4 Model Families, 3 Benchmarks, 4,467 Verified Checks across Rounds 1--5)},
   year      = {2026}
 }</pre>
       </div>
@@ -1133,7 +1211,7 @@
         peakWinLabel: "L8–11 极窄瓶径（L8–9: 50.6% / L10–11: 24.2%）",
         peakAttnLabel: "L12–13 (10.3%)",
         rTxt: 0.49,
-        sicEv: 68.8,
+        sicEv: 29.2,
         escEv: 18.3,
         mmauRef: 69.0,
         mmauDrops: { direct: +2.3, early: -14.7, late: 0.0, all: -14.3 },
@@ -1168,7 +1246,7 @@
         peakWinLabel: "剃刀般锋利的 L10–11 单窗（72.1%）",
         peakAttnLabel: "L30–31 (21.4%) · 严重错位！",
         rTxt: 0.02,
-        sicEv: 45.8,
+        sicEv: 32.3,
         escEv: 2.9,
         mmauRef: 62.3,
         mmauDrops: { direct: +0.3, early: -10.0, late: -1.3, all: -10.7 },
@@ -1188,7 +1266,7 @@
           rec: [2.4, -0.3, 1.3, 4.2, 13.5, 72.1, 3.3, -0.3, 0.1, 0.7, 0.2, 0.1, 0.2, -0.4, -0.1, 0.0],
           attn: [10.9, 5.4, 4.2, 3.6, 7.8, 6.6, 7.9, 5.6, 5.9, 5.4, 3.7, 2.7, 2.9, 4.2, 6.1, 21.4],
           peakIdx: 5,
-          note: "注：Phi-4-multimodal 在 RAVDESS EMO 选项式任务上声学边距未达置换门槛（自然准确率 14.2%，n_elig=0），此处保持展示其 DEAF SIC 2 层滑窗（n_elig=22），其 RAVDESS 声学探针则已在第 3 节完整验证（60.9% → 69.6% → 61.5% 水平保持）。"
+          note: "注：Phi-4-multimodal 在 RAVDESS EMO 选项式任务上声学边距未达置换门槛（自然准确率 14.2%，n_elig=0），此处保持展示其 DEAF SIC 2 层滑窗（n_elig=22），其 RAVDESS 声学探针则已在第 4 节完整验证（60.9% → 69.6% → 59.0% 水平保持）。"
         },
         escProbeAc: [49.9,52.5,52.6,53.5,54.6,51.6,48.9,53.0,53.0,50.1,43.2,43.3,49.3,41.5,40.7,39.6,39.6,42.5,42.5,43.5,39.5,40.5,41.5,44.2,39.2,42.3,41.2,44.0,40.2,41.1,45.1,45.3],
         ravProbeAc: [60.9,64.3,66.8,60.6,62.3,64.0,68.2,66.3,65.0,66.6,68.3,66.5,67.0,69.6,67.1,62.1,65.4,67.2,65.6,64.1,62.3,63.0,61.4,62.3,62.3,58.9,60.6,59.0,61.5,60.7,59.0,61.5],
@@ -1575,50 +1653,321 @@
     }
 
     // =========================================================================
-    // SECTION 4: ROUTER ISOLATION & TRACK 4A STEERING CHARTS
+    // SECTION 2: ROUND-5 FORMAT-CONDITIONED ROUTING CHARTS (B1, B2, B3a, B4)
     // =========================================================================
-    function renderInterventionCharts() {
-      // A. Router Isolation Bar Comparison (Overall SIC & Age Subset)
-      const W = 500, H = 235;
-      const padL = 44, padR = 16, padT = 28, padB = 46;
+    let activeB1 = "pclm_sic";
+    let activeRouterMode = "b3b";
+
+    const R5_B1 = {
+      pclm_sic: {
+        title: "PCLM-DPO · DEAF SIC (n=48, gap=67.04)",
+        badge: "options = 93.4%",
+        note: "<strong>选项子跨度精确承载中继：</strong>在 PCLM-DPO SIC 上，仅置换 <code>options</code>（17 tok）即可复现 <strong>93.4% [90.7, 95.9]</strong> 行为迁移；<code>question</code>（14 tok）与 <code>suffix</code>（6 tok）各仅 <code>0.7%</code>，<code>Direct</code> 仅为 <code>−0.3%</code>。",
+        bars: [
+          { k: "question\n(L0–13)", v: 0.7, c: "#899eb3", tip: "question_L0_13: 0.68% [0.47, 0.93]" },
+          { k: "options\n(L0–13)", v: 93.4, c: "#4e7a74", tip: "options_L0_13: 93.38% [90.73, 95.94] (elig 92.90%)" },
+          { k: "suffix\n(L0–13)", v: 0.7, c: "#899eb3", tip: "suffix_L0_13: 0.67% [0.43, 0.98]" },
+          { k: "opt+sfx\n(L0–13)", v: 94.3, c: "#4a6482", tip: "opt_plus_sfx_L0_13: 94.33% [91.89, 96.75]" },
+          { k: "full_relay\n(L0–13)", v: 96.2, c: "#395c57", tip: "full_relay_L0_13: 96.16% [93.84, 98.30]" },
+          { k: "Direct\n(L0–31)", v: -0.3, c: "#a35b56", tip: "direct_L0_31: -0.35% [-1.10, 0.34]" }
+        ]
+      },
+      pclm_esc: {
+        title: "PCLM-DPO · DEAF ESC (n=52, gap=18.51)",
+        badge: "options = 70.3%",
+        note: "<strong>跨任务复现：</strong>在难度更高的情绪冲突 ESC 上，同样仅置换 <code>options</code>（35 tok）即复现 <strong>70.3% [65.0, 76.4]</strong>（占全部中继 <code>72.3%</code> 的 97%），<code>question</code>（<code>0.6%</code>）与 <code>suffix</code>（<code>0.4%</code>）几乎为零。",
+        bars: [
+          { k: "question\n(L0–13)", v: 0.6, c: "#899eb3", tip: "question_L0_13: 0.62% [0.02, 1.28]" },
+          { k: "options\n(L0–13)", v: 70.3, c: "#4e7a74", tip: "options_L0_13: 70.31% [65.01, 76.36] (elig 70.37%)" },
+          { k: "suffix\n(L0–13)", v: 0.4, c: "#899eb3", tip: "suffix_L0_13: 0.44% [-0.01, 0.85]" },
+          { k: "opt+sfx\n(L0–13)", v: 71.0, c: "#4a6482", tip: "opt_plus_sfx_L0_13: 70.96% [65.56, 77.02]" },
+          { k: "full_relay\n(L0–13)", v: 72.3, c: "#395c57", tip: "full_relay_L0_13: 72.27% [66.97, 78.10]" },
+          { k: "Direct\n(L0–31)", v: 3.6, c: "#a35b56", tip: "direct_L0_31: 3.55% [1.31, 6.20]" }
+        ]
+      },
+      desta_sic: {
+        title: "DeSTA2.5-Audio-8B · DEAF SIC (n=48, n_elig=37)",
+        badge: "options = 84.3% (82.9% elig)",
+        note: "<strong>跨架构一致且排除转录锚定：</strong>在自带 ASR 转录的 DeSTA2.5 上，<code>transcript</code>（20.9 tok）恢复率为负（<code>−4.3%</code> / elig <code>−4.7%</code>），<code>question</code> 仅 <code>9.3%</code>，真正的中继载体依然是 <strong><code>options</code>（84.3% 全集 / 82.9% [76.8, 88.8] 合格子集）</strong>。",
+        bars: [
+          { k: "transcript\n(L0–13)", v: -4.3, c: "#967652", tip: "transcript_L0_13: -4.34% all / -4.67% [-8.01, -1.59] elig" },
+          { k: "question\n(L0–13)", v: 9.3, c: "#899eb3", tip: "question_L0_13: 9.27% all / 9.15% [6.75, 11.90] elig" },
+          { k: "options\n(L0–13)", v: 84.3, c: "#4e7a74", tip: "options_L0_13: 84.27% all / 82.89% [76.76, 88.83] elig" },
+          { k: "suffix\n(L0–13)", v: 1.6, c: "#899eb3", tip: "suffix_L0_13: 1.58% all / 2.03% [0.42, 3.52] elig" },
+          { k: "full_relay\n(L0–13)", v: 90.7, c: "#395c57", tip: "full_relay_L0_13: 90.71% all / 89.29% [86.08, 92.34] elig" },
+          { k: "Direct\n(L0–31)", v: 8.1, c: "#a35b56", tip: "direct_L0_31: 8.14% all / 9.32% [6.84, 11.99] elig" }
+        ]
+      }
+    };
+
+    function renderB1() {
+      const cfg = R5_B1[activeB1];
+      document.getElementById("badge-b1").textContent = cfg.badge;
+      document.getElementById("insight-b1").innerHTML = cfg.note;
+
+      const W = 520, H = 232;
+      const padL = 44, padR = 14, padT = 26, padB = 42;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const yS = v => padT + plotH * (1 - v / 105);
+      const minY = -12, maxY = 108;
+      const yS = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
+      const y0 = yS(0);
 
-      const bars = [
-        { name: "Qwen2-Audio\n(Base)", overall: 22.9, age: 14.3, gate: "无路由", col: "#9aa5b1" },
-        { name: "PCLM-DPO\n(Fixed Gate)", overall: 86.5, age: 60.7, gate: "w_final=0.33", col: "#4a6482" },
-        { name: "+Instr\n(Native BERT)", overall: 68.8, age: 39.3, gate: "w_final=0.54!", col: "#a35b56" },
-        { name: "+Instr\n(路由隔离修复)", overall: 87.5, age: 64.3, gate: "w_final=0.33", col: "#4e7a74" }
-      ];
-
-      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Zero-Training BERT Router Isolation">`;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="B1 Sub-Span Disentanglement">`;
       [0, 25, 50, 75, 100].forEach(t => {
         const y = yS(t);
         svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
         svg += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
       });
-      svg += `<text x="${padL}" y="14" font-size="10.5" font-weight="700" fill="#1f2933">深色柱 = SIC 总准确率 · 浅色柱 = 年龄子任务（最脆弱）</text>`;
+      svg += `<text x="${padL}" y="14" font-size="10.5" font-weight="700" fill="#1f2933">${cfg.title}</text>`;
 
-      const slot = plotW / 4;
-      const bw = 26;
+      const slot = plotW / cfg.bars.length;
+      const bw = slot * 0.56;
+      cfg.bars.forEach((b, i) => {
+        const cx = padL + slot * i + slot / 2;
+        const x = cx - bw / 2;
+        const yV = yS(b.v);
+        const by = Math.min(y0, yV);
+        const bh = Math.max(2, Math.abs(y0 - yV));
+        svg += `<rect x="${x}" y="${by}" width="${bw}" height="${bh}" rx="3.5" fill="${b.c}"
+          onmousemove="showTip(event, '<strong>${b.k.replace('\n',' ')}</strong><br/>${b.tip}')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+        const ty = b.v >= 0 ? by - 5 : by + bh + 11;
+        svg += `<text x="${cx}" y="${ty}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${b.c}" font-family="var(--mono)">${b.v.toFixed(1)}%</text>`;
+        const [l1, l2] = b.k.split("\n");
+        svg += `<text x="${cx}" y="${H-22}" text-anchor="middle" font-size="10" font-weight="700" fill="#1f2933">${l1}</text>`;
+        svg += `<text x="${cx}" y="${H-9}" text-anchor="middle" font-size="9.2" fill="#6c7885">${l2}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("chart-b1-subspans").innerHTML = svg;
+    }
+
+    function renderB2() {
+      const W = 520, H = 232;
+      const padL = 44, padR = 14, padT = 30, padB = 44;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const minY = -8, maxY = 108;
+      const yS = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
+      const y0 = yS(0);
+
+      const groups = [
+        { grp: "PCLM-DPO\nMCQ 选项", vals: [
+          { k: "Relay L0–13", v: 96.2, c: "#4e7a74" },
+          { k: "Relay L14–31", v: 0.6, c: "#967652" },
+          { k: "Direct L0–31", v: -0.3, c: "#a35b56" }
+        ]},
+        { grp: "PCLM-DPO\n无选项 OE", vals: [
+          { k: "Relay L0–13", v: 4.8, c: "#4e7a74" },
+          { k: "Relay L14–31", v: 26.2, c: "#967652" },
+          { k: "Direct L0–31", v: 68.9, c: "#a35b56" }
+        ]},
+        { grp: "DeSTA2.5\nMCQ 选项", vals: [
+          { k: "Relay L0–13", v: 89.3, c: "#4e7a74" },
+          { k: "Relay L14–31", v: 0.0, c: "#967652" },
+          { k: "Direct L0–31", v: 9.3, c: "#a35b56" }
+        ]},
+        { grp: "DeSTA2.5\n无选项 OE", vals: [
+          { k: "Relay L0–13", v: 14.8, c: "#4e7a74" },
+          { k: "Relay L14–31", v: 47.4, c: "#967652" },
+          { k: "Direct L0–31", v: 37.7, c: "#a35b56" }
+        ]}
+      ];
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="B2 MCQ vs Optionless OE Routing">`;
+      [0, 25, 50, 75, 100].forEach(t => {
+        const y = yS(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
+        svg += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
+      });
+
+      const leg = [["Relay L0–13","#4e7a74"],["Relay L14–31","#967652"],["Direct L0–31","#a35b56"]];
+      let lx = padL;
+      leg.forEach(([nm, col]) => {
+        svg += `<rect x="${lx}" y="6" width="8" height="8" rx="2" fill="${col}"/>`;
+        svg += `<text x="${lx+11}" y="13.5" font-size="9.8" font-weight="700" fill="#4b5764">${nm}</text>`;
+        lx += 96;
+      });
+
+      const gw = plotW / 4;
+      const bw = (gw - 20) / 3;
+      groups.forEach((g, gi) => {
+        if (gi === 2) {
+          svg += `<line x1="${padL + gw*2}" y1="${padT}" x2="${padL + gw*2}" y2="${H-padB}" stroke="#cfd7df" stroke-dasharray="4,3"/>`;
+        }
+        const gx = padL + gi * gw + 10;
+        g.vals.forEach((obj, bi) => {
+          const x = gx + bi * bw;
+          const yV = yS(obj.v);
+          const by = Math.min(y0, yV);
+          const bh = Math.max(2, Math.abs(y0 - yV));
+          svg += `<rect x="${x+1}" y="${by}" width="${bw-2}" height="${bh}" rx="3" fill="${obj.c}"
+            onmousemove="showTip(event, '<strong>${g.grp.replace('\n',' ')} · ${obj.k}</strong><br/>纯声学 KV 恢复率：<b>${obj.v.toFixed(1)}%</b>')"
+            onmouseleave="hideTip()" style="cursor:pointer"/>`;
+          svg += `<text x="${x+bw/2}" y="${obj.v>=0?by-4:by+bh+10}" text-anchor="middle" font-size="9.2" font-weight="800" fill="${obj.c}" font-family="var(--mono)">${obj.v.toFixed(1)}</text>`;
+        });
+        const [l1, l2] = g.grp.split("\n");
+        svg += `<text x="${padL + gi*gw + gw/2}" y="${H-22}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1f2933">${l1}</text>`;
+        svg += `<text x="${padL + gi*gw + gw/2}" y="${H-9}" text-anchor="middle" font-size="9.5" fill="${gi%2===1?'#824440':'#6c7885'}" font-weight="${gi%2===1?700:500}">${l2}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("chart-b2-oe").innerHTML = svg;
+    }
+
+    function renderB3a() {
+      const W = 520, H = 220;
+      const padL = 132, padR = 54, padT = 26, padB = 28;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const xS = v => padL + ((v + 0.8) / 1.9) * pw;
+      const x0 = xS(0);
+
+      const rows = [
+        { k: "基线 cos(w_f, w_cf)", v: -0.510, lo: -0.662, hi: -0.350, c: "#6c7885" },
+        { k: "Relay L0–13 vs w_cf", v: 0.910, lo: 0.883, hi: 0.931, c: "#4e7a74" },
+        { k: "Relay L0–13 vs w_f", v: -0.449, lo: -0.623, hi: -0.266, c: "#899eb3" },
+        { k: "Direct L0–31 vs w_cf", v: -0.513, lo: -0.673, hi: -0.346, c: "#a35b56" },
+        { k: "Direct L0–31 vs w_f", v: 0.976, lo: 0.972, hi: 0.979, c: "#967652" }
+      ];
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="B3a Dual-Layout L29 Geometry">`;
+      svg += `<text x="${padL}" y="15" font-size="10.5" font-weight="700" fill="#1f2933">L29 双布局线索轴余弦相似度（含 95% Bootstrap CI）</text>`;
+      [-0.5, 0, 0.5, 1.0].forEach(t => {
+        const x = xS(t);
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H-padB}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
+        svg += `<text x="${x}" y="${H-10}" text-anchor="middle" font-size="9.8" fill="#6c7885" font-family="var(--mono)">${t.toFixed(1)}</text>`;
+      });
+
+      const rh = ph / rows.length;
+      rows.forEach((r, i) => {
+        const cy = padT + rh * i + rh / 2;
+        const xv = xS(r.v);
+        const bx = Math.min(x0, xv), bw = Math.max(2, Math.abs(xv - x0));
+        svg += `<text x="${padL-8}" y="${cy+3.5}" text-anchor="end" font-size="10.6" font-weight="700" fill="#1f2933">${r.k}</text>`;
+        svg += `<rect x="${bx}" y="${cy-8}" width="${bw}" height="16" rx="3" fill="${r.c}" opacity="0.88"
+          onmousemove="showTip(event, '<strong>${r.k}</strong><br/>cos = <b>${r.v.toFixed(3)}</b><br/>95% CI: [${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}]')"
+          onmouseleave="hideTip()" style="cursor:pointer"/>`;
+        svg += `<line x1="${xS(r.lo)}" y1="${cy}" x2="${xS(r.hi)}" y2="${cy}" stroke="#1f2933" stroke-width="1.6"/>`;
+        const tx = r.v >= 0 ? xS(r.hi) + 6 : xS(r.lo) - 6;
+        const anc = r.v >= 0 ? "start" : "end";
+        svg += `<text x="${tx}" y="${cy+3.5}" text-anchor="${anc}" font-size="9.8" font-weight="800" fill="${r.c}" font-family="var(--mono)">${r.v>=0?'+':''}${r.v.toFixed(3)}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("chart-b3a-dual").innerHTML = svg;
+    }
+
+    function renderB4() {
+      const W = 520, H = 220;
+      const padL = 44, padR = 14, padT = 28, padB = 42;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const yS = v => padT + ph * (1 - (v - 40) / 45);
+
+      const bars = [
+        { k: "Ref\n(无阻断)", all: 65.7, mus: 72.0, c: "#6c7885", tip: "Ref: 65.67% [60.33, 71.33] · Music 72.0%" },
+        { k: "Early\nL0–13", all: 61.0, mus: 70.0, c: "#4a6482", tip: "Early L0–13: 61.00% (-4.67pp vs Ref, p=0.081) · Music 70.0%" },
+        { k: "Early+\nTop L26–31", all: 60.7, mus: 70.0, c: "#899eb3", tip: "Early+Top L26–31: 60.67% (-0.33pp vs Early, p=1.0) · 毫无效果" },
+        { k: "Early+\nSurge L14–19", all: 54.3, mus: 56.0, c: "#4e7a74", tip: "Early+Surge L14–19: 54.33% (-6.67pp vs Early, p=2.22e-3; Music 70→56%, p=5.19e-4)" },
+        { k: "All-Relay\nL0–31", all: 54.3, mus: 56.0, c: "#a35b56", tip: "All-Relay L0–31: 54.33% (-11.33pp vs Ref, p=4.38e-4) · 与 L14–19 完全一致" }
+      ];
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="B4 MMAU Secondary Knockout">`;
+      [45, 55, 65, 75].forEach(t => {
+        const y = yS(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e4e8ed" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
+      });
+      svg += `<text x="${padL}" y="14" font-size="10.2" font-weight="700" fill="#1f2933">深色柱 = MMAU 总准确率 (n=300) · 浅色柱 = Music 子集 (n=100)</text>`;
+
+      const slot = pw / bars.length;
+      const bw = 24;
       bars.forEach((b, i) => {
         const cx = padL + slot * i + slot / 2;
-        const y1 = yS(b.overall), h1 = yS(0) - y1;
-        const y2 = yS(b.age), h2 = yS(0) - y2;
-        svg += `<rect x="${cx - bw - 2}" y="${y1}" width="${bw}" height="${h1}" rx="3.5" fill="${b.col}"
-          onmousemove="showTip(event, '<strong>${b.name.replace('\n',' ')}</strong><br/>SIC 总准确率：<b>${b.overall}%</b><br/>年龄子任务：<b>${b.age}%</b><br/>路由器门控：<code>${b.gate}</code>')"
+        const y1 = yS(b.all), h1 = yS(40) - y1;
+        const y2 = yS(b.mus), h2 = yS(40) - y2;
+        svg += `<rect x="${cx-bw-1.5}" y="${y1}" width="${bw}" height="${h1}" rx="3" fill="${b.c}"
+          onmousemove="showTip(event, '<strong>${b.k.replace('\n',' ')}</strong><br/>${b.tip}')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
-        svg += `<text x="${cx - bw/2 - 2}" y="${y1 - 5}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${b.col}" font-family="var(--mono)">${b.overall}</text>`;
-
-        svg += `<rect x="${cx + 2}" y="${y2}" width="${bw}" height="${h2}" rx="3.5" fill="${b.col}" opacity="0.45"
-          onmousemove="showTip(event, '<strong>${b.name.replace('\n',' ')} · 年龄子任务</strong><br/>准确率：<b>${b.age}%</b>')"
+        svg += `<text x="${cx-bw/2-1.5}" y="${y1-4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${b.c}" font-family="var(--mono)">${b.all.toFixed(1)}</text>`;
+        svg += `<rect x="${cx+1.5}" y="${y2}" width="${bw}" height="${h2}" rx="3" fill="${b.c}" opacity="0.45"
+          onmousemove="showTip(event, '<strong>${b.k.replace('\n',' ')} · Music</strong><br/>准确率：<b>${b.mus.toFixed(1)}%</b>')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
-        svg += `<text x="${cx + bw/2 + 2}" y="${y2 - 5}" text-anchor="middle" font-size="9.6" font-weight="700" fill="#4b5764" font-family="var(--mono)">${b.age}</text>`;
-
-        const [l1, l2] = b.name.split("\n");
-        svg += `<text x="${cx}" y="${H-24}" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f2933">${l1}</text>`;
-        svg += `<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="9.6" fill="#6c7885">${l2}</text>`;
+        svg += `<text x="${cx+bw/2+1.5}" y="${y2-4}" text-anchor="middle" font-size="9" font-weight="700" fill="#4b5764" font-family="var(--mono)">${b.mus.toFixed(0)}</text>`;
+        const [l1, l2] = b.k.split("\n");
+        svg += `<text x="${cx}" y="${H-21}" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1f2933">${l1}</text>`;
+        svg += `<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="9" fill="#6c7885">${l2}</text>`;
       });
+      svg += `</svg>`;
+      document.getElementById("chart-b4-mmau2").innerHTML = svg;
+    }
+
+    function renderRoutingSection() {
+      renderB1();
+      renderB2();
+      renderB3a();
+      renderB4();
+    }
+
+    // =========================================================================
+    // SECTION 5: ROUTER ISOLATION, B3b DECOMPOSITION & TRACK 4A STEERING CHARTS
+    // =========================================================================
+    function renderInterventionCharts() {
+      // A. Router B3b Decomposition vs Zero-Training Isolation
+      const W = 500, H = 235;
+      const padL = 44, padR = 16, padT = 28, padB = 46;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const yS = v => padT + plotH * (1 - v / 105);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="BERT Router Decomposition and Isolation">`;
+      [0, 25, 50, 75, 100].forEach(t => {
+        const y = yS(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
+        svg += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
+      });
+
+      if (activeRouterMode === "b3b") {
+        const b3bBars = [
+          { name: "Fixed Base\n(w_f=0.328)", acc: 87.5, m: 28.65, col: "#4e7a74", note: "基线固定门控: acc 87.5%, logit margin m=28.65" },
+          { name: "Native +Instr\n(w_f=0.543)", acc: 68.8, m: 12.24, col: "#a35b56", note: "原生动态路由: −18.75 pp (p=0.00295), Δm=−16.41" },
+          { name: "w_final_only\n(仅改 w_f=0.543)", acc: 71.9, m: 18.55, col: "#967652", note: "单移 w_final: −15.63 pp (p=0.0079, 占 83.3% 掉点), Δm=−10.11 (61.6%)" },
+          { name: "non_final_only\n(固定 w_f=0.328)", acc: 83.3, m: 23.37, col: "#4a6482", note: "仅改 w_0..3: −4.17 pp (n.s. p=0.256), Δm=−5.28" }
+        ];
+        svg += `<text x="${padL}" y="14" font-size="10.2" font-weight="700" fill="#1f2933">深色柱 = +Instr Ev-top1 准确率 (%) · 顶部标注为平均声学边距 m</text>`;
+        const slot = plotW / 4, bw = 38;
+        b3bBars.forEach((b, i) => {
+          const cx = padL + slot * i + slot / 2;
+          const y1 = yS(b.acc), h1 = yS(0) - y1;
+          svg += `<rect x="${cx - bw/2}" y="${y1}" width="${bw}" height="${h1}" rx="4" fill="${b.col}"
+            onmousemove="showTip(event, '<strong>${b.name.replace('\n',' ')}</strong><br/>${b.note}')"
+            onmouseleave="hideTip()" style="cursor:pointer"/>`;
+          svg += `<text x="${cx}" y="${y1 - 14}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${b.col}" font-family="var(--mono)">${b.acc.toFixed(1)}%</text>`;
+          svg += `<text x="${cx}" y="${y1 - 3}" text-anchor="middle" font-size="8.8" font-weight="600" fill="#4b5764" font-family="var(--mono)">m=${b.m.toFixed(1)}</text>`;
+          const [l1, l2] = b.name.split("\n");
+          svg += `<text x="${cx}" y="${H-24}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1f2933">${l1}</text>`;
+          svg += `<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="9.2" fill="#6c7885">${l2}</text>`;
+        });
+      } else {
+        const bars = [
+          { name: "Qwen2-Audio\n(Base)", overall: 22.9, age: 14.3, gate: "无路由", col: "#9aa5b1" },
+          { name: "PCLM-DPO\n(Fixed Gate)", overall: 86.5, age: 60.7, gate: "w_final=0.33", col: "#4a6482" },
+          { name: "+Instr\n(Native BERT)", overall: 68.8, age: 39.3, gate: "w_final=0.54!", col: "#a35b56" },
+          { name: "+Instr\n(路由隔离修复)", overall: 87.5, age: 64.3, gate: "w_final=0.33", col: "#4e7a74" }
+        ];
+        svg += `<text x="${padL}" y="14" font-size="10.5" font-weight="700" fill="#1f2933">深色柱 = SIC 总准确率 · 浅色柱 = 年龄子任务（最脆弱）</text>`;
+        const slot = plotW / 4, bw = 26;
+        bars.forEach((b, i) => {
+          const cx = padL + slot * i + slot / 2;
+          const y1 = yS(b.overall), h1 = yS(0) - y1;
+          const y2 = yS(b.age), h2 = yS(0) - y2;
+          svg += `<rect x="${cx - bw - 2}" y="${y1}" width="${bw}" height="${h1}" rx="3.5" fill="${b.col}"
+            onmousemove="showTip(event, '<strong>${b.name.replace('\n',' ')}</strong><br/>SIC 总准确率：<b>${b.overall}%</b><br/>年龄子任务：<b>${b.age}%</b><br/>路由器门控：<code>${b.gate}</code>')"
+            onmouseleave="hideTip()" style="cursor:pointer"/>`;
+          svg += `<text x="${cx - bw/2 - 2}" y="${y1 - 5}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${b.col}" font-family="var(--mono)">${b.overall}</text>`;
+          svg += `<rect x="${cx + 2}" y="${y2}" width="${bw}" height="${h2}" rx="3.5" fill="${b.col}" opacity="0.45"
+            onmousemove="showTip(event, '<strong>${b.name.replace('\n',' ')} · 年龄子任务</strong><br/>准确率：<b>${b.age}%</b>')"
+            onmouseleave="hideTip()" style="cursor:pointer"/>`;
+          svg += `<text x="${cx + bw/2 + 2}" y="${y2 - 5}" text-anchor="middle" font-size="9.6" font-weight="700" fill="#4b5764" font-family="var(--mono)">${b.age}</text>`;
+          const [l1, l2] = b.name.split("\n");
+          svg += `<text x="${cx}" y="${H-24}" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f2933">${l1}</text>`;
+          svg += `<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="9.6" fill="#6c7885">${l2}</text>`;
+        });
+      }
       svg += `</svg>`;
       document.getElementById("chart-router").innerHTML = svg;
 
@@ -1659,7 +2008,6 @@
         s2 += `<text x="${pL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
       });
 
-      // Legend top
       const leg = [
         ["Base","#8ca0b3"],["ERGS","#4e7a74"],["ERASE","#967652"],["Oracle","#4a6482"],["Shuffle","#a35b56"]
       ];
@@ -1694,8 +2042,18 @@
     }
 
     // =========================================================================
-    // SECTION 5: FILTERABLE 4-FAMILY × 3-BENCHMARK TABLE
+    // SECTION 6: FILTERABLE 4-FAMILY × 3-BENCHMARK × ROUND-5 TABLE
     // =========================================================================
+    const R5_TABLE_ROWS = [
+      { exp: "B1 · 子跨度解耦", scope: "PCLM-DPO SIC (n=48)", key: "options_L0_13 = 93.4% [90.7, 95.9]", ctrl: "question 0.7% · suffix 0.7% · Direct −0.3%", note: "full_relay 96.2%" },
+      { exp: "B1 · 子跨度解耦", scope: "PCLM-DPO ESC (n=52)", key: "options_L0_13 = 70.3% [65.0, 76.4]", ctrl: "question 0.6% · suffix 0.4% · Direct 3.6%", note: "full_relay 72.3%" },
+      { exp: "B1 · 子跨度解耦", scope: "DeSTA2.5 SIC (n=48, n_elig=37)", key: "options_L0_13 = 84.3% (82.9% elig)", ctrl: "transcript −4.3% · question 9.3% · suffix 1.6%", note: "full_relay 90.7% (89.3% elig)" },
+      { exp: "B2 · 无选项 OE", scope: "PCLM-DPO SIC OE (n=48)", key: "Direct L0–31 = 68.9% [67.4, 70.5]", ctrl: "Relay L0–13: 96.2% → 4.8% · L14–31: 26.2%", note: "hit_E: 0%→79.2%, mass_oe=0.815" },
+      { exp: "B2 · 无选项 OE", scope: "DeSTA2.5 SIC OE (n=48, n_elig=26)", key: "Relay L14–31 = 47.4% · Direct = 37.7%", ctrl: "Relay L0–13: 89.3% → 14.8% (24.9% elig)", note: "mass_oe=0.663" },
+      { exp: "B3a · 双布局 L29", scope: "PCLM-DPO SIC (n=48, std+mir)", key: "Relay cos(·, w_cf) = +0.910 [0.883, 0.931]", ctrl: "基线 −0.510 · Direct −0.513 (p=0.586)", note: "Δ=+1.420, p=5.0e-5" },
+      { exp: "B3b · w_final 分解", scope: "PCLM-DPO SIC +Instr (n=48)", key: "w_final_only: −15.6 pp (83.3% 掉点)", ctrl: "non_final_only: −4.2 pp (p=0.256 n.s.)", note: "Δm=−10.11 / −16.41 (61.6%)" },
+      { exp: "B4 · MMAU 二阶阻断", scope: "PCLM-DPO MMAU (n=300)", key: "Early+Surge(L14–19) = 54.3% (−6.7 pp)", ctrl: "Early+Top(L26–31) = 60.7% (−0.3 pp, p=1.0)", note: "All-Relay=54.3%; Music 70→56% p=5.2e-4" }
+    ];
     const TABLE_ROWS = [
       {
         model: "PCLM-DPO",
@@ -1709,19 +2067,19 @@
       {
         model: "DeSTA2.5-Audio-8B",
         sub: "Llama-3.1-8B (32L) · Whisper · 64-tok Q-Former",
-        sicEv: "68.8%", escEv: "18.3%",
+        sicEv: "29.2%", escEv: "18.3%",
         peakQ: "Q2 (84.9%)", directSic: "8.3%", win2L: "L8–9 (50.6%)", rTxt: "0.49",
         escProbe: "82.9% → 68.2%",
-        ravNat: "75.7%", ravL2: "1.7%", ravOe: "49.7%", ravQ: "Q2 (87.7%)", ravProbe: "88.2% → 85.7%",
+        ravNat: "75.7%", ravL2: "1.7%", ravOe: "49.7%", ravQ: "Q2 (87.7%)", ravProbe: "87.3% → 85.7%",
         mmauRef: "69.0%", mmauDirect: "+2.3 pp", mmauEarly: "−14.7 pp", mmauLate: "0.0 pp", mmauAll: "−14.3 pp", mmauFb: "+17.5%"
       },
       {
         model: "Phi-4-multimodal",
         sub: "Phi-4-mini (32L) · Conformer · Speech LoRA",
-        sicEv: "45.8%", escEv: "2.9%",
+        sicEv: "32.3%", escEv: "2.9%",
         peakQ: "Q2 (87.9%*)", directSic: "1.9%*", win2L: "L10–11 (72.1%*)", rTxt: "0.02",
         escProbe: "54.6% → 45.1%",
-        ravNat: "14.2%", ravL2: "—", ravOe: "31.6%", ravQ: "n_elig=0", ravProbe: "69.6% → 61.5%",
+        ravNat: "14.2%", ravL2: "—", ravOe: "31.6%", ravQ: "n_elig=0", ravProbe: "69.6% → 59.0%",
         mmauRef: "62.3%", mmauDirect: "+0.3 pp", mmauEarly: "−10.0 pp", mmauLate: "−1.3 pp", mmauAll: "−10.7 pp", mmauFb: "+4.3%"
       },
       {
@@ -1802,6 +2160,21 @@
           <td class="num"><span class="hi-teal">${r.ravQ}</span></td>
           <td class="num"><span class="hi-slate">${r.ravProbe}</span></td>
         </tr>`).join("");
+      } else if (activeTableView === "r5") {
+        thead.innerHTML = `<tr>
+          <th>Round-5 闭环实验</th>
+          <th>测试范围与样本量</th>
+          <th>核心因果/几何发现</th>
+          <th>对照与基线</th>
+          <th>统计检验 / 置信备注</th>
+        </tr>`;
+        tbody.innerHTML = R5_TABLE_ROWS.map(r => `<tr>
+          <td><strong>${r.exp}</strong></td>
+          <td>${r.scope}</td>
+          <td><span class="hi-teal">${r.key}</span></td>
+          <td>${r.ctrl}</td>
+          <td class="num">${r.note}</td>
+        </tr>`).join("");
       } else {
         thead.innerHTML = `<tr>
           <th>模型生态</th>
@@ -1845,6 +2218,24 @@
         cap: "<strong>MMAU 跨窗口兜底重分配全图（Track 4B）</strong> · 屏蔽前半中继层后，所有 4 大模型在进入后半层的第一层（l = early_end）瞬间激增 Text→Audio 注意力。"
       }
     };
+
+    document.querySelectorAll("#b1-toggle button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#b1-toggle button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeB1 = btn.dataset.b1;
+        renderB1();
+      });
+    });
+
+    document.querySelectorAll("#router-toggle button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#router-toggle button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRouterMode = btn.dataset.rm;
+        renderInterventionCharts();
+      });
+    });
 
     document.querySelectorAll("#model-tabs .tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1924,6 +2315,7 @@
     // Initial render
     renderExplorer();
     renderMmauCharts();
+    renderRoutingSection();
     renderProbeSVG();
     renderInterventionCharts();
     renderTable();
