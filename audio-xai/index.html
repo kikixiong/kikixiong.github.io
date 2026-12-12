@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f4f5f7" />
-  <meta name="description" content="Where Do Audio LLMs Actually Listen? Intermediate Text-Relay and Routing Fragility under Acoustic-Textual Conflict — Interactive Mechanistic Interpretability Showcase across 4 Model Families and 3 Benchmarks." />
-  <title>Where Do Audio LLMs Actually Listen? · 交互式机理研究展示</title>
+  <meta name="description" content="Where Do Audio LLMs Actually Listen? Format-Conditioned Acoustic Routing under Textual Conflict. An interactive study of four audio model families and three benchmarks." />
+  <title>Where Do Audio LLMs Actually Listen? Format-Conditioned Acoustic Routing under Textual Conflict</title>
   <style>
     :root {
       /* Desaturated Morandi Academic Palette */
@@ -224,10 +224,13 @@
     /* Hero Teaser + Takeaways Split */
     .hero-split {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, .84fr) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
+    .hero-split .fig-frame { width: 100%; max-width: 520px; place-self: center; }
+    .hero-split .story-stack { align-self: stretch; }
+    .hero-split .finding-pill-card { flex: 1 0 auto; }
     .fig-frame {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -600,6 +603,7 @@
       font-weight: 600;
     }
     .lightbox-close {
+      white-space: nowrap;
       border: 1px solid var(--border-strong);
       background: #fff;
       color: var(--ink);
@@ -619,6 +623,13 @@
       max-height: 78vh;
       height: auto;
       object-fit: contain;
+    }
+    /* Keep the method diagram legible when opened on a narrow screen. */
+    @media (max-width: 840px) {
+      .lightbox { padding: 10px; }
+      .lightbox-inner { min-width: 0; }
+      .lightbox-body img[src$="fig1_teaser.png"] { min-width: 450px; max-height: none; }
+      .lightbox-body img[src$="fig2_main_pipeline.png"] { min-width: 820px; max-height: none; }
     }
 
     /* Tooltip */
@@ -644,15 +655,37 @@
       padding: 16px 8px 6px;
     }
 
+    .mini-toggle { flex-wrap: wrap; max-width: 100%; }
+    .step-tag { white-space: nowrap; }
+    .panel-box, .arch-card, .grid-2, .grid-2-asym, .grid-3, .story-stack { min-width: 0; }
+    .arch-card, .insight-strip, .sec-title-wrap { overflow-wrap: anywhere; }
+    @media (max-width: 560px) {
+      .shell { padding: 12px 8px 32px; }
+      .panel-box { padding: 12px 8px; }
+      #chart-windows::after, #chart-probes::after, .table-wrap::after {
+        display: block;
+        color: var(--ink-3);
+        font-size: 11px;
+        margin-top: 4px;
+        content: "左右滑动查看完整数据";
+      }
+      #chart-windows:not(:has(svg))::after { content: none; }
+    }
+    #chart-probes svg { min-width: 820px; }
+    #chart-windows svg { min-width: 500px; }
+    @media (max-width: 1150px) {
+      .topnav { position: static; }
+      html { scroll-padding-top: 10px; }
+    }
     /* Responsive */
     @media (max-width: 980px) {
       .kpi-grid, .tab-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-split, .grid-2, .grid-2-asym, .grid-3 { grid-template-columns: 1fr; }
+      .hero-split, .grid-2, .grid-2-asym, .grid-3 { grid-template-columns: minmax(0, 1fr); }
       .model-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 560px) {
       .hero-card, .section { padding: 18px 16px; }
-      .kpi-grid, .tab-bar { grid-template-columns: 1fr; }
+      .kpi-grid, .tab-bar { grid-template-columns: minmax(0, 1fr); }
       .nav-links { gap: 10px; font-size: 12px; }
     }
   </style>
@@ -668,15 +701,15 @@
       </div>
       <div class="nav-links">
         <a href="#overview">故事线</a>
-        <a href="#explorer">四大家族定位仪</a>
+        <a href="#explorer">跨模型比较</a>
         <a href="#routing">格式条件路由</a>
         <a href="#method">方法与架构</a>
-        <a href="#probes">情绪覆写</a>
+        <a href="#probes">情绪探针</a>
         <a href="#interventions">干预与路由分解</a>
-        <a href="#matrix">全量汇总表</a>
+        <a href="#matrix">结果汇总</a>
         <a href="#bibtex">引用</a>
       </div>
-      <span class="nav-badge">Round 1–5 · 4,467 项零误差核验</span>
+      <span class="nav-badge">4 个模型家族 · 3 个基准</span>
     </div>
   </nav>
 
@@ -688,20 +721,18 @@
         <span class="chip chip-teal">Mechanistic Interpretability</span>
         <span class="chip chip-slate">Audio LLMs · DEAF Follow-up</span>
         <span class="chip chip-ochre">4 Model Families × 3 Benchmarks</span>
-        <span class="chip chip-rose">Lossless RoPE KV Swap &amp; -inf Masking</span>
+        <span class="chip chip-rose">RoPE-aligned KV Swap &amp; -inf Masking</span>
       </div>
 
       <h1 class="hero-title">Where Do Audio LLMs Actually Listen?</h1>
-      <p class="hero-subtitle">Intermediate Text-Relay and Routing Fragility under Acoustic–Textual Conflict · 音频大语言模型究竟在哪里“听”？</p>
+      <p class="hero-subtitle">Format-Conditioned Acoustic Routing under Textual Conflict · 当话语和声音冲突时，音频大语言模型在哪里听？</p>
 
       <div class="tldr-box">
-        <div class="tldr-label">给 AI 研究者的一句话核心发现（无需语音背景）</div>
+        <div class="tldr-label">同一批录音，换个答题格式，模型从哪里读取声音？</div>
         <p>
-          当一段录音里<strong>声音特征</strong>与<strong>说话文字</strong>正面冲突时（例如苍老声音说出“我依然年轻”，或愤怒语气说出“太棒了”），主流 Audio LLM 往往“变聋”并顺从文字。
-          我们用<strong>无损变长 RoPE 对齐的纯声学 KV Swap</strong> 和 <strong><code>-inf</code> 因果阻断</strong>，横跨 <strong>4 套完全不同的骨干/编码器生态</strong>（Qwen2+Whisper、Llama-3.1+Q-Former、Phi-4-mini+Conformer、Qwen2.5+AuT）打开了黑盒，发现一套<strong>格式条件动态声学路由机制（Format-Conditioned Routing）</strong>：
-          在多选题（MCQ）下，模型在最终决策位 <code>PRED</code> 上<strong>几乎不直接听原始音频（≤ 8.3%）</strong>，而是必须在早中层（Q2 或 Q3，集中于 2–4 层窄瓶颈）先把声学信息<strong>“搬运”到候选选项（options）token 残差流里</strong>（仅置换选项子跨度即复现 <code>93.4% / 84.3%</code>）；
-          而一旦在同一批录音上<strong>移除候选选项</strong>进入无选项开放式生成（OE），早期中继瞬间坍塌（<code>96.2% → 4.8%</code> / <code>89.3% → 14.8%</code>），声学读出下游重路由至 <code>Direct PRED→Audio</code>（飙升至 <code>68.9%</code> / <code>37.7%</code>）与后期中继（<code>26.2%</code> / <code>47.4%</code>）。
-          此外，<code>PCLM-DPO</code> 的 BERT 动态路由会因善意指令把 <code>w_final</code> 从 <code>0.328</code> 拉升至 <code>0.543</code>（单变量即可解释 <code>83.3%</code> 准确率崩塌），而情绪冲突则在全部 4 大架构的深层伴随声学探针衰减与非线性语义覆写。
+          设想一位老人说“我还年轻”。当说话内容与声音冲突时，音频大语言模型常常相信字面意思。我们在 48 对台词相同的录音之间交换声学键值（KV），追踪哪些位置能转移两段录音的答案分差。
+          PCLM-DPO 和 DeSTA2.5 做多选题时，<strong>早期文本中继的作用集中在选项区段</strong>。去掉选项、要求用一个词作答后，预测位置直接读取音频和后期文本中继的作用更突出。
+          对 PCLM-DPO 来说，强调“只听声音”的指令还会改变编码器各层的混合权重。<strong>让路由器只读原问题，解码器仍读完整指令</strong>，就能恢复说话人属性题的命中率，无需训练。我们另在四个模型家族上比较 DEAF 和 RAVDESS 多选题的中继位置与情绪表征，并在 MMAU 测试屏蔽中继后的推理表现。
         </p>
       </div>
 
@@ -709,32 +740,32 @@
       <div class="kpi-grid">
         <div class="kpi k-teal">
           <div class="kpi-val">93.4% / 84.3%</div>
-          <div class="kpi-name">MCQ 选项子跨度中继绑定</div>
-          <div class="kpi-sub">仅置换早中层 <code>options</code> 子跨度即可复现 93.4%（PCLM-DPO）/ 84.3%（DeSTA2.5），问题与后缀不足 9.3%</div>
+          <div class="kpi-name">多选题中选项区段的恢复率</div>
+          <div class="kpi-sub">PCLM-DPO 与 DeSTA2.5 的身份冲突题。DeSTA2.5 的选项区段还包含作答指令。</div>
         </div>
         <div class="kpi k-rose">
           <div class="kpi-val">−0.3% → 68.9%</div>
-          <div class="kpi-name">格式条件切换：无选项 OE 直读</div>
-          <div class="kpi-sub">移除候选选项后早期中继骤降（<code>96.2%→4.8%</code>），<code>Direct PRED→Audio</code> 飙升至 68.9%（DeSTA2.5 37.7% + 后期 47.4%）</div>
+          <div class="kpi-name">PCLM-DPO 直接读取通道的恢复率</div>
+          <div class="kpi-sub">同一批录音改用无选项提示后，早期中继从 96.2% 降到 4.8%，后期中继为 26.2%。</div>
         </div>
         <div class="kpi k-slate">
-          <div class="kpi-val">83.3% · +18.7 pp</div>
-          <div class="kpi-name"><code>w_final</code> 单变量归因 &amp; 零训练隔离</div>
-          <div class="kpi-sub">单移 <code>w_final</code>（<code>0.328→0.543</code>）即复现 83.3% 掉点（<code>p=0.0079</code>）；剥离路由器指令前缀即可零训练修复至 87.5%</div>
+          <div class="kpi-val">83.3% · +18.75 pp</div>
+          <div class="kpi-name">最终层门控权重与路由隔离</div>
+          <div class="kpi-sub">仅调整最终层权重可复现 83.3% 的命中率损失。隔离指令后，命中率从 68.8% 回到 87.5%。</div>
         </div>
         <div class="kpi k-ochre">
           <div class="kpi-val">61.0% → 54.3%</div>
-          <div class="kpi-name">MMAU <code>L14–19</code> 因果兜底定位</div>
-          <div class="kpi-sub">叠加阻断激增 band <code>L14–19</code> 完整复现 <code>All-Relay 54.3%</code>（<code>p=2.2e-3</code>），而叠加顶层 <code>L26–31</code> 完全无效（<code>60.7%</code>, <code>p=1.0</code>）</div>
+          <div class="kpi-name">早期中继受阻后再屏蔽中层</div>
+          <div class="kpi-sub">PCLM-DPO 在 MMAU 上额外屏蔽 L14–19 后损失 6.7 个百分点。改为屏蔽 L26–31 时损失 0.3 个百分点。</div>
         </div>
       </div>
 
       <!-- Hero Visual + Narrative Split -->
       <div class="hero-split">
-        <figure class="fig-frame" data-zoom="figures/fig1_teaser.png" data-caption="Figure 1 · 四大 Audio LLM 生态的统一机理全景：中间文本中继瓶颈（Q2 vs Q3）、格式条件路由切换（MCQ 选项绑定 vs 无选项 OE 直读），以及 BERT 动态路由的自毁与零训练隔离修复。">
-          <img src="figures/fig1_teaser.png" alt="Figure 1: Mechanistic Teaser across Four Audio LLM Families" />
+        <figure class="fig-frame" data-zoom="figures/fig1_teaser.png" data-caption="图 1 · A 比较 48 对录音的分差恢复率。DeSTA2.5 的选项区段含作答指令。B 比较 PCLM-DPO 在不同门控条件下的声学命中率。">
+          <img src="figures/fig1_teaser.png" alt="两种模型在多选和单词作答时通过不同位置读取声音。隔离路由器输入中的指令后，PCLM-DPO 说话人属性题的命中率从 68.8% 恢复到 87.5%。" />
           <figcaption class="fig-cap">
-            <span><strong>Figure 1</strong> · 论文核心全景图（Morandi 学术配色 · 四大家族实测汇总）</span>
+            <span><strong>图 1</strong> · A 解码器分差恢复率　B 编码器门控与命中率</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
         </figure>
@@ -743,40 +774,40 @@
           <div class="finding-pill-card">
             <div class="finding-head">
               <span class="step-tag">发现 1</span>
-              <h3>格式条件路由：MCQ 选项绑定中继 vs. 无选项 OE 直读</h3>
+              <h3>选项与问题的作用有多大？</h3>
             </div>
             <p>
-              在 MCQ 提示词下，<code>PRED → Audio</code> 几乎静默（SIC <code>−1.4% ~ +8.3%</code>），听觉搬运精准聚焦在<strong>候选选项 token</strong>（<code>PCLM-DPO</code> SIC <code>93.4%</code> / ESC <code>70.3%</code>，<code>DeSTA2.5</code> <code>84.3%</code>；双布局 <code>L29</code> 线索余弦从 <code>−0.510</code> 旋转至 <code>+0.910</code>，<code>p=5.0e-5</code>）。一旦在同批录音上<strong>移除候选选项</strong>做开放式生成（OE），<code>L0–13</code> 中继坍塌（<code>PCLM 96.2%→4.8%</code>；<code>DeSTA 89.3%→14.8%</code>），声学读取重新路由至 <code>Direct PRED→Audio</code>（<code>68.9% / 37.7%</code>）与后期中继（<code>26.2% / 47.4%</code>），统一了文献中看似矛盾的定位结论。
+              在 PCLM-DPO 多选题的 L0–13，只让选项位置读取另一段录音，就能恢复 93.4% 的身份冲突（SIC）分差和 70.3% 的情绪冲突（ESC）分差。问题位置分别恢复 0.7% 与 0.6%。DeSTA2.5 在 SIC 上对应为 84.3% 与 9.3%。
             </p>
           </div>
 
           <div class="finding-pill-card">
             <div class="finding-head">
               <span class="step-tag t-slate">发现 2</span>
-              <h3>跨架构 Q2 vs Q3 分化 &amp; MMAU <code>L14–19</code> 因果兜底</h3>
+              <h3>四个模型家族的中继峰值在哪一层？</h3>
             </div>
             <p>
-              中继结构在 4 套生态中普遍成立，但深度随架构分化：<code>PCLM-DPO</code>（<code>L8–15</code>）、<code>DeSTA2.5</code>（<code>L8–9 = 50.6%</code>）和 <code>Phi-4-multimodal</code>（<code>L10–11 = 72.1%</code>）落在 <strong>Q2</strong>，而 <code>Qwen2.5-Omni</code> 后移至 <strong>Q3</strong>（<code>L14–15 = 61.2%</code>），且注意力热力图与因果窗口相关性仅 <code>r = −0.15 ~ 0.49</code>。在 MMAU（<code>n=300</code>）上叠加阻断激增的后半中继 <code>L14–19</code>，准确率由 <code>61.0%</code> 降至 <code>54.3%</code>（<code>p=2.2e-3</code>），与全中继阻断完全一致；而叠加顶层 <code>L26–31</code> 毫无影响（<code>60.7%</code>, <code>p=1.0</code>）。
+              在 SIC 多选题上，PCLM-DPO、DeSTA2.5 和 Phi-4-multimodal 的中继恢复率在第二个四分位（Q2）最高，Qwen2.5-Omni 在 Q3 最高。Phi-4 的恢复率只计 22 对达标录音。两层窗口的转移峰值与注意力峰值可以相距很远。
             </p>
           </div>
 
           <div class="finding-pill-card">
             <div class="finding-head">
               <span class="step-tag t-ochre">发现 3</span>
-              <h3><code>w_final</code> 单变量路由器自毁与零训练隔离修复（+18.7 pp）</h3>
+              <h3>强调听声音为什么反而降分？</h3>
             </div>
             <p>
-              <code>PCLM-DPO</code> 靠动态路由把 SIC 从 <code>22.9%</code> 提至 <code>86.5%</code>，但加入“<em>专注声音</em>”指令（<code>+Instr</code>）会使 <code>BERT-small</code> 将顶层权重 <code>w_final</code> 从 <code>0.328</code> 拉到 <code>0.543</code>，导致 SIC 跌至 <code>68.8%</code>。单变量因子分解证实：仅把 <code>w_final</code> 推至 <code>0.543</code>（其余权重等比不变）就复现了 <strong>83.3%</strong> 的准确率暴跌（<code>−15.6 pp</code>, <code>p=0.0079</code>）与 <strong>61.6%</strong> 的边距衰减；仅剥离路由器指令前缀即可零训练 100% 恢复至 <code>87.5%</code>。
+              在 PCLM-DPO 上，同一句声学指令送入动态路由器后，最终编码层的平均权重从 0.328 升至 0.543。固定其他层的相对比例，只改变这个权重，可复现固定与动态门控间 83.3% 的 SIC 命中率差距和 61.6% 的边距差距。
             </p>
           </div>
 
           <div class="finding-pill-card">
             <div class="finding-head">
               <span class="step-tag t-rose">发现 4</span>
-              <h3>情绪冲突的深层语义覆写 &amp; 线性 Steering 的诚实边界</h3>
+              <h3>情绪线索能否在深层保留？</h3>
             </div>
             <p>
-              在台词中性的真实人声 <code>RAVDESS</code> 上，4 大家族的声学情绪探针从底层到顶层<strong>几乎水平保持</strong>；一旦进入字面与语气冲突的 <code>DEAF ESC</code>，全部 4 大模型的声学探针在深层系统性下滑（最高跌 <code>−24.3 pp</code>），而文字情绪探针在四大架构中均飙升至 <code>80%–96%</code>。严格预注册的线性激活 Steering 审计表明：测试时线性干预要么伤害 MMAU 通用能力（<code>−9.7 pp</code>），要么在一致样本上严重倒退（<code>−15.4 pp</code>），证明后期语义覆写高度非线性。
+              四个家族的 ESC 情绪探针准确率都从早期峰值降至倒数第二层，原因尚不能单独归于语义覆写。引导模型使用早期情绪信息能提高冲突题命中率，但会损害其他任务或一致录音上的表现。擦除文本方向的收益尚不明确。
             </p>
           </div>
         </div>
@@ -789,13 +820,13 @@
         <div class="sec-title-wrap">
           <span class="sec-num">1</span>
           <div>
-            <h2 class="sec-title">四大家族交互式“听力定位仪”（Q1–Q4 中继 · 2 层滑窗 vs 注意力 · MMAU 兜底）</h2>
-            <p class="sec-sub">点击切换 4 套异构 Audio LLM 生态，鼠标悬停柱状图或折线节点即可查看精确到 0.1% 的因果恢复率与原始注意力读数</p>
+            <h2 class="sec-title">多选题的声学路由随模型和任务如何变化？</h2>
+            <p class="sec-sub">切换模型和数据集，悬停查看各窗口的分差恢复率和注意力。图 A 为单向交换，图 B 在合格子集上合并双向交换，数值不能直接相加。</p>
           </div>
         </div>
         <div class="mini-toggle" id="dataset-toggle" role="group" aria-label="数据集切换">
           <button type="button" class="active" data-ds="sic">DEAF SIC（声学-文本冲突）</button>
-          <button type="button" data-ds="rav">RAVDESS EMO（真实人声）</button>
+          <button type="button" data-ds="rav">RAVDESS EMO（表演语音）</button>
         </div>
       </div>
 
@@ -829,7 +860,7 @@
             <span>A. 四分位中继（Q1–Q4）vs 直接通道（Direct）</span>
             <span class="chip chip-teal" id="badge-quartile">Q2 主导</span>
           </div>
-          <p class="panel-desc" id="desc-quartile">纯声学无损 KV Swap 恢复率（%），展示模型究竟在哪个深度区间完成听觉读取</p>
+          <p class="panel-desc" id="desc-quartile">SIC 用一致录音干预冲突录音。RAVDESS 用配对情绪录音单向交换，按演员汇总。</p>
           <div class="svg-wrap" id="chart-quartile"></div>
           <div class="legend-row">
             <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>主导中继四分位</span>
@@ -840,10 +871,10 @@
 
         <div class="panel-box">
           <div class="panel-title">
-            <span>B. 逐 2 层因果滑窗（柱） vs 原始注意力 <code>A_txt</code>（线）</span>
+            <span>B. 双层窗口恢复率（柱） vs 原始注意力 <code>A_txt</code>（线）</span>
             <span class="chip chip-ochre" id="badge-corr">r = 0.37</span>
           </div>
-          <p class="panel-desc" id="desc-windows">蓝色/青色柱 = 仅置换该 2 层纯声学 KV 带来的行为恢复率；棕褐折线 = 该层文本→音频原始注意力均值</p>
+          <p class="panel-desc" id="desc-windows">柱为 |分差| ≥ 1.5 的单元对应的双向恢复率，折线为全样本的窗口平均注意力。r 按窗口计算。</p>
           <div class="svg-wrap" id="chart-windows"></div>
           <div class="legend-row">
             <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>峰值因果 2 层窗口</span>
@@ -858,10 +889,10 @@
       <!-- Chart C: MMAU Cross-Window Fallback Across All 4 Families -->
       <div class="panel-box" style="margin-top:16px;">
         <div class="panel-title">
-          <span>C. 通用音频基准 MMAU-test-mini（n = 300）：四大家族 <code>-inf</code> 阻断掉点 &amp; 跨窗口兜底重分配证明</span>
-          <span class="chip chip-slate">Direct 全层阻断 = 零掉点</span>
+          <span>C. MMAU-test-mini（n = 300）屏蔽不同通道后，准确率和注意力如何变化？</span>
+          <span class="chip chip-slate">四个模型屏蔽 Direct 后准确率均未下降</span>
         </div>
-        <p class="panel-desc">左：不同通道被 <code>-inf</code> 屏蔽后的准确率变化（pp，负值表示掉点）；右：屏蔽前半中继后，后半层 <code>Post-Audio Text → Audio</code> 瞬间涌现的相对注意力增幅（%），直接解释为何半程屏蔽掉点远小于全程中继屏蔽。</p>
+        <p class="panel-desc">左图为屏蔽相应通道后相对基线的准确率变化（百分点）。右图为屏蔽早期中继后，后期文本对音频注意力的平均相对增幅，括号内为绝对变化。注意力变化本身不能证明功能补偿。</p>
         <div class="grid-2">
           <div class="svg-wrap" id="chart-mmau-drops"></div>
           <div class="svg-wrap" id="chart-mmau-fallback"></div>
@@ -875,8 +906,8 @@
         <div class="sec-title-wrap">
           <span class="sec-num">2</span>
           <div>
-            <h2 class="sec-title">格式条件动态声学路由：MCQ 选项绑定 vs. 无选项 OE 直读 &amp; MMAU 因果兜底（Round-5）</h2>
-            <p class="sec-sub">四项精密白盒因果实验直接回应“是否仅因 MCQ 模板诱导中继？”并打通几何基线、单变量门控归因与 MMAU 兜底因果链</p>
+            <h2 class="sec-title">同一批录音在多选题与无选项提示下的声学路由</h2>
+            <p class="sec-sub">恢复率是交换声学 KV 后，双向平均边距变化与该格式原始平均边距差的比值。它不等同于准确率，也不要求各通道之和为 100%。</p>
           </div>
         </div>
         <div class="mini-toggle" id="b1-toggle" role="group" aria-label="B1 子跨度实验切换">
@@ -890,10 +921,10 @@
         <!-- B1: Sub-Span Disentanglement -->
         <div class="panel-box">
           <div class="panel-title">
-            <span>A. B1 子跨度因果解耦（仅置换 <code>L0–13</code> 单段文本 KV）</span>
+            <span>A. B1 哪些文本位置读入声音？</span>
             <span class="chip chip-teal" id="badge-b1">options = 93.4%</span>
           </div>
-          <p class="panel-desc" id="desc-b1">把 <code>Post-Audio Text</code> 精确拆分为问题（<code>question</code>）、候选选项（<code>options</code>）、后缀（<code>suffix</code>）与 <code>transcript</code>（DeSTA2.5），单独置换声学 KV。</p>
+          <p class="panel-desc" id="desc-b1">在标准选项顺序下，让指定文本位置在 L0–13 读取供体声学 KV。Direct 只让预测位置在全层读取供体。柱高用全样本，方括号为 95% 配对自助法区间。</p>
           <div class="svg-wrap" id="chart-b1-subspans"></div>
           <div class="insight-strip is-teal" id="insight-b1"></div>
         </div>
@@ -901,13 +932,13 @@
         <!-- B2: Optionless OE vs MCQ Routing -->
         <div class="panel-box">
           <div class="panel-title">
-            <span>B. B2 格式条件切换：MCQ vs. 无选项开放式生成（OE, SIC n=48）</span>
-            <span class="chip chip-rose">Direct: −0.3% → 68.9%</span>
+            <span>B. B2 无选项首词元评分（SIC，48 对）</span>
+            <span class="chip chip-rose">PCLM-DPO Direct 从 −0.3% 升到 68.9%</span>
           </div>
-          <p class="panel-desc">在同一批录音上移除全部 A/B 选项与候选词（<code>mass_oe = 0.815 / 0.663</code>），对比早期中继、后期中继与直接 <code>PRED→Audio</code> 通道。</p>
+          <p class="panel-desc">无选项提示要求用一个词回答，按两类词表的首词元概率质量之比取对数，不评估自由生成。问题措辞、输出评分均有变化，PCLM-DPO 还重算了门控。图中比较全样本。B1 未单测多选题后期中继。</p>
           <div class="svg-wrap" id="chart-b2-oe"></div>
           <div class="insight-strip is-rose">
-            <strong>核心突破：</strong>移除候选选项后，<code>L0–13</code> 早中继在 PCLM-DPO 上从 <strong>96.2% → 4.8%</strong>（DeSTA2.5 <strong>89.3% → 14.8%</strong>，elig 24.9%），声学信号重新路由至 <code>Direct PRED→Audio</code>（<strong>68.9% / 37.7%</strong>）与后期中继（<strong>26.2% / 47.4%</strong>），完美解释不同提示格式下的定位差异。
+            早期中继在 PCLM-DPO 上从 <strong>96.2% 降到 4.8%</strong>，在 DeSTA2.5 上从 <strong>90.7% 降到 14.8%</strong>。无选项时，前者以直接读取为主（68.9%），后者的后期中继点估计最高（47.4%）。在两种格式均合格的样本中，早期中继仍从 95.7% 降至 4.8%（46 对），从 90.3% 降至 21.9%（23 对）。在各格式内直接比较未经归一化的边距效应，Direct 减早期中继在 PCLM-DPO 上从 −64.69 变为 +8.01 logits，在 DeSTA2.5 上从 −3.12 变为 +0.52 logits。后者无选项时只有 11/48 条原始冲突录音更偏向声学标签，边距转移不保证答对。
           </div>
         </div>
       </div>
@@ -917,12 +948,12 @@
         <div class="panel-box">
           <div class="panel-title">
             <span>C. B3a 双布局（<code>std+mir</code>）L29 线索几何旋转（PCLM-DPO SIC）</span>
-            <span class="chip chip-slate">cos: −0.510 → +0.910</span>
+            <span class="chip chip-slate">cos −0.510 → +0.910</span>
           </div>
-          <p class="panel-desc">直接对齐正文表 2 的双布局平均线索轴 <code>w_avg(std, mir)</code>（<code>n=48</code>，95% 单元聚类置信区间）。</p>
+          <p class="panel-desc">两种选项布局先平均线索向量，再算余弦相似度。全段中继与选项子段是不同干预。</p>
           <div class="svg-wrap" id="chart-b3a-dual"></div>
           <div class="insight-strip">
-            <strong>几何闭环：</strong>仅置换 <code>Relay L0–13</code> 即把 L29 决策线索轴从基线 <code>−0.510 [−0.662, −0.350]</code> 旋转至供体目标 <strong><code>+0.910 [0.883, 0.931]</code></strong>（<code>Δ=+1.420</code>, <code>p=5.0×10⁻⁵</code>）；全 32 层 <code>Direct</code> 置换几乎不动（<code>−0.513</code>, <code>p=0.586</code>，仍与原录音 <code>w_f</code> 保持 <code>+0.976</code>）。
+            <strong>48 对录音的双布局结果</strong>　L0–13 的全段中继交换使 L29 与供体线索轴的余弦从 −0.510 [−0.669, −0.339] 变为 <strong>+0.910 [0.885, 0.930]</strong>（差值 +1.420，p = 5.0×10⁻⁵）。只交换 Direct 时为 −0.513（相对基线 p = 0.571）。
           </div>
         </div>
 
@@ -930,12 +961,12 @@
         <div class="panel-box">
           <div class="panel-title">
             <span>D. B4 MMAU 二阶段靶向阻断（PCLM-DPO, n=300）</span>
-            <span class="chip chip-ochre">L14–19 复现 100% 兜底跌落</span>
+            <span class="chip chip-ochre">中层与顶层的等宽对照</span>
           </div>
-          <p class="panel-desc">在 <code>Early L0–13</code> 之上分别叠加阻断激增中继带 <code>L14–19</code> 与顶层 <code>L26–31</code>，验证 MMAU 跨窗口兜底注意力究竟在何处兑现为因果行为。</p>
+          <p class="panel-desc">先屏蔽 L0–13，再分别叠加 L14–19 或 L26–31。两组检验均以仅屏蔽早期中继为参照，直接比较两个叠加窗口得 p = 0.0043。</p>
           <div class="svg-wrap" id="chart-b4-mmau2"></div>
           <div class="insight-strip is-teal">
-            <strong>因果兑现：</strong>叠加激增带 <code>L14–19</code> 使 MMAU 准确率从 <code>61.0%</code> 跌至 <strong><code>54.3%</code></strong>（<code>−6.7 pp</code> vs Early, <code>p=2.2×10⁻³</code>；Music <code>70.0%→56.0%</code>, <code>p=5.2×10⁻⁴</code>），<strong>与 <code>All-Relay L0–31</code>（<code>54.3%</code>）完全重合</strong>；而叠加顶层 <code>L26–31</code> 毫无作用（<code>60.7%</code>, <code>−0.3 pp</code>, <code>p=1.0</code>）。
+            <strong>屏蔽早期中继后，模型仍依赖 L14–19。</strong> 叠加这一窗口后准确率为 54.3%（−6.7 pp，p = 0.0022），与屏蔽所有中继的逐题正误相同。音乐子集从 70% 降到 56%（p = 0.00052）。叠加顶层后为 60.7%（−0.3 pp，p = 1.0）。两种等宽追加屏蔽直接比较，30 题仅保留 L14–19 时答对，11 题反之（精确 McNemar p = 0.0043）。缺少只屏蔽 L14–19 的对照，无法区分既有依赖和新出现的补偿。
           </div>
         </div>
       </div>
@@ -947,45 +978,45 @@
         <div class="sec-title-wrap">
           <span class="sec-num">3</span>
           <div>
-            <h2 class="sec-title">核心实验方法：最小对偶几何 · 无损变长 RoPE KV Swap · Qwen2-Audio 与 PCLM-DPO 架构解析</h2>
-            <p class="sec-sub">如何做到“只换声音、不换一字、不截断不重采样”，并在零训练前提下精准隔离动态路由器？</p>
+            <h2 class="sec-title">如何追踪声音线索从编码器到答案的路径？</h2>
+            <p class="sec-sub">在同词录音对上用线性探针测量可读出的属性，用相反的文字提示比较残差向量的变化，再分别干预解码器的读取位置和编码器的混合权重。</p>
           </div>
         </div>
       </div>
 
-      <figure class="fig-frame" style="margin-bottom:16px;" data-zoom="figures/fig2_main_pipeline.png" data-caption="Figure 2 · 统一三阶段实验框架：(a) 最小对偶外部线索几何；(b) 无损变长 RoPE 对齐纯声学 KV Swap；(c) PCLM-DPO 零训练动态路由隔离。">
-        <img src="figures/fig2_main_pipeline.png" alt="Figure 2: Three-panel Mechanistic Analysis Pipeline" />
+      <figure class="fig-frame" style="margin-bottom:16px;" data-zoom="figures/fig2_main_pipeline.png" data-caption="图 2 · 按录音对分组的探针与提示向量几何、变长 RoPE 对齐的声学 KV 交换、路由器输入隔离与最终层权重干预。">
+        <img src="figures/fig2_main_pipeline.png" alt="同词录音成对分组做五折探针并比较提示向量。交换完整音频前缀时按供体长度对齐旋转位置编码，分别用字母和首词元词表评分。隔离实验保留解码器的完整指令。" />
         <figcaption class="fig-cap">
-          <span><strong>Figure 2</strong> · (a) 最小对偶几何分叉 · (b) 无损变长 RoPE 纯声学 KV 置换（零截断） · (c) 零训练路由隔离机制</span>
+          <span><strong>图 2</strong> · 成对探针与提示向量、变长 KV 交换、路由器隔离与权重干预</span>
           <span class="zoom-hint">点击放大 ↗</span>
         </figcaption>
       </figure>
 
       <div class="grid-3">
         <div class="arch-card">
-          <h3>① <code>Qwen2-Audio</code> 与 <code>PCLM-DPO</code> 是怎么结合的？</h3>
+          <h3>① PCLM-DPO 如何融合不同编码层？</h3>
           <p>
-            <code>Qwen2-Audio-7B-Instruct</code> 是标准底座：Whisper 音频编码器 → 投影层 → 32 层 Qwen2 解码器，默认只取最终层 <code>L31</code> 吐答案，在冲突题上严重依赖文字（SIC 仅 <code>22.9%</code>）。
-            <code>PCLM-DPO</code> 在同一底座上做了两项增强：① 引入<strong>多层级感知读出</strong>（融合中层 <code>L5–25</code> 的声学感知表征与顶层 <code>L31</code> 的语义表征）；② 外挂一个轻量 <strong><code>BERT-small</code> 动态路由器</strong>，读取用户文本提示词并输出权重 <code>w_final</code>，决定到底更信浅中层声音还是顶层文字，再通过 DPO 偏好对齐。
+            Qwen2-Audio-7B-Instruct 由音频编码器、投影层和 32 层语言解码器组成。PCLM-DPO 在此基础上加入多层融合与偏好优化。
+            BERT-small 路由器根据文本预测五个归一化权重，分别对应<strong>音频编码器</strong>的第 5、15、25、30 层与最终层。这里的最终层权重和解码器末层的注意力是两个不同量。
           </p>
-          <div class="arch-eq">h_out = (1 − w_final)·h_mid(L5–25) + w_final·h_final(L31)</div>
+          <div class="arch-eq">g(q) = softmax(router(q))，w_final = g(q) 的最后一项</div>
         </div>
 
         <div class="arch-card">
-          <h3>② 为什么需要“无损变长 RoPE 对齐”的 KV Swap？</h3>
+          <h3>② 录音长度不同时怎样对齐？</h3>
           <p>
-            两段说出完全相同文字但声学属性相反的真实录音（<code>x_f</code> 与 <code>x_cf</code>），其音频帧长度几乎必然不等（<code>n_b ≠ n_d</code>）。直接截断或重采样会破坏声学频谱并引入虚假误差。
-            我们的置换方案完整保留供体音频的<strong>全部 <code>n_d</code> 个 KV 向量</strong>，并在被干预层将查询 token（仅限 <code>Post-Audio Text</code>、特定子跨度或 <code>PRED</code>）临时旋转到与供体严格匹配的 RoPE 坐标系 <code>[a_0 + n_d]</code> 中执行注意力计算，随后无缝回到原残差流继续前向传播。
+            一致录音与冲突录音的音频词元数量可以不同。交换时保留完整的供体音频前缀，避免截断和重采样。
+            被干预的查询位置使用供体前缀对应的旋转位置编码（RoPE）来对齐音频后文本的查询与键，其余位置使用原前缀。每层按位置选取注意力输出，继续更新同一残差流。
           </p>
-          <div class="arch-eq">Sanity Check: self_swap max|Δlogit| = 0.0000 (4/4 家族 + B1–B4)</div>
+          <div class="arch-eq">两种模型的自交换检查均为 0.0</div>
         </div>
 
         <div class="arch-card">
-          <h3>③ 必要性 + 充分性双闭环，封死“只是变聋”质疑</h3>
+          <h3>③ 屏蔽和交换分别能说明什么？</h3>
           <p>
-            单纯用 <code>-inf</code> 屏蔽注意力（必要性）常被质疑“是不是打乱了分布才掉点”。我们通过双向纯声学 KV Swap（充分性）构建铁证：在 <code>PCLM-DPO</code> 上，只置换 <code>L0–13</code> 的候选选项读取（<code>options_L0_13 = 93.4%</code>，<code>PRED</code> 全 32 层仍看原录音！），就将完整行为差距无损移植过来，且在双布局（<code>std+mir</code>）<code>L29</code> 将线索方向向量从基线 <code>−0.510</code> 旋转至目标录音的 <code>+0.910</code>（<code>p=5.0e-5</code>）。
+            屏蔽通道可以检验该通道在特定条件下的必要性。交换供体信息则衡量这一通道能转移多少分差。PCLM-DPO 在 SIC 上仅交换选项位置的声学读取即可恢复 93.4% 的分差。另一次全段中继交换还改变了 L29 的线索几何。
           </p>
-          <div class="arch-eq">Dual-Layout L29: cos(w_swap, w_cf) = −0.510 → +0.910</div>
+          <div class="arch-eq">L0–13 全段中继交换后，L29 余弦从 −0.510 变为 +0.910</div>
         </div>
       </div>
     </section>
@@ -996,13 +1027,13 @@
         <div class="sec-title-wrap">
           <span class="sec-num">4</span>
           <div>
-            <h2 class="sec-title">表征动力学对比：为什么“听音辨人”大获全胜，而“情绪冲突”全线覆写？</h2>
-            <p class="sec-sub">跨 4 大模型家族的 5 折交叉验证逐层线性探针：中性台词（RAVDESS，实线）稳如磐石 vs 语义冲突（DEAF ESC，虚线）深层坍塌</p>
+            <h2 class="sec-title">语气和台词冲突时，声学情绪还能被线性读出吗？</h2>
+            <p class="sec-sub">按录音对中的脚本单元或演员分组，做五折交叉验证。实线为 RAVDESS 表演语音，虚线为 DEAF ESC 录音。</p>
           </div>
         </div>
         <div class="mini-toggle" id="probe-filter" role="group" aria-label="探针曲线筛选">
           <button type="button" class="active" data-pm="all">四大家族全景对比</button>
-          <button type="button" data-pm="pclm_dpo">PCLM-DPO（含文本反超曲线）</button>
+          <button type="button" data-pm="pclm_dpo">PCLM-DPO（含台词情绪探针）</button>
           <button type="button" data-pm="desta25">DeSTA2.5-8B</button>
           <button type="button" data-pm="qwen25_omni">Qwen2.5-Omni</button>
           <button type="button" data-pm="phi4mm">Phi-4-mm</button>
@@ -1011,10 +1042,10 @@
 
       <div class="panel-box" style="margin-bottom:16px;">
         <div class="panel-title">
-          <span>逐层声学情绪线性探针准确率（%）：中性台词 <code>RAVDESS</code>（实线） vs 正面冲突 <code>DEAF ESC</code>（虚线，匹配 <code>n=52</code>）</span>
-          <span class="chip chip-rose">4 / 4 架构均现深层覆写</span>
+          <span>逐层声学情绪探针准确率（RAVDESS 60 对，24 名演员。DEAF ESC 52 对）</span>
+          <span class="chip chip-rose">四个家族的 ESC 探针均有后期下降</span>
         </div>
-        <p class="panel-desc">所有探针均按说话人/单元严格分组的 5 折交叉验证计算。点击上方按钮切换到 <code>PCLM-DPO</code> 单独视图，可额外看到字面文本情绪探针（红虚线）从 <code>48.9%</code> 反向飙升至 <code>82.7%</code> 的交叉瞬间！</p>
+        <p class="panel-desc">探针合并一致和冲突录音训练及评估。选择 PCLM-DPO 可同时查看台词情绪探针，其准确率从第 0 层的 48.9% 升到第 17 层的 82.7%。图中的层深按每个解码器归一化。</p>
         <div class="svg-wrap" id="chart-probes"></div>
         <div class="legend-row" id="probe-legend"></div>
       </div>
@@ -1024,16 +1055,16 @@
         <div class="panel-title" style="margin-bottom:10px;">
           <span>论文高清实证图册（点击切换，点击图片可全屏缩放）</span>
           <div class="mini-toggle" id="gallery-tabs">
-            <button type="button" class="active" data-fig="pca">PCA 声学分叉 (SIC 2×4)</button>
+            <button type="button" class="active" data-fig="pca">SIC 录音 PCA (2×4)</button>
             <button type="button" class="tab-g" data-fig="crosslayer">32 层几何与 Logit-Lens</button>
             <button type="button" class="tab-g" data-fig="windows">四大家族 2 层滑窗全图</button>
-            <button type="button" class="tab-g" data-fig="fallback">MMAU 跨窗口兜底全图</button>
+            <button type="button" class="tab-g" data-fig="fallback">MMAU 注意力重分配</button>
           </div>
         </div>
-        <figure class="fig-frame" id="gallery-frame" data-zoom="figures/fig_sic_pca_2x4.png" data-caption="DEAF SIC 隐状态 PCA 聚类对比（Layer 4 / 12 / 16 / 29）：Qwen2-Audio 将一致样本与冲突样本混叠在一起，而 PCLM-DPO 在 L12 清晰分离 4 个声音聚类并在 L29 完整保留。">
+        <figure class="fig-frame" id="gallery-frame" data-zoom="figures/fig_sic_pca_2x4.png" data-caption="DEAF SIC 隐状态的 PCA 投影（第 4、12、16、29 层），合并开发集与测试集。">
           <img id="gallery-img" src="figures/fig_sic_pca_2x4.png" alt="Empirical Paper Figure" />
           <figcaption class="fig-cap">
-            <span id="gallery-caption"><strong>PCA 声学分叉（SIC 2×4）</strong> · Qwen2-Audio 无法区分声音与文字冲突，而 PCLM-DPO 在 L12 形成清晰 4 声学聚类并稳定延续至 L29。</span>
+            <span id="gallery-caption"><strong>SIC 录音的 PCA 投影</strong> · 横纵轴为各面板独立缩放的前两个主成分，颜色表示声学属性。圆点为一致录音，三角为冲突录音（开发集与测试集合并）。</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
         </figure>
@@ -1046,8 +1077,8 @@
         <div class="sec-title-wrap">
           <span class="sec-num">5</span>
           <div>
-            <h2 class="sec-title">因果干预的冰与火：<code>w_final</code> 单变量归因与零训练隔离大捷 vs. 情绪线性 Steering 边界审计</h2>
-            <p class="sec-sub">同是测试时零训练干预，为什么修路由器一针见血（83.3% 崩塌由单一标量权重引起），而对深层情绪做线性向量加减却撞上天花板？</p>
+            <h2 class="sec-title">测试时干预的收益和代价</h2>
+            <p class="sec-sub">在身份冲突题上隔离路由器输入，在情绪冲突题上改变残差表示。两组实验的干预位置和评估任务不同。</p>
           </div>
         </div>
       </div>
@@ -1056,29 +1087,29 @@
         <!-- Left: Router Isolation Success + B3b w_final Decomposition -->
         <div class="panel-box">
           <div class="panel-title">
-            <span>A. BERT 路由 <code>w_final</code> 单变量归因 &amp; 零训练隔离（<code>PCLM-DPO</code>）</span>
+            <span>A. BERT 路由 <code>w_final</code> 分解 &amp; 零训练隔离（<code>PCLM-DPO</code>）</span>
             <div class="mini-toggle" id="router-toggle" role="group" aria-label="路由图切换">
               <button type="button" class="active" data-rm="b3b">B3b 单变量分解</button>
               <button type="button" data-rm="iso">隔离修复对比</button>
             </div>
           </div>
-          <p class="panel-desc" id="desc-router">固定其余门控比例仅把 <code>w_final</code> 推升至 <code>0.543</code>（<code>w_final_only</code>），即可复现 <strong>83.3%</strong> 准确率崩塌（<code>−15.6 pp</code>, <code>p=0.0079</code>）与 <strong>61.6%</strong> 边距损失；<code>non_final_only</code> 无显著准确率下降（<code>p=0.256</code>）。</p>
+          <p class="panel-desc" id="desc-router">四个条件均给解码器相同的声学指令。仅改变最终权重时，SIC 声学命中率下降 15.6 个百分点（p = 0.0085）。仅改变其余权重的相对比例时下降 4.2 个百分点（p = 0.252）。</p>
           <div class="svg-wrap" id="chart-router"></div>
           <div class="insight-strip is-teal">
-            <strong>机制双证：</strong><code>+Instr</code> 崩溃中，单一标量 <code>w_final</code>（<code>0.328→0.543</code>）独立驱动 <code>83.3%</code> 掉点（<code>87.5%→71.9%</code>）与 <code>61.6%</code> 边距跌落（<code>28.65→18.55</code>）；仅从路由器输入端剥离指令前缀即可零训练 100% 恢复至 <code>87.5%</code>，<code>RAVDESS Gender</code> 同步升至 <code>100.0%</code>，MMAU 保持 <code>66.3%</code>。
+            固定与动态门控的差距为 18.75 个百分点。隔离路由器输入中的指令后，SIC 从 68.8% 回到 87.5%，RAVDESS 性别题从 97.9% 回到 100.0%。在 MMAU 上，隔离后为 199/300，动态门控为 206/300，相差 2.3 个百分点。
           </div>
         </div>
 
         <!-- Right: Track 4A Bounded Linear Steering Audit -->
         <div class="panel-box">
           <div class="panel-title">
-            <span>B. 预注册情绪线性 Steering 审计（Track 4A）</span>
-            <span class="chip chip-rose">揭示非线性覆写边界</span>
+            <span>B. 情绪线性干预对照</span>
+            <span class="chip chip-rose">ERGS 提升冲突命中率，但存在代价</span>
           </div>
-          <p class="panel-desc">严格在 <code>n=26</code> 开发集拟合（<code>α=0</code> 恒等误差为 0），对比 <code>ERGS</code>、正交文本子空间擦除 <code>ERASE (U_tx ⊥ U_ac)</code> 与 <code>Oracle / Shuffle / Random</code> 对照。</p>
+          <p class="panel-desc">在 26 对开发集录音上选定参数，在 52 对测试录音上比较早期读出引导（ERGS）、文本子空间擦除（ERASE）、真实类别（Oracle）和错误类别（Shuffle）。</p>
           <div class="svg-wrap" id="chart-steering"></div>
           <div class="insight-strip is-rose">
-            <strong>诚实的负结果价值：</strong>在 <code>PCLM-DPO</code> 上线性 Steering 仅提 <code>+4.8 pp</code>（<code>15.4%→20.2%</code>），却令 MMAU 暴跌 <code>−9.7 pp</code>（<code>p = 4.2e-4</code>）；在 <code>DeSTA2.5</code> 上虽把冲突样本拉升 <code>+20.2 pp</code>（<code>18.3%→38.5%</code>），却让一致样本倒退 <code>−15.4 pp</code>（<code>96.2%→80.8%</code>）。这表明上述两种测试时线性干预均未通过无损标准，凸显了更精细上游或训练期干预的必要性。
+            ERGS 在 PCLM-DPO 上将 ESC 冲突命中率从 15.4% 提高到 20.2%，但 MMAU 下降 9.7 个百分点（p = 0.00042）。在 DeSTA2.5 上，冲突命中率从 18.3% 提高到 38.5%，一致录音的命中率从 96.2% 降到 80.8%。这限制了两种干预的适用范围，尚不能确定情绪线索是否遭到覆写。
           </div>
         </div>
       </div>
@@ -1090,16 +1121,16 @@
         <div class="sec-title-wrap">
           <span class="sec-num">6</span>
           <div>
-            <h2 class="sec-title">四大家族 × 三大基准 × Round-5 闭环全量核验汇总表</h2>
-            <p class="sec-sub">全部数值直接导出自 Round 1–5 核验通过的 <code>summary*.json</code>，与 ACL 正文及附录表格 100% 一致</p>
+            <h2 class="sec-title">四个模型家族在三个基准上的主要结果</h2>
+            <p class="sec-sub">四分位、两层窗口和 B1–B2 使用不同的交换方向及筛选条件。详见表下注释。</p>
           </div>
         </div>
         <div class="mini-toggle" id="table-filter" role="group" aria-label="表格维度切换">
           <button type="button" class="active" data-view="all">全部核心指标</button>
-          <button type="button" data-view="r5">Round-5 闭环 (B1–B4)</button>
+          <button type="button" data-view="r5">Round-5 (B1–B4)</button>
           <button type="button" data-view="deaf">DEAF 冲突与中继</button>
-          <button type="button" data-view="rav">RAVDESS 真实语音</button>
-          <button type="button" data-view="mmau">MMAU 通用听觉</button>
+          <button type="button" data-view="rav">RAVDESS 表演语音</button>
+          <button type="button" data-view="mmau">MMAU 音频推理</button>
         </div>
       </div>
 
@@ -1109,7 +1140,7 @@
           <tbody></tbody>
         </table>
       </div>
-      <p style="margin-top:9px;font-size:12px;color:var(--ink-3);">注：<code>*</code> 表示 <code>Phi-4-multimodal</code> 的 DEAF SIC 恢复率按配对声学边距 ≥ 1.5 的合格子集计算（<code>n_elig = 22/48</code>）；Round-5 B1/B2 中 <code>DeSTA2.5</code> 亦给出 <code>n_elig = 37/48</code>（B1）与 <code>n_elig = 26/48</code>（B2 OE）的合格子集对照。所有 4 家族的 ESC 探针均在匹配 <code>n = 52</code> 测试对上用 5 折分组交叉验证复算。</p>
+      <p style="margin-top:9px;font-size:12px;color:var(--ink-3);">“合格”指 |原始边距差| ≥ 1.5。四分位和 Direct 为单向全样本结果，星号表示 Phi-4 的 SIC 仅计算 22/48 对。两层窗口采用合格单元的双向结果，SIC 按表中模型顺序分别为 46、38、22、20 对。RAVDESS 的情绪题按 24 名演员汇总，OE 为贪心解码。B1 与 B2 的恢复率按各自格式的全样本双向计算，另列 DeSTA2.5 的合格子集（37、26 对）。B2 的 OE 仅做首词元词表评分。探针列为早峰到倒数第二层。注意力增幅为相对变化。Round-5 区间和检验用 <code>audit_saved.py</code> 从逐项记录重算。</p>
     </section>
 
     <!-- SECTION 7: CITATION -->
@@ -1119,7 +1150,7 @@
           <span class="sec-num">7</span>
           <div>
             <h2 class="sec-title">研究引用与复现说明（BibTeX）</h2>
-            <p class="sec-sub">本工作基于 DEAF 基准展开白盒机理延伸研究，全部 4,467 项核验（Round 1–4 3,491 项 + Round-5 976 项）均经过独立校验脚本零误差核验</p>
+            <p class="sec-sub">本研究在 DEAF 基础上扩展到表演语音与音频推理任务。下方包含 DEAF 的引用和本稿的临时引用。</p>
           </div>
         </div>
       </div>
@@ -1133,15 +1164,15 @@
 }
 
 @misc{audioxai2026listen,
-  title     = {Where Do Audio {LLMs} Actually Listen? Intermediate Text-Relay and Routing Fragility under Acoustic--Textual Conflict},
-  note      = {Mechanistic Interpretability Follow-up to DEAF (4 Model Families, 3 Benchmarks, 4,467 Verified Checks across Rounds 1--5)},
+  title     = {Where Do Audio {LLMs} Actually Listen? Format-Conditioned Acoustic Routing under Textual Conflict},
+  note      = {Manuscript},
   year      = {2026}
 }</pre>
       </div>
     </section>
 
     <footer class="footer">
-      Where Do Audio LLMs Actually Listen? · Static Self-Contained Project Showcase · 全部图表均为原生精确数据渲染（无第三方 CDN 依赖）
+      Where Do Audio LLMs Actually Listen? · 静态研究展示 · 数值按图中精度四舍五入
     </footer>
   </main>
 
@@ -1163,7 +1194,8 @@
 
   <script>
     // =========================================================================
-    // 100% VERIFIED EMPIRICAL DATA PAYLOAD (from summary*.json, 0 mismatches)
+    // Estimates from summary_ext.json, summary_r4.json and summary_r5.json.
+    // Round 5 intervals and tests use scripts/cnic_r5_reviewer/audit_saved.py.
     // =========================================================================
     const MODELS = {
       pclm_dpo: {
@@ -1172,9 +1204,6 @@
         nLayers: 32,
         earlyEnd: 14,
         peakQ: "Q2",
-        peakWinLabel: "L8–15 分散中继（峰值 L12–13: 15.9%）",
-        peakAttnLabel: "L14–15 (22.9%)",
-        rTxt: 0.37,
         sicEv: 86.5,
         escEv: 15.4,
         mmauRef: 65.7,
@@ -1187,15 +1216,19 @@
           rec: [0.0, 0.0, 0.4, 0.7, 5.5, 15.6, 15.9, 3.5, 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
           attn: [18.6, 16.2, 15.7, 17.4, 18.9, 20.6, 20.2, 22.9, 22.2, 22.1, 18.9, 17.6, 14.8, 16.8, 13.9, 18.6],
           peakIdx: 6,
-          note: "在 PCLM-DPO 中，声学读取分布于 L8–15 的多个 2 层窗口（单窗峰值 15.9%，合并 Q2 后达 99.8%），呈现跨层冗余搬运特征；而全 32 层 Direct PRED→Audio 通道仅为 0.2%（0 次翻转）。"
+          rTxt: 0.37,
+          eligible: "46/48 对",
+          note: "PCLM-DPO 的两层窗口峰值在 L12–13（15.9%）。整个 Q2 的单向恢复率为 99.8%，不能用各个两层窗口相加来估计。此处 Direct 的 0.2% 是单向结果，下方 B1 的 −0.3% 是另一轮的双向结果。"
         },
         rav: {
           quartiles: [0.1, 98.9, 0.7, 0.0, 0.0],
           windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
           rec: [0.0, 0.0, 0.1, 0.0, 0.6, 11.8, 14.6, 4.0, 0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-          attn: [18.6, 16.2, 15.7, 17.4, 18.9, 20.6, 20.2, 22.9, 22.2, 22.1, 18.9, 17.6, 14.8, 16.8, 13.9, 18.6],
+          attn: [14.2, 16.0, 18.4, 17.9, 18.1, 21.8, 21.8, 21.5, 22.2, 20.8, 19.5, 18.5, 16.1, 16.9, 14.5, 17.4],
           peakIdx: 6,
-          note: "在真实人声情绪基准 RAVDESS EMO 上（自然准确率 97.7%，L2 冲突 95.1%，开放式生成 72.6%），PCLM-DPO 呈现出与 DEAF SIC 几乎完全重合的 Q2 主导中继（98.9%）与 L10–13 峰值（14.6%），Direct 通道严格为 0.0%。"
+          rTxt: 0.59,
+          eligible: "24/24 名演员",
+          note: "RAVDESS 情绪题的 Q2 单向恢复率为 98.9%，两层窗口的双向峰值在 L12–13（14.6%）。Direct 的单向估计为 0.036%，四舍五入到一位小数为 0.0%。"
         },
         escProbeAc: [60.7,56.9,63.6,71.5,67.6,68.5,63.6,65.6,73.2,68.5,69.5,69.5,71.4,67.4,67.5,70.4,64.5,62.8,60.5,61.4,62.5,60.6,61.5,61.5,59.6,55.8,56.8,55.9,57.8,56.8,55.8,55.7],
         escProbeTx: [48.9,44.8,51.7,55.7,52.0,55.2,56.8,58.9,65.5,66.4,68.1,65.4,71.2,68.2,71.8,74.0,80.7,82.7,81.8,80.8,80.9,80.8,81.7,81.7,79.7,75.8,75.8,75.7,74.7,72.9,73.0,72.0],
@@ -1208,9 +1241,6 @@
         nLayers: 32,
         earlyEnd: 14,
         peakQ: "Q2",
-        peakWinLabel: "L8–11 极窄瓶径（L8–9: 50.6% / L10–11: 24.2%）",
-        peakAttnLabel: "L12–13 (10.3%)",
-        rTxt: 0.49,
         sicEv: 29.2,
         escEv: 18.3,
         mmauRef: 69.0,
@@ -1223,15 +1253,19 @@
           rec: [0.1, 1.7, 2.1, 10.6, 50.6, 24.2, 0.7, 1.6, -0.2, -0.1, -0.1, -0.2, -0.2, -0.2, -0.2, 0.0],
           attn: [7.9, 3.1, 5.4, 8.3, 9.7, 9.4, 10.3, 9.1, 7.9, 3.9, 3.7, 3.7, 4.0, 5.0, 4.4, 7.6],
           peakIdx: 4,
-          note: "Llama-3.1-8B 搭配 64-token Q-Former 压缩器后，听觉中继被极端压缩进 L8–11 四个层（单 2 层 L8–9 就贡献 50.6%）；L16 之后所有层因果贡献归零，且 MMAU 上屏蔽 Early Half 立刻造成 −14.7 pp 显著掉点（p = 1.6e-6）。"
+          rTxt: 0.49,
+          eligible: "38/48 对",
+          note: "DeSTA2.5 在 L8–9 和 L10–11 的双向恢复率分别为 50.6% 和 24.2%。单向 Direct 为 8.3%。全段中继也包含参考转录位置，下方 B1 另行测试了转录区段。"
         },
         rav: {
           quartiles: [10.8, 87.7, 0.0, -0.1, 5.8],
           windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
           rec: [-0.1, 0.3, 4.1, 3.1, 9.5, 47.6, 5.1, 4.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.1],
-          attn: [7.9, 3.1, 5.4, 8.3, 9.7, 9.4, 10.3, 9.1, 7.9, 3.9, 3.7, 3.7, 4.0, 5.0, 4.4, 7.6],
+          attn: [8.0, 3.0, 5.4, 7.8, 10.2, 10.1, 11.1, 10.7, 8.7, 4.7, 4.2, 3.6, 3.7, 4.0, 3.4, 6.0],
           peakIdx: 5,
-          note: "在真实人声 RAVDESS EMO 上，DeSTA2.5 同样锁定在 Q2（87.7%，L10–11 单窗 47.6%）；尽管自然识别 75.7% / 性别 100.0%，但加入一层文本冲突指令（L2）即暴跌至 1.7% / 0.5%。"
+          rTxt: 0.47,
+          eligible: "24/24 名演员",
+          note: "RAVDESS 的情绪题在 Q2 的单向恢复率为 87.7%。模型在没有额外提示的情绪题上命中率为 75.7%，添加误导性文字线索后降到 1.7%。"
         },
         escProbeAc: [75.0,73.1,78.0,76.9,80.0,82.9,80.9,81.9,79.8,79.8,82.7,82.7,71.1,74.1,67.2,65.4,65.3,64.5,66.5,64.5,66.4,68.1,64.5,66.2,69.1,68.3,65.4,65.4,70.2,69.2,68.2,68.1],
         ravProbeAc: [87.3,83.2,84.1,85.7,84.1,84.0,83.2,83.3,83.2,83.9,84.0,83.9,84.8,86.6,85.7,85.5,87.2,88.2,86.4,87.3,86.4,86.5,85.6,86.5,87.3,85.7,84.1,84.9,85.7,85.7,85.7,84.9],
@@ -1243,9 +1277,6 @@
         nLayers: 32,
         earlyEnd: 14,
         peakQ: "Q2",
-        peakWinLabel: "剃刀般锋利的 L10–11 单窗（72.1%）",
-        peakAttnLabel: "L30–31 (21.4%) · 严重错位！",
-        rTxt: 0.02,
         sicEv: 32.3,
         escEv: 2.9,
         mmauRef: 62.3,
@@ -1258,16 +1289,11 @@
           rec: [2.4, -0.3, 1.3, 4.2, 13.5, 72.1, 3.3, -0.3, 0.1, 0.7, 0.2, 0.1, 0.2, -0.4, -0.1, 0.0],
           attn: [10.9, 5.4, 4.2, 3.6, 7.8, 6.6, 7.9, 5.6, 5.9, 5.4, 3.7, 2.7, 2.9, 4.2, 6.1, 21.4],
           peakIdx: 5,
-          note: "非 Qwen / 非 Whisper 的第四生态验证（Phi-4-mini + Conformer）：仅 L10–11 这 2 层就扛起了 72.1% 的完整声学因果迁移（eligible n=22/48），而原始注意力最高峰却出现在完全无因果效力的 L30–31（21.4%）与 L0–1（10.9%），相关性 r = 0.02——铁证注意力热力图不可当作因果证据！"
+          rTxt: 0.02,
+          eligible: "22/48 对",
+          note: "Phi-4-multimodal 的全样本平均分差绝对值低于 1.5，因此两图的恢复率都仅使用合格的 22 对。L10–11 窗口的恢复率为 72.1%，而文本对音频的平均注意力峰值在 L30–31。"
         },
-        rav: {
-          quartiles: [4.9, 87.9, 0.7, 0.0, 1.9],
-          windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26","W28","W30"],
-          rec: [2.4, -0.3, 1.3, 4.2, 13.5, 72.1, 3.3, -0.3, 0.1, 0.7, 0.2, 0.1, 0.2, -0.4, -0.1, 0.0],
-          attn: [10.9, 5.4, 4.2, 3.6, 7.8, 6.6, 7.9, 5.6, 5.9, 5.4, 3.7, 2.7, 2.9, 4.2, 6.1, 21.4],
-          peakIdx: 5,
-          note: "注：Phi-4-multimodal 在 RAVDESS EMO 选项式任务上声学边距未达置换门槛（自然准确率 14.2%，n_elig=0），此处保持展示其 DEAF SIC 2 层滑窗（n_elig=22），其 RAVDESS 声学探针则已在第 4 节完整验证（60.9% → 69.6% → 59.0% 水平保持）。"
-        },
+        rav: null,
         escProbeAc: [49.9,52.5,52.6,53.5,54.6,51.6,48.9,53.0,53.0,50.1,43.2,43.3,49.3,41.5,40.7,39.6,39.6,42.5,42.5,43.5,39.5,40.5,41.5,44.2,39.2,42.3,41.2,44.0,40.2,41.1,45.1,45.3],
         ravProbeAc: [60.9,64.3,66.8,60.6,62.3,64.0,68.2,66.3,65.0,66.6,68.3,66.5,67.0,69.6,67.1,62.1,65.4,67.2,65.6,64.1,62.3,63.0,61.4,62.3,62.3,58.9,60.6,59.0,61.5,60.7,59.0,61.5],
         color: "#967652"
@@ -1278,9 +1304,6 @@
         nLayers: 28,
         earlyEnd: 12,
         peakQ: "Q3",
-        peakWinLabel: "整体后移至 Q3 的 L14–15 单窗（61.2%）",
-        peakAttnLabel: "L0–3 (17.4%) · 负相关 r = −0.15！",
-        rTxt: -0.15,
         sicEv: 28.1,
         escEv: 4.8,
         mmauRef: 75.7,
@@ -1293,15 +1316,19 @@
           rec: [-1.0, -0.6, -0.2, -0.1, 1.2, 0.6, 22.0, 61.2, 8.7, 4.4, 0.0, 0.0, -0.4, -0.1],
           attn: [17.4, 16.9, 6.5, 5.9, 7.5, 4.6, 6.3, 5.2, 4.0, 4.7, 4.2, 2.9, 3.1, 5.3],
           peakIdx: 7,
-          note: "Qwen2.5-Omni 是最具启发性的架构对照：它同样严格服从“中间文本中继”（Direct = −1.4%），但主瓶颈整体推迟到第三四分位 Q3（L14–15 独自贡献 61.2%，Q3 达 75.6%），与另外三大家族形成鲜明的 Q2 vs Q3 深度分化；且其原始注意力峰值在 L0–3（17.4%），与因果瓶颈呈负相关 r = −0.15。"
+          rTxt: -0.15,
+          eligible: "20/48 对",
+          note: "Qwen2.5-Omni 的 Q3 单向恢复率为 75.6%，双向窗口峰值在 L14–15（61.2%）。文本对音频的注意力在 L0–1 的窗口均值最高（17.4%），跨窗口相关系数为 −0.15。"
         },
         rav: {
           quartiles: [1.8, 25.1, 73.3, 0.2, 0.4],
           windows: ["W00","W02","W04","W06","W08","W10","W12","W14","W16","W18","W20","W22","W24","W26"],
           rec: [0.7, 0.0, 0.3, 0.4, 8.3, 3.2, 9.7, 60.2, 2.6, 7.0, 0.1, 0.0, -0.1, 0.0],
-          attn: [17.4, 16.9, 6.5, 5.9, 7.5, 4.6, 6.3, 5.2, 4.0, 4.7, 4.2, 2.9, 3.1, 5.3],
+          attn: [10.1, 12.6, 4.6, 4.1, 6.9, 4.8, 6.3, 5.6, 4.3, 5.0, 6.5, 4.4, 3.5, 5.0],
           peakIdx: 7,
-          note: "在真实人声 RAVDESS EMO 上，Qwen2.5-Omni 再次精准锁定 L14–15（60.2%，Q3 整体 73.3%，Direct 0.4%），与 DEAF SIC 完全一致——证明中继深度是架构固有属性，而非特定数据集的偶然现象。"
+          rTxt: -0.05,
+          eligible: "23/24 名演员",
+          note: "RAVDESS 情绪题的 Q3 单向恢复率为 73.3%，双向窗口峰值在 L14–15（60.2%）。该模型在两项任务的峰值窗口相同，注意力曲线有所不同。"
         },
         escProbeAc: [58.5,54.6,67.2,65.2,67.5,61.7,57.7,54.9,57.7,54.0,57.8,56.6,53.0,52.8,53.2,52.0,47.3,48.4,47.2,49.0,48.1,47.2,42.4,39.5,46.2,39.6,43.2,42.4],
         ravProbeAc: [79.8,83.3,81.5,83.3,81.7,76.9,77.6,76.1,75.1,79.2,78.5,79.3,76.8,78.5,76.0,74.3,76.0,80.1,80.1,82.5,80.1,81.8,80.8,80.8,82.5,81.7,80.9,80.6],
@@ -1324,10 +1351,9 @@
     }
     function moveTip(evt) {
       const pad = 12;
-      let x = evt.clientX + pad;
-      let y = evt.clientY - 12;
-      if (x + 240 > window.innerWidth) x = evt.clientX - 240;
-      if (y + 90 > window.innerHeight) y = evt.clientY - 80;
+      const x = Math.max(0, Math.min(evt.clientX + pad, window.innerWidth - tip.offsetWidth - pad));
+      const y = evt.clientY + tip.offsetHeight + pad <= window.innerHeight
+        ? evt.clientY + pad : Math.max(0, evt.clientY - tip.offsetHeight - pad);
       tip.style.left = x + "px";
       tip.style.top = y + "px";
     }
@@ -1342,17 +1368,27 @@
 
       // 1. Update Ribbon
       const ribbon = document.getElementById("model-ribbon");
+      if (!ds) {
+        // No eligible actors. Never substitute another task's recovery curve.
+        ribbon.textContent = "Phi-4-multimodal · RAVDESS EMO · 合格演员 0/24";
+        document.getElementById("badge-quartile").textContent = "未达到分差门槛";
+        document.getElementById("badge-corr").textContent = "相关系数不可估计";
+        document.getElementById("chart-quartile").textContent = "中继和直接读取的恢复率不可估计。";
+        document.getElementById("chart-windows").textContent = "没有可用于比较的双向窗口恢复率。";
+        document.getElementById("explorer-insight").textContent = "Phi-4 的自然情绪命中率为 14.2%。没有演员达到分差门槛，不能据此把恢复率记作零。探针曲线和命中率仍可在下方查看。";
+        return;
+      }
       ribbon.innerHTML = `
         <div class="ribbon-cell"><div class="r-label">骨干与音频编码器</div><div class="r-val" style="font-size:12.6px;font-family:var(--sans)">${m.arch}</div></div>
         <div class="ribbon-cell"><div class="r-label">主导中继区间</div><div class="r-val accent-teal">${m.peakQ} (${Math.max(...ds.quartiles.slice(0,4)).toFixed(1)}%)</div></div>
         <div class="ribbon-cell"><div class="r-label">Direct PRED→Audio</div><div class="r-val accent-rose">${ds.quartiles[4].toFixed(1)}%</div></div>
         <div class="ribbon-cell"><div class="r-label">2 层因果峰值窗口</div><div class="r-val accent-slate">${ds.windows[ds.peakIdx]} (${ds.rec[ds.peakIdx].toFixed(1)}%)</div></div>
-        <div class="ribbon-cell"><div class="r-label">因果 vs 注意力相关</div><div class="r-val ${m.rTxt < 0.15 ? 'accent-rose' : 'accent-slate'}">r = ${m.rTxt.toFixed(2)}</div></div>
+        <div class="ribbon-cell"><div class="r-label">因果 vs 注意力相关</div><div class="r-val ${ds.rTxt < 0.15 ? 'accent-rose' : 'accent-slate'}">r = ${ds.rTxt.toFixed(2)}</div></div>
       `;
 
       document.getElementById("badge-quartile").textContent = `${m.peakQ} 主导 (${activeDs === 'sic' ? 'DEAF SIC' : 'RAVDESS EMO'})`;
-      document.getElementById("badge-corr").textContent = `Pearson r = ${m.rTxt.toFixed(2)}`;
-      document.getElementById("explorer-insight").innerHTML = `<strong>${m.name} 深度解读：</strong>${ds.note}`;
+      document.getElementById("badge-corr").textContent = `Pearson r = ${ds.rTxt.toFixed(2)}`;
+      document.getElementById("explorer-insight").innerHTML = `<strong>${m.name}  · 两层窗口合格样本 ${ds.eligible}　</strong>${ds.note}`;
 
       // 2. Chart A: Q1-Q4 + Direct
       renderQuartileSVG(ds.quartiles, m.peakQ);
@@ -1365,8 +1401,8 @@
       const W = 430, H = 250;
       const padL = 44, padR = 16, padT = 26, padB = 42;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const labels = ["Q1\n(早期)", "Q2\n(早中)", "Q3\n(中后)", "Q4\n(顶层)", "Direct\n(全层)"];
-      const maxY = 112, minY = -10;
+      const labels = ["Q1\n(第一段)", "Q2\n(第二段)", "Q3\n(第三段)", "Q4\n(第四段)", "Direct\n(全层)"];
+      const maxY = 112, minY = -15;
       const yScale = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
       const y0 = yScale(0);
 
@@ -1388,7 +1424,7 @@
         const fill = isDirect ? "#a35b56" : (isPeak ? "#4e7a74" : "#899eb3");
         const yVal = yScale(v);
         const barY = Math.min(y0, yVal);
-        const barH = Math.max(2, Math.abs(y0 - yVal));
+        const barH = Math.abs(y0 - yVal);
 
         // Subtle divider before Direct
         if (i === 4) {
@@ -1396,7 +1432,7 @@
         }
 
         svg += `<rect x="${x}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="${fill}" opacity="${isPeak || isDirect ? 0.95 : 0.78}"
-          onmousemove="showTip(event, '<strong>${labels[i].replace('\n',' ')}</strong><br/>纯声学 KV 恢复率：<b>${v.toFixed(1)}%</b>')"
+          onmousemove="showTip(event, '<strong>${labels[i].replace('\n',' ')}</strong><br/>声学 KV 恢复率：<b>${v.toFixed(1)}%</b>')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
 
         const txtY = v >= 0 ? barY - 6 : barY + barH + 12;
@@ -1415,10 +1451,10 @@
       const W = 620, H = 250;
       const padL = 42, padR = 44, padT = 26, padB = 40;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const maxRec = Math.max(25, Math.ceil(Math.max(...recs) / 10) * 10 + 10);
-      const maxAttn = Math.max(25, Math.ceil(Math.max(...attns) / 5) * 5 + 3);
-      const yRec = v => padT + plotH * (1 - Math.max(0, v) / maxRec);
-      const yAttn = v => padT + plotH * (1 - v / maxAttn);
+      const maxRec = Math.max(24, Math.ceil(Math.max(...recs) / 8) * 8 + 8);
+      const maxAttn = Math.max(24, Math.ceil(Math.max(...attns) / 4) * 4 + 4);
+      const yRec = v => padT + (plotH - 10) * (1 - v / maxRec);
+      const yAttn = v => padT + (plotH - 10) * (1 - v / maxAttn);
       const n = wins.length;
       const step = plotW / n;
       const barW = step * 0.62;
@@ -1446,20 +1482,17 @@
         const cx = padL + step * i + step / 2;
         const x = cx - barW / 2;
         const v = recs[i];
-        const y = yRec(v);
-        const h = Math.max(1.5, padT + plotH - y);
+        const y = Math.min(yRec(v), yRec(0));
+        const h = Math.abs(yRec(v) - yRec(0));
         const isPeak = i === peakIdx;
         const fill = isPeak ? "#4e7a74" : (v >= 8 ? "#6c8da6" : "#b9c7d6");
         const layerNum = parseInt(w.slice(1), 10);
         const lRange = `L${layerNum}–${layerNum+1}`;
 
         svg += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${fill}"
-          onmousemove="showTip(event, '<strong>${modelName} · ${lRange} (${w})</strong><br/>2 层纯声学 KV 恢复：<b>${v.toFixed(1)}%</b><br/>原始注意力 A_txt：<b>${attns[i].toFixed(1)}%</b>')"
+          onmousemove="showTip(event, '<strong>${modelName} · ${lRange} (${w})</strong><br/>2 层声学 KV 恢复：<b>${v.toFixed(1)}%</b><br/>原始注意力 A_txt：<b>${attns[i].toFixed(1)}%</b>')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
 
-        if (isPeak) {
-          svg += `<text x="${cx}" y="${y-6}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#395c57" font-family="var(--mono)">${v.toFixed(1)}%</text>`;
-        }
         if (i % 2 === 0 || isPeak) {
           svg += `<text x="${cx}" y="${H-18}" text-anchor="middle" font-size="9.6" font-weight="${isPeak?800:500}" fill="${isPeak?'#395c57':'#6c7885'}" font-family="var(--mono)">${w}</text>`;
         }
@@ -1475,7 +1508,7 @@
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
       });
 
-      svg += `<text x="${padL + plotW/2}" y="${H-4}" text-anchor="middle" font-size="10.5" fill="#6c7885">非重叠 2 层滑动窗口（从浅层 W00 到顶层）</text>`;
+      svg += `<text x="${padL + plotW/2}" y="${H-4}" text-anchor="middle" font-size="10.5" fill="#6c7885">互不重叠的两层窗口（从浅层 W00 到顶层）</text>`;
       svg += `</svg>`;
       document.getElementById("chart-windows").innerHTML = svg;
     }
@@ -1498,7 +1531,7 @@
         svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-width="${t===0?1.3:1}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
         svg += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t>0?'+':''}${t}</text>`;
       });
-      svg += `<text x="${padL}" y="14" font-size="11" font-weight="700" fill="#1f2933">MMAU-test-mini (n=300) 阻断准确率变化 (pp)</text>`;
+      svg += `<text x="${padL}" y="14" font-size="11" font-weight="700" fill="#1f2933">MMAU 准确率变化 (pp)</text>`;
 
       const keys = [
         { k: "direct", label: "Direct 全层", color: "#8ca0b3" },
@@ -1517,7 +1550,7 @@
           const x = gx + bi * bW;
           const yV = yScale(v);
           const barY = Math.min(y0, yV);
-          const barH = Math.max(2, Math.abs(y0 - yV));
+          const barH = Math.abs(y0 - yV);
           svg += `<rect x="${x+1}" y="${barY}" width="${bW-2}" height="${barH}" rx="2.5" fill="${kd.color}"
             onmousemove="showTip(event, '<strong>${m.name} · ${kd.label}</strong><br/>基准准确率：${m.mmauRef}%<br/>阻断变化：<b>${v>0?'+':''}${v.toFixed(1)} pp</b>')"
             onmouseleave="hideTip()" style="cursor:pointer"/>`;
@@ -1541,13 +1574,13 @@
 
       // Right: Horizontal bar chart for Cross-Window Fallback Surge (%)
       const W2 = 520, H2 = 235;
-      const pL = 132, pR = 64, pT = 34, pB = 30;
+      const pL = 132, pR = 128, pT = 34, pB = 30;
       const pw = W2 - pL - pR, ph = H2 - pT - pB;
       const maxP = 20;
       const xS = v => pL + (v / maxP) * pw;
 
       let s2 = `<svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Late Relay Attention Fallback Surge on MMAU">`;
-      s2 += `<text x="${pL}" y="16" font-size="11" font-weight="700" fill="#1f2933">屏蔽前半中继后，后半层 Text→Audio 兜底注意力瞬时增幅 (%)</text>`;
+      s2 += `<text x="${pL}" y="16" font-size="11" font-weight="700" fill="#1f2933">早期中继屏蔽后，后期 Text→Audio 注意力的平均相对增幅</text>`;
       [0, 5, 10, 15, 20].forEach(t => {
         const x = xS(t);
         s2 += `<line x1="${x}" y1="${pT}" x2="${x}" y2="${H2-pB}" stroke="${t===0?'#6c7885':'#e4e8ed'}" stroke-dasharray="${t===0?'':'3,3'}"/>`;
@@ -1562,7 +1595,7 @@
         const bw = xS(m.fallbackPct) - pL;
         s2 += `<text x="${pL-10}" y="${cy+4}" text-anchor="end" font-size="11.5" font-weight="700" fill="#1f2933">${m.name.replace('-Audio-8B','-8B')}</text>`;
         s2 += `<rect x="${pL}" y="${cy - bh/2}" width="${bw}" height="${bh}" rx="4" fill="${m.color}" opacity="0.9"
-          onmousemove="showTip(event, '<strong>${m.name} 跨窗口兜底重分配</strong><br/>后半层注意力绝对增幅：<b>+${m.fallbackAbs.toFixed(4)}</b><br/>相对增幅：<b>+${m.fallbackPct.toFixed(1)}%</b>')"
+          onmousemove="showTip(event, '<strong>${m.name} 后期注意力变化</strong><br/>后半层注意力绝对增幅：<b>+${m.fallbackAbs.toFixed(4)}</b><br/>相对增幅：<b>+${m.fallbackPct.toFixed(1)}%</b>')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
         s2 += `<text x="${pL + bw + 8}" y="${cy+4}" font-size="11" font-weight="700" fill="${m.color}" font-family="var(--mono)">+${m.fallbackPct.toFixed(1)}% (+${m.fallbackAbs.toFixed(4)})</text>`;
       });
@@ -1575,7 +1608,7 @@
     // =========================================================================
     function renderProbeSVG() {
       const W = 1040, H = 290;
-      const padL = 48, padR = 24, padT = 22, padB = 38;
+      const padL = 48, padR = 38, padT = 22, padB = 38;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const minY = 30, maxY = 105;
       const yS = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
@@ -1614,20 +1647,20 @@
         const lastEsc = m.escProbeAc[nL-1];
         const xEnd = xS(nL-1, nL);
         svg += `<circle cx="${xEnd}" cy="${yS(lastRav)}" r="4" fill="${m.color}"
-          onmousemove="showTip(event, '<strong>${m.name} · RAVDESS 真实人声</strong><br/>顶层声学情绪探针：<b>${lastRav.toFixed(1)}%</b>（全程几乎无衰减）')"
+          onmousemove="showTip(event, '<strong>${m.name} · RAVDESS 表演语音</strong><br/>顶层声学情绪探针：<b>${lastRav.toFixed(1)}%</b>')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
         svg += `<circle cx="${xEnd}" cy="${yS(lastEsc)}" r="4" fill="#fff" stroke="${m.color}" stroke-width="2.2"
-          onmousemove="showTip(event, '<strong>${m.name} · DEAF ESC 冲突</strong><br/>顶层声学情绪探针：<b>${lastEsc.toFixed(1)}%</b>（深层系统性下降）')"
+          onmousemove="showTip(event, '<strong>${m.name} · DEAF ESC</strong><br/>顶层声学情绪探针：<b>${lastEsc.toFixed(1)}%</b>')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
 
         // If single model, render interactive hover points on every 2nd layer
         if (activeProbeFilter !== "all") {
           for (let i = 0; i < nL; i++) {
             svg += `<circle cx="${xS(i,nL)}" cy="${yS(m.ravProbeAc[i])}" r="3.2" fill="${m.color}"
-              onmousemove="showTip(event, '<strong>${m.name} · Layer ${i}</strong><br/>RAVDESS 中性台词：<b>${m.ravProbeAc[i]}%</b><br/>DEAF ESC 冲突声学：<b>${m.escProbeAc[i]}%</b>')"
+              onmousemove="showTip(event, '<strong>${m.name} · Layer ${i}</strong><br/>RAVDESS 表演语音：<b>${m.ravProbeAc[i]}%</b><br/>DEAF ESC 声学：<b>${m.escProbeAc[i]}%</b>')"
               onmouseleave="hideTip()" style="cursor:pointer"/>`;
             svg += `<circle cx="${xS(i,nL)}" cy="${yS(m.escProbeAc[i])}" r="3.2" fill="#fff" stroke="${m.color}" stroke-width="1.8"
-              onmousemove="showTip(event, '<strong>${m.name} · Layer ${i}</strong><br/>DEAF ESC 冲突声学：<b>${m.escProbeAc[i]}%</b><br/>RAVDESS 中性台词：<b>${m.ravProbeAc[i]}%</b>')"
+              onmousemove="showTip(event, '<strong>${m.name} · Layer ${i}</strong><br/>DEAF ESC 声学：<b>${m.escProbeAc[i]}%</b><br/>RAVDESS 表演语音：<b>${m.ravProbeAc[i]}%</b>')"
               onmouseleave="hideTip()" style="cursor:pointer"/>`;
           }
         }
@@ -1642,8 +1675,8 @@
           // Annotate L17 peak 82.7%
           const px = xS(17, nL), py = yS(82.7);
           svg += `<circle cx="${px}" cy="${py}" r="4.5" fill="#a35b56"/>`;
-          svg += `<text x="${px}" y="${py-9}" text-anchor="middle" font-size="11" font-weight="800" fill="#824440" font-family="var(--mono)">文本情绪反超峰值 L17: 82.7%</text>`;
-          legendHtml += `<span class="legend-item"><span class="swatch-dash" style="border-top-color:#a35b56"></span>PCLM-DPO 字面文本情绪探针（反超曲线）</span>`;
+          svg += `<text x="${px}" y="${py-9}" text-anchor="middle" font-size="11" font-weight="800" fill="#824440" font-family="var(--mono)">文本情绪峰值 L17 · 82.7%</text>`;
+          legendHtml += `<span class="legend-item"><span class="swatch-dash" style="border-top-color:#a35b56"></span>PCLM-DPO 台词情绪探针</span>`;
         }
       });
 
@@ -1660,42 +1693,42 @@
 
     const R5_B1 = {
       pclm_sic: {
-        title: "PCLM-DPO · DEAF SIC (n=48, gap=67.04)",
+        title: "PCLM-DPO · DEAF SIC (n=48, gap=67.03)",
         badge: "options = 93.4%",
-        note: "<strong>选项子跨度精确承载中继：</strong>在 PCLM-DPO SIC 上，仅置换 <code>options</code>（17 tok）即可复现 <strong>93.4% [90.7, 95.9]</strong> 行为迁移；<code>question</code>（14 tok）与 <code>suffix</code>（6 tok）各仅 <code>0.7%</code>，<code>Direct</code> 仅为 <code>−0.3%</code>。",
+        note: "PCLM-DPO 的 SIC 选项区段（平均 17 个词元）恢复 <strong>93.4% [90.7, 96.0]</strong>。问题与其余模板位置各恢复 0.7%，全段早期中继恢复 96.2%。只看 24 个性别问题，10 个选项词元恢复 97.5%，14 个问题词元恢复 0.5%。",
         bars: [
-          { k: "question\n(L0–13)", v: 0.7, c: "#899eb3", tip: "question_L0_13: 0.68% [0.47, 0.93]" },
-          { k: "options\n(L0–13)", v: 93.4, c: "#4e7a74", tip: "options_L0_13: 93.38% [90.73, 95.94] (elig 92.90%)" },
-          { k: "suffix\n(L0–13)", v: 0.7, c: "#899eb3", tip: "suffix_L0_13: 0.67% [0.43, 0.98]" },
-          { k: "opt+sfx\n(L0–13)", v: 94.3, c: "#4a6482", tip: "opt_plus_sfx_L0_13: 94.33% [91.89, 96.75]" },
-          { k: "full_relay\n(L0–13)", v: 96.2, c: "#395c57", tip: "full_relay_L0_13: 96.16% [93.84, 98.30]" },
-          { k: "Direct\n(L0–31)", v: -0.3, c: "#a35b56", tip: "direct_L0_31: -0.35% [-1.10, 0.34]" }
+          { k: "question\n(L0–13)", v: 0.7, c: "#899eb3", tip: "全样本 0.68% [0.47, 0.94]" },
+          { k: "options\n(L0–13)", v: 93.4, c: "#4e7a74", tip: "全样本 93.38% [90.67, 96.04]" },
+          { k: "suffix\n(L0–13)", v: 0.7, c: "#899eb3", tip: "全样本 0.67% [0.42, 0.99]" },
+          { k: "opt+sfx\n(L0–13)", v: 94.3, c: "#4a6482", tip: "全样本 94.33% [91.81, 96.81]" },
+          { k: "full_relay\n(L0–13)", v: 96.2, c: "#395c57", tip: "全样本 96.16% [93.85, 98.42]" },
+          { k: "Direct\n(L0–31)", v: -0.3, c: "#a35b56", tip: "全样本 -0.35% [-1.12, 0.33]" }
         ]
       },
       pclm_esc: {
         title: "PCLM-DPO · DEAF ESC (n=52, gap=18.51)",
         badge: "options = 70.3%",
-        note: "<strong>跨任务复现：</strong>在难度更高的情绪冲突 ESC 上，同样仅置换 <code>options</code>（35 tok）即复现 <strong>70.3% [65.0, 76.4]</strong>（占全部中继 <code>72.3%</code> 的 97%），<code>question</code>（<code>0.6%</code>）与 <code>suffix</code>（<code>0.4%</code>）几乎为零。",
+        note: "PCLM-DPO 的 ESC 选项区段（平均 35 个词元）恢复 <strong>70.3% [64.9, 76.6]</strong>。问题和其余模板位置分别为 0.6% 和 0.4%，全段早期中继为 72.3%。",
         bars: [
-          { k: "question\n(L0–13)", v: 0.6, c: "#899eb3", tip: "question_L0_13: 0.62% [0.02, 1.28]" },
-          { k: "options\n(L0–13)", v: 70.3, c: "#4e7a74", tip: "options_L0_13: 70.31% [65.01, 76.36] (elig 70.37%)" },
-          { k: "suffix\n(L0–13)", v: 0.4, c: "#899eb3", tip: "suffix_L0_13: 0.44% [-0.01, 0.85]" },
-          { k: "opt+sfx\n(L0–13)", v: 71.0, c: "#4a6482", tip: "opt_plus_sfx_L0_13: 70.96% [65.56, 77.02]" },
-          { k: "full_relay\n(L0–13)", v: 72.3, c: "#395c57", tip: "full_relay_L0_13: 72.27% [66.97, 78.10]" },
-          { k: "Direct\n(L0–31)", v: 3.6, c: "#a35b56", tip: "direct_L0_31: 3.55% [1.31, 6.20]" }
+          { k: "question\n(L0–13)", v: 0.6, c: "#899eb3", tip: "全样本 0.62% [0.04, 1.29]" },
+          { k: "options\n(L0–13)", v: 70.3, c: "#4e7a74", tip: "全样本 70.31% [64.89, 76.56]" },
+          { k: "suffix\n(L0–13)", v: 0.4, c: "#899eb3", tip: "全样本 0.44% [-0.002, 0.875]" },
+          { k: "opt+sfx\n(L0–13)", v: 71.0, c: "#4a6482", tip: "全样本 70.96% [65.56, 77.13]" },
+          { k: "full_relay\n(L0–13)", v: 72.3, c: "#395c57", tip: "全样本 72.27% [67.01, 78.30]" },
+          { k: "Direct\n(L0–31)", v: 3.6, c: "#a35b56", tip: "全样本 3.55% [1.28, 6.21]" }
         ]
       },
       desta_sic: {
-        title: "DeSTA2.5-Audio-8B · DEAF SIC (n=48, n_elig=37)",
-        badge: "options = 84.3% (82.9% elig)",
-        note: "<strong>跨架构一致且排除转录锚定：</strong>在自带 ASR 转录的 DeSTA2.5 上，<code>transcript</code>（20.9 tok）恢复率为负（<code>−4.3%</code> / elig <code>−4.7%</code>），<code>question</code> 仅 <code>9.3%</code>，真正的中继载体依然是 <strong><code>options</code>（84.3% 全集 / 82.9% [76.8, 88.8] 合格子集）</strong>。",
+        title: "DeSTA2.5-Audio-8B · DEAF SIC (n=48, n_el=37)",
+        badge: "选项及作答指令 84.3%",
+        note: "DeSTA2.5 中，<strong>选项与作答指令合并的区段</strong>（平均 32 个词元）恢复 84.3% [78.4, 90.5]，在 37 对合格样本上为 82.9% [77.0, 88.7]。问题恢复 9.3%，参考转录为 −4.3%。suffix 指剩余模板位置。",
         bars: [
-          { k: "transcript\n(L0–13)", v: -4.3, c: "#967652", tip: "transcript_L0_13: -4.34% all / -4.67% [-8.01, -1.59] elig" },
-          { k: "question\n(L0–13)", v: 9.3, c: "#899eb3", tip: "question_L0_13: 9.27% all / 9.15% [6.75, 11.90] elig" },
-          { k: "options\n(L0–13)", v: 84.3, c: "#4e7a74", tip: "options_L0_13: 84.27% all / 82.89% [76.76, 88.83] elig" },
-          { k: "suffix\n(L0–13)", v: 1.6, c: "#899eb3", tip: "suffix_L0_13: 1.58% all / 2.03% [0.42, 3.52] elig" },
-          { k: "full_relay\n(L0–13)", v: 90.7, c: "#395c57", tip: "full_relay_L0_13: 90.71% all / 89.29% [86.08, 92.34] elig" },
-          { k: "Direct\n(L0–31)", v: 8.1, c: "#a35b56", tip: "direct_L0_31: 8.14% all / 9.32% [6.84, 11.99] elig" }
+          { k: "transcript\n(L0–13)", v: -4.3, c: "#967652", tip: "全样本 -4.34% [-7.42, -1.09]<br/>合格子集 -4.67% [-7.78, -1.38]" },
+          { k: "question\n(L0–13)", v: 9.3, c: "#899eb3", tip: "全样本 9.27% [6.44, 12.39]<br/>合格子集 9.15% [6.73, 11.71]" },
+          { k: "选项+指令\n(L0–13)", v: 84.3, c: "#4e7a74", tip: "全样本 84.27% [78.39, 90.51]<br/>合格子集 82.89% [76.98, 88.69]" },
+          { k: "suffix\n(L0–13)", v: 1.6, c: "#899eb3", tip: "全样本 1.58% [-0.18, 3.09]<br/>合格子集 2.03% [0.43, 3.42]" },
+          { k: "full_relay\n(L0–13)", v: 90.7, c: "#395c57", tip: "全样本 90.71% [87.49, 94.12]<br/>合格子集 89.29% [86.15, 92.32]" },
+          { k: "Direct\n(L0–31)", v: 8.1, c: "#a35b56", tip: "全样本 8.14% [5.32, 10.70]<br/>合格子集 9.32% [6.88, 11.87]" }
         ]
       }
     };
@@ -1708,7 +1741,7 @@
       const W = 520, H = 232;
       const padL = 44, padR = 14, padT = 26, padB = 42;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const minY = -12, maxY = 108;
+      const minY = -14, maxY = 108;
       const yS = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
       const y0 = yS(0);
 
@@ -1727,7 +1760,7 @@
         const x = cx - bw / 2;
         const yV = yS(b.v);
         const by = Math.min(y0, yV);
-        const bh = Math.max(2, Math.abs(y0 - yV));
+        const bh = Math.abs(y0 - yV);
         svg += `<rect x="${x}" y="${by}" width="${bw}" height="${bh}" rx="3.5" fill="${b.c}"
           onmousemove="showTip(event, '<strong>${b.k.replace('\n',' ')}</strong><br/>${b.tip}')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
@@ -1745,14 +1778,14 @@
       const W = 520, H = 232;
       const padL = 44, padR = 14, padT = 30, padB = 44;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const minY = -8, maxY = 108;
+      const minY = -14, maxY = 108;
       const yS = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
       const y0 = yS(0);
 
       const groups = [
         { grp: "PCLM-DPO\nMCQ 选项", vals: [
           { k: "Relay L0–13", v: 96.2, c: "#4e7a74" },
-          { k: "Relay L14–31", v: 0.6, c: "#967652" },
+          { k: "Relay L14–31", v: null, c: "#967652" },
           { k: "Direct L0–31", v: -0.3, c: "#a35b56" }
         ]},
         { grp: "PCLM-DPO\n无选项 OE", vals: [
@@ -1761,9 +1794,9 @@
           { k: "Direct L0–31", v: 68.9, c: "#a35b56" }
         ]},
         { grp: "DeSTA2.5\nMCQ 选项", vals: [
-          { k: "Relay L0–13", v: 89.3, c: "#4e7a74" },
-          { k: "Relay L14–31", v: 0.0, c: "#967652" },
-          { k: "Direct L0–31", v: 9.3, c: "#a35b56" }
+          { k: "Relay L0–13", v: 90.7, c: "#4e7a74" },
+          { k: "Relay L14–31", v: null, c: "#967652" },
+          { k: "Direct L0–31", v: 8.1, c: "#a35b56" }
         ]},
         { grp: "DeSTA2.5\n无选项 OE", vals: [
           { k: "Relay L0–13", v: 14.8, c: "#4e7a74" },
@@ -1796,11 +1829,15 @@
         const gx = padL + gi * gw + 10;
         g.vals.forEach((obj, bi) => {
           const x = gx + bi * bw;
+          if (obj.v === null) {
+            svg += `<text x="${x+bw/2}" y="${y0-5}" text-anchor="middle" font-size="9.2" fill="${obj.c}">未测</text>`;
+            return;
+          }
           const yV = yS(obj.v);
           const by = Math.min(y0, yV);
-          const bh = Math.max(2, Math.abs(y0 - yV));
+          const bh = Math.abs(y0 - yV);
           svg += `<rect x="${x+1}" y="${by}" width="${bw-2}" height="${bh}" rx="3" fill="${obj.c}"
-            onmousemove="showTip(event, '<strong>${g.grp.replace('\n',' ')} · ${obj.k}</strong><br/>纯声学 KV 恢复率：<b>${obj.v.toFixed(1)}%</b>')"
+            onmousemove="showTip(event, '<strong>${g.grp.replace('\n',' ')} · ${obj.k}</strong><br/>声学 KV 恢复率：<b>${obj.v.toFixed(1)}%</b>')"
             onmouseleave="hideTip()" style="cursor:pointer"/>`;
           svg += `<text x="${x+bw/2}" y="${obj.v>=0?by-4:by+bh+10}" text-anchor="middle" font-size="9.2" font-weight="800" fill="${obj.c}" font-family="var(--mono)">${obj.v.toFixed(1)}</text>`;
         });
@@ -1816,14 +1853,14 @@
       const W = 520, H = 220;
       const padL = 132, padR = 54, padT = 26, padB = 28;
       const pw = W - padL - padR, ph = H - padT - padB;
-      const xS = v => padL + ((v + 0.8) / 1.9) * pw;
+      const xS = v => padL + ((v + 1.02) / 2.12) * pw;
       const x0 = xS(0);
 
       const rows = [
-        { k: "基线 cos(w_f, w_cf)", v: -0.510, lo: -0.662, hi: -0.350, c: "#6c7885" },
-        { k: "Relay L0–13 vs w_cf", v: 0.910, lo: 0.883, hi: 0.931, c: "#4e7a74" },
-        { k: "Relay L0–13 vs w_f", v: -0.449, lo: -0.623, hi: -0.266, c: "#899eb3" },
-        { k: "Direct L0–31 vs w_cf", v: -0.513, lo: -0.673, hi: -0.346, c: "#a35b56" },
+        { k: "基线 cos(w_f, w_cf)", v: -0.510, lo: -0.669, hi: -0.339, c: "#6c7885" },
+        { k: "Relay L0–13 vs w_cf", v: 0.910, lo: 0.885, hi: 0.930, c: "#4e7a74" },
+        { k: "Relay L0–13 vs w_f", v: -0.449, lo: -0.626, hi: -0.255, c: "#899eb3" },
+        { k: "Direct L0–31 vs w_cf", v: -0.513, lo: -0.677, hi: -0.334, c: "#a35b56" },
         { k: "Direct L0–31 vs w_f", v: 0.976, lo: 0.972, hi: 0.979, c: "#967652" }
       ];
 
@@ -1857,18 +1894,18 @@
       const W = 520, H = 220;
       const padL = 44, padR = 14, padT = 28, padB = 42;
       const pw = W - padL - padR, ph = H - padT - padB;
-      const yS = v => padT + ph * (1 - (v - 40) / 45);
+      const yS = v => padT + ph * (1 - v / 85);
 
       const bars = [
-        { k: "Ref\n(无阻断)", all: 65.7, mus: 72.0, c: "#6c7885", tip: "Ref: 65.67% [60.33, 71.33] · Music 72.0%" },
+        { k: "Ref\n(无阻断)", all: 65.7, mus: 72.0, c: "#6c7885", tip: "Ref: 65.67% [60.00, 71.33] · Music 72.0%" },
         { k: "Early\nL0–13", all: 61.0, mus: 70.0, c: "#4a6482", tip: "Early L0–13: 61.00% (-4.67pp vs Ref, p=0.081) · Music 70.0%" },
-        { k: "Early+\nTop L26–31", all: 60.7, mus: 70.0, c: "#899eb3", tip: "Early+Top L26–31: 60.67% (-0.33pp vs Early, p=1.0) · 毫无效果" },
+        { k: "Early+\nTop L26–31", all: 60.7, mus: 70.0, c: "#899eb3", tip: "Early+Top L26–31: 60.67% (-0.33pp vs Early, p=1.0) · 与仅屏蔽早期相比差异不显著" },
         { k: "Early+\nSurge L14–19", all: 54.3, mus: 56.0, c: "#4e7a74", tip: "Early+Surge L14–19: 54.33% (-6.67pp vs Early, p=2.22e-3; Music 70→56%, p=5.19e-4)" },
-        { k: "All-Relay\nL0–31", all: 54.3, mus: 56.0, c: "#a35b56", tip: "All-Relay L0–31: 54.33% (-11.33pp vs Ref, p=4.38e-4) · 与 L14–19 完全一致" }
+        { k: "All-Relay\nL0–31", all: 54.3, mus: 56.0, c: "#a35b56", tip: "All-Relay L0–31: 54.33% (-11.33pp vs Ref, p=4.38e-4) · 与 Early + L14–19 的总准确率相同" }
       ];
 
       let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="B4 MMAU Secondary Knockout">`;
-      [45, 55, 65, 75].forEach(t => {
+      [0, 20, 40, 60, 80].forEach(t => {
         const y = yS(t);
         svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e4e8ed" stroke-dasharray="3,3"/>`;
         svg += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c7885" font-family="var(--mono)">${t}%</text>`;
@@ -1879,8 +1916,8 @@
       const bw = 24;
       bars.forEach((b, i) => {
         const cx = padL + slot * i + slot / 2;
-        const y1 = yS(b.all), h1 = yS(40) - y1;
-        const y2 = yS(b.mus), h2 = yS(40) - y2;
+        const y1 = yS(b.all), h1 = yS(0) - y1;
+        const y2 = yS(b.mus), h2 = yS(0) - y2;
         svg += `<rect x="${cx-bw-1.5}" y="${y1}" width="${bw}" height="${h1}" rx="3" fill="${b.c}"
           onmousemove="showTip(event, '<strong>${b.k.replace('\n',' ')}</strong><br/>${b.tip}')"
           onmouseleave="hideTip()" style="cursor:pointer"/>`;
@@ -1907,12 +1944,16 @@
     // =========================================================================
     // SECTION 5: ROUTER ISOLATION, B3b DECOMPOSITION & TRACK 4A STEERING CHARTS
     // =========================================================================
+    const routerDescription = document.getElementById("desc-router");
+    const decompositionDescription = routerDescription.textContent;
     function renderInterventionCharts() {
+      routerDescription.textContent = activeRouterMode === "b3b" ? decompositionDescription :
+        "前两组为无附加指令的基线，后两组保留解码器指令。Qwen2-Audio 的 SIC 命中率按主字母词元计为 22.9%，合并字母词元变体后为 28.1%。";
       // A. Router B3b Decomposition vs Zero-Training Isolation
       const W = 500, H = 235;
       const padL = 44, padR = 16, padT = 28, padB = 46;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const yS = v => padT + plotH * (1 - v / 105);
+      const yS = v => padT + plotH * (1 - v / 110);
 
       let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="BERT Router Decomposition and Isolation">`;
       [0, 25, 50, 75, 100].forEach(t => {
@@ -1923,10 +1964,10 @@
 
       if (activeRouterMode === "b3b") {
         const b3bBars = [
-          { name: "Fixed Base\n(w_f=0.328)", acc: 87.5, m: 28.65, col: "#4e7a74", note: "基线固定门控: acc 87.5%, logit margin m=28.65" },
-          { name: "Native +Instr\n(w_f=0.543)", acc: 68.8, m: 12.24, col: "#a35b56", note: "原生动态路由: −18.75 pp (p=0.00295), Δm=−16.41" },
-          { name: "w_final_only\n(仅改 w_f=0.543)", acc: 71.9, m: 18.55, col: "#967652", note: "单移 w_final: −15.63 pp (p=0.0079, 占 83.3% 掉点), Δm=−10.11 (61.6%)" },
-          { name: "non_final_only\n(固定 w_f=0.328)", acc: 83.3, m: 23.37, col: "#4a6482", note: "仅改 w_0..3: −4.17 pp (n.s. p=0.256), Δm=−5.28" }
+          { name: "Fixed Base\n(w_fin=0.328)", acc: 87.5, m: 28.65, col: "#4e7a74", note: "基线固定门控: acc 87.5%, logit margin m=28.65" },
+          { name: "Native +Instr\n(w_fin=0.543)", acc: 68.8, m: 12.24, col: "#a35b56", note: "原生动态路由: −18.75 pp (p=0.0035), Δm=−16.41" },
+          { name: "w_final_only\n(仅改 w_fin=0.543)", acc: 71.9, m: 18.55, col: "#967652", note: "单移 w_final: −15.625 pp (p=0.0085, 占 83.3% 掉点), Δm=−10.11 (61.6%)" },
+          { name: "non_final_only\n(固定 w_fin=0.328)", acc: 83.3, m: 23.37, col: "#4a6482", note: "仅改 w_0..3: −4.17 pp (n.s. p=0.252), Δm=−5.28" }
         ];
         svg += `<text x="${padL}" y="14" font-size="10.2" font-weight="700" fill="#1f2933">深色柱 = +Instr Ev-top1 准确率 (%) · 顶部标注为平均声学边距 m</text>`;
         const slot = plotW / 4, bw = 38;
@@ -1937,19 +1978,19 @@
             onmousemove="showTip(event, '<strong>${b.name.replace('\n',' ')}</strong><br/>${b.note}')"
             onmouseleave="hideTip()" style="cursor:pointer"/>`;
           svg += `<text x="${cx}" y="${y1 - 14}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${b.col}" font-family="var(--mono)">${b.acc.toFixed(1)}%</text>`;
-          svg += `<text x="${cx}" y="${y1 - 3}" text-anchor="middle" font-size="8.8" font-weight="600" fill="#4b5764" font-family="var(--mono)">m=${b.m.toFixed(1)}</text>`;
+          svg += `<text x="${cx}" y="${y1 - 3}" text-anchor="middle" font-size="8.8" font-weight="600" fill="#4b5764" font-family="var(--mono)">m=${b.m.toFixed(2)}</text>`;
           const [l1, l2] = b.name.split("\n");
           svg += `<text x="${cx}" y="${H-24}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1f2933">${l1}</text>`;
           svg += `<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="9.2" fill="#6c7885">${l2}</text>`;
         });
       } else {
         const bars = [
-          { name: "Qwen2-Audio\n(Base)", overall: 22.9, age: 14.3, gate: "无路由", col: "#9aa5b1" },
+          { name: "Qwen2-Audio\n(Base)", overall: 22.9, age: 10.7, gate: "无路由", col: "#9aa5b1" },
           { name: "PCLM-DPO\n(Fixed Gate)", overall: 86.5, age: 60.7, gate: "w_final=0.33", col: "#4a6482" },
-          { name: "+Instr\n(Native BERT)", overall: 68.8, age: 39.3, gate: "w_final=0.54!", col: "#a35b56" },
+          { name: "+Instr\n(Native BERT)", overall: 68.8, age: 39.3, gate: "w_final=0.54", col: "#a35b56" },
           { name: "+Instr\n(路由隔离修复)", overall: 87.5, age: 64.3, gate: "w_final=0.33", col: "#4e7a74" }
         ];
-        svg += `<text x="${padL}" y="14" font-size="10.5" font-weight="700" fill="#1f2933">深色柱 = SIC 总准确率 · 浅色柱 = 年龄子任务（最脆弱）</text>`;
+        svg += `<text x="${padL}" y="14" font-size="10.5" font-weight="700" fill="#1f2933">深色柱 = SIC 总准确率 · 浅色柱 = 年龄子任务（n=14）</text>`;
         const slot = plotW / 4, bw = 26;
         bars.forEach((b, i) => {
           const cx = padL + slot * i + slot / 2;
@@ -1971,7 +2012,7 @@
       svg += `</svg>`;
       document.getElementById("chart-router").innerHTML = svg;
 
-      // B. Track 4A Pre-Registered ESC Linear Steering Audit
+      // B. Track 4A Dev-selected ESC Linear Steering Audit
       const W2 = 500, H2 = 235;
       const pL = 44, pR = 16, pT = 28, pB = 46;
       const pw = W2 - pL - pR, ph = H2 - pT - pB;
@@ -2030,7 +2071,7 @@
             onmousemove="showTip(event, '<strong>${it.grp.replace('\n',' ')} · ${obj.k}</strong><br/>声学准确率：<b>${obj.v.toFixed(1)}%</b>')"
             onmouseleave="hideTip()" style="cursor:pointer"/>`;
           if (obj.k === "Base" || obj.k === "ERGS" || obj.k === "Oracle") {
-            s2 += `<text x="${x + bw2/2}" y="${y-4}" text-anchor="middle" font-size="8.8" font-weight="700" fill="${obj.c}" font-family="var(--mono)">${obj.v.toFixed(0)}</text>`;
+            s2 += `<text x="${x + bw2/2}" y="${y-4}" text-anchor="middle" font-size="8.8" font-weight="700" fill="${obj.c}" font-family="var(--mono)">${obj.v.toFixed(1)}</text>`;
           }
         });
         const [l1, l2] = it.grp.split("\n");
@@ -2045,13 +2086,13 @@
     // SECTION 6: FILTERABLE 4-FAMILY × 3-BENCHMARK × ROUND-5 TABLE
     // =========================================================================
     const R5_TABLE_ROWS = [
-      { exp: "B1 · 子跨度解耦", scope: "PCLM-DPO SIC (n=48)", key: "options_L0_13 = 93.4% [90.7, 95.9]", ctrl: "question 0.7% · suffix 0.7% · Direct −0.3%", note: "full_relay 96.2%" },
-      { exp: "B1 · 子跨度解耦", scope: "PCLM-DPO ESC (n=52)", key: "options_L0_13 = 70.3% [65.0, 76.4]", ctrl: "question 0.6% · suffix 0.4% · Direct 3.6%", note: "full_relay 72.3%" },
-      { exp: "B1 · 子跨度解耦", scope: "DeSTA2.5 SIC (n=48, n_elig=37)", key: "options_L0_13 = 84.3% (82.9% elig)", ctrl: "transcript −4.3% · question 9.3% · suffix 1.6%", note: "full_relay 90.7% (89.3% elig)" },
-      { exp: "B2 · 无选项 OE", scope: "PCLM-DPO SIC OE (n=48)", key: "Direct L0–31 = 68.9% [67.4, 70.5]", ctrl: "Relay L0–13: 96.2% → 4.8% · L14–31: 26.2%", note: "hit_E: 0%→79.2%, mass_oe=0.815" },
-      { exp: "B2 · 无选项 OE", scope: "DeSTA2.5 SIC OE (n=48, n_elig=26)", key: "Relay L14–31 = 47.4% · Direct = 37.7%", ctrl: "Relay L0–13: 89.3% → 14.8% (24.9% elig)", note: "mass_oe=0.663" },
-      { exp: "B3a · 双布局 L29", scope: "PCLM-DPO SIC (n=48, std+mir)", key: "Relay cos(·, w_cf) = +0.910 [0.883, 0.931]", ctrl: "基线 −0.510 · Direct −0.513 (p=0.586)", note: "Δ=+1.420, p=5.0e-5" },
-      { exp: "B3b · w_final 分解", scope: "PCLM-DPO SIC +Instr (n=48)", key: "w_final_only: −15.6 pp (83.3% 掉点)", ctrl: "non_final_only: −4.2 pp (p=0.256 n.s.)", note: "Δm=−10.11 / −16.41 (61.6%)" },
+      { exp: "B1 · 子跨度解耦", scope: "PCLM-DPO SIC (n=48)", key: "options_L0_13 = 93.4% [90.7, 96.0]", ctrl: "question 0.7% · suffix 0.7% · Direct −0.3%", note: "full_relay 96.2%" },
+      { exp: "B1 · 子跨度解耦", scope: "PCLM-DPO ESC (n=52)", key: "options_L0_13 = 70.3% [64.9, 76.6]", ctrl: "question 0.6% · suffix 0.4% · Direct 3.6%", note: "full_relay 72.3%" },
+      { exp: "B1 · 子跨度解耦", scope: "DeSTA2.5 SIC (n=48, n_el=37)", key: "选项及作答指令 84.3% (82.9% elig)", ctrl: "转录 −4.3% · 问题 9.3% · 其余模板 1.6%", note: "早期中继 90.7% (89.3% elig)" },
+      { exp: "B2 · 无选项 OE", scope: "PCLM-DPO SIC (n=48)", key: "Direct L0–31 = 68.9% [67.4, 70.4]", ctrl: "Relay L0–13: 96.2% → 4.8% · L14–31: 26.2%", note: "参考词表概率之和 f/cf = 0.815/0.796" },
+      { exp: "B2 · 无选项 OE", scope: "DeSTA2.5 SIC (n=48, n_el=26)", key: "Relay L14–31 = 47.4% · Direct = 37.7%", ctrl: "Relay L0–13: 90.7% → 14.8% (24.9% elig)", note: "参考词表概率之和 f/cf = 0.663/0.623" },
+      { exp: "B3a · 双布局 L29", scope: "PCLM-DPO SIC (n=48, std+mir)", key: "Relay cos(·, w_cf) = +0.910 [0.885, 0.930]", ctrl: "基线 −0.510 · Direct −0.513 (p=0.571)", note: "Δ=+1.420, p=5.0e-5" },
+      { exp: "B3b · w_final 分解", scope: "PCLM-DPO SIC +Instr (n=48)", key: "w_final_only: −15.6 pp (83.3% 掉点)", ctrl: "non_final_only: −4.2 pp (p=0.252 n.s.)", note: "Δm=−10.11 / −16.41 (61.6%)" },
       { exp: "B4 · MMAU 二阶阻断", scope: "PCLM-DPO MMAU (n=300)", key: "Early+Surge(L14–19) = 54.3% (−6.7 pp)", ctrl: "Early+Top(L26–31) = 60.7% (−0.3 pp, p=1.0)", note: "All-Relay=54.3%; Music 70→56% p=5.2e-4" }
     ];
     const TABLE_ROWS = [
@@ -2079,7 +2120,7 @@
         sicEv: "32.3%", escEv: "2.9%",
         peakQ: "Q2 (87.9%*)", directSic: "1.9%*", win2L: "L10–11 (72.1%*)", rTxt: "0.02",
         escProbe: "54.6% → 45.1%",
-        ravNat: "14.2%", ravL2: "—", ravOe: "31.6%", ravQ: "n_elig=0", ravProbe: "69.6% → 59.0%",
+        ravNat: "14.2%", ravL2: "4.2%", ravOe: "31.6%", ravQ: "n_el=0", ravProbe: "69.6% → 59.0%",
         mmauRef: "62.3%", mmauDirect: "+0.3 pp", mmauEarly: "−10.0 pp", mmauLate: "−1.3 pp", mmauAll: "−10.7 pp", mmauFb: "+4.3%"
       },
       {
@@ -2099,7 +2140,7 @@
 
       if (activeTableView === "all") {
         thead.innerHTML = `<tr>
-          <th>模型生态</th>
+          <th>模型家族</th>
           <th class="th-num">主导中继 (SIC)</th>
           <th class="th-num">Direct (SIC)</th>
           <th class="th-num">2 层峰值窗口</th>
@@ -2108,7 +2149,7 @@
           <th class="th-num">RAVDESS 探针</th>
           <th class="th-num">MMAU Direct</th>
           <th class="th-num">MMAU All-Relay</th>
-          <th class="th-num">跨窗兜底</th>
+          <th class="th-num">后期注意力增幅</th>
         </tr>`;
         tbody.innerHTML = TABLE_ROWS.map(r => `<tr>
           <td><strong>${r.model}</strong><span class="model-cell-sub">${r.sub}</span></td>
@@ -2124,7 +2165,7 @@
         </tr>`).join("");
       } else if (activeTableView === "deaf") {
         thead.innerHTML = `<tr>
-          <th>模型生态</th>
+          <th>模型家族</th>
           <th class="th-num">DEAF SIC 准确率</th>
           <th class="th-num">DEAF ESC 准确率</th>
           <th class="th-num">主导四分位恢复</th>
@@ -2145,12 +2186,12 @@
         </tr>`).join("");
       } else if (activeTableView === "rav") {
         thead.innerHTML = `<tr>
-          <th>模型生态</th>
+          <th>模型家族</th>
           <th class="th-num">RAVDESS 自然准确率</th>
           <th class="th-num">L2 文本冲突准确率</th>
-          <th class="th-num">开放式生成 (OE)</th>
+          <th class="th-num">无选项贪心生成 (OE)</th>
           <th class="th-num">情绪主导中继</th>
-          <th class="th-num">声学情绪探针 (早峰 → 顶层)</th>
+          <th class="th-num">声学情绪探针 (早峰 → 倒数第2层)</th>
         </tr>`;
         tbody.innerHTML = TABLE_ROWS.map(r => `<tr>
           <td><strong>${r.model}</strong><span class="model-cell-sub">${r.sub}</span></td>
@@ -2162,7 +2203,7 @@
         </tr>`).join("");
       } else if (activeTableView === "r5") {
         thead.innerHTML = `<tr>
-          <th>Round-5 闭环实验</th>
+          <th>Round-5实验</th>
           <th>测试范围与样本量</th>
           <th>核心因果/几何发现</th>
           <th>对照与基线</th>
@@ -2177,13 +2218,13 @@
         </tr>`).join("");
       } else {
         thead.innerHTML = `<tr>
-          <th>模型生态</th>
+          <th>模型家族</th>
           <th class="th-num">MMAU Ref (n=300)</th>
           <th class="th-num">Direct 全层屏蔽</th>
-          <th class="th-num">Early 半程屏蔽</th>
-          <th class="th-num">Late 半程屏蔽</th>
+          <th class="th-num">Early 中继屏蔽</th>
+          <th class="th-num">Late 中继屏蔽</th>
           <th class="th-num">All-Relay 全屏蔽</th>
-          <th class="th-num">后半层兜底注意力增幅</th>
+          <th class="th-num">后期注意力增幅</th>
         </tr>`;
         tbody.innerHTML = TABLE_ROWS.map(r => `<tr>
           <td><strong>${r.model}</strong><span class="model-cell-sub">${r.sub}</span></td>
@@ -2203,19 +2244,19 @@
     const GALLERY = {
       pca: {
         src: "figures/fig_sic_pca_2x4.png",
-        cap: "<strong>PCA 声学分叉（SIC 2×4）</strong> · Qwen2-Audio 无法区分声音与文字冲突，而 PCLM-DPO 在 L12 形成清晰 4 声学聚类并稳定延续至 L29。"
+        cap: "<strong>SIC 录音的 PCA 投影</strong> · 横纵轴为各面板独立缩放的前两个主成分，颜色表示声学属性。圆点为一致录音，三角为冲突录音（开发集与测试集合并）。"
       },
       crosslayer: {
         src: "figures/fig_crosslayer_1x4.png",
-        cap: "<strong>32 层表征动力学（1×4）</strong> · 对比线性探针（ESC 衰减 vs SIC 100% 保持）、线索几何余弦（L13 零交叉反转至 −0.51）与 Logit-Lens 决策间隔增长。"
+        cap: "<strong>32 层表征变化</strong> · 探针图合并开发集和测试集，ESC 共 78 对录音，三种实际情绪标签各 26 对。四选一问题另含中性干扰项。上方交互曲线仅用 52 对测试录音。"
       },
       windows: {
         src: "figures/fig_r4_4b_windows_attn.png",
-        cap: "<strong>四大家族 2 层滑窗因果 vs 注意力全图（Track 4B）</strong> · 清晰揭示分散型（PCLM-DPO）、窄窗型（DeSTA2.5 / Phi-4）与后移 Q3 型（Qwen2.5-Omni）的因果-注意力错位。"
+        cap: "<strong>两层窗口与注意力</strong> · 对照 PCLM-DPO 的分散效应、DeSTA2.5 和 Phi-4 的 Q2 峰值与 Qwen2.5-Omni 的 Q3 峰值。"
       },
       fallback: {
         src: "figures/fig_r4_4b_mmau_fallback.png",
-        cap: "<strong>MMAU 跨窗口兜底重分配全图（Track 4B）</strong> · 屏蔽前半中继层后，所有 4 大模型在进入后半层的第一层（l = early_end）瞬间激增 Text→Audio 注意力。"
+        cap: "<strong>MMAU 注意力变化</strong> · 屏蔽早期中继后，四个模型后续层的文本对音频注意力平均增加。"
       }
     };
 
