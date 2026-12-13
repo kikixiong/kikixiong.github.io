@@ -603,24 +603,33 @@ td:nth-child(2) {
   color: #174b3c;
   font-variant-numeric: tabular-nums;
 }
-.phase3-bench-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
+.benchmark-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.phase3-bench-table th:nth-child(1) { width: 36%; }
-.phase3-bench-table th:nth-child(2),
-.phase3-bench-table th:nth-child(3),
-.phase3-bench-table th:nth-child(4),
-.phase3-bench-table th:nth-child(5) { width: 16%; }
-.phase3-bench-table th[colspan="5"] { width: 100%; }
-.phase3-bench-table td:nth-child(2) {
+@media (max-width: 920px) {
+  .benchmark-panels { grid-template-columns: 1fr; }
+}
+.benchmark-data { margin-top: 12px; border-top: 1px solid var(--line); }
+.benchmark-data summary { padding-top: 10px; font-weight: 650; color: var(--green); }
+.benchmark-data table { table-layout: auto; font-variant-numeric: tabular-nums; }
+.benchmark-data caption { text-align: left; font-weight: 650; margin: 12px 0 5px; }
+.benchmark-data th, .benchmark-data td {
+  width: auto;
+  padding: 6px 3px;
+  text-align: right;
+  font-size: clamp(11px, 1.4vw, 14px);
   font-weight: inherit;
   color: inherit;
 }
+.benchmark-data th:first-child { width: 30%; text-align: left; }
+.benchmark-data td, .benchmark-data th:not(:first-child) { white-space: nowrap; }
+@media (max-width: 380px) {
+  .benchmark-data td, .benchmark-data th { padding-inline: 1px; }
+}
+.benchmark-data thead, .benchmark-data tr.highlight { background: var(--soft); font-weight: 650; color: var(--green); }
+.benchmark-data tbody th { border-top: 1px solid #e3e9e2; }
+.benchmark-data p { margin-top: 8px; }
 .recomb-map-table {
   width: 100%;
   min-width: 640px;
@@ -2319,12 +2328,12 @@ dialog::backdrop {
       <section class="hero" aria-labelledby="project-title">
         <div class="herocopy">
           <div class="updated">
-            <span class="live-dot"></span>方案更新 <span class="rule"></span><time id="release-date"></time>
+            <span class="live-dot"></span>项目更新 <span class="rule"></span><time id="release-date"></time>
           </div>
           <h1 id="project-title" lang="en">NanoBuddy</h1>
           <h2>多智能体纳米抗体设计</h2>
           <p>
-            针对给定抗原自动生成并迭代优化纳米抗体（VHH），每轮用结构预测把子代和直接亲本放在一起对照。下方可以直接查看系统流程、最新实验结果、逐条候选记录以及独立复评进度。
+            针对给定抗原自动生成并迭代优化纳米抗体（VHH），每轮用结构预测把子代和直接亲本放在一起对照。<a class="case-link" href="#foldbench-figure">查看 FoldBench 与 OpenBench 结果图</a>
           </p>
           <a class="primary" href="#framework">查看当前精修方案 <span aria-hidden="true">↓</span></a>
           <a class="hero-secondary" href="#candidate-board">查看候选记录</a>
@@ -2368,7 +2377,7 @@ dialog::backdrop {
       <section id="framework" class="section" aria-labelledby="framework-title">
         <div class="section-heading">
           <h2 id="framework-title">当前生成与精修方案</h2>
-          <p>12 月 10 日更新 · <a href="#architecture-figure">系统总览图</a> · <a href="#dec10-strategy">等预算闭环升级</a> · <a href="#se-agent-inspiration">迭代策略借鉴 (SE-Agent)</a> · <a href="#phase3-external-figure">外部基准实测</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a></p>
+          <p>12 月 10 日方案 · <a href="#architecture-figure">系统总览图</a> · <a href="#dec10-strategy">等预算闭环升级</a> · <a href="#se-agent-inspiration">迭代策略借鉴 (SE-Agent)</a> · <a href="#foldbench-figure">外部基准实测</a> · <a href="#affinity-evidence">GFP / MBP 亲和力回测</a></p>
         </div>
         <figure class="paper-fig-card" id="architecture-figure">
           <div class="paper-fig-head">
@@ -2638,57 +2647,86 @@ dialog::backdrop {
       <section id="experiments" class="section" aria-labelledby="experiments-title">
         <div class="section-heading">
           <h2 id="experiments-title">实验结果与亲子谱系</h2>
-          <p>包含 12 月 10 日 Phase 3 外部基准实测（FoldBench-AB VHH / ProtDBench）、12 月 9 日 GFP Task B 与 V1 多靶点精修 · 谱系数据截点 <time id="lineage-cutoff"></time> · <a class="case-link" href="#run-progress">查看各条件进度</a></p>
+          <p><a class="case-link" href="#foldbench-figure">FoldBench / OpenBench</a> · <a class="case-link" href="#protdbench-figure">ProtDBench</a> · 谱系数据截点 <time id="lineage-cutoff"></time> · <a class="case-link" href="#run-progress">各条件进度</a></p>
         </div>
-        <figure class="paper-fig-card" id="phase3-external-figure">
-          <div class="paper-fig-head">
-            <span><strong>12 月 10 日 · 外部基准实测：FoldBench-AB VHH（含文献官方基线）与 ProtDBench（5 靶点）</strong></span>
-            <a href="fig-phase3-external-bench.png" target="_blank" rel="noopener">查看原图 ↗</a>
+        <figure class="paper-fig-card" id="foldbench-figure" aria-labelledby="benchmark-title">
+          <div class="paper-fig-head" id="phase3-external-figure">
+            <strong id="benchmark-title">12 月 13 日 · 抗体–抗原结构预测：FoldBench-AB 与 OpenBench-AB</strong>
+            <a href="fig-ab-benchmarks.svg" target="_blank" rel="noopener">查看矢量原图 ↗</a>
           </div>
-          <img
-            src="fig-phase3-external-bench.png"
-            width="4484"
-            height="3117"
-            loading="lazy"
-            alt="Phase 3 外部基准三面板对比图：a 面板把 FoldBench Nature Comm. 2026 Fig. 5E 官方公开的纳米抗体外部基线（Chai-1、HelixFold 3、Boltz-1、Protenix、AlphaFold 3）与我们的 Phase 3 受控 41 靶点实测分栏对照；b 面板展示 ProtDBench 等预算 +20 设计在 PDL1 AF3 与 Boltz-2.2.1 难靶点上的留出提升；c 面板拆解 41 个 VHH 的跨引擎互补救回分布（10 双引擎通过 / 8 仅 AF3 / 2 仅 Boltz-2 救回）。"
-          />
+          <div class="benchmark-panels">
+            <img src="fig-ab-benchmarks.svg#foldbench" width="600" height="400" loading="lazy"
+              alt="a. FoldBench-AB 的 167 个界面中，DockQ 至少为 0.23 的有 AF3 73 个、ESMFold2 加 MSA 85 个、OpenDDE v1 97 个、NanoBuddy 100 个。" />
+            <img src="fig-ab-benchmarks.svg#vhh" width="600" height="400" loading="lazy"
+              alt="b. 41 个 VHH 界面中，DockQ 至少为 0.80 的有 AF3 11 个、ESMFold2 加 MSA 12 个、OpenDDE v1 14 个、NanoBuddy 17 个。" />
+            <img src="fig-ab-benchmarks.svg#seeds" width="600" height="400" loading="lazy"
+              alt="c. 每例读取相同数量的候选时，五个起始种子中 NanoBuddy 三次高于、两次低于 OpenDDE v1 对照，平均分别为 58.20% 和 57.90%。" />
+            <img src="fig-ab-benchmarks.svg#openbench" width="600" height="400" loading="lazy"
+              alt="d. OpenBench-AB 阶段结果，114 个共同复合物的 219 个界面中，AF3 命中 81 个、ESMFold2 加 MSA 114 个、Protenix base 116 个、OpenDDE v2 用 25 个候选时 127 个、匹配候选数时 141 个，NanoBuddy 命中 139 个。" />
+          </div>
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
-              <li><strong>Track B · FoldBench-AB VHH（41 靶点 / 287 结构，287/287 通过零真值泄漏审计）：</strong>NanoBuddy 零真值多引擎重排（<code>Boltz-2.2.1</code> + <code>ESMFold2</code> + <code>MSA-AF3</code>）把 <code>DockQ ≥ 0.23</code> 拉到 <strong>20/41（48.78%）</strong>，直接追平 <code>Oracle-287</code> 过线天花板（100%），在 <code>≥0.49</code>（<strong>46.34%</strong> vs 43.90%）、<code>≥0.80</code>（<strong>29.27%</strong> vs 24.39%）与 Mean DockQ（<strong>0.4123</strong> vs 0.3805）上全线领先同协议单跑 <code>MSA-AF3</code>（图 c 拆解：10 个双引擎均过、8 个仅靠 <code>MSA-AF3</code> 救回、2 个<code>8av2 / 8dtn</code> 仅靠 <code>Boltz-2.2.1</code> 救回）。</li>
-              <li><strong>对照 FoldBench 官方公开纳米抗体外部基线（<em>Nature Communications</em> 2026，Fig. 5E Source Data）：</strong>图 a 左侧按原论文官方数据列出 5 个外部模型（5 seeds + 完整官方 MSA/模板，42–45 个纳米抗体界面）。即使我们只用更紧的 3 采样 + 单链 MSA，NanoBuddy 重排（<strong>48.78% / 46.34% / 29.27% / μ=0.4123</strong>）仍在所有四项指标上超过全部 4 个公开权重模型（<code>Chai-1</code> 20.9%、<code>HelixFold 3</code> 26.2%、<code>Boltz-1</code> 42.9%、<code>Protenix</code> 44.4%，Mean DockQ 0.175–0.336）；论文官方 <code>AlphaFold 3</code>（53.3% / μ=0.4530）采用 5 seeds 与全套 AF3 数据库（且包含现已 RCSB 404 的 <code>8xnh</code>，故图表中以虚线分栏透明标示，不做混淆对比）。</li>
-              <li><strong>Track A · 防泄漏 AF3 MSA 通道（<code>af3_msa</code>）：</strong>补齐单链 <code>jackhmmer</code> MSA 后，<code>PDL1</code> target pLDDT 从 43.0–52.2 升至 <strong>88.1–89.3</strong>（<code>iPAE_min</code> 22.17 → 8.90 Å），3-VHH <code>DockQ ≥ 0.23</code> 从 0/3 升至 2/3，并完成全部 41/41 靶点（82/82 链）单链 MSA 检索。</li>
-              <li><strong>Track C · ProtDBench 等预算从头设计（5 靶点，+20 预算，锁靶链 50/50 零失配）：</strong>独立 <code>Boltz-2.2.1</code> 留出终评（20/20）在严格三门槛上打平（3/10 vs 3/10），但连续指标在 4/5 靶点明显占优（<code>IL7RA</code> ipTM <strong>0.772 vs 0.419</strong> / RMSD 3.01 vs 23.93 Å；<code>TrkA</code> ipTM <strong>0.623 vs 0.418</strong> / RMSD 1.60–2.52 vs 18.39 Å；同时如实记录 <code>SC2RBD</code> poly-A 塌缩失败案例）。在 <code>PDL1</code> 独立 <code>MSA+template AF3</code> 留出终评（4/4）中，NanoBuddy 两条设计在 <strong>pTM（0.925 vs 0.880）、ipTM（0.905 vs 0.830）、ranking（0.915 vs 0.840）、iPAE（0.835 vs 1.245 Å）与 ipSAE（0.797 vs 0.628）</strong>五项指标上全部优于同预算纯 RFD4（4/4 RMSD ≤ 1.65 Å，零冲突）。</li>
-              <li><strong>客观看“能否打过 AlphaFold 3”与当前边界：</strong>结构预测上，NanoBuddy 并非取代 AF3 底座，而是靠多引擎互补 + 零真值重排在受控 41 靶点协议下超越单跑 <code>MSA-AF3</code>（48.78% vs 43.90%）并超过全部 4 个 FoldBench 官方公开权重模型；蛋白设计上，AF3 是评估器而非生成器，NanoBuddy 在 <code>PDL1</code> 独立 <code>MSA-AF3</code> 终评上全面领先同预算纯 RFD4，其余 4 靶点 <code>MSA-AF3</code> 终评、多轮迭代与湿实验验证仍待补充。</li>
+              <li><strong>FoldBench-AB：</strong>每个复合物只选一个结构，以界面 DockQ ≥ 0.23 为命中。用起始种子 42 离线回放，NanoBuddy 命中 <strong>100/167（59.88%）</strong>，比 OpenDDE v1 新增 9 个、丢失 6 个，净增 3 个。差值为 +1.80 个百分点，配对 95% 置信区间为 −3.95 至 +7.78 个百分点，尚不能确定优势稳定。</li>
+              <li><strong>纳米抗体（VHH）：</strong>在这 41 个界面中，NanoBuddy 有 <strong>17 个达到高精度（DockQ ≥ 0.80，41.46%）</strong>，OpenDDE v1 有 14 个。按 0.23 的门槛，NanoBuddy 与 ESMFold2 + MSA 均命中 26 个。</li>
+              <li><strong>候选预算：</strong>起始种子 42 下，NanoBuddy 平均每例读取 <strong>13.14 / 55</strong> 个已有候选，共读取 1,445 / 6,050 个。少读 76.12% 不等于节省同等比例的 GPU 时间。按每例相同读取数比较，五个起始种子下 NanoBuddy 平均命中率为 <strong>58.20%</strong>（标准差 2.48 个百分点），OpenDDE v1 对照为 <strong>57.90%</strong>。</li>
+              <li><strong>OpenBench-AB 阶段结果：</strong>截至 2026 年 12 月 13 日 09:57 UTC，各方法共同完成 114/117 个复合物。NanoBuddy 在 219 个界面中命中 <strong>139 个（63.47%）</strong>。OpenDDE v2 每例使用 25 个候选时命中 127 个（57.99%），按每例相同候选数比较时命中 141 个（64.38%）。两种对照下 NanoBuddy 分别多 12 个、少 2 个，尚不是全榜结果。</li>
             </ul>
-            <div style="overflow-x:auto; margin-top:12px;">
-              <table class="phase3-bench-table">
-                <caption style="caption-side:top; text-align:left; font-weight:700; color:#1f2937; margin-bottom:6px;">FoldBench-AB 纳米抗体 / VHH 对比：文献官方外部报告（Fig. 5E）与 Phase 3 同协议实测</caption>
-                <thead>
-                  <tr style="border-top:1.5px solid #1f2937; border-bottom:1px solid #cbd5e1; background:#f8fafc;">
-                    <th scope="col" style="text-align:left; padding:7px 10px;">方法 / 对比臂</th>
-                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">DockQ ≥ 0.23</th>
-                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">DockQ ≥ 0.49</th>
-                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">DockQ ≥ 0.80</th>
-                    <th scope="col" style="text-align:right; padding:7px 10px; white-space:nowrap;">Mean DockQ</th>
-                  </tr>
-                </thead>
+            <details class="benchmark-data">
+              <summary>查看 FoldBench 各阈值命中数及双榜评测方法</summary>
+              <table>
+                <caption>FoldBench-AB · 全部 167 个可评界面（110 个复合物）</caption>
+                <thead><tr><th scope="col">方法</th><th scope="col">≥0.23</th><th scope="col">≥0.49</th><th scope="col">≥0.80</th><th scope="col">均值</th></tr></thead>
                 <tbody>
-                  <tr style="background:#f1f5f9; border-bottom:1px solid #cbd5e1;"><th colspan="5" scope="colgroup" style="text-align:left; font-weight:700; color:#334155; padding:6px 10px; font-size:0.82rem;">外部文献官方报告 · FoldBench Fig. 5E（Xu et al., <em>Nat. Commun.</em> 2026，n = 42–45 界面，5 seeds / 完整 MSA）</th></tr>
-                  <tr style="border-bottom:1px solid #e5e7eb; color:#475569;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">Chai-1（n=43）</th><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">9/43 (20.93%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">8/43 (18.60%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">2/43 (4.65%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0.1754</td></tr>
-                  <tr style="border-bottom:1px solid #e5e7eb; color:#475569;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">HelixFold 3（n=42）</th><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">11/42 (26.19%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">10/42 (23.81%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">7/42 (16.67%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0.2378</td></tr>
-                  <tr style="border-bottom:1px solid #e5e7eb; color:#475569;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">Boltz-1（n=42）</th><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">18/42 (42.86%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">16/42 (38.10%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">7/42 (16.67%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0.3250</td></tr>
-                  <tr style="border-bottom:1px solid #e5e7eb; color:#475569;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">Protenix（n=45）</th><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">20/45 (44.44%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">19/45 (42.22%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">5/45 (11.11%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0.3361</td></tr>
-                  <tr style="border-bottom:1.5px solid #94a3b8; color:#334155;"><th scope="row" style="text-align:left; font-weight:600; padding:6px 10px;">AlphaFold 3†（n=45，5 seeds / 完整 MSA）</th><td style="text-align:right; font-weight:600; padding:6px 10px; white-space:nowrap;">24/45 (53.33%)</td><td style="text-align:right; font-weight:600; padding:6px 10px; white-space:nowrap;">22/45 (48.89%)</td><td style="text-align:right; font-weight:600; padding:6px 10px; white-space:nowrap;">15/45 (33.33%)</td><td style="text-align:right; font-weight:600; padding:6px 10px; white-space:nowrap;">0.4530</td></tr>
-                  <tr style="background:#f5f3ff; border-bottom:1px solid #c7bcfa;"><th colspan="5" scope="colgroup" style="text-align:left; font-weight:700; color:#4c35c4; padding:6px 10px; font-size:0.82rem;">Phase 3 受控同协议实测（n = 41 个可运行标准 20AA VHH，3 采样 / 单链 MSA，287 个结构，零真值泄漏）</th></tr>
-                  <tr style="border-bottom:1px solid #e5e7eb;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">ESMFold2 Top-1（单序列，1 采样）</th><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0/41 (0.00%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0/41 (0.00%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0/41 (0.00%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0.0606</td></tr>
-                  <tr style="border-bottom:1px solid #e5e7eb;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">Boltz-2.2.1 Top-1（单序列，3 采样）</th><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">12/41 (29.27%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">11/41 (26.83%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">5/41 (12.20%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0.2349</td></tr>
-                  <tr style="border-bottom:1px solid #e5e7eb;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">MSA-AF3 Top-1（单链 MSA，3 采样）</th><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">18/41 (43.90%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">18/41 (43.90%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">10/41 (24.39%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0.3805</td></tr>
-                  <tr style="border-bottom:1px solid #cbd5e1; background:#ede9fe;"><th scope="row" style="text-align:left; font-weight:700; color:#4c35c4; padding:7px 10px;">NanoBuddy 零真值重排（v1）</th><td style="text-align:right; font-weight:700; color:#4c35c4; padding:7px 10px; white-space:nowrap;">20/41 (48.78%)</td><td style="text-align:right; font-weight:700; color:#4c35c4; padding:7px 10px; white-space:nowrap;">19/41 (46.34%)</td><td style="text-align:right; font-weight:700; color:#4c35c4; padding:7px 10px; white-space:nowrap;">12/41 (29.27%)</td><td style="text-align:right; font-weight:700; color:#4c35c4; padding:7px 10px; white-space:nowrap;">0.4123</td></tr>
-                  <tr style="border-bottom:1.5px solid #1f2937; color:#475569;"><th scope="row" style="text-align:left; font-weight:500; padding:6px 10px;">Oracle-287（max DockQ 天花板）</th><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">20/41 (48.78%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">20/41 (48.78%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">14/41 (34.15%)</td><td style="text-align:right; font-weight:400; padding:6px 10px; white-space:nowrap;">0.4538</td></tr>
+                  <tr><th scope="row">AF3</th><td>73</td><td>60</td><td>28</td><td>0.3361</td></tr>
+                  <tr><th scope="row">ESMFold2 + MSA</th><td>85</td><td>70</td><td>34</td><td>0.3864</td></tr>
+                  <tr><th scope="row">OpenDDE v1</th><td>97</td><td>85</td><td>48</td><td>0.4572</td></tr>
+                  <tr class="highlight"><th scope="row">NanoBuddy</th><td>100</td><td>85</td><td>48</td><td>0.4655</td></tr>
                 </tbody>
               </table>
-              <p style="margin:6px 0 0; font-size:0.78rem; color:#64748b;">注：上段取自 FoldBench 论文官方 Source Data（<code>Fig5E</code>，DOI: <code>10.1038/s41467-025-67127-3</code>），按纳米抗体–抗原界面统计（40–43 个 PDB 对应 42–45 条界面），采用 5 seeds 与各模型官方完整 MSA/模板库（†<code>AlphaFold 3</code> 含现已 RCSB 404 的 <code>8xnh</code>）；下段为我方 Phase 3 严格受控 3 采样 + 单链 MSA 同协议评估（41 个标准 20AA VHH 组装体，排除含非标准发色团残基的 <code>8sfz / 8im0</code>）。</p>
-            </div>
+              <table>
+                <caption>FoldBench-AB · 其中 41 个 VHH 界面</caption>
+                <thead><tr><th scope="col">方法</th><th scope="col">≥0.23</th><th scope="col">≥0.49</th><th scope="col">≥0.80</th><th scope="col">均值</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">AF3</th><td>22</td><td>19</td><td>11</td><td>0.4251</td></tr>
+                  <tr><th scope="row">ESMFold2 + MSA</th><td>26</td><td>24</td><td>12</td><td>0.4953</td></tr>
+                  <tr><th scope="row">OpenDDE v1</th><td>25</td><td>24</td><td>14</td><td>0.5081</td></tr>
+                  <tr class="highlight"><th scope="row">NanoBuddy</th><td>26</td><td>24</td><td>17</td><td>0.5171</td></tr>
+                </tbody>
+              </table>
+              <p>表中前三列为达到各 DockQ 阈值的界面数，末列为界面平均 DockQ。12 月 12 日的本地回放覆盖 FoldBench-AB 113 个复合物中的 110 个、172 个界面中的 167 个。AF3 和 OpenDDE v1 通用版各提供 25 个候选，ESMFold2 + MSA 提供 5 个。各模型按原生置信度选首位，NanoBuddy 按需读取候选，不使用真实结构选样。所有首选均以 DockQv2 计分。置信区间按复合物配对重采样 50,000 次。</p>
+              <p>图 c 在同一批结构上变换起始种子。每个复合物给 OpenDDE v1 与 NanoBuddy 相同的候选数，固定首个种子，对后续种子的 12 种顺序取平均；因此这里的对照不同于图 a 的 25 个候选。</p>
+              <p>图 d 采用 OpenStructure 2.11.1，只比较共同完成的 219/223 个界面。AF3、OpenDDE v2 和 Protenix base（2025-06-30）各 25 个候选，ESMFold2 + MSA 为 5 个。NanoBuddy 从 OpenDDE v2、AF3 和 ESMFold2 + MSA 的已有预测中共读取 1,690 个候选。等候选数对照逐例从 OpenDDE v2 取前 5、10 或 15 个候选，按原生置信度选一个结构。两套基准分别统计，结构预测命中不代表实验结合活性。</p>
+            </details>
+            <details class="benchmark-data">
+              <summary>文献参考：FoldBench 论文中的 VHH 结果（不同样本与协议）</summary>
+              <table>
+                <caption>Fig. 5E · 各 DockQ 阈值的界面命中率与平均 DockQ</caption>
+                <thead><tr><th scope="col">模型（界面数）</th><th scope="col">≥0.23</th><th scope="col">≥0.49</th><th scope="col">≥0.80</th><th scope="col">均值</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Chai-1 (43)</th><td>20.93%</td><td>18.60%</td><td>4.65%</td><td>0.1754</td></tr>
+                  <tr><th scope="row">HelixFold 3 (42)</th><td>26.19%</td><td>23.81%</td><td>16.67%</td><td>0.2378</td></tr>
+                  <tr><th scope="row">Boltz-1 (42)</th><td>42.86%</td><td>38.10%</td><td>16.67%</td><td>0.3250</td></tr>
+                  <tr><th scope="row">Protenix (45)</th><td>44.44%</td><td>42.22%</td><td>11.11%</td><td>0.3361</td></tr>
+                  <tr><th scope="row">AlphaFold 3 (45)</th><td>53.33%</td><td>48.89%</td><td>33.33%</td><td>0.4530</td></tr>
+                </tbody>
+              </table>
+              <p>来源：Xu et al., <em>Nature Communications</em> (2026)，<a class="case-link" href="https://doi.org/10.1038/s41467-025-67127-3">Fig. 5E Source Data</a>。论文采用 5 个种子和各模型的完整 MSA／模板库，覆盖 42–45 个界面，不与本地 41 个 VHH 界面直接排名。</p>
+            </details>
+          </figcaption>
+        </figure>
+        <figure class="paper-fig-card" id="protdbench-figure">
+          <div class="paper-fig-head">
+            <strong>12 月 10 日 · ProtDBench：五个靶点的等预算从头设计</strong>
+            <a href="fig-protdbench-dec10.png" target="_blank" rel="noopener">查看原图 ↗</a>
+          </div>
+          <img src="fig-protdbench-dec10.png" width="2400" height="1342" loading="lazy"
+            alt="ProtDBench 等预算增加 20 条设计：PDL1 的 AF3 留出读数及 IL7RA、TrkA 的 Boltz-2.2.1 留出读数。" />
+          <figcaption class="paper-fig-cap">
+            <ul class="paper-fig-list">
+              <li><strong>Track A · 防泄漏 AF3 MSA 通道（<code>af3_msa</code>）：</strong>补齐单链 <code>jackhmmer</code> MSA 后，<code>PDL1</code> target pLDDT 从 43.0–52.2 升至 <strong>88.1–89.3</strong>（<code>iPAE_min</code> 22.17 → 8.90 Å），3-VHH <code>DockQ ≥ 0.23</code> 从 0/3 升至 2/3，并完成全部 41/41 靶点（82/82 链）单链 MSA 检索。</li>
+              <li><strong>Track C · ProtDBench 等预算从头设计（5 靶点，+20 预算，锁靶链 50/50 零失配）：</strong>独立 <code>Boltz-2.2.1</code> 留出终评（20/20）在严格三门槛上打平（3/10 vs 3/10），但连续指标在 4/5 靶点明显占优（<code>IL7RA</code> ipTM <strong>0.772 vs 0.419</strong> / RMSD 3.01 vs 23.93 Å；<code>TrkA</code> ipTM <strong>0.623 vs 0.418</strong> / RMSD 1.60–2.52 vs 18.39 Å；同时如实记录 <code>SC2RBD</code> poly-A 塌缩失败案例）。在 <code>PDL1</code> 独立 <code>MSA+template AF3</code> 留出终评（4/4）中，NanoBuddy 两条设计在 <strong>pTM（0.925 vs 0.880）、ipTM（0.905 vs 0.830）、ranking（0.915 vs 0.840）、iPAE（0.835 vs 1.245 Å）与 ipSAE（0.797 vs 0.628）</strong>五项指标上全部优于同预算纯 RFD4（4/4 RMSD ≤ 1.65 Å，零冲突）。</li>
+              <li>这组实验中 AF3 用于独立评估，不是生成器。上述结果只反映结构预测读数，不代表湿实验验证。</li>
+            </ul>
           </figcaption>
         </figure>
         <figure class="paper-fig-card" id="trajectories-figure">
@@ -3054,7 +3092,7 @@ dialog::backdrop {
   <script>
 // One target entry corresponds to one tab. Fractions count only the named cohort.
 window.NANOBUDDY_PROGRESS = {
-  updated: '2026-12-08',
+  updated: '2026-12-13',
   scope: { targets: 6, conditions: 9, slots: 4 },
   formalCoverage: {
     'NanoBuddy（精修）': {},
