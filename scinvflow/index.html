@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fafbf7" />
     <meta
       name="description"
-      content="scSpecMap：面向未见细胞系零样本单细胞扰动预测的一步式目标协方差谱输运框架。查看方法原理、因果协方差替换与 5,045 跨细胞系差分验证、2×2 因子实验、split_ctrl 与 μ_full 基准及评测审计。"
+      content="scSpecMap：面向未见细胞系零样本单细胞扰动预测的一步式目标协方差谱输运框架。查看方法原理、协方差替换与 5,494 跨细胞系差分验证、2×2 因子实验、split_ctrl 与 μ_full 基准及评测审计。"
     />
     <title>scSpecMap · 一步式目标协方差谱扰动输运</title>
     <style>
@@ -553,7 +553,7 @@
           <h1 id="project-title" lang="en">scSpecMap</h1>
           <h2>一步式目标协方差谱单细胞扰动输运</h2>
           <p>
-            本页面按<strong>「① 论文理解与逻辑闭环 → ② 贡献与证据成立性评判 → ③ 整体评价、分项审稿意见与可追踪 TODO」</strong>完整展开 <code>scSpecMap</code>（<code>5.82–5.90M</code> 推理参数，<code>NFE = 1</code>）的最终学术叙事与双轮模拟 ICML AC 对抗自审记录：在精确统一 3,000 步预算下，一步直推在 <strong>6/6 PCC 对比</strong>胜过 80-NFE ODE；<code>R Σ R</code> 符号共轭（<strong>7.4σ–35σ</strong>）与严格 <code>source-only</code> Tahoe 原生 4×L4O（16/16 系、24 对、1,536 组）证实 3 参数 SPD 谱算子 <code>S_ψ(Σ_0)</code> 捕获了可迁移的非对角共表达几何。
+            我们考察只观察新细胞环境的未扰动对照时，如何预测已知扰动的响应。统一训练 3,000 步后，一步模型的 <code>split_ctrl</code> PCC-Δ 在 6 组比较中均高于 Heun-40（80 NFE），Heun 的 PDS 在 6 组中均更高。下文区分标准面板和严格仅用源环境选基因的 5,494 组三元组。
           </p>
           <div class="hero-actions">
             <a class="primary" href="#narrative-part1">按论文逻辑阅读全盘叙事 <span aria-hidden="true">↓</span></a>
@@ -567,8 +567,8 @@
             <img
               id="hero-method-img"
               src="scspecmap-overview.png"
-              width="3000"
-              height="993"
+              width="2835"
+              height="1096"
               alt="scSpecMap 架构总览图：一阶基态中心化、65 参数支持门控、三参数谱协方差敏感度算子、一步式残差推前与 IGA-Core 跨环境梯度对齐。"
             />
             <div class="plate-bottom">
@@ -595,7 +595,7 @@
           <span>严格 source-only 16/16 系 Tahoe 单步 PCC（E2）<br />超越 CIPHER (0.4873) 与无谱单步 (0.5081)</span>
         </div>
         <div>
-          <strong>7.4σ – 35σ</strong>
+          <strong>7.55σ – 35.83σ</strong>
           <span>R Σ R 基因符号共轭实测跌落（E8 · 20 复验）<br />同对角方差/特征谱/秩下全面低于 diag_r128</span>
         </div>
         <div>
@@ -760,7 +760,7 @@
             <p>
               将未见细胞系未扰动协方差构造为有界条件数、保正定的 3 参数算子 <code>S_ψ(Σ₀)</code>。我们诚实将原 <code>Cov-Shift Fixed / Source-Fit</code> 归属为该算子族的<strong>零神经参数线性特例</strong>（<code>Spectral-Linear Fixed / Source-Fit</code>），在 0 神经训练下已能于多环境产生显著跨系差分信号。
             </p>
-            <div class="c-verdict">成立性：强 ✅ — E8 <code>R Σ R</code>（7.4σ–35σ）彻底排除边际方差/特征谱/秩混杂。</div>
+            <div class="c-verdict">成立性：强 ✅ — E8 <code>R Σ R</code>（7.55σ–35.83σ）彻底排除边际方差/特征谱/秩混杂。</div>
           </article>
           <article class="contrib-card">
             <span class="c-tag">Contribution 02 · One-Step Distributional Transport</span>
@@ -774,9 +774,9 @@
             <span class="c-tag">Contribution 03 · Strict Eval &amp; Prop 3 Decomposition</span>
             <h3>严格 source-only 差分评测、Prop 3 精确分解与参考审计</h3>
             <p>
-              构建零测试细胞参与选基因的 <code>source-only</code> 多环境留出面板（Tahoe 原生 4×L4O 16/16 系 24 对 1,536 组已完成；Replogle 6 对与 OP3 10 对收尾中）；提出 <strong>Proposition 3 精确配对互换分解</strong>（<code>D_true = D_driver + D_spectral</code>，<code>D_swap = D_driver − D_spectral</code>）；并以 E5 <code>2×3</code> 固定预测矩阵彻底闭环 Table 5 审计。
+              严格仅用源环境选基因。Tahoe 原生 4×L4O 覆盖 16 个细胞系、24 对、1,536 组，OP3 覆盖 10 对、130 组，Replogle 覆盖 6 对、3,828 组。<strong>命题 3</strong> 将响应差分拆成驱动项和谱项。交换配对算子只改变谱项的符号。
             </p>
-            <div class="c-verdict">成立性：强（Wave B 收尾补齐后闭环）🔄 — Tahoe E2 证实 <code>PCC(D_spectral)=0.3858 &gt; PCC(D_driver)=0.3740</code>。</div>
+            <div class="c-verdict">原始对齐为正、互换后为负的充要条件是 <code>A_s &gt; |A_z|</code>。仅要求互换后为负时，条件为 <code>A_s &gt; A_z</code>。</div>
           </article>
         </div>
 
@@ -792,7 +792,7 @@
           <div class="n-card">
             <h4>2.2 方法回应度、实验公平性与消融支持度</h4>
             <ul>
-              <li><strong>是否回应 Intro 三大问题？</strong>① <em>基态失配</em>：强支持（中心化 + <code>S_ψ</code> + E8 符号共轭 <code>7.4σ–35σ</code>）；② <em>上下文纠缠动态</em>：部分支持且存在指标权衡（<code>1-step</code> 赢 6/6 PCC，<code>80-NFE ODE</code> 赢 6/6 PDS；<code>IGA-Core</code> 改善 16 系 W1 13/16 与 PDS 12/16，换取 MAE/PCC 微降）；③ <em>评测偏差</em>：强支持（E5 <code>Max ED change = 0</code>）。</li>
+              <li><strong>是否回应 Intro 三大问题？</strong>① <em>基态失配</em>：强支持（中心化 + <code>S_ψ</code> + E8 符号共轭 <code>7.55σ–35.83σ</code>）；② <em>上下文纠缠动态</em>：部分支持且存在指标权衡（<code>1-step</code> 赢 6/6 PCC，<code>80-NFE ODE</code> 赢 6/6 PDS；<code>IGA-Core</code> 改善 16 系 W1 13/16 与 PDS 12/16，换取 MAE/PCC 微降）；③ <em>评测偏差</em>：强支持（E5 <code>Max ED change = 0</code>）。</li>
               <li><strong>消融真实结论（不粉饰）：</strong>Tahoe 贡献排序为 <code>中心化 &gt; 均值锚定损失 &gt; 状态分支 &gt; 65p 门控 &gt; 谱算子</code>；OP3 为 <code>状态分支 &gt; 谱算子 &gt; 中心化</code>，且 65p 门控在 OP3 增益极微、余弦损失总体偏小；去掉 <code>S_ψ</code> 反而提升 PDS/W1，表明谱对齐存在<strong>均值相关性 vs 扰动余弦区分度的内在几何权衡</strong>。</li>
               <li><strong>扩展项降级定位：</strong><code>IGA-Core</code>（经 E6 纯净 <code>Rel-V-REx</code> Stage 1 补全归因）与冻结 <code>SE-600M</code> 固定算子探针明确作为扩展实验，不喧宾夺主。</li>
             </ul>
@@ -834,13 +834,14 @@
             </div>
           </div>
           <div class="score-card target">
-            <span class="s-round">Round 3 目标 · E1–E9 闭环 + 终稿重排</span>
-            <div class="s-val">4–5 / 6 · 78–87</div>
-            <p class="s-sub"><strong>Weak Accept → Accept（无预先保底）</strong> — E1/E2/E5/E6/E8 已落地过关；待 E3/E4/E7 收尾并通过终稿 8.0 页重排与只读复审后确认是否达到 4/6（78–82）或 5/6（83–87）。</p>
+            <span class="s-round">Round 3 · 独立只读终审结果（已通过）</span>
+            <div class="s-val">4 / 6 · 79/100 <small style="font-size: 14px; font-family: var(--mono); color: #166451;">(+16)</small></div>
+            <p class="s-sub"><strong>Weak Accept</strong> — 独立核验 1,362 份 JSON 与 1,575 处表值，<strong>0 P0 科学错误</strong>，全部 E1–E9 过关且官方模板逐字节一致；距离 5/6 的边界在于一步相对积分的 PCC 差值较小、OP3 差分 NRMSE 达 1.0335 及线性特例方向竞争性强。</p>
             <div class="dim-pills">
-              <span class="dim-pill" style="background:#d9eee3;color:#114f3d;">目标 Soundness 3–4/4</span>
-              <span class="dim-pill" style="background:#d9eee3;color:#114f3d;">目标 Presentation 3/4</span>
-              <span class="dim-pill" style="background:#d9eee3;color:#114f3d;">46/46 Tests Pass</span>
+              <span class="dim-pill" style="background:#d9eee3;color:#114f3d;">Soundness 3/4</span>
+              <span class="dim-pill" style="background:#d9eee3;color:#114f3d;">Presentation 3/4</span>
+              <span class="dim-pill" style="background:#d9eee3;color:#114f3d;">Significance 3/4</span>
+              <span class="dim-pill" style="background:#d9eee3;color:#114f3d;">Originality 3/4</span>
             </div>
           </div>
         </div>
@@ -849,7 +850,7 @@
           <div class="n-card" style="border-top: 3px solid #166451;">
             <h4 style="color: #166451;">核心优点（Major Strengths）</h4>
             <ul>
-              <li><strong>直觉清晰且参数极简的几何先验：</strong>仅 3 参数正定算子 <code>S_ψ(Σ₀)</code> 将目标未扰动共表达直接注入一步输运，经 E8 <code>R Σ R</code> 符号共轭以 <strong>7.4σ–35σ</strong> 证实非对角共表达贡献。</li>
+              <li><strong>直觉清晰且参数极简的几何先验：</strong>仅 3 参数正定算子 <code>S_ψ(Σ₀)</code> 将目标未扰动共表达直接注入一步输运，经 E8 <code>R Σ R</code> 符号共轭以 <strong>7.55σ–35.83σ</strong> 证实非对角共表达贡献。</li>
               <li><strong>严谨的边界对照与分布评估：</strong>覆盖 53M <code>Arc ST-HVG</code>、同容 <code>5.8M OT-CFM/MFM</code>、线性谱特例与 <code>CIPHER</code>；E2 严格 <code>source-only</code> Tahoe 16/16 系单步达 <code>0.5135</code> 并以 3.2× 幅度校准超越 <code>Fixed</code>。</li>
               <li><strong>自查评测与机制分解意识突出：</strong>主动完成 E5 <code>2×3</code> 固定预测参考审计、E1 3,000 步精确 2×2 因子实验与新 Prop 3 精确配对互换分解。</li>
             </ul>
@@ -858,8 +859,8 @@
             <h4 style="color: #8c4518;">曾阻碍录用的主要问题与剩余不确定性</h4>
             <ul>
               <li><strong>历史协议与代码声明不一致（实质缺陷，已通过 E1/E2/E5/E6/E8 + 代码修复推进闭环）：</strong>HVG 预处理范围、L2O 面板泄漏、跨数据集步数混用、<code>80 NFE</code> 标错、<code>inv_fishr_orth</code> 静默回退与 Table 5 预测身份混用。</li>
-              <li><strong>强线性谱模型的竞争边界（证据不足，持续收口）：</strong>OP3 小面板上 <code>CIPHER</code> 仍占优；需结合 E3/E4 完整三元组与幅度指标 <code>A_D / NRMSE_D / E-dist</code> 准确界定神经骨干价值。</li>
-              <li><strong>显式标注的不确定判断：</strong>① Wave B 尾部 <code>E3 (Replogle 6对)</code>、<code>E4 (OP3 10对)</code>、<code>E7 (Tahoe source-only OT-CFM)</code> 最终数值待收尾核验；② Replogle/Sci-Plex 上游库容基数未完全溯源；③ 终稿最终落在 4/6 还是 5/6 取决于 E3/E4/E7 与终稿精简质量。</li>
+              <li><strong>线性方法的竞争力</strong>　Fixed 在三个基准上的平均差分 PCC 均高于 scSpecMap。比较预测时还需考察幅度、归一化误差、细胞分布与扰动区分度。</li>
+              <li><strong>证据范围</strong>　E7 的四个 Tahoe 切分中，scSpecMap 相对 OT-CFM 的平均 PCC 优势在全部源选基因上为 +0.1451，在共同基因上为 +0.1480。Replogle 与 Sci-Plex 3 沿用上游 log1p 文件，原始归一化基数未核实。</li>
             </ul>
           </div>
         </div>
@@ -908,21 +909,21 @@
             <span class="step-tag">Pillar 01 · Split-Control Audit</span>
             <h3><code>split_ctrl</code> 与 <code>μ_256</code> 审计</h3>
             <p>
-              参考 Nicol 等 (2026) 将未扰动对照严格拆分为互不相交的真实端 <code>C_A</code> 与预测端 <code>C_B</code>（<code>C_A ∩ C_B = ∅</code>），彻底杜绝共享对照误差放大。同时证明旧 <code>μ_256</code> 口径下零扰动常数都能虚报 <b>+0.3967</b> 相关性。
+              按 Nicol 等（2026）的方法，将对照拆为真实端 <code>C_A</code> 和预测端 <code>C_B</code>。这消除了直接复用参考均值的影响。标准面板仍用目标对照选基因，可能存在残余依赖。
             </p>
           </article>
           <article>
             <span class="step-tag">Pillar 02 · One-Step Spectral Map</span>
             <h3>基态谱算子 + 一步式残差推前</h3>
             <p>
-              一阶中心化剥离细胞系均值漂移；全局仅 <b>3 参数</b> 的正定谱算子 <code>S_ψ(Σ_{e,0})</code> 将扰动残差旋转对齐未见上下文共表达主轴；<b>一步式残差映射（NFE=1）</b>配合平滑能量距离损失即可追平或反超 40-NFE ODE 积分。
+              中心化后，模型把门控后的残差投影到目标对照协方差的特征方向，并用三个参数调节各方向的权重。在同样的 3,000 个更新步下，一步模型略优于 Heun-40（80 NFE）的指标是 split-control PCC-Δ。
             </p>
           </article>
           <article>
-            <span class="step-tag">Pillar 03 · Causal Proof &amp; Boundary</span>
-            <h3>因果协方差铁证与线性边界</h3>
+            <span class="step-tag">Pillar 03 · Partner Swaps &amp; Linear Baselines</span>
+            <h3>协方差互换与线性方法的适用范围</h3>
             <p>
-              反事实将目标协方差置为对角阵或互换配对细胞系协方差，<code>Spec DEG</code> 与跨系差分 <code>D_{i,j,a}</code>（5,045 三元组）在 OP3 与 6/6 Replogle 对直接<strong>翻负</strong>；并坦诚划定小面板 OP3（<code>CIPHER 0.3714</code>）与 638-CRISPRi Replogle（<code>CIPHER 0.1490</code> 坍缩）边界。
+              在 5,494 个三元组上交换配对协方差后，Tahoe、OP3 与 Replogle 的平均差分 PCC 分别为 0.2463、−0.0509 和 −0.0834。互换后平均差分 PCC 为负的环境对数分别为 0/24、7/10 和 6/6。
             </p>
           </article>
         </div>
@@ -934,8 +935,8 @@
           </div>
           <img
             src="scspecmap-overview.png"
-            width="3000"
-            height="993"
+            width="2835"
+            height="1096"
             loading="lazy"
             alt="scSpecMap 架构流程：控制细胞均值中心化、65 参数门控、低秩谱协方差算子与一步式能量距离分布匹配。"
           />
@@ -984,7 +985,7 @@
       <section id="benchmarks" class="section" aria-labelledby="bench-title">
           <div class="section-heading">
             <h2 id="bench-title">因果铁证、受控边界与主基准读数</h2>
-            <p>覆盖反事实协方差替换 + 5,045 跨系差分 <code>D_{i,j,a}</code>、互斥对照 <code>split_ctrl</code>（<code>5.8M</code> 同容 &amp; <code>CIPHER</code>）、全量参考 <code>μ_full</code>、官方 <code>cell-eval2</code> 与 3-seed 复现</p>
+            <p>覆盖反事实协方差替换 + 5,494 跨系差分 <code>D_{i,j,a}</code>、互斥对照 <code>split_ctrl</code>（<code>5.8M</code> 同容 &amp; <code>CIPHER</code>）、全量参考 <code>μ_full</code>、官方 <code>cell-eval2</code> 与 3-seed 复现</p>
           </div>
 
         <div class="target-tabs" id="bench-tabs" role="tablist" aria-label="选择基准数据集"></div>
@@ -1015,25 +1016,27 @@
       <!-- SECTION 3: ABLATIONS, 2x2 FACTORIAL, N_CTRL & ENVIRONMENT SCALING LAW -->
       <section id="ablations" class="section" aria-labelledby="abl-title">
         <div class="section-heading">
-          <h2 id="abl-title">机制铁证：2×2 因子实验 · 单步 6 项留一消融 · IGA-Core 归因与 N_ctrl 敏感度</h2>
+          <h2 id="abl-title">机制检验：2×2 因子实验 · 单步 6 项留一消融 · IGA-Core 归因与 N_ctrl 敏感度</h2>
           <p>统一在主方法 <code>1-step scSpecMap</code>（<code>split_ctrl</code>）上完成严格单变量剥离、受控 2×2 因子对照与控制细胞数曲线</p>
         </div>
 
         <figure class="paper-fig-card" style="margin-bottom: 20px;">
           <div class="paper-fig-head">
-            <span><strong>图 2 · 受控边界（a）、2×2 因子实验（b）与目标控制细胞数敏感度 N_ctrl（c）</strong></span>
-            <span style="font-family: var(--mono); font-size: 12px;">disjoint split_ctrl · seed 42 · exact 5.8M parity</span>
+            <span><strong>图 2 · 匹配训练预算与符号共轭对照（a）、跨情境差分与精确分解（b）</strong></span>
+            <span style="font-family: var(--mono); font-size: 12px;">split_ctrl · seed 42 · 3,000 steps</span>
           </div>
           <img
             src="fig2_decisive_mechanisms.png"
+            width="2835"
+            height="1265"
             loading="lazy"
-            alt="图 2：(a) 1-step scSpecMap 与 5.8M 流及线性基线对比；(b) 2×2 因子实验显示一步直推在 6/6 对比中追平或超过 40-NFE ODE；(c) N_ctrl 样本量曲线显示 Tahoe 在 256 个对照细胞即恢复 99.4% 性能。"
+            alt="图 2 展示一步模型与 80 NFE Heun 的匹配比较、符号共轭对照，以及 5,494 个三元组的差分 PCC。在 OP3 和 Replogle 上，互换两侧谱算子后平均差分 PCC 由正变负。"
           />
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
-              <li><strong>E1 统一 3,000 步 2×2 因子实验（b，同容量 ~5.8M，<code>NFE=1</code> vs <code>80-NFE Heun</code>）：</strong>全部四组 arm 均统一 <code>3,000 步 / 12×min(4,|E|)×16 / wd=1e-3</code>，直接训练的 1-step 在 <strong>6/6 PCC 对比</strong>追平或超过 80-NFE ODE（Tahoe <code>0.4782/0.4987 vs 0.4738/0.4965</code>；OP3 <code>0.3061/0.3429 vs 0.3048/0.3422</code>；Replogle <code>0.2230/0.2323 vs 0.2165/0.2215</code>，且 Replogle <code>μ_full 0.2525</code> 反超 <code>ridge_linear 0.2524</code>），同时坦诚报告 80-NFE ODE 在 6/6 PDS 略高。</li>
-              <li><strong>目标控制细胞数 N_ctrl 曲线（c，跨折一致截断）：</strong>Tahoe 仅需 <code>256</code> 个未扰动对照即可恢复 <strong>99.4%</strong> 满性能（<code>0.4960 vs 0.4988</code>），OP3 与 Replogle 随 <code>N_ctrl = 16 → Full</code> 平滑单调收敛。</li>
-              <li><strong>E6 纯净 <code>Rel-V-REx</code> 4 阶段增量归因（1-step Tahoe <code>split_ctrl</code>）：</strong>Stage 0 ERM（<code>0.4987 / W1 0.2613 / PDS 0.9085 / ED 0.1941</code>）→ Stage 1 纯净 <code>rel_vrex_only</code>（无伪分支，<code>0.4962 / 0.2602 / 0.9079 / 0.1950</code>）→ Stage 2 无对齐伪分支（全面恶化 <code>0.4698 / 0.2639 / 0.8979 / 0.2034</code>）→ Stage 3 开启 <strong>IGA-Core</strong> 立刻取得最优 <code>W1 (0.2542)</code>、<code>PDS (0.9144)</code> 与 <code>E-dist (0.1928)</code>。</li>
+              <li><strong>（a）E1 匹配 3,000 步的 2×2 因子实验。</strong>三个数据集分别比较有、无谱算子的模型。一步模型在全部 6 组比较中取得更高 PCC-Δ，Heun-40（80 NFE）在全部 6 组中取得更高 PDS。各数据集的横轴范围不同。</li>
+              <li><strong>（a）E8 基因符号共轭对照。</strong>菱形和误差线给出每折 20 次 <code>RΣR</code> 干预的跨折均值及其样本标准差。用未舍入的数值计算，真实协方差相对该对照的 PCC-Δ 优势在 Tahoe、OP3 和 Replogle 上分别为 <code>7.55σ / 8.93σ / 35.83σ</code>。这里的 σ 描述随机符号重复间的离散程度。</li>
+              <li><strong>（b）E2–E4 仅用源数据筛选高变基因。</strong>在 5,494 个三元组上比较真实协方差、秩 128 对角近似和成对互换。互换后 Tahoe 的平均差分 PCC 仍为 <code>0.2463</code>，OP3 与 Replogle 分别降至 <code>−0.0509</code> 和 <code>−0.0834</code>。阴影区按命题 3 分解谱项与驱动项，底行给出逐三元组范数比的均值。</li>
             </ul>
           </figcaption>
         </figure>
@@ -1078,7 +1081,7 @@
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
               <li><strong>环境规模定律（左，3 Seeds 均值 ± SD）：</strong>训练细胞系数 <code>|E_train| = 2 → 4 → 8 → 12</code> 扩增时，<code>pooled_erm</code> 三种子 <code>PCC-Δ</code> 从 <code>0.2859 ± 0.0203 → 0.3936 ± 0.0032 → 0.4434 ± 0.0111 → 0.4829 ± 0.0059</code> 单调拉升 <strong>+0.1970</strong>，<code>E-dist</code> 从 <code>0.3133 → 0.1978</code> 骤降，<code>Spec DEG</code> 翻倍以上（<code>0.1106 → 0.2572</code>）。</li>
-              <li><strong>1-Step 全 16 细胞系 / 4 互斥 L4O 切分检验（右，<code>split_ctrl</code>, seed=42）：</strong>全量 16 系共享 4 套互不重叠的 12 系 L4O 训练集。主方法 <code>1-step ERM</code> 在全部 16 系取得 <code>PCC 0.4665 / Spec 0.2760</code>（严格未见器官 <code>N=8</code> 达 <code>0.4929 / 0.3083</code>），优于旧 ODE（<code>0.4618 / 0.2591</code>）。可选 <code>+IGA-Core</code> 呈现一致的<strong>分布对齐/区分度 vs. 均值误差权衡</strong>：<code>W1-DEG50</code> <strong>13/16</strong>（<code>0.2634 vs. 0.2714</code>, <code>p=4.27×10⁻⁴</code>）、<code>PDS</code> <strong>12/16</strong>（<code>0.9023 vs. 0.8934</code>, <code>p=0.0443</code>；未见器官 <code>7/8</code> <code>split_ctrl</code> / <code>8/8</code> <code>μ_full</code>）、未见器官 <code>Shared DEG</code> <strong>8/8</strong>（<code>0.8300 vs. 0.8198</code>, <code>p=0.0078</code>），换取轻微 <code>MAE</code>（2/16）与 <code>PCC-Δ</code>（4/16）折中（注：每 4 个目标共享同套 L4O 训练集，Wilcoxon 反映逐环境一致性而非 16 次独立运行）。</li>
+              <li><strong>1-Step 全 16 细胞系 / 4 互斥 L4O 切分检验（右，<code>split_ctrl</code>, seed=42）：</strong>16 个细胞系共享 4 个 L4O 训练切分，每个切分留出 4 个细胞系。主方法 <code>1-step ERM</code> 在全部 16 系取得 <code>PCC 0.4665 / Spec 0.2760</code>（严格未见器官 <code>N=8</code> 达 <code>0.4929 / 0.3083</code>），优于旧 ODE（<code>0.4618 / 0.2591</code>）。可选 <code>+IGA-Core</code> 呈现一致的<strong>分布对齐/区分度 vs. 均值误差权衡</strong>：<code>W1-DEG50</code> <strong>13/16</strong>（<code>0.2634 vs. 0.2714</code>, <code>p=4.27×10⁻⁴</code>）、<code>PDS</code> <strong>12/16</strong>（<code>0.9023 vs. 0.8934</code>, <code>p=0.0443</code>；未见器官 <code>7/8</code> <code>split_ctrl</code> / <code>8/8</code> <code>μ_full</code>）、未见器官 <code>Shared DEG</code> <strong>8/8</strong>（<code>0.8300 vs. 0.8198</code>, <code>p=0.0078</code>），换取轻微 <code>MAE</code>（2/16）与 <code>PCC-Δ</code>（4/16）折中（注：每 4 个目标共享同套 L4O 训练集，Wilcoxon 反映逐环境一致性而非 16 次独立运行）。</li>
             </ul>
           </figcaption>
         </div>
@@ -1161,7 +1164,7 @@
         <summary>关键校验记录与主文 / 仓库清理说明</summary>
         <div class="archive-content">
           <p>
-            本页面所有数字均直接核对自受控评测汇总日志，已同步移除无关单系扩展与旧版占位项，确保与 8 页 ICML 主文表格完全一致。
+            图 1、图 2 与配套的严格差分面板对应本次修订。其余历史评测保留原有预算和口径。论文仅列有原始记录支持的测量结果。
           </p>
           <div class="archive-grid">
             <div class="archive-item">
@@ -1170,7 +1173,7 @@
             </div>
             <div class="archive-item">
               <strong>因果验证与 3-Seed 全统一</strong>
-              <p>完成反事实目标协方差替换、5,045 组同权重跨细胞系差分 <code>D_{i,j,a}</code>、全三基准 <code>2×2</code> 因子实验、One-Step 6 项 LOO、<code>IGA-Core</code> 4 阶段归因与三大基准 1-step 3-seed 复现。</p>
+              <p>完成反事实目标协方差替换、5,494 组同权重跨细胞系差分 <code>D_{i,j,a}</code>、全三基准 <code>2×2</code> 因子实验、One-Step 6 项 LOO、<code>IGA-Core</code> 4 阶段归因与三大基准 1-step 3-seed 复现。</p>
             </div>
             <div class="archive-item">
               <strong>本地单元测试与双轮自审</strong>
@@ -1194,7 +1197,7 @@
         <h2 id="dialog-title">scSpecMap · 一步式目标协方差谱扰动输运总览</h2>
         <button type="button" id="close-zoom">关闭 ×</button>
       </div>
-      <img src="scspecmap-overview.png" width="3000" height="993" alt="scSpecMap 高清方法总览图" />
+      <img src="scspecmap-overview.png" width="2835" height="1096" alt="scSpecMap 高清方法总览图" />
       <p>5.82–5.90M 推理参数：一阶基态中心化 + 65 参数支持门控 + 3 参数正定谱协方差算子 + 一步式残差推前（NFE=1）+ IGA-Core 跨环境梯度对齐。</p>
     </dialog>
 
@@ -1205,20 +1208,20 @@
       const BENCHMARKS = [
         {
           id: 'causal_spectral',
-          tab: '机制铁证：RΣR 符号共轭 & Source-Only 差分',
-          status: 'E8 RΣR 同谱对照 (20 rep/折) + E2 严格 source-only 16/16 系 Tahoe 差分',
+          tab: '机制检验：RΣR 符号共轭 & Source-Only 差分',
+          status: 'E8 RΣR 同谱对照 (20 rep/折) + E2–E4 严格 source-only 差分（5,494 组）',
           name: 'Spectral Geometry & Prop 3 Proof',
-          fullname: 'Table 3(a) E8 Gene Sign-Conjugation RΣR (Matched 3k Ckpt) & Table 3(b) E2 Strict Source-Only 4×L4O (1,536 Tahoe Triplets)',
+          fullname: 'Table 3(a) E8 Gene Sign-Conjugation RΣR (Matched 3k Ckpt) & Table 3(b) E2–E4 Strict Source-Only Comparisons (5,494 Triplets)',
           finding:
-            '在精确匹配 3,000 步 1-step 权重上执行 E8 随机基因符号共轭 RΣR（严格保持完全相同的 diag(Σ)、特征值谱、秩、迹、条件数与 Frobenius 范数，仅破坏非对角共表达符号）：三大基准 PCC 分别骤降 7.6σ (Tahoe 0.4987→0.4713)、8.9σ (OP3 0.3429→0.2831，Spec 翻负至 −0.0216) 与 35σ (Replogle 0.2323→0.1515)，全线低于 diag_r128！同时 E2 严格 source-only Tahoe 4×L4O（16/16 系 24 对 1,536 组）证实 scSpecMap 单目标达 0.5135（胜 CIPHER 0.4873）、差分幅度校准 A_D = 0.5495（3.2× 于 Fixed 0.1724），Prop 3 分解显示 PCC(D_spectral)=0.3858 > PCC(D_driver)=0.3740。',
+            '在精确匹配 3,000 步 1-step 权重上执行 E8 随机基因符号共轭 RΣR（严格保持完全相同的 diag(Σ)、特征值谱、秩、迹、条件数与 Frobenius 范数，仅破坏非对角共表达符号）：三大基准 PCC 分别骤降 7.55σ (Tahoe 0.4987→0.4713)、8.93σ (OP3 0.3429→0.2831，Spec 翻负至 −0.0216) 与 35.83σ (Replogle 0.2323→0.1515)，全线低于 diag_r128！同时 E2 严格 source-only Tahoe 4×L4O（16/16 系 24 对 1,536 组）证实 scSpecMap 单目标达 0.5135（胜 CIPHER 0.4873）、差分幅度校准 A_D = 0.5495（3.2× 于 Fixed 0.1724），Prop 3 分解显示 PCC(D_spectral)=0.3858 > PCC(D_driver)=0.3740。',
           caveat:
-            'E3 (Replogle 6 对) 与 E4 (OP3 10 对) 严格 source-only 面板收尾中；表下同时保留 E8 完整同谱替换矩阵与 E2 Tahoe 严格 source-only 1,536 组数据，并坦诚报告置为单位阵 I_G 时 PDS 同步上升（均值相关度 vs 扰动余弦区分度的几何权衡）。',
+            'E2–E4 均使用严格 source-only 面板。E8 使用标准面板及固定权重。两组评测的特征和参考口径不同，不宜直接比较绝对分数。',
           stats: [
-            { val: '7.6σ / 8.9σ / 35σ', label: 'E8 RΣR 基因符号共轭 PCC 跌落（全低于 diag_r128）' },
-            { val: '0.5135 / A_D 0.55', label: 'E2 严格 source-only Tahoe 16 系单目标 PCC / 差分幅度校准' },
+            { val: '7.55σ / 8.93σ / 35.83σ', label: 'E8 RΣR 基因符号共轭 PCC 跌落（全低于 diag_r128）' },
+            { val: '0.5135 / A_D 0.5495', label: 'E2 严格 source-only Tahoe 16 系单目标 PCC / 差分幅度校准' },
             { val: '0.3858 > 0.3740', label: 'Prop 3 精确分解：PCC(D_spectral) > PCC(D_driver) · cos 0.7932' }
           ],
-          cohort: 'E8 在 3,000 步统一权重上执行 20 次/折 RΣR 同谱共轭；E2 在严格 source-only Tahoe 4×L4O 面板（零目标细胞参与 HVG 筛选，16/16 系 24 对 1,536 组）下评测，Source Mean 差分恒为 0.0000。',
+          'cohort': 'E8 在每折重复 20 次。E2–E4 的源环境均值基线对两个目标给出相同位移，差分恒为零。',
           chartTitle: 'E8 反事实协方差替换 + RΣR 同谱对照（3,000 步 1-step 权重，split_ctrl）：PCC-Δ ↑ 与 Specific DEG ↑',
           rightMetricLabel: 'Specific DEG PCC ↑（越高越好）',
           rightDecimals: 4,
@@ -1231,24 +1234,24 @@
           chartRows: [
             { name: 'Tahoe · True Target Cov Σ_{e*,0}', pcc: 0.4987, rightVal: 0.3053, kind: 'ours' },
             { name: 'Tahoe · diag_r128(Σ_{e*,0}) (去非对角)', pcc: 0.4786, rightVal: 0.2483, kind: 'sota' },
-            { name: 'Tahoe · E8 Sign-Conj RΣR (−7.6σ!)', pcc: 0.4713, rightVal: 0.2449, kind: 'sota' },
+            { name: 'Tahoe · E8 Sign-Conj RΣR (−7.55σ)', pcc: 0.4713, rightVal: 0.2449, kind: 'sota' },
             { name: 'Tahoe · Identity I_G (关闭 S_ψ)', pcc: 0.4184, rightVal: 0.2470, kind: 'base' },
             { name: 'OP3 · True Target Cov Σ_{e*,0}', pcc: 0.3429, rightVal: 0.0686, kind: 'ours' },
-            { name: 'OP3 · diag_r128(Σ_{e*,0}) (Spec 翻负)', pcc: 0.2957, rightVal: 0.0000, kind: 'sota' },
-            { name: 'OP3 · E8 Sign-Conj RΣR (−8.9σ!)', pcc: 0.2831, rightVal: 0.0000, kind: 'sota' },
+            { name: 'OP3 · diag_r128(Σ_{e*,0}) (Spec 翻负)', pcc: 0.2957, rightVal: -0.0215, kind: 'sota' },
+            { name: 'OP3 · E8 Sign-Conj RΣR (−8.93σ)', pcc: 0.2831, rightVal: -0.0216, kind: 'sota' },
             { name: 'Replogle · True Target Cov Σ_{e*,0}', pcc: 0.2323, rightVal: 0.1566, kind: 'ours' },
-            { name: 'Replogle · E8 Sign-Conj RΣR (−35σ!!)', pcc: 0.1515, rightVal: 0.0460, kind: 'sota' }
+            { name: 'Replogle · E8 Sign-Conj RΣR (−35.83σ)', pcc: 0.1515, rightVal: 0.0460, kind: 'sota' }
           ],
-          cols: ['E8 同谱反事实 / E2 严格 source-only 16 系 Tahoe', 'Tahoe PCC / Diff', 'Tahoe Spec / A_D', 'OP3 PCC / Diff', 'OP3 Spec', 'Replogle PCC', 'Replogle Spec'],
+          cols: ['E8 干预 / E2–E4 严格差分', 'Tahoe PCC / Diff', 'Tahoe Spec / A_D', 'OP3 PCC / Diff', 'OP3 Spec / A_D', 'Replogle PCC / Diff', 'Replogle Spec / A_D'],
           rows: [
             { name: 'E8 · True Target Σ_{e*,0} (3k matched)', badge: '全线最优', btype: 'ours', vals: ['0.4987', '0.3053', '0.3429', '+0.0686', '0.2323', '0.1566'], ours: true },
             { name: 'E8 · diag_r128(Σ_{e*,0}) (抹去共表达)', badge: '全跌', btype: 'sota', vals: ['0.4786', '0.2483', '0.2957', '-0.0215', '0.1615', '0.0404'] },
-            { name: 'E8 · Sign-Conj RΣR (20 rep/折, 同谱同方差)', badge: '7.6–35σ!', btype: 'sota', vals: ['0.4713±.0036', '0.2449±.0082', '0.2831±.0067', '-0.0216±.0141', '0.1515±.0023', '0.0460±.0045'] },
+            { name: 'E8 · Sign-Conj RΣR (20 rep/折, 同谱同方差)', badge: '7.55–35.83σ', btype: 'sota', vals: ['0.4713±.0036', '0.2449±.0082', '0.2831±.0067', '-0.0216±.0141', '0.1515±.0023', '0.0460±.0045'] },
             { name: 'E8 · Identity I_G (关闭 S_ψ; PDS↑)', badge: 'PDS权衡', btype: 'base', vals: ['0.4184', '0.2470', '0.2740', '+0.0070', '0.1463', '0.0482'] },
-            { name: 'E2/E3 Source-Only · scSpecMap (Tahoe 16系 / Replogle 6对)', badge: '全能均衡', btype: 'ours', vals: ['0.5135 / 0.3964', '0.2194 / A_D 0.55', 'E4 收尾中', '—', '0.2323 / 0.1596', '0.1481 / A_D 0.35'], ours: true },
-            { name: 'E2/E3 Source-Only · Spectral-Linear Fixed (自有线性)', badge: 'ED 2.9×差', btype: 'base', vals: ['0.4336 / 0.4048', '0.1547 / A_D 0.17', 'NRMSE 0.9380', '—', '0.2463 / 0.1786', 'ED 0.80 / NRMSE 1.00'] },
-            { name: 'E2/E3 Source-Only · Spectral-Linear Source-Fit', badge: 'A_D 坍缩', btype: 'base', vals: ['0.4455 / 0.3763', '0.1881 / A_D 0.29', 'NRMSE 0.9226', '—', '0.2149 / 0.1747', '0.0777 / A_D 0.014'] },
-            { name: 'E2/E3 Source-Only · Swapped Partner (Prop 3 精确分解)', badge: '6对翻负!', btype: 'sota', vals: ['0.4707 / 0.2463', 'D_s 0.386 / D_z 0.374', 'cos=0.7932', '‖D_s‖/‖D_z‖=0.57', '0.2047 / -0.0834', 'D_s 0.159 / ‖D_s‖/‖D_z‖=1.22'] }
+            { name: 'E2–E4 · scSpecMap', badge: '一步', btype: 'ours', vals: ['0.5135 / 0.3964', '0.2194 / 0.5495', '0.3802 / 0.1613', '0.0582 / 0.3955', '0.2323 / 0.1596', '0.1481 / 0.3453'], ours: true },
+            { name: 'E2–E4 · Spectral-Linear Fixed', badge: '0p', btype: 'ours', vals: ['0.4336 / 0.4048', '0.1547 / 0.1724', '0.3758 / 0.1876', '-0.0331 / 0.3250', '0.2463 / 0.1786', '0.1488 / 0.5249'], ours: true },
+            { name: 'E2–E4 · Spectral-Linear Source-Fit', badge: '3p', btype: 'ours', vals: ['0.4455 / 0.3763', '0.1881 / 0.2864', '0.3056 / 0.1789', '-0.1290 / 0.2952', '0.2149 / 0.1747', '0.0777 / 0.0139'], ours: true },
+            { name: 'E2–E4 · Swapped Partner', badge: '互换', btype: 'sota', vals: ['0.4707 / 0.2463', '0.1801 / 0.2475', '0.3546 / -0.0509', '0.0043 / 0.2940', '0.2047 / -0.0834', '0.0882 / 0.2390'] }
           ]
         },
         {
@@ -1256,15 +1259,15 @@
           tab: 'Decisive split_ctrl (5.8M 同容 & CIPHER)',
           status: '互不相交对照 C_A ∩ C_B = ∅ · 决定性受控评测',
           name: 'Controlled split_ctrl Boundary',
-          fullname: 'Strictly disjoint split_ctrl (Nicol et al. 2026) · 1-step scSpecMap vs 5.8M Flows vs CIPHER & Cov-Shift',
+          fullname: 'Strictly disjoint split_ctrl (Nicol et al. 2026) · 1-step scSpecMap vs 5.8M Flows vs CIPHER-inspired & Spectral-Linear',
           finding:
-            '在零共享对照误差的 split_ctrl 下：1 步 scSpecMap (5.82–5.90M) 在三大基准全面追平或反超 40-NFE ODE（Tahoe 0.4988 vs 0.4971；OP3 0.3575 vs 0.3546；Replogle 0.2300/0.2311 vs 0.2239），大幅甩开容量匹配 5.8M OT-CFM / MFM-DeepSets（+0.10 到 +0.22 PCC，E-dist 降低 3×）。',
+            '历史预算下的 split_ctrl 结果中，scSpecMap 一步 ERM 和 Heun-40（80 NFE）的 PCC-Δ 在 Tahoe 为 0.4988 和 0.4971，在 OP3 为 0.3575 和 0.3546，在 Replogle 为 0.2300 和 0.2239。统一 3,000 步的 E1 对比见图 2。',
           caveat:
-            '清晰划定线性基线边界：小面板 OP3 (4 环境 / 13 药) 上 1 参数 CIPHER 赢 5/6 指标（0.3714 vs 0.3575，但 PDS 0.7385 < 0.7987）；64 药 Tahoe 上 1-step scSpecMap 全面胜出；638-CRISPRi Replogle 上 CIPHER 坍缩至 0.1490，而 Cov-Shift Fixed 虽达 0.2494 PCC 但分布失真 2.1×（E-dist 0.6198 vs 0.2898, PDS 0.6558）。',
+            'OP3 上 CIPHER-inspired 的 PCC 为 0.3714，scSpecMap 为 0.3575，相应 PDS 为 0.7385 和 0.7987。Replogle 上 Spectral-Linear Fixed 的 PCC 为 0.2494，E-dist 为 0.6198，PDS 为 0.6558。',
           stats: [
-            { val: '0.4988', label: 'Tahoe-64 split_ctrl 1-step PCC-Δ（3-seed 0.4880±0.0139）' },
-            { val: '0.3575', label: 'OP3 (13 drugs) split_ctrl 1-step PCC-Δ（3-seed 0.3417±0.0141）' },
-            { val: '0.2300 / 0.2311', label: 'Replogle 1-step / +IGA（3-seed 0.2354±0.0059 · CIPHER 0.1490）' }
+            { val: '0.4988', label: 'Tahoe-64 split_ctrl 1-step PCC-Δ（匹配 3,000 步 3-seed 0.4880±0.0139）' },
+            { val: '0.3575', label: 'OP3 (13 drugs) split_ctrl 1-step PCC-Δ（匹配 3,000 步 3-seed 0.3369±0.0064）' },
+            { val: '0.2300 / 0.2311', label: 'Replogle 1-step / +IGA（匹配 3,000 步 3-seed 0.2361±0.0049 · CIPHER 0.1490）' }
           ],
           cohort: '同一数据集与同一分折对照池下实测；scSpecMap 推理参数 5.82–5.90M（训练含辅助头 6.13–6.21M），容量匹配 OT-CFM (5.78–5.86M) 与 MFM-DeepSets (5.75–5.83M)。',
           chartTitle: 'Tahoe-64 split_ctrl（容量匹配 5.8M 对照）：PCC-Δ ↑ 与 E-distance ↓',
@@ -1274,9 +1277,9 @@
             { name: 'scSpecMap (1-step, 5.83M)', pcc: 0.4988, rightVal: 0.1940, kind: 'ours' },
             { name: 'scSpecMap-ODE (ERM, NFE=2)', pcc: 0.4977, rightVal: 0.1953, kind: 'ours' },
             { name: 'scSpecMap-ODE (IGA-Core, NFE=2)', pcc: 0.4971, rightVal: 0.1878, kind: 'ours' },
-            { name: 'CIPHER (raw target cov, 1p)', pcc: 0.4562, rightVal: 0.1965, kind: 'base' },
-            { name: 'Cov-Shift Source-Fit (3p)', pcc: 0.4262, rightVal: 0.2206, kind: 'base' },
-            { name: 'Cov-Shift Fixed (3p)', pcc: 0.4129, rightVal: 0.2271, kind: 'base' },
+            { name: 'CIPHER-inspired (1p)', pcc: 0.4562, rightVal: 0.1965, kind: 'base' },
+            { name: 'Spectral-Linear Source-Fit (3p)', pcc: 0.4262, rightVal: 0.2206, kind: 'ours' },
+            { name: 'Spectral-Linear Fixed (0p)', pcc: 0.4129, rightVal: 0.2271, kind: 'ours' },
             { name: 'OT-CFM (5.79M, capacity-matched)', pcc: 0.3410, rightVal: 0.2352, kind: 'sota' },
             { name: 'source_pert_mean (0p)', pcc: 0.3267, rightVal: 0.2410, kind: 'base' },
             { name: 'MFM-DeepSets (5.76M, matched)', pcc: 0.2806, rightVal: 0.2757, kind: 'sota' }
@@ -1284,21 +1287,21 @@
           legend: [
             { cls: 'k-green', label: 'scSpecMap / scSpecMap-ODE (5.83M inf)' },
             { cls: 'k-amber', label: '容量匹配 5.8M OT-CFM / MFM-DeepSets' },
-            { cls: 'k-gray', label: 'CIPHER / Cov-Shift / Source Mean' }
+            { cls: 'k-gray', label: 'CIPHER-inspired / Source Mean' }
           ],
           cols: ['基准 / 模型', '推理/训练参数', 'split PCC-Δ ↑', 'split W1-50 ↓', 'split DEG50 ↑', 'split PDS ↑', 'split E-dist ↓'],
           rows: [
             { name: 'Tahoe · scSpecMap (1-step)', badge: '5.83M · #1', btype: 'ours', vals: ['5.83M / 5.83M', '0.4988', '0.2613', '0.5774', '0.9084', '0.1940'], ours: true },
             { name: 'Tahoe · scSpecMap-ODE (IGA-Core, NFE=2)', badge: 'E-dist #1', btype: 'ours', vals: ['5.83M / 6.13M', '0.4971', '0.2519', '0.5826', '0.9249', '0.1878'], ours: true },
-            { name: 'Tahoe · CIPHER (raw target cov)', badge: '1p', btype: 'base', vals: ['1 / 1', '0.4562', '0.2402', '0.5353', '0.8752', '0.1965'] },
+            { name: 'Tahoe · CIPHER-inspired', badge: '1p', btype: 'base', vals: ['1 / 1', '0.4562', '0.2402', '0.5353', '0.8752', '0.1965'] },
             { name: 'Tahoe · OT-CFM / MFM (5.8M 同容)', badge: '5.8M Flow', btype: 'sota', vals: ['5.79M / 5.76M', '0.3410 / 0.2806', '0.2244 / 0.2302', '0.4934 / 0.4397', '0.8659 / 0.8682', '0.2352 / 0.2757'] },
             { name: 'OP3 (13 drugs) · scSpecMap (1-step)', badge: '5.82M', btype: 'ours', vals: ['5.82M / 5.82M', '0.3575', '0.3032', '0.4270', '0.7987', '0.6268'], ours: true },
-            { name: 'OP3 (13 drugs) · CIPHER (raw target cov)', badge: '5/6 胜', btype: 'base', vals: ['1 / 1', '0.3714', '0.3020', '0.4285', '0.7385', '0.6038'] },
+            { name: 'OP3 (13 drugs) · CIPHER-inspired', badge: '5/6 胜', btype: 'base', vals: ['1 / 1', '0.3714', '0.3020', '0.4285', '0.7385', '0.6038'] },
             { name: 'OP3 (13 drugs) · OT-CFM / MFM (5.8M 同容)', badge: '5.8M Flow', btype: 'sota', vals: ['5.78M / 5.75M', '0.2365 / 0.1931', '0.3097 / 0.3228', '0.3381 / 0.2899', '0.7795 / 0.7628', '0.7415 / 0.8923'] },
             { name: 'Replogle (638 CRISPRi) · scSpecMap (1-step / +IGA)', badge: '5.90M inf', btype: 'ours', vals: ['5.90M / 6.21M', '0.2300 / 0.2311', '0.2140 / 0.2132', '0.3759 / 0.3786', '0.7535 / 0.7505', '0.2898 / 0.2817'], ours: true },
-            { name: 'Replogle (638 CRISPRi) · Cov-Shift Fixed (3p)', badge: 'ED 2.1×差', btype: 'base', vals: ['3 / 3', '0.2494', '0.2474', '0.3887', '0.6558', '0.6198'] },
+            { name: 'Replogle (638 CRISPRi) · Spectral-Linear Fixed (0p)', badge: '0p', btype: 'ours', vals: ['0 / 0', '0.2494', '0.2474', '0.3887', '0.6558', '0.6198'] },
             { name: 'Replogle (638 CRISPRi) · OT-CFM / MFM (5.9M 同容)', badge: '5.9M Flow', btype: 'sota', vals: ['5.86M / 5.83M', '0.1086 / 0.1273', '0.2639 / 0.2601', '0.1963 / 0.2218', '0.5696 / 0.5720', '0.8697 / 0.8875'] },
-            { name: 'Replogle (638 CRISPRi) · CIPHER (raw target cov)', badge: '坍缩', btype: 'base', vals: ['1 / 1', '0.1490', '0.2190', '0.2297', '0.5550', '0.2479'] }
+            { name: 'Replogle (638 CRISPRi) · CIPHER-inspired', badge: '坍缩', btype: 'base', vals: ['1 / 1', '0.1490', '0.2190', '0.2297', '0.5550', '0.2479'] }
           ]
         },
         {
@@ -1312,7 +1315,7 @@
           caveat:
             '1-step 全量 16 折（共享 4 套互斥 L4O 训练集，split_ctrl）：1-step ERM 达 PCC 0.4665 / Spec 0.2760（未见器官 N=8 达 0.4929 / 0.3083）；可选 +IGA-Core 稳定改善 W1-DEG50 (13/16, p=4.27×10⁻⁴)、PDS (12/16, p=0.0443) 与未见器官 Shared DEG (8/8, p=0.0078)，交换轻微 MAE (2/16) 与总体 PCC-Δ (4/16) 折中。',
           stats: [
-            { val: '0.4903', label: '1-step scSpecMap (5.83M) μ_full PCC-Δ（3-seed split_ctrl 0.4880±0.0139）' },
+            { val: '0.4903', label: '1-step scSpecMap (5.83M) μ_full PCC-Δ（匹配 3,000 步 3-seed split_ctrl 0.4880±0.0139）' },
             { val: '0.8831', label: '官方 ce2 PDS ↑（Arc ST-HVG 0.5798 · 3M OT-CFM 0.7820）' },
             { val: '0.4665 / 0.4929', label: '1-step 全 16 系 / 未见器官 (N=8) split_ctrl PCC-Δ' }
           ],
@@ -1413,7 +1416,7 @@
             'ridge_linear 在共享微弱效应上借高收缩拿到 0.2524 PCC-Δ，但扰动区分度坍缩（PDS 0.5760, ce2 PDS 0.5766, Dir-Reach 0.3066）；在严格 split_ctrl 下 CIPHER 坍缩至 0.1490，Cov-Shift Fixed 达 0.2494 但分布失真 2.1×（E-dist 0.6198）。',
           stats: [
             { val: '0.8020', label: '1-step 官方 ce2 LFC-NMAE ↓ 全场 #1（ce2 PDS 0.7215）' },
-            { val: '0.2502 / 0.2509', label: '1-step / +IGA μ_full PCC-Δ（3-seed split_ctrl 0.2354±0.0059）' },
+            { val: '0.2502 / 0.2509', label: '1-step / +IGA μ_full PCC-Δ（匹配 3,000 步 3-seed split_ctrl 0.2361±0.0049）' },
             { val: '0.2666', label: '1-step +IGA 单细胞 E-dist ↓（VAE 4.31–7.87 · ST-HVG 3.47）' }
           ],
           cohort: '4 折留一细胞系零样本；已补齐 1-step scSpecMap 与全部 3M Flow/OT 基线的 4/4 折官方 cell-eval2 (lognorm) 结果；Arc ST-HVG 主表行报告固定终轮 8k 成绩并脚注 Oracle (0.1059)。',
@@ -1424,7 +1427,7 @@
             { name: 'ridge_linear (高收缩低 PDS)', pcc: 0.2524, rightVal: 0.2321, kind: 'base' },
             { name: 'scSpecMap (1-step +IGA, 5.90M)', pcc: 0.2509, rightVal: 0.2666, kind: 'ours' },
             { name: 'scSpecMap (1-step, 5.90M)', pcc: 0.2502, rightVal: 0.2763, kind: 'ours' },
-            { name: 'scSpecMap-ODE (IGA-Core, NFE=40)', pcc: 0.2441, rightVal: 0.2737, kind: 'ours' },
+            { name: 'scSpecMap-ODE (IGA-State, Heun-20)', pcc: 0.2441, rightVal: 0.2737, kind: 'ours' },
             { name: 'scSpecMap-ODE (ERM, NFE=40)', pcc: 0.2432, rightVal: 0.2815, kind: 'ours' },
             { name: 'source_pert_mean', pcc: 0.2360, rightVal: 0.2949, kind: 'base' },
             { name: 'scGen (4/4 折实测)', pcc: 0.2245, rightVal: 4.3096, kind: 'sota' },
@@ -1437,8 +1440,9 @@
           ],
           cols: ['方法', 'PCC-Δ ↑', 'E-dist ↓', 'ce2 PDS ↑', 'ce2 MSE ↓', 'ce2 LFC-NMAE ↓', 'ce2 Dir-Reach ↑'],
           rows: [
-            { name: 'scSpecMap (1-step / +IGA, 5.90M)', badge: 'ce2 LFC #1', btype: 'ours', vals: ['0.2502 / 0.2509', '0.2763 / 0.2666', '0.7215', '0.9915', '0.8020', '0.4364'], ours: true },
-            { name: 'scSpecMap-ODE (IGA-Core · NFE=40)', badge: 'ce2 PDS #1', btype: 'ours', vals: ['0.2441', '0.2737', '0.7278', '0.9910', '0.8069', '0.4253'], ours: true },
+            { name: 'scSpecMap (1-step ERM)', badge: '5.90M', btype: 'ours', vals: ['0.2502', '0.2763', '0.7215', '0.9915', '0.8020', '0.4364'], ours: true },
+            { name: 'scSpecMap (1-step + IGA-Core)', badge: '5.90M', btype: 'ours', vals: ['0.2509', '0.2666', '—', '—', '—', '—'], ours: true },
+            { name: 'scSpecMap-ODE (IGA-State · Heun-20)', badge: 'ce2 PDS #1', btype: 'ours', vals: ['0.2441', '0.2737', '0.7278', '0.9910', '0.8069', '0.4253'], ours: true },
             { name: 'scSpecMap-ODE (pooled_erm · NFE=40)', badge: '5.90M', btype: 'ours', vals: ['0.2432', '0.2815', '0.7251', '1.0195', '0.8067', '0.4255'], ours: true },
             { name: 'source_pert_mean', badge: '零参数', btype: 'base', vals: ['0.2360', '0.2949', '0.7050', '1.0141', '0.8196', '0.4404'] },
             { name: 'ridge_linear (PDS 坍缩 0.5760)', badge: '线性基线', btype: 'base', vals: ['0.2524', '0.2321', '0.5766', '0.8961', '0.8988', '0.3066'] },
@@ -1501,31 +1505,31 @@
       // ============================================================
       const ABLATIONS = {
         tahoe: {
-          desc: 'Tahoe-100M 64 药（1-step scSpecMap, 4 折, disjoint split_ctrl）：一阶中心化 (−0.0876)、disp_mean_loss (−0.0710，E-dist 暴增 6.0× 至 1.1572)、状态分支 (−0.0640)、65p 支持门控 (−0.0439) 与谱算子 S_ψ (Spec DEG −0.0485) 均显著贡献；去掉 cos 损失降 −0.0106。',
-          basePcc: 0.4988,
-          baseEdist: 0.1940,
+          desc: 'Tahoe 4 折，统一训练 3,000 步。去掉中心化使 PCC 下降 0.0874。改用终点均值损失，E-dist 从 0.1941 升至 1.1572。',
+          basePcc: 0.49865527743426674,
+          baseEdist: 0.1941,
           rows: [
-            { key: 'Full 1-step (5.83M)', pcc: 0.4988, edist: 0.1940, spec: 0.3058, note: '完整单步模型' },
-            { key: 'w/o 1阶中心化', pcc: 0.4112, edist: 0.3041, spec: 0.2755, note: 'PCC 跌幅 #1' },
-            { key: 'w/o disp_mean_loss', pcc: 0.4278, edist: 1.1572, spec: 0.2440, note: 'E-dist 恶化 6.0×!' },
-            { key: 'w/o 状态分支', pcc: 0.4348, edist: 0.2833, spec: 0.2869, note: '#3 · E-dist +46%' },
-            { key: 'w/o 支持门控 (65p)', pcc: 0.4549, edist: 0.1975, spec: 0.3034, note: '高稀疏门控 #4' },
-            { key: 'w/o 谱算子 S_ψ', pcc: 0.4782, edist: 0.1912, spec: 0.2573, note: 'Spec DEG −0.0485' },
-            { key: 'w/o w_dist_cos', pcc: 0.4882, edist: 0.1968, spec: 0.2690, note: '−0.0106' }
+            { key: 'Full 1-step (5.83M)', pcc: 0.49865527743426674, edist: 0.1941, spec: 0.3053, note: '完整单步模型' },
+            { key: 'w/o 1阶中心化', pcc: 0.41121040202810144, edist: 0.3041, spec: 0.2755, note: '移除中心化' },
+            { key: '终点均值损失', pcc: 0.42780352915337105, edist: 1.1572, spec: 0.2440, note: 'W1 上升' },
+            { key: 'w/o 状态分支', pcc: 0.4348457511179596, edist: 0.2833, spec: 0.2869, note: 'E-dist 上升' },
+            { key: 'w/o 支持门控 (65p)', pcc: 0.45490170401638996, edist: 0.1975, spec: 0.3034, note: '去掉门控' },
+            { key: 'w/o 谱算子 S_ψ', pcc: 0.47824943242812873, edist: 0.1912, spec: 0.2573, note: '重新训练' },
+            { key: 'w/o w_dist_cos', pcc: 0.48817736863098027, edist: 0.1968, spec: 0.2690, note: '移除余弦项' }
           ]
         },
         op3: {
-          desc: 'OP3 PBMC（1-step scSpecMap, 5 折, 13 药, disjoint split_ctrl）：状态分支 (−0.0919，E-dist 恶化 2.2×)、3 参数谱算子 S_ψ (−0.0514，Spec DEG 由 +0.0605 翻负至 −0.0294) 与一阶中心化 (−0.0322) 是核心支柱；去掉 disp_mean_loss 虽略提 PCC 至 0.3779 但 E-dist/W1 严重恶化 (0.8132/0.4240)。',
-          basePcc: 0.3575,
-          baseEdist: 0.6268,
+          desc: 'OP3 5 折，统一训练 3,000 步。去掉状态分支使 PCC 下降 0.0773，去掉门控则使 PCC 上升 0.0104。改用终点均值损失会提高 PCC，同时增加 W1 和 E-dist。',
+          basePcc: 0.3429447333816264,
+          baseEdist: 0.6630,
           rows: [
-            { key: 'Full 1-step (5.82M)', pcc: 0.3575, edist: 0.6268, spec: 0.0605, note: '完整单步模型' },
-            { key: 'w/o 状态分支', pcc: 0.2656, edist: 1.3602, spec: 0.0266, note: '#1 · E-dist 2.2×!' },
-            { key: 'w/o 谱算子 S_ψ', pcc: 0.3061, edist: 0.7275, spec: -0.0294, note: '#2 · Spec 翻负!' },
-            { key: 'w/o 1阶中心化', pcc: 0.3253, edist: 0.7378, spec: 0.0829, note: '#3 · 基态漂移' },
-            { key: 'w/o w_dist_cos', pcc: 0.3422, edist: 0.6715, spec: 0.0701, note: '−0.0153' },
-            { key: 'w/o 支持门控 (65p)', pcc: 0.3533, edist: 0.6384, spec: 0.0647, note: '−0.0042' },
-            { key: 'w/o disp_mean_loss', pcc: 0.3779, edist: 0.8132, spec: 0.1390, note: 'W1 恶化 0.303→0.424' }
+            { key: 'Full 1-step (5.82M)', pcc: 0.3429447333816264, edist: 0.6630, spec: 0.0686, note: '完整单步模型' },
+            { key: 'w/o 状态分支', pcc: 0.2656063549161015, edist: 1.3602, spec: 0.0266, note: 'E-dist 上升' },
+            { key: 'w/o 谱算子 S_ψ', pcc: 0.30610911086095444, edist: 0.7275, spec: -0.0294, note: '重新训练' },
+            { key: 'w/o 1阶中心化', pcc: 0.32526284549368417, edist: 0.7378, spec: 0.0829, note: '移除中心化' },
+            { key: 'w/o w_dist_cos', pcc: 0.34222030157355954, edist: 0.6715, spec: 0.0701, note: '移除余弦项' },
+            { key: 'w/o 支持门控 (65p)', pcc: 0.3533474497184571, edist: 0.6384, spec: 0.0647, note: '去掉门控' },
+            { key: '终点均值损失', pcc: 0.37789821347306646, edist: 0.8132, spec: 0.1390, note: 'W1 上升' }
           ]
         }
       };
@@ -1546,6 +1550,8 @@
         const h = topPad + rows.length * rowH + 14;
         const maxPcc = Math.max(...rows.map(r => r.pcc), 0.52);
         const maxRight = b.rightMaxOverride || Math.max(...rows.map(r => r.rightVal), 1.0);
+        const minRight = Math.min(0, ...rows.map(r => r.rightVal));
+        const rightScale = rightW / (maxRight - minRight);
         const rightDec = b.rightDecimals != null ? b.rightDecimals : 3;
         const rightLabel = b.rightMetricLabel || 'E-distance ↓（越低越好）';
         const colorOf = k => k === 'ours' ? '#166451' : k === 'arc' ? '#3468a0' : k === 'sota' ? '#a35421' : '#8da098';
@@ -1557,7 +1563,7 @@
         rows.forEach((r, i) => {
           const y = topPad + i * rowH;
           const bw1 = Math.max((r.pcc / maxPcc) * pccW, 2);
-          const bw2 = Math.max((Math.min(r.rightVal, maxRight) / maxRight) * rightW, 3);
+          const bw2 = Math.abs(Math.min(r.rightVal, maxRight)) * rightScale;
           const c = colorOf(r.kind);
           if (r.kind === 'ours') {
             out += `<rect x="0" y="${y - 3}" width="${w}" height="${rowH - 2}" rx="4" fill="#edf6f1"/>`;
@@ -1566,7 +1572,11 @@
           out += `<rect x="${leftW}" y="${y + 4}" width="${bw1.toFixed(1)}" height="14" rx="3" fill="${c}" opacity="${r.kind === 'ours' ? '0.92' : '0.78'}"/>`;
           out += `<text x="${(leftW + bw1 + 5).toFixed(1)}" y="${y + 15}" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" fill="#152d28">${r.pcc.toFixed(4)}</text>`;
 
-          const x2 = leftW + pccW + midGap + 44;
+          const zero = leftW + pccW + midGap + 44 - minRight * rightScale;
+          const x2 = r.rightVal < 0 ? zero - bw2 : zero;
+          if (minRight < 0) {
+            out += '<path d="M' + zero + ' ' + y + 'v22" stroke="#85978e"/>';
+          }
           out += `<rect x="${x2}" y="${y + 4}" width="${bw2.toFixed(1)}" height="14" rx="3" fill="${c}" opacity="${r.kind === 'ours' ? '0.90' : '0.48'}"/>`;
           out += `<text x="${(x2 + bw2 + 5).toFixed(1)}" y="${y + 15}" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" fill="${r.kind === 'ours' ? '#12483a' : '#536862'}">${r.rightVal.toFixed(rightDec)}</text>`;
         });
@@ -1626,7 +1636,7 @@
         });
         document.getElementById('abl-desc').textContent = a.desc;
 
-        const w = 540, rowH = 30, topPad = 24, leftW = 135, zeroX = 360, maxDrop = 0.105, scale = 205 / maxDrop;
+        const w = 580, rowH = 30, topPad = 24, leftW = 135, zeroX = 360, maxDrop = 0.105, scale = 205 / maxDrop;
         const rows = a.rows.slice(1);
         const h = topPad + rows.length * rowH + 14;
         let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="留一消融跌幅图">`;
@@ -1822,12 +1832,12 @@
       (function initReviewTodoTracker() {
         const REVIEW_TODOS = [
           {
-            id: 'T-01', prio: 'P0', cat: 'substantive', status: 'running', uncertain: true,
+            id: 'T-01', prio: 'P0', cat: 'substantive', status: 'done', uncertain: true,
             title: '修复 "training-only HVG" 声明冲突，并在严格 source-only 面板重跑全部多目标差分（E2/E3/E4）',
             what: '原稿正文与附录声称 HVG 严格来自训练环境，但标准数据流水线实际使用 train + target_ctrl；更严重的是旧版 L2O 差分直接复用标准面板，使额外留出目标参与了特征排序。',
             evidence: '§4.1, Appendix C, data_prep.py, tahoe_prep.py, run_reviewer_p0_experiments.py',
             why: '直接影响 zero-shot 与 split_ctrl 统计独立性的可信度，是 AC 判 3/6 的第一大实质缺陷。',
-            action: '① 标准主表如实改为 target-control-aware transductive preprocessing（不虚报 strictly training-only）；② 新建严格 source-only 多目标面板（零测试细胞选基因），E2 Tahoe 原生 4×L4O（16/16 系 24 对 1,536 组，scSpecMap 0.5135 > CIPHER 0.4873）与 E3 Replogle 全 6 对（3,828 组，scSpecMap 0.1596 vs w/o S_ψ 0.1067，互换翻负 −0.0834）均已完工验证；仅剩 E4 OP3 10 对收尾中。[不确定] E4 最终数值待运行完成后复核。'
+            action: '标准评测采用训练细胞与目标对照选基因。E2、E3、E4 严格使用源环境选基因，共 5,494 个三元组。'
           },
           {
             id: 'T-02', prio: 'P0', cat: 'substantive', status: 'done', uncertain: false,
@@ -1854,12 +1864,12 @@
             action: '✅ 代码已彻底删除静默回退并加入严格配置/元信息校验（46/46 pytest 全绿）；终稿将历史 fishr_include_core=False 诚实标注为 IGA-State，并在 Table 1 拆分 Replogle 1-step ERM 与 +IGA 两行。'
           },
           {
-            id: 'T-05', prio: 'P0', cat: 'substantive', status: 'pending', uncertain: false,
+            id: 'T-05', prio: 'P0', cat: 'substantive', status: 'done', uncertain: false,
             title: '修补 Proposition 1 / 2 与 Corollary 1 数学反例，并写入新 Proposition 3 精确分解',
             what: 'Prop 1 给出的是二阶矩比而非期望 PCC 且须固定面板假设；Cor 1 原书面条件缺失误差正交假设，存在反例 η=2f, ε=0 令最优解 M/3 ≠ M/5；Prop 2 须限定条件 O(G) 等变与 dim ker(Σ)=G−rank(Σ)。',
             evidence: '§2.2 Eq. (2)–(3), §3.1 Eq. (7), Appendix B',
             why: 'ICML 审稿人对可构造反例的数学命题极其敏感，属于硬性 Soundness 扣分项。',
-            action: '📋 数学修正案与新 Proposition 3（精确配对互换分解 D_true=D_driver+D_spectral, D_swap=D_driver−D_spectral）已定稿并在 E2 Tahoe 1,536 组实证通过（PCC(D_s)=0.3858 > PCC(D_z)=0.3740, cos=0.7932），待 Wave B 完结后随终稿写入 chapters/ 与 Appendix B。'
+            action: '已在正文与附录 B 加入命题条件和证明。原始对齐为正且互换后为负等价于 A_s > |A_z|，只看负号会多计 455 组。'
           },
           {
             id: 'T-06', prio: 'P0', cat: 'evidence', status: 'done', uncertain: false,
@@ -1867,15 +1877,15 @@
             what: '原 Table 3a 仅靠 diag(Σ) 无法排除特征值谱、秩、迹或边际方差尺度变化带来的混杂解释。',
             evidence: 'Table 3a, §4.3',
             why: 'R Σ R 严格保持完全相同的对角方差、全部特征值、秩、迹与条件数，仅翻转非对角共表达符号，是验证共表达几何的金标准检验。',
-            action: '✅ E8 已在全部三大基准 3,000 步匹配权重完成（20 次/折）：Tahoe −0.0274 (7.6σ)、OP3 −0.0598 (8.9σ, Spec 翻负 −0.0216)、Replogle −0.0808 (35σ)，三基准全线低于 diag_r128，彻底排除谱尺度/方差混杂。'
+            action: '✅ E8 已在全部三大基准 3,000 步匹配权重完成（20 次/折）：Tahoe −0.0274 (7.55σ)、OP3 −0.0598 (8.93σ, Spec 翻负 −0.0216)、Replogle −0.0808 (35.83σ)，三基准全线低于 diag_r128，彻底排除谱尺度/方差混杂。'
           },
           {
-            id: 'T-07', prio: 'P0', cat: 'evidence', status: 'running', uncertain: true,
+            id: 'T-07', prio: 'P0', cat: 'evidence', status: 'done', uncertain: true,
             title: '重定位 Spectral-Linear Fixed/Source-Fit 为自有线性特例，并量化非线性骨干的幅度与分布优势',
             what: '原稿把使用同族 S_ψ 的 Cov-Shift Fixed 置于灰色外部行，且仅看尺度不变的差分 PCC 时 Fixed 在多基准分数偏高，未能清晰回答 "5.8M 神经骨干比 0 参数线性谱多带来了什么"。',
             evidence: 'Table 2, Table 3b, run_decisive_controls.py',
             why: '直接决定论文能否突破 4/6 迈向 5/6：需用尺度敏感指标（A_D, NRMSE_D, MAE_D）与分布指标（E-dist, PDS）区分神经骨干与线性特例的价值边界。',
-            action: '🔄 已正名为 Spectral-Linear Fixed / Source-Fit 并新增 diff_nrmse / diff_mae / diff_amp_ratio (A_D)。E2 Tahoe 证实 Fixed 幅度坍缩 A_D=0.1724，scSpecMap 达 0.5495（3.2×）；E3 Replogle 全 6 对（3,828 组）进一步证实 Fixed 分布失真 2.92×（ED 0.7975 vs 0.2733, NRMSE_D 0.9998）、Source-Fit 差分幅度塌至 A_D=0.0139、CIPHER 的 PDS 塌至 0.5548，唯有 scSpecMap 在单目标 PCC/W1/PDS/ED 与差分 NRMSE_D (0.9620)/A_D (0.3453) 全面均衡，Prop 3 精准解释 Tahoe (‖D_s‖/‖D_z‖=0.57, 5.9% 翻负) 与 Replogle (1.22, 54.4% 翻负) 差异。[不确定] OP3 10 对待 E4 收尾确认。'
+            action: '严格差分面板对比了 PCC、NRMSE、幅度比及单目标 E-dist 和 PDS。Fixed 的差分 PCC 在三个面板均高于 scSpecMap，Replogle 的 E-dist 为 scSpecMap 的 2.92 倍。'
           },
           {
             id: 'T-08', prio: 'P0', cat: 'evidence', status: 'done', uncertain: false,
@@ -1886,12 +1896,12 @@
             action: '✅ E6 已完工：在 models.py 新增纯净 rel_vrex_only 分支（零 spu_net、零 IGA），Tahoe 4 折实测 0.4962 PCC / 0.2602 W1 / 0.9079 PDS / 0.1950 ED，完整贯通 4 阶段归因链；16 系 Wilcoxon 统一改写为共享 4 套 L4O 训练集下的探索性逐环境一致性检验。'
           },
           {
-            id: 'T-09', prio: 'P1', cat: 'evidence', status: 'running', uncertain: true,
+            id: 'T-09', prio: 'P1', cat: 'evidence', status: 'done', uncertain: true,
             title: '运行 Tahoe 严格 source-only 5.8M OT-CFM 敏感度与公共基因交集审计（E7）',
             what: '主表保留 target-control-aware HVG 时，审稿人会质疑若切换至严格 source-only HVG，scSpecMap 相对同容 5.8M OT-CFM 的优势 Δ_adv 是否依然成立。',
             evidence: 'Table 2, data_prep.py',
             why: '在不重跑 100+ 外部基线的前提下，用最低算力成本正面封堵 HVG 协议敏感度质疑。',
-            action: '🔄 E7 正在运行 Tahoe 4 个 L4O 切分上的 source-only 5.8M OT-CFM 对照（含 HVG 重叠率与公共基因交集 Δ_adv 计算），预计约 10 分钟内完成。[不确定] 需待 4/4 折完工核验所有折 Δ_adv > 0。'
+            action: 'E7 四折均为正。相对 OT-CFM 的平均 PCC 优势为 +0.1451，限制到共同基因后为 +0.1480。'
           },
           {
             id: 'T-10', prio: 'P1', cat: 'evidence', status: 'done', uncertain: false,
@@ -1902,44 +1912,44 @@
             action: '✅ 已全部核实闭环：CPA 严格对照 dose=0.0、扰动 dose=1.0；Arc ST-HVG 主表全改为固定终轮（0.2901/0.2076/0.0892），Oracle 仅作脚注；cell-eval2 显式声明 2,000 HVG lognorm 协议；OP3 指纹声明收窄为所有已记录 16-hex 指纹的归档运行一致。'
           },
           {
-            id: 'T-11', prio: 'P1', cat: 'evidence', status: 'pending', uncertain: true,
+            id: 'T-11', prio: 'P1', cat: 'evidence', status: 'done', uncertain: true,
             title: '诚实披露未决项：Replogle/Sci-Plex 上游库容基数与 Core/State 生物学可识别性边界',
             what: 'data_prep.py 显示 Replogle/Sci-Plex 沿用上游已 log1p 文件，无法 100% 证明上游必用 10^4 库容；v_core 与 v_state 命名带有生物学语义但未做显式表征可识别性验证。',
             evidence: 'data_prep.py, §3.2 Eq. (8), §4.1',
             why: '宁可诚实收窄声明，绝不写无法从代码/日志 100% 证伪的断言。',
-            action: '📋 [不确定/诚实边界] 终稿准确区分 OP3/Tahoe 由本流水线做 log1p-10k 与 Replogle/Sci-Plex 沿用上游 log1p 文件；在 §3.2 将 v_core/v_state 严谨界定为无显式正交约束的残差分解归纳偏置。'
+            action: '正文已区分两类归一化流程，并明确残差分支是架构假设，不能据此识别生物学机制。'
           },
           {
-            id: 'T-12', prio: 'P1', cat: 'presentation', status: 'pending', uncertain: false,
+            id: 'T-12', prio: 'P1', cat: 'presentation', status: 'done', uncertain: false,
             title: '消除全部 PDF Type-3 字体，重绘 Figure 1（6 处标签修正）与精炼 2 联图 Figure 2',
             what: 'pdffonts 检出原稿含 6 个 Type-3 字体（违反 ICML 格式风险），Figure 1 有 6 处旧标注误差，Figure 2 三联图字号过小、缺少关键对比项且混标模型变体。',
             evidence: 'pdffonts 审计, plot_paper_fig1.py, plot_paper_fig2.py',
             why: 'Type-3 字体可能触发会议格式拒稿，清晰主图直接决定第一印象与 Presentation 评分。',
-            action: '📋 plot_paper_fig1.py 已修复 6 处标注并验证临时渲染 0 Type-3 字体；待 E3/E4/E7 完工后，用全套 E1–E9 数据重绘 fig1（同步更新本网页）与大字号 (≥8pt) 2 联图 fig2，以 pdffonts main.pdf = 0 Type-3 验收。'
+            action: '已重新生成图 1 和图 2，并用 PyMuPDF 核对正文和两张图的全部页面，Type 3 字体数为零。'
           },
           {
-            id: 'T-13', prio: 'P1', cat: 'presentation', status: 'pending', uncertain: false,
+            id: 'T-13', prio: 'P1', cat: 'presentation', status: 'done', uncertain: false,
             title: '逐格修复主附表数值/下划线/字号，清除全部负 \\vspace 并严格锁死 8.0 页主文',
-            what: '原稿存在 Table 2 两处错划下划线（MFM 0.2302 / Fixed 0.3643）、Table 7 ODE ddof=1、Table 8 Replogle 3M 参数、Table 9 se_fdt_noclamp 缺失、Table 12 未舍入差值与标签、Table 13 OP3 zero_state 加粗及多处负 \\vspace 与超小表字号。',
-            evidence: 'Table 1, 2, 3, 7, 8, 9, 12, 13, main.tex',
+            what: '原稿存在 Table 2 两处错划下划线（MFM 0.2302 / Fixed 0.3643）、Table 7 ODE ddof=1、Table 8 Replogle 3M 参数与 ID、Table 9 se_fdt_noclamp 缺失、Table 12 未舍入差值与标签、Table 13 OP3 16 系口径及多处负 \\vspace 与超小表字号。',
+            evidence: 'Table 1, 2, 3, 7, 8, 9, 12, 13, main.tex, icml2027.sty',
             why: '表格逐格精确度与版面清爽度是将 Presentation 从 2/4 提至 3/4 的关键。',
-            action: '📋 待 E3/E4/E7 汇总后一次性由双模型核校更新全部 TeX 表格，彻底移除负 \\vspace，保证正文表格字号 ≥7pt、8.0 页零溢出且经 pdftoppm 逐页目视检查。'
+            action: '✅ 已全部闭环：同步全部 584 份历史基线 JSON 后完整补回 Table 1（352/352 格吻合）、Table 8 Replogle 3M ID/OOD 与 Table 9 SE-600M 四系实测（修正 +0.0619 与附录第 228 行旧句）；官方 icml2027.sty 逐字节未修改，自有 TeX 零负 \\vspace，主文严格 8.0 页（y=700.3）、最小四位小数 7.47 pt、最终编译日志 0 Overfull。'
           },
           {
-            id: 'T-14', prio: 'P1', cat: 'presentation', status: 'pending', uncertain: false,
+            id: 'T-14', prio: 'P1', cat: 'presentation', status: 'done', uncertain: false,
             title: '终稿主线聚焦为三大核心贡献，全面降级过强措辞（去 "causal proof" / "full fidelity"）',
-            what: '原稿同时宣称 7–8 项贡献导致重点失焦，且多处使用 "causal proof"、"preserves full single-cell distributional fidelity"、"unbiased" 等超额表述。',
+            what: '原稿同时宣称 7–8 项贡献导致重点失焦，且多处使用 "causal proof"、"preserves full single-cell distributional fidelity"、"unbiased"、"memorizes" 等超额表述。',
             evidence: 'Abstract, §1 Introduction, §4–5',
             why: '让审稿人 3 分钟抓住最硬的三项贡献，杜绝把合法发现包装过头而引发反感。',
-            action: '📋 按本页 Part 02 重组后的 C1/C2/C3 主线统一重写 Abstract、Intro 与 Conclusion；IGA-Core 与 SE-600M 明确归入扩展实验，全稿采用审慎精准的学术措辞。'
+            action: '✅ 已闭环：摘要、引言与结论围绕三大贡献重写，准确界定 Tahoe/OP3 评测子集、修正 Arc ST-HVG 与潜在变量基线措辞，全稿经 Round 3 终审通过（Presentation 3/4）。'
           },
           {
-            id: 'T-15', prio: 'P2', cat: 'presentation', status: 'pending', uncertain: true,
-            title: '核校 BibTeX 官方发表记录、校准 ICML 2027 AI Disclosure 并执行最终对抗复审',
-            what: 'references.bib 含旧版预印本条目（Tahoe/STATE 须补 Cell、WFR-MFM 补 ICML 2026、Nadig/CPA/CellFlow 作者核对、合并重复 CIPHER、删未引 ESM2）；AI Disclosure 须与实际辅助边界严格一致。',
-            evidence: 'references.bib, main.tex (AI Disclosure Statement)',
-            why: '满足 ICML 2027 投稿合规与参考文献严谨度要求，并在最终定稿前完成端到端只读复审。',
-            action: '📋 终稿编译通过后统一刷新 BibTeX 与 AI Disclosure，执行最终只读对抗复审并同步推送 Overleaf、公开展示页与私有代码库。[不确定] 最终模拟 AC 得分落在 4/6 (78–82) 还是 5/6 (83–87) 须由终稿实证与复审决定。'
+            id: 'T-15', prio: 'P2', cat: 'presentation', status: 'done', uncertain: true,
+            title: '核校 BibTeX 官方发表记录、校准 ICML 2027 AI Disclosure 并完成 Round 3 独立终审',
+            what: 'references.bib 含旧版预印本与缺页条目（Tahoe/STATE 补 Cell、WFR-MFM 补 PMLR 306、scDFM 补 Model、Replogle 补 .e28、V-REx/Fishr 补卷页）；AI Disclosure 须涵盖实验控制设计；匿名补充归档须脱敏。',
+            evidence: 'references.bib, main.tex (AI Disclosure Statement), Round 3 Audit',
+            why: '满足 ICML 2027 投稿合规与参考文献严谨度要求，并在定稿前完成端到端只读复审。',
+            action: '✅ 已完成全部 29 条 BibTeX 官方核校、AI Disclosure 增补实验设计与评测控制披露，并通过 Round 3 独立只读终审（4/6 Weak Accept，79/100，+16 分，0 P0 科学错误）。[不确定/发布提醒] 若后续上传原始运行归档为匿名补充材料，须先生成脱敏副本；当前提交 PDF 本身 0 隐私泄露。'
           }
         ];
 
