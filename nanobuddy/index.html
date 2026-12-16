@@ -626,6 +626,58 @@
       .scope-tile strong { display: block; font-size: 13.2px; font-weight: 720; color: var(--ink); line-height: 1.3; }
       .scope-tile small { display: block; font: 500 11.9px/1.45 var(--mono); color: var(--muted); margin-top: 3px; }
 
+      /* Structured Result Analysis Cards */
+      .analysis-block { margin-top: 20px; }
+      .analysis-head {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 6px 14px; margin-bottom: 11px;
+      }
+      .analysis-kicker {
+        display: inline-flex; align-items: center; gap: 7px;
+        font: 650 11.4px/1 var(--mono); text-transform: uppercase;
+        letter-spacing: 0.06em; color: var(--muted);
+      }
+      .analysis-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .analysis-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .analysis-grid-3 > *, .analysis-grid-2 > * { min-width: 0; }
+      .analysis-card {
+        background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 12px; padding: 15px 17px 14px;
+        display: flex; flex-direction: column; gap: 10px;
+        box-shadow: 0 3px 12px rgba(21, 45, 40, 0.03);
+      }
+      .analysis-card.tone-amber { border-top-color: var(--amber); background: linear-gradient(180deg, #fffcf7 0%, #ffffff 36%); }
+      .analysis-card.tone-slate { border-top-color: var(--slate); background: linear-gradient(180deg, #f9fbfe 0%, #ffffff 36%); }
+      .analysis-card.tone-green { border-top-color: var(--green); background: linear-gradient(180deg, #f7fbf8 0%, #ffffff 36%); }
+      .analysis-card.tone-indigo { border-top-color: var(--indigo); background: linear-gradient(180deg, #fafaff 0%, #ffffff 36%); }
+      .ac-head { display: flex; align-items: flex-start; gap: 10px; }
+      .ac-meta {
+        display: block; font: 650 10.6px/1 var(--mono); text-transform: uppercase;
+        letter-spacing: 0.05em; margin-bottom: 4px;
+      }
+      .ac-head h4 { font-size: 14.1px; font-weight: 720; line-height: 1.32; color: var(--ink); }
+      .ac-points {
+        list-style: none; margin: 0; padding: 0;
+        display: flex; flex-direction: column; gap: 7.5px;
+      }
+      .ac-points li {
+        position: relative; padding-left: 12px;
+        font-size: 12.7px; line-height: 1.5; color: #314842;
+      }
+      .ac-points li::before {
+        content: ''; position: absolute; left: 0; top: 7px;
+        width: 5px; height: 5px; border-radius: 50%; background: var(--green);
+      }
+      .tone-amber .ac-points li::before { background: var(--amber); }
+      .tone-slate .ac-points li::before { background: var(--slate); }
+      .tone-indigo .ac-points li::before { background: var(--indigo); }
+      .ac-points li strong { color: var(--ink); font-weight: 680; }
+      .ac-foot {
+        margin-top: auto; padding-top: 9px; border-top: 1px dashed var(--line-soft);
+        display: flex; flex-wrap: wrap; gap: 5px;
+      }
+      .tok.hi-red { background: #fbeaea; color: #9c2b2b; border-color: #e6bcbc; }
+
       /* Footer */
       footer {
         margin-top: 62px; border-top: 1px solid var(--line); padding: 24px 0 38px;
@@ -665,7 +717,8 @@
         .hero { grid-template-columns: 1fr; gap: 26px; padding: 30px 0 24px; }
         .scope-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cards-3, .gfp-live-grid, .sec1-lower-grid,
-        .cap-grid-3, .cap-grid-2, .pill-strip-3, .scope-footer-strip { grid-template-columns: 1fr; }
+        .cap-grid-3, .cap-grid-2, .pill-strip-3, .scope-footer-strip,
+        .analysis-grid-3, .analysis-grid-2 { grid-template-columns: 1fr; }
         .teaser-side-card img { max-width: 520px; margin: 0 auto; }
         .headrow nav { gap: 16px; }
       }
@@ -1537,6 +1590,117 @@
             </div>
           </div>
         </div>
+
+        <!-- Section 02 Structured Result Analysis & Baseline Contrast -->
+        <div class="analysis-block" aria-label="Benchmark analysis and baseline contrast">
+          <div class="analysis-head">
+            <span class="analysis-kicker">
+              <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-spark"/></svg>
+              <span class="l-en">Benchmark Analysis &amp; Baseline Contrast</span>
+              <span class="l-zh">基准结果诊断与基线机制对照</span>
+            </span>
+          </div>
+          <div class="analysis-grid-3">
+            <article class="analysis-card tone-slate">
+              <div class="ac-head">
+                <span class="ic-box c-slate"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg></span>
+                <div>
+                  <span class="ac-meta t-slate"><span class="l-en">Protocol Contrast</span><span class="l-zh">协议机制对比</span></span>
+                  <h4>
+                    <span class="l-en">How Fixed RFD4 Refine Works vs. NanoBuddy</span>
+                    <span class="l-zh">Fixed RFD4 Refine 如何“固定”及与 NanoBuddy 的区别</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">Fixed script:</span><span class="l-zh">固定脚本：</span></strong>
+                  <span class="l-en">Static <code>20 init + 20 refine</code> split running hardcoded <code>rfd4_cdr3_only</code> rebuilds—zero failure diagnosis, operator routing, liability repair, or cross-round memory.</span>
+                  <span class="l-zh">静态 <code>20 初代 + 20 精修</code> 拆分，机械执行写死的 <code>rfd4_cdr3_only</code> 重建——零失败诊断、零算子路由、零瑕疵修复与零跨轮记忆。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">NanoBuddy routing:</span><span class="l-zh">闭环诊断路由：</span></strong>
+                  <span class="l-en">Diagnoses pose drift vs. loop distortion vs. liabilities, consults Playbook + Frozen Skill, and routes across <code>llm_repair</code>, <code>rfd4</code>, <code>solublempnn_polish</code>, and recombination.</span>
+                  <span class="l-zh">区分姿态漂移、环变形与序列瑕疵，查阅 Playbook 与冻结技能，动态调度 <code>llm_repair</code>、<code>rfd4</code>、<code>solublempnn_polish</code> 及跨谱系重组。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Empirical split:</span><span class="l-zh">实测分化：</span></strong>
+                  <span class="l-en">Fixed Refine only wins where naive CDR3 redraws fit (<code>A·IL-4Rα 37.5%</code>), collapsing to <code>11.67%</code> overall (<code>B·GFP 2.5%</code>) and <code>3/24</code> held-out (<code>AF3 0.102</code>).</span>
+                  <span class="l-zh">固定精修仅在简单 CDR3 重绘适用的 <code>A·IL-4Rα</code> 占优（<code>37.5%</code>），总均值跌至 <code>11.67%</code>（<code>B·GFP 2.5%</code>），留出仅 <code>3/24</code>（<code>AF3 0.102</code>）。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-slate">Fixed 11.67% · 3/24</span>
+                <span class="tok hi-green">NanoBuddy 30.83% · 7/24</span>
+              </div>
+            </article>
+
+            <article class="analysis-card tone-green">
+              <div class="ac-head">
+                <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-trending"/></svg></span>
+                <div>
+                  <span class="ac-meta t-green"><span class="l-en">Yield Multiplier</span><span class="l-zh">闭环产出优势</span></span>
+                  <h4>
+                    <span class="l-en">Why Adaptive Routing Multiplies Pool &amp; Held-Out Yield</span>
+                    <span class="l-zh">为什么闭环路由大幅提升候选池与留出产出</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">Targeted fixes:</span><span class="l-zh">定向修复替代盲抽：</span></strong>
+                  <span class="l-en">Lifts pool mean ipSAE <strong>2.8×</strong> over Fixed Refine (<code>0.222</code> vs. <code>0.079</code>) while cutting pool Pose RMSD nearly in half (<code>20.97</code> vs. <code>37.95 Å</code>).</span>
+                  <span class="l-zh">候选池平均 ipSAE 达固定精修的 <strong>2.8×</strong>（<code>0.222 vs 0.079</code>），同时平均 Pose RMSD 压低近一半（<code>20.97 vs 37.95 Å</code>）。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Dual-task transfer:</span><span class="l-zh">双任务一致领先：</span></strong>
+                  <span class="l-en">Holds across fixed-FR Task A (<code>35.83%</code> vs. <code>17.50%</code>) and blind Task B (<code>25.83%</code> vs. <code>5.83%</code>), winning 5 of 6 matched-budget conditions.</span>
+                  <span class="l-zh">在固定框架 Task A（<code>35.83% vs 17.50%</code>）与盲设计 Task B（<code>25.83% vs 5.83%</code>）均大幅领先，6 条件中 5 项居首。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Frozen transfer:</span><span class="l-zh">冻结复评领跑：</span></strong>
+                  <span class="l-en">Leads every frozen stage—Dev (<code>0.592</code>), Held-Out ESMFold2 (<code>0.450</code>), AF3 (<code>0.226</code>)—and delivers <strong>7/24</strong> 2-evaluator joint passes.</span>
+                  <span class="l-zh">统一冻结提名在开发（<code>0.592</code>）、留出 ESMFold2（<code>0.450</code>）与 AF3（<code>0.226</code>）三阶段全领跑，两路联合通过 <strong>7/24</strong>。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-green">2.8× Pool ipSAE</span>
+                <span class="tok hi-green">RMSD 20.97 Å</span>
+                <span class="tok">5/6 Wins</span>
+              </div>
+            </article>
+
+            <article class="analysis-card tone-indigo">
+              <div class="ac-head">
+                <span class="ic-box c-indigo"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span>
+                <div>
+                  <span class="ac-meta t-indigo"><span class="l-en">External Controls</span><span class="l-zh">跨模型与泛化边界</span></span>
+                  <h4>
+                    <span class="l-en">Cross-Predictor &amp; General-Binder Scope</span>
+                    <span class="l-zh">跨模型复评与通用结合物结论边界</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">3-evaluator batch:</span><span class="l-zh">完整三模型批次：</span></strong>
+                  <span class="l-en">Dominates <code>IL-4Rα</code> on all 3 predictors (<code>5/10 ≥2-way</code>, <code>3/10 3-way</code> vs. <code>0/10</code>) and records the highest 3-way consensus count on <code>GFP</code> (<code>3/10</code> vs. <code>2/10</code>) despite target-level mean variance.</span>
+                  <span class="l-zh"><code>IL-4Rα</code> 三评估器全线领先（<code>5/10 ≥2 路</code>、<code>3/10 三路全过</code> vs <code>0/10</code>）；<code>GFP</code> 三路共识提名最多（<code>3/10 vs 2/10</code>），均值呈现靶点差异。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">ProtDBench local:</span><span class="l-zh">ProtDBench 本地对照：</span></strong>
+                  <span class="l-en">Matches budget-aligned RFD4 Low strict hits (<code>9/20 AF3</code>, <code>7/20 Boltz-2</code>) while widening Boltz-2 structural diversity (<code>7</code> vs. <code>4</code> clusters at <code>TM=0.5</code>).</span>
+                  <span class="l-zh">与同预算 RFD4 Low 严格通过打平（<code>AF3 9/20</code>、<code>Boltz-2 7/20</code>），同时扩展 Boltz-2 结构簇多样性（<code>TM=0.5</code> 下 <code>7 vs 4</code> 簇）。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-indigo">IL-4Rα 3/3</span>
+                <span class="tok">GFP 3/10</span>
+                <span class="tok hi-green">7 vs 4 Clusters</span>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== SECTION 3: GFP DEEP EXPLORATION & ORTHOGONAL ABLATION ==================== -->
@@ -1676,7 +1840,7 @@
                     <th>Peak ↑</th>
                     <th>ipTM ↑</th>
                     <th>pLDDT ↑</th>
-                    <th>RMSD ↓</th>
+                    <th>Pose RMSD ↓</th>
                     <th>ΔSASA ↑</th>
                   </tr>
                 </thead>
@@ -1786,7 +1950,7 @@
                     <th class="txt"><span class="l-en">Orthogonal Arm</span><span class="l-zh">正交消融臂</span></th>
                     <th><span class="l-en">Top-20 5-Clean ↑</span><span class="l-zh">Top-20 五项 ↑</span></th>
                     <th><span class="l-en">Top-20 3-Clean ↑</span><span class="l-zh">Top-20 三项 ↑</span></th>
-                    <th><span class="l-en">RMSD ↓</span><span class="l-zh">RMSD ↓</span></th>
+                    <th><span class="l-en">Pose RMSD ↓</span><span class="l-zh">Pose RMSD ↓</span></th>
                     <th><span class="l-en">ΔSASA ↑</span><span class="l-zh">ΔSASA ↑</span></th>
                     <th><span class="l-en">Pool 3-Clean ↑</span><span class="l-zh">全池三项 ↑</span></th>
                     <th><span class="l-en">Pool 5-Clean ↑</span><span class="l-zh">全池五项 ↑</span></th>
@@ -1827,6 +1991,123 @@
               <span class="l-en">Multi-predictor held-out (AF3 / OpenDDE) pending on ablation matrix</span>
               <span class="l-zh">消融面板的多模型留出复评（AF3 / OpenDDE）待补齐</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Section 03 (Top) Diagnostic Analysis of B = 60 Ablations & Baselines -->
+        <div class="analysis-block" aria-label="Diagnostic analysis of B=60 ablations and baselines">
+          <div class="analysis-head">
+            <span class="analysis-kicker">
+              <svg class="ic-sm t-amber" aria-hidden="true"><use href="#ic-alert"/></svg>
+              <span class="l-en">Diagnostic Analysis · B = 60 Ablations &amp; Non-Adaptive Baselines</span>
+              <span class="l-zh">B = 60 正交消融与非自适应基线深度诊断</span>
+            </span>
+          </div>
+          <div class="analysis-grid-3">
+            <article class="analysis-card tone-amber">
+              <div class="ac-head">
+                <span class="ic-box c-amber"><svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg></span>
+                <div>
+                  <span class="ac-meta t-amber"><span class="l-en">Self-Consistency Warning</span><span class="l-zh">自洽性失真诊断</span></span>
+                  <h4>
+                    <span class="l-en">0/3 Domain Harness: High Raw Scores Hide Self-Consistency Failure</span>
+                    <span class="l-zh">0/3 纯 Agent 无 Harness：高表面分数掩盖自洽性崩塌</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">Surface illusion (B = 60):</span><span class="l-zh">表面高分假象：</span></strong>
+                  <span class="l-en">Without Playbook, Frozen Skill, or LLM repair, pure agent loops over-polish a few clones via <code>solublempnn</code>, inflating raw Top-4 scores (<code>Peak 0.8166</code>, <code>ipTM 0.8897</code>, <code>pLDDT 0.9200</code>) and rigid-body <code>Pose RMSD 0.65 Å</code>.</span>
+                  <span class="l-zh">无 Playbook、冻结技能与 LLM 修复时，纯 Agent 反复用 <code>solublempnn</code> 局部打磨少数克隆，推高单模型 Top-4（<code>Peak 0.8166</code>、<code>ipTM 0.8897</code>、<code>pLDDT 0.9200</code>）与刚体 <code>Pose RMSD 0.65 Å</code>。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Loop &amp; liability break:</span><span class="l-zh">环自洽与瑕疵崩塌：</span></strong>
+                  <span class="l-en">Its <code>#2</code> nominee (<code>ipSAE 0.759</code>) breaks <strong>CDR1 self-consistency (<code>3.09 Å &gt; 2.0 Å</code>)</strong> with shrunk burial (<code>1,193 Å²</code>), capping it at <code>3/4</code> (<code>0.5704</code> vs. <code>0.7235</code>) and lowest Top-4 <code>ΔSASA 1,529 Å²</code>; at <code>B = 40</code>, unfixed N-glyc liabilities (<code>2/4</code>) crushed it to <code>0.1651 (1/4)</code>.</span>
+                  <span class="l-zh">其 <code>#2</code> 提名（<code>ipSAE 0.759</code>）<strong>CDR1 自洽崩坏（<code>3.09 Å &gt; 2.0 Å</code>）</strong>且埋藏缩水（<code>1,193 Å²</code>），卡死在 <code>3/4</code>（<code>0.5704 vs 0.7235</code>）与最低 <code>ΔSASA 1,529 Å²</code>；<code>B = 40</code> 时 <code>2/4</code> 未修糖基化瑕疵更使其跌至 <code>0.1651 (1/4)</code>。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Pool-wide pose collapse:</span><span class="l-zh">全池姿态发散：</span></strong>
+                  <span class="l-en">Beyond 2–3 over-polished clones, its <code>B = 60</code> pool degrades to <strong>Top-20 Pose RMSD <code>9.31 Å</code></strong> (2.1× worse than NanoBuddy <code>4.37 Å</code>) and <strong>Top-20 5-Clean <code>0.1789</code></strong> (vs. <code>0.2828</code>).</span>
+                  <span class="l-zh">跳出 2–3 个窄克隆后，全池姿态严重发散至 <strong>Top-20 Pose RMSD <code>9.31 Å</code></strong>（NanoBuddy <code>4.37 Å</code> 的 2.1×），<strong>Top-20 五项清洁仅 <code>0.1789</code></strong>（vs <code>0.2828</code>）。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-red">CDR1 3.09 Å</span>
+                <span class="tok hi-amber">T20 RMSD 9.31 Å</span>
+                <span class="tok">5-Clean 0.179</span>
+              </div>
+            </article>
+
+            <article class="analysis-card tone-slate">
+              <div class="ac-head">
+                <span class="ic-box c-slate"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg></span>
+                <div>
+                  <span class="ac-meta t-slate"><span class="l-en">Baseline Mechanism</span><span class="l-zh">固定精修归零诊断</span></span>
+                  <h4>
+                    <span class="l-en">Fixed RFD4 Refine (20+20): Why Rigid Rebuilds Collapse to 0/4</span>
+                    <span class="l-zh">Fixed RFD4 Refine（20+20）：固定脚本为何在 GFP 上归零</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">Hardcoded 20+20 script:</span><span class="l-zh">静态 20+20 机制：</span></strong>
+                  <span class="l-en">Runs 20 <code>rfd4_open</code> draws then 20 fixed <code>rfd4_cdr3_only</code> rebuilds on top parents—blind to sequence liabilities, unable to switch operators, and unable to protect non-CDR3 geometry.</span>
+                  <span class="l-zh">先执行 20 次 <code>rfd4_open</code> 采样，再对高分亲本写死 20 次 <code>rfd4_cdr3_only</code> 重建——无法识别序列瑕疵、无法切换算子，也无法守护非 CDR3 环几何。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Observed 0/4 failure:</span><span class="l-zh">0/4 归零原因：</span></strong>
+                  <span class="l-en"><code>3/4</code> Top-4 nominees inherit unfixed <code>cdr_n_glyc_sequon</code> motifs, <code>#1</code> (<code>0.533</code>) breaks <code>CDR1 RMSD 2.42 Å</code>, <code>2/4</code> incur steric clashes, and Top-4 <code>Pose RMSD</code> explodes to <strong><code>20.47 Å</code></strong>.</span>
+                  <span class="l-zh">Top-4 中 <code>3/4</code> 遗留未修复的 <code>cdr_n_glyc_sequon</code> 糖基化瑕疵，<code>#1</code>（<code>0.533</code>）<code>CDR1 RMSD 2.42 Å</code> 失洽，<code>2/4</code> 出现空间碰撞，<code>Pose RMSD</code> 飙升至 <strong><code>20.47 Å</code></strong>。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">NanoBuddy contrast:</span><span class="l-zh">闭环修复对比：</span></strong>
+                  <span class="l-en">Diagnostic routing clears liabilities via <code>llm_repair</code>, preserves all 3 CDR loops, and unlocks <strong>4/4 5-Gate Clean (<code>0.7235</code>)</strong> by <code>B = 60</code>.</span>
+                  <span class="l-zh">NanoBuddy 通过 <code>llm_repair</code> 清除序列瑕疵并同步维护三条 CDR 自洽，在 <code>B = 60</code> 率先达成 <strong>4/4 五项全清洁（<code>0.7235</code>）</strong>。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-red">0/4 · 3/4 N-Glyc</span>
+                <span class="tok hi-slate">RMSD 20.47 Å</span>
+                <span class="tok hi-green">NB 4/4</span>
+              </div>
+            </article>
+
+            <article class="analysis-card tone-green">
+              <div class="ac-head">
+                <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span>
+                <div>
+                  <span class="ac-meta t-green"><span class="l-en">Three-Pillar Synergy</span><span class="l-zh">三支柱互补机制</span></span>
+                  <h4>
+                    <span class="l-en">Why All Three Pillars Are Required Together</span>
+                    <span class="l-zh">三支柱缺一不可的互补机制</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">w/o Shared Skill (<code>0.4949</code>):</span><span class="l-zh">去冻结技能（<code>0.4949</code>）：</span></strong>
+                  <span class="l-en">Stalls completely flat for 32 slots (<code>B = 28 → 60</code>), recording the worst Top-20 5-Clean (<code>0.0990</code>) and lowest pool discovery (<code>5 / 3</code>).</span>
+                  <span class="l-zh">连续 32 个预算槽完全停滞（<code>B = 28 → 60</code>），Top-20 五项清洁垫底（<code>0.0990</code>），全池清洁发现量最低（<code>5 / 3</code>）。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">w/o Playbook (<code>0.5364</code>):</span><span class="l-zh">去 Playbook（<code>0.5364</code>）：</span></strong>
+                  <span class="l-en">Loses target-specific epitope memory and fails to repair the second lineage root—leaving a <code>CDR1 2.57 Å</code> defect inside Top-4.</span>
+                  <span class="l-zh">失去靶点专属表位记忆，未能修复第二条谱系根的环变形，Top-4 残留 <code>CDR1 2.57 Å</code> 失洽。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">w/o Recombination (<code>0.5496</code>):</span><span class="l-zh">去跨谱系重组（<code>0.5496</code>）：</span></strong>
+                  <span class="l-en">Trapped in single-lineage local edits (<code>0</code> recomb hits, <code>#4</code> <code>CDR1 3.14 Å</code>, worst Top-20 <code>Pose RMSD 13.09 Å</code>); full NanoBuddy adds <strong>+4 clean recomb hits</strong> and sweeps all 8 pool metrics.</span>
+                  <span class="l-zh">困于单谱系局部编辑（<code>0</code> 重组命中、<code>#4 CDR1 3.14 Å</code>、最差 Top-20 <code>Pose RMSD 13.09 Å</code>）；完整 NanoBuddy 贡献 <strong>+4 条重组清洁命中</strong>并横扫 8 项全池指标。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-green">8/8 Pool Sweep</span>
+                <span class="tok hi-green">+4 Recomb</span>
+                <span class="tok">Only 4/4 Arm</span>
+              </div>
+            </article>
           </div>
         </div>
 
@@ -2055,6 +2336,78 @@
             </div>
           </figcaption>
         </figure>
+
+        <!-- Section 03 (Bottom) Deep Exploration & Multi-Metric Takeaways -->
+        <div class="analysis-block" aria-label="Deep exploration and multi-metric convergence takeaways">
+          <div class="analysis-head">
+            <span class="analysis-kicker">
+              <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-git"/></svg>
+              <span class="l-en">Deep Exploration &amp; Multi-Metric Convergence Takeaways</span>
+              <span class="l-zh">深精修演进与多指标协同收敛结论</span>
+            </span>
+          </div>
+          <div class="analysis-grid-2">
+            <article class="analysis-card tone-green">
+              <div class="ac-head">
+                <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-git"/></svg></span>
+                <div>
+                  <span class="ac-meta t-green"><span class="l-en">Iterative Compounding</span><span class="l-zh">闭环复利机制</span></span>
+                  <h4>
+                    <span class="l-en">Why Longer Closed-Loop Refinement Keeps Compounding</span>
+                    <span class="l-zh">为什么持续闭环精修能稳定复利</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">Aligned budget scaling:</span><span class="l-zh">预算翻倍同步对齐：</span></strong>
+                  <span class="l-en">Doubling refinement (<code>B = 40 → 60</code>) lifts frozen Top-4 by <strong><code>+0.1054</code></strong> (<code>0.711 → 0.816</code>) and aligns agent selection (<strong><code>+0.2811</code></strong>, <code>0.534 → 0.815</code>) with deterministic ranking—zero weight updates.</span>
+                  <span class="l-zh">精修翻倍（<code>B = 40 → 60</code>）推动冻结 Top-4 提升 <strong><code>+0.1054</code></strong>（<code>0.711 → 0.816</code>），智能体精选大幅对齐确定性排序（<strong><code>+0.2811</code></strong>，<code>0.534 → 0.815</code>），零模型权重改动。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Depth vs. saturation:</span><span class="l-zh">代际锁定与重组破局：</span></strong>
+                  <span class="l-en">True lineage depth (<code>G0 → G4</code>) tightens median Pose RMSD from <code>50.7 → 2.28 Å</code> before deep-tail saturation (<code>G6</code>), confirming why cross-lineage recombination is essential past local optima.</span>
+                  <span class="l-zh">真实亲子代际（<code>G0 → G4</code>）将中位 Pose RMSD 由 <code>50.7 → 2.28 Å</code> 锁紧，随后在 <code>G6</code> 出现尾部饱和——印证了跨谱系重组在突破局部最优中的关键作用。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-green">+0.1054 Frozen Lift</span>
+                <span class="tok">G0→G4 50.7→2.28 Å</span>
+                <span class="tok hi-amber">G6 Saturation</span>
+              </div>
+            </article>
+
+            <article class="analysis-card tone-indigo">
+              <div class="ac-head">
+                <span class="ic-box c-indigo"><svg class="ic" aria-hidden="true"><use href="#ic-cube"/></svg></span>
+                <div>
+                  <span class="ac-meta t-indigo"><span class="l-en">Multi-Gate Discipline</span><span class="l-zh">多指标协同约束</span></span>
+                  <h4>
+                    <span class="l-en">Coupled Multi-Metric Convergence vs. Single-Metric Hacking</span>
+                    <span class="l-zh">多指标协同收敛 vs. 单指标虚高</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">Echoing the 0/3 lesson:</span><span class="l-zh">呼应 0/3 消融教训：</span></strong>
+                  <span class="l-en">Chasing a single confidence score leaves loop drift (<code>CDR1 &gt; 2.0 Å</code>) or shallow interfaces behind—delivering brittle candidates that fail multi-gate screening.</span>
+                  <span class="l-zh">片面追逐单一高分往往伴随 CDR 环漂移（<code>CDR1 &gt; 2.0 Å</code>）或浅界面，看似高分却难以通过多门控结构自洽核验。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Joint valley tightening:</span><span class="l-zh">五轴同步收紧：</span></strong>
+                  <span class="l-en">Feedback-guided multi-gate refinement pulls <code>ipSAE</code>, <code>ipTM</code>, <code>pLDDT</code>, <code>Pose RMSD</code>, and <code>ΔSASA</code> simultaneously into the feasible valley, lifting strict 4-gate yield <strong><code>16.7×</code></strong> (<code>50%</code> vs. <code>3.0%</code> one-shot).</span>
+                  <span class="l-zh">反馈驱动的多门控精修将 <code>ipSAE</code>、<code>ipTM</code>、<code>pLDDT</code>、<code>Pose RMSD</code> 与 <code>ΔSASA</code> 同步拉入可行谷底，把四项严格联合产出提升 <strong><code>16.7×</code></strong>（<code>50% vs 3.0%</code> 直出）。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-indigo">5-Axis Co-Convergence</span>
+                <span class="tok hi-green">16.7× 4-Gate Yield</span>
+                <span class="tok">R6 Peak 0.867</span>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== SECTION 4: THREE-TIER METHOD SUMMARY & SCOPE ==================== -->
