@@ -187,7 +187,7 @@
         grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
         gap: 44px;
         align-items: center;
-        padding: 40px 0 34px;
+        padding: 36px 0 24px;
       }
       .hero > *, .scope-strip > *, .cards-3 > *, .table-panel, .gfp-live-grid > *,
       .cap-grid-3 > *, .cap-grid-2 > *, .pill-strip-3 > *, .scope-footer-strip > *, .sec1-lower-grid > * {
@@ -301,12 +301,55 @@
       .gfp-key { background: #1e967d; }
       .vhh-key { background: #d28735; }
 
+      /* Top Editorial TL;DR Strip */
+      .tldr-banner {
+        margin: 0 0 16px;
+        padding: 11px 16px 12px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #f3faf6 0%, #f6fbf8 60%, #fafcf9 100%);
+        border: 1px solid #c8dfd4;
+        border-left: 3.5px solid var(--green);
+        box-shadow: 0 3px 14px rgba(20, 100, 81, 0.05);
+      }
+      .tldr-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        margin-bottom: 6px;
+      }
+      .tldr-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3.5px 9.5px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #ffffff;
+        font: 700 11.2px/1 var(--mono);
+        letter-spacing: 0.05em;
+      }
+      .tldr-pill .ic-sm { width: 13px; height: 13px; color: #ffffff; }
+      .tldr-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .tldr-body {
+        font-size: 13.1px;
+        line-height: 1.5;
+        color: #213e37;
+      }
+      .tldr-body strong { color: var(--ink); font-weight: 700; }
+      .tldr-body code { font-size: 11.7px; }
+
       /* Scope Strip KPI Cards */
       .scope-strip {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px;
-        padding: 18px 0 4px;
+        padding: 16px 0 4px;
         border-top: 1px solid var(--line);
       }
       .scope-card {
@@ -919,8 +962,8 @@
               <span class="l-zh">GFP 精修演进</span>
             </a>
             <a class="hero-secondary" href="#architecture">
-              <span class="l-en">Main Figures (v24 / v8)</span>
-              <span class="l-zh">架构主图 (v24 / v8)</span>
+              <span class="l-en">Main Figures (v28 / v8)</span>
+              <span class="l-zh">架构主图 (v28 / v8)</span>
             </a>
           </div>
         </div>
@@ -963,6 +1006,25 @@
             <span class="fig-meta">seed 0 · sample 0</span>
           </figcaption>
         </figure>
+      </section>
+
+      <!-- ==================== TOP EDITORIAL TL;DR ==================== -->
+      <section class="tldr-banner" aria-label="TL;DR summary">
+        <div class="tldr-head">
+          <span class="tldr-pill">
+            <svg class="ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg>
+            TL;DR
+          </span>
+          <div class="tldr-tags">
+            <span class="tok hi-green"><span class="l-en">Three-Scale Loop</span><span class="l-zh">三尺度闭环</span></span>
+            <span class="tok hi-slate"><span class="l-en">Auditable &amp; Blind Held-Out</span><span class="l-zh">规则冻结与盲测留出</span></span>
+            <span class="tok"><span class="l-en">Zero Weight Updates</span><span class="l-zh">零权重更新</span></span>
+          </div>
+        </div>
+        <p class="tldr-body">
+          <span class="l-en"><strong>NanoBuddy</strong> is a feedback-driven, auditable agentic search framework for dual-task nanobody (VHH) design (<strong>Task A</strong> fixed target-parent FR; <strong>Task B</strong> blind external donor FR). By separating <strong>Sequence-Level Evolution</strong>, online <strong>Task-Specific Playbooks</strong>, and <strong>Harness-Level Frozen Skills</strong> behind deterministic <code>balanced_rank_v1</code> nomination and blind multi-predictor held-out verification, NanoBuddy lifts 6-condition 3-Gate yield to <strong>30.83%</strong> (+22.92 / +19.17 pp vs. RFD4 One-Shot &amp; Fixed Refine), leads 2-evaluator held-out joint passes (<strong>7/24</strong>), and is the sole orthogonal arm reaching <strong>4/4</strong> 5-Gate Clean on blind GFP by <code>B = 60</code> (<strong>0.724</strong> effective ipSAE; full-trajectory peak <strong>0.840</strong>).</span>
+          <span class="l-zh"><strong>NanoBuddy</strong> 是面向双任务纳米抗体（VHH）设计（<strong>Task A</strong> 固定同靶点亲本框架；<strong>Task B</strong> 无亲本盲测外部框架）的反馈驱动、可审计智能体搜索框架。通过将<strong>序列级演化</strong>、在线<strong>任务 Playbook</strong> 与评测期锁定的<strong>共享冻结技能</strong>分层解耦，并衔接确定性规则冻结（<code>balanced_rank_v1</code>）与盲测多模型留出验证，NanoBuddy 将六条件 3-Gate 通过率提升至 <strong>30.83%</strong>（较 RFD4 直出与固定精修分别提升 +22.92 / +19.17 pp），在两路留出共同通过中领先（<strong>7/24</strong>），并在盲测 GFP 的 <code>B = 60</code>（40 次精修）正交消融中唯一达成 <strong>4/4</strong> 五项全清洁（有效 ipSAE <strong>0.724</strong>，完整轨迹峰值 <strong>0.840</strong>）。</span>
+        </p>
       </section>
 
       <!-- ==================== SCOPE STRIP ==================== -->
@@ -1020,15 +1082,15 @@
           </p>
         </div>
 
-        <!-- Full-Width Main Fig. 2 (v24) -->
+        <!-- Full-Width Main Fig. 2 (v28) -->
         <figure class="paper-fig-card">
           <div class="paper-fig-head">
             <strong>
-              <span class="l-en">Main Figure 2 (v24) · Three-Scale Fluid Loop &amp; MCP Harness</span>
-              <span class="l-zh">Main Figure 2 (v24) · 三尺度流体闭环与 MCP 工具层架构</span>
+              <span class="l-en">Main Figure 2 (v28) · Three-Scale Loop, Operator Routing &amp; Skill Evolution</span>
+              <span class="l-zh">Main Figure 2 (v28) · 三尺度闭环、算子路由与技能进化架构</span>
             </strong>
             <div class="fig-links">
-              <a href="fig2-fluid-loop.png?v=24" target="_blank" rel="noopener">
+              <a href="fig2-fluid-loop.png?v=28" target="_blank" rel="noopener">
                 <span class="l-en">Open Full PNG ↗</span>
                 <span class="l-zh">查看高清原图 ↗</span>
               </a>
@@ -1037,15 +1099,15 @@
           <div class="fig-stage">
             <img
               class="zoomable"
-              src="fig2-fluid-loop.png?v=24"
+              src="fig2-fluid-loop.png?v=28"
               width="1344"
               height="756"
               loading="eager"
-              data-title-en="Main Figure 2 (v24) · Three-Scale Fluid Loop &amp; MCP Harness"
-              data-cap-en="Top: Fluid candidate-scale campaign loop coordinated by the NanoBuddy Harness over the unified MCP Tool Layer (Prior &amp; Mask, Design &amp; Edit, Dev Folding, Lineage &amp; Ledger MCP). Bottom zoom-ins: within-arm Online Playbook (left) and post-freeze Offline Skill Evolution (right)."
-              data-title-zh="Main Figure 2 (v24) · 三尺度流体闭环与 MCP 工具层架构"
-              data-cap-zh="上方为 NanoBuddy Harness 经由统一 MCP 工具层（Prior &amp; Mask、Design &amp; Edit、Dev Folding、Lineage &amp; Ledger MCP）协调的候选尺度闭环；下方双放大锥分别展开臂内在线 Playbook（左）与冻结后离线技能进化（右）。"
-              alt="NanoBuddy v24 three-scale fluid campaign loop architecture with unified MCP tool layer rail (Prior and Mask MCP, Design and Edit MCP, Dev Folding MCP, Lineage and Ledger MCP) and two bottom zoom-in cones for Online Task-Specific Playbook and Offline Harness-Level Skill Evolution."
+              data-title-en="Main Figure 2 (v28) · Three-Scale Loop, Operator Routing &amp; Skill Evolution"
+              data-cap-en="Top: Sequence-Level Evolution coordinating Single-Parent Local operators (RFD4, SolubleMPNN, LLM) and Cross-Lineage Recombination (Crossover, Transfer, Restructure) over the 4-server MCP tool bus (Prior &amp; Mask, Design &amp; Edit, Dev Folding, Lineage &amp; Ledger MCP) into Parent vs. Child Δm evaluation and balanced_rank_v1 promotion. Bottom zoom-ins: within-arm Online Task-Specific Playbook with 2×2 Pose–Hotspot Routing &amp; NegativeMemory (left) and offline Harness-Level Skill Evolution via 3.1 Induce Skill Diff (ΔK) → 3.2 Audit &amp; Replay → 3.3 Promote &amp; Lock (right)."
+              data-title-zh="Main Figure 2 (v28) · 三尺度闭环、算子路由与技能进化架构"
+              data-cap-zh="上方为序列级进化闭环：经由四服务器 MCP 工具总线（Prior &amp; Mask、Design &amp; Edit、Dev Folding、Lineage &amp; Ledger MCP）协同单亲局部算子（RFD4、SolubleMPNN、LLM）与跨谱系重组（Crossover、Transfer、Restructure），经 Parent vs. Child Δm 评估与 balanced_rank_v1 晋升；下方双放大视图分别展开臂内在线 Playbook（2×2 姿态–热点路由与 NegativeMemory，左）及离线框架级技能进化（3.1 归纳 ΔK → 3.2 审计回放 → 3.3 晋升锁定，右）。"
+              alt="NanoBuddy Main Figure 2 v28 architecture showing Sequence-Level Evolution with Single-Parent Local and Cross-Lineage Recombination operators over a 4-server MCP tool bus, and two bottom zoom-ins detailing Online Task-Specific Playbook (2x2 Pose-Hotspot Routing and NegativeMemory) and Offline Harness-Level Skill Evolution (Induce Skill Diff, Audit and Replay, Promote and Lock)."
             />
             <span class="zoom-hint"><span class="l-en">Click to zoom ⤢</span><span class="l-zh">点击放大 ⤢</span></span>
           </div>
@@ -1055,17 +1117,16 @@
               <div class="cap-tile">
                 <div class="cap-tile-head">
                   <span class="ic-box sm c-green"><svg class="ic-sm" aria-hidden="true"><use href="#ic-branch"/></svg></span>
-                  <span><span class="l-en">1 · Sequence Loop (Per Step)</span><span class="l-zh">1 · 序列级闭环（单步）</span></span>
+                  <span><span class="l-en">1 · Sequence-Level Evolution</span><span class="l-zh">1 · 序列级进化</span></span>
                 </div>
                 <div class="tok-row">
-                  <span class="tok hi-slate"><span class="l-en">MCP Tool Layer</span><span class="l-zh">MCP 工具层</span></span>
-                  <span class="tok hi-green">RFD4 / MPNN / LLM</span>
-                  <span class="tok">DAG</span>
+                  <span class="tok hi-green"><span class="l-en">Local: RFD4 · MPNN · LLM</span><span class="l-zh">单亲局部：RFD4 · MPNN · LLM</span></span>
+                  <span class="tok hi-slate"><span class="l-en">Recomb.: Crossover · Transfer · Restructure</span><span class="l-zh">跨谱系：Crossover · Transfer · Restructure</span></span>
                 </div>
                 <div class="flow-line">
-                  <span class="l-en">CDR Edit</span><span class="l-zh">CDR 编辑</span>
+                  <span class="l-en">4-Server MCP Bus</span><span class="l-zh">4-Server MCP 总线</span>
                   <span class="flow-sep">→</span>
-                  <span class="l-en">Dev Gate</span><span class="l-zh">分层门控</span>
+                  <span>Parent vs. Child Δm</span>
                   <span class="flow-sep">→</span>
                   <code>balanced_rank_v1</code>
                 </div>
@@ -1074,38 +1135,34 @@
               <div class="cap-tile">
                 <div class="cap-tile-head">
                   <span class="ic-box sm c-indigo"><svg class="ic-sm" aria-hidden="true"><use href="#ic-book"/></svg></span>
-                  <span><span class="l-en">2 · Playbook (Online)</span><span class="l-zh">2 · 任务 Playbook（在线）</span></span>
+                  <span><span class="l-en">2 · Task-Specific Playbook (Online)</span><span class="l-zh">2 · 任务 Playbook（在线）</span></span>
                 </div>
                 <div class="tok-row">
-                  <span class="tok hi-indigo">TaskProfile</span>
-                  <span class="tok"><span class="l-en">Pos &amp; Neg Obs</span><span class="l-zh">正反观察</span></span>
-                  <span class="tok">2×2 Route</span>
+                  <span class="tok hi-indigo">TargetPlaybook (P0 → Pt)</span>
+                  <span class="tok"><span class="l-en">2×2 Pose–Hotspot Routing</span><span class="l-zh">2×2 姿态–热点路由</span></span>
+                  <span class="tok hi-red">NegativeMemory</span>
                 </div>
                 <div class="flow-line">
-                  <span class="l-en">Natural Observations</span><span class="l-zh">正反观察写入</span>
+                  <span>Refine / Shift / Recomb. / Resample</span>
                   <span class="flow-sep">→</span>
-                  <span class="l-en">Versioned Pt</span><span class="l-zh">版本化 Pt</span>
-                  <span class="flow-sep">→</span>
-                  <span class="l-en">Next Wave</span><span class="l-zh">驱动下轮</span>
+                  <span class="l-en">Clash/Seq Risk · Dead Root · Taboo · Drift</span><span class="l-zh">碰撞/序列风险 · 死根 · 禁忌 · 漂移</span>
                 </div>
               </div>
 
               <div class="cap-tile">
                 <div class="cap-tile-head">
                   <span class="ic-box sm c-amber"><svg class="ic-sm" aria-hidden="true"><use href="#ic-layers"/></svg></span>
-                  <span><span class="l-en">3 · Frozen Skills (Cross-Task)</span><span class="l-zh">3 · 冻结共享技能（跨任务）</span></span>
+                  <span><span class="l-en">3 · Harness-Level Skill Evolution (Offline)</span><span class="l-zh">3 · 框架级技能进化（离线）</span></span>
                 </div>
                 <div class="tok-row">
-                  <span class="tok hi-amber">Frozen Kt</span>
-                  <span class="tok">read_skill</span>
-                  <span class="tok">Zero-Leak</span>
+                  <span class="tok hi-amber"><span class="l-en">3.1 Induce Skill Diff (ΔK)</span><span class="l-zh">3.1 归纳技能差异 (ΔK)</span></span>
+                  <span class="tok"><span class="l-en">3.2 Audit &amp; Replay</span><span class="l-zh">3.2 审计回放</span></span>
+                  <span class="tok hi-green"><span class="l-en">3.3 Promote &amp; Lock</span><span class="l-zh">3.3 晋升锁定</span></span>
                 </div>
                 <div class="flow-line">
-                  <span class="l-en">Locked In-Run</span><span class="l-zh">评测期锁定</span>
+                  <span class="l-en">Zero held-out leak · ≥2 targets</span><span class="l-zh">零留出泄漏 · ≥2 靶点</span>
                   <span class="flow-sep">→</span>
-                  <span class="l-en">Offline Audit</span><span class="l-zh">离线回放审计</span>
-                  <span class="flow-sep">→</span>
-                  <code>Kt+1</code>
+                  <span><code>Kt+1</code> <span class="l-en">frozen via</span><span class="l-zh">锁定经</span> <code>read_skill</code></span>
                 </div>
               </div>
             </div>
@@ -2110,6 +2167,129 @@
             </article>
           </div>
         </div>
+
+        <!-- Featured GFP Hero Case Trajectory Analysis (v3) -->
+        <figure id="hero-case" class="paper-fig-card" style="margin-top:24px;">
+          <div class="paper-fig-head">
+            <strong>
+              <span class="l-en">GFP Hero Case Trajectory Analysis · Branching VHH Lineage Search &amp; Multi-Gate Rescue</span>
+              <span class="l-zh">GFP 典型案例轨迹剖析 · 分支谱系搜索与多门控救援实录</span>
+            </strong>
+            <div class="fig-links">
+              <a href="fig-gfp-hero-lineage.svg?v=3" target="_blank" rel="noopener"><span class="l-en">Vector SVG ↗</span><span class="l-zh">矢量 SVG ↗</span></a>
+              <a href="fig-gfp-hero-lineage.png?v=3" target="_blank" rel="noopener"><span class="l-en">High-Res PNG ↗</span><span class="l-zh">高清 PNG ↗</span></a>
+            </div>
+          </div>
+          <div class="fig-stage">
+            <img
+              class="zoomable"
+              src="fig-gfp-hero-lineage.png?v=3"
+              width="4000"
+              height="2400"
+              loading="lazy"
+              data-title-en="GFP Hero Case Trajectory Analysis · Branching VHH Lineage Search &amp; Multi-Gate Rescue"
+              data-cap-en="End-to-end continuous W1–W13 campaign trajectory from the shared 20-seed pool: (a) Branching VHH lineage search rescuing Root A (W1-s08 → W2-s05 → W8-s02) and Root B (W1-s17 → W7-s03 → W11-s03, climbing to 0.8401 clean peak) alongside the ESMFold2 multi-gate frontier; (b) Playbook V5 dead-root pruning of W1-s07 (0/13) and W1-s11 (0/10) plus multi-gate pose and developability guardrails on W9 and W10; (c) Agent-guided residue-level CDR evolution (1-aa T29V fix, 8-aa MPNN lock, CDR3 19→17 aa compaction) and 3× Top-4 portfolio endgame."
+              data-title-zh="GFP 典型案例轨迹剖析 · 分支谱系搜索与多门控救援实录"
+              data-cap-zh="从共享 20 条初代池出发的连续 W1–W13 完整轨迹剖析：(a) 分支谱系并行救援 Root A（W1-s08 → W2-s05 → W8-s02）与 Root B（W1-s17 → W7-s03 → W11-s03，攀升至 0.8401 清洁峰值）及 ESMFold2 多门控前沿；(b) Playbook V5 剪除死根 W1-s07（0/13）与 W1-s11（0/10），以及 W9 重组姿态漂移与 W10 高分瑕疵的五门控拦截；(c) 智能体驱动的残基级 CDR 演化（单点 T29V 修复、8 残基 MPNN 锁环、CDR3 19→17 aa 紧缩）与 3× Top-4 终局组合。"
+              alt="Three-panel GFP Hero Case trajectory analysis tracing the continuous W1 to W13 campaign from the shared 20-seed pool: Panel a branching dual-lineage rescue to 0.8401 clean peak and ESMFold2 multi-gate frontier; Panel b Playbook V5 dead-root pruning and W9/W10 multi-gate guardrails; Panel c agent-guided residue-level CDR evolution and 3x Top-4 portfolio endgame."
+            />
+            <span class="zoom-hint"><span class="l-en">Click to zoom ⤢</span><span class="l-zh">点击放大 ⤢</span></span>
+          </div>
+          <!-- Attached 3-Column Scannable Bilingual Mechanistic Breakdown -->
+          <figcaption class="cap-bento">
+            <div class="analysis-grid-3">
+              <article class="analysis-card tone-green">
+                <div class="ac-head">
+                  <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-git"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-green"><span class="l-en">Dual-Lineage Rescue</span><span class="l-zh">双谱系救援</span></span>
+                    <h4>
+                      <span class="l-en">a · Dual-Lineage Rescue &amp; Peak Convergence</span>
+                      <span class="l-zh">a · 双谱系救援与峰值收敛</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en">Two independent winning roots:</span><span class="l-zh">双赢谱系并行演进：</span></strong>
+                    <span class="l-en">Branches the shared 20-seed pool along <strong>Root A</strong> (<code>W1-s08 → W2-s05 → W8-s02</code>, <code>0.8038</code> &amp; <code>0.8009</code>) and <strong>Root B</strong> (<code>W1-s17 → W7-s03 → W11-s03</code>, climbing <strong><code>+0.302</code></strong> from <code>0.538</code> to peak clean <strong><code>0.8401</code></strong>, <code>ipTM 0.923</code>, <code>pLDDT 0.944</code>).</span>
+                    <span class="l-zh">从共享 20 条初代池并行分化出 <strong>Root A</strong>（<code>W1-s08 → W2-s05 → W8-s02</code>，<code>0.8038</code> 与 <code>0.8009</code>）与 <strong>Root B</strong>（<code>W1-s17 → W7-s03 → W11-s03</code>，由 <code>0.538</code> 跃升 <strong><code>+0.302</code></strong> 至清洁峰值 <strong><code>0.8401</code></strong>，<code>ipTM 0.923</code>、<code>pLDDT 0.944</code>）。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en">Loop &amp; interface rescue:</span><span class="l-zh">环自洽与表位救援：</span></strong>
+                    <span class="l-en">Tightens Root B's failing <code>CDR1</code> from <code>2.57 Å → 1.89 Å →</code> <strong><code>0.57 Å</code></strong> (<code>−2.01 Å</code>) and <code>CDR3</code> from <code>1.16 Å →</code> <strong><code>0.31 Å</code></strong> (<code>−0.85 Å</code>) with <code>3/3</code> hotspots and <code>0</code> clashes.</span>
+                    <span class="l-zh">将 Root B 失洽的 <code>CDR1</code> 从 <code>2.57 Å → 1.89 Å →</code> <strong><code>0.57 Å</code></strong>（<code>−2.01 Å</code>）、<code>CDR3</code> 从 <code>1.16 Å →</code> <strong><code>0.31 Å</code></strong>（<code>−0.85 Å</code>）全面锁紧，保持 <code>3/3</code> 热点与 <code>0</code> 碰撞。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-green">Peak 0.8401</span>
+                  <span class="tok hi-green">CDR1 −2.01 Å</span>
+                  <span class="tok">3/3 HS · 0 Clash</span>
+                </div>
+              </article>
+
+              <article class="analysis-card tone-amber">
+                <div class="ac-head">
+                  <span class="ic-box c-amber"><svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-amber"><span class="l-en">Negative Memory &amp; Gates</span><span class="l-zh">负向记忆与防线</span></span>
+                    <h4>
+                      <span class="l-en">b · Dead-Root Pruning &amp; Multi-Gate Guardrails</span>
+                      <span class="l-zh">b · 死根剪枝与多门控防线</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en">Playbook V5 dead-root pivot:</span><span class="l-zh">Playbook V5 死根转向：</span></strong>
+                    <span class="l-en">After <code>W3 / W5 / W6</code> all failed on weak root <code>W1-s07</code> (<code>0/13</code> clean, Pose <code>+9–49 Å</code>), Playbook V5 pruned <code>W1-s07</code> (and <code>W1-s11</code>, <code>0/10</code>) and pivoted budget to clean 3-hotspot root <code>W1-s17</code>.</span>
+                    <span class="l-zh">在 <code>W3 / W5 / W6</code> 于弱根 <code>W1-s07</code> 连续失利（<code>0/13</code> 清洁，姿态漂移 <code>+9–49 Å</code>）后，Playbook V5 剪除 <code>W1-s07</code>（及 <code>0/10</code> 的 <code>W1-s11</code>），将预算转向三热点洁净根 <code>W1-s17</code>。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en">Pose &amp; developability guards:</span><span class="l-zh">姿态与成药性防线：</span></strong>
+                    <span class="l-en"><code>W9</code> cross-lineage recombination (<code>s17 × W2-s05</code>) lifted <code>+0.213 ipSAE</code> (<code>4/5</code> 3-gate clean) while 5-gate pose checking excluded its <code>+46 Å</code> drift from Top-4; <code>W10</code> caught high-raw <code>W10-s03 (0.807)</code> for sequence liability (<code>keep_parent</code> preserved clean <code>W2-s05</code>).</span>
+                    <span class="l-zh"><code>W9</code> 跨谱系重组（<code>s17 × W2-s05</code>）带来 <code>+0.213 ipSAE</code>（<code>4/5</code> 三门控清洁），但五门控姿态校验挡下了其 <code>+46 Å</code> 漂移；<code>W10</code> 拦截高分带瑕疵的 <code>W10-s03 (0.807)</code>，以 <code>keep_parent</code> 保住洁净的 <code>W2-s05</code>。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-red">0/13 Pruned</span>
+                  <span class="tok hi-amber">W9 +0.213</span>
+                  <span class="tok">W10 0.807 Gated</span>
+                </div>
+              </article>
+
+              <article class="analysis-card tone-indigo">
+                <div class="ac-head">
+                  <span class="ic-box c-indigo"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-indigo"><span class="l-en">Residue-Level Edits</span><span class="l-zh">残基级演化</span></span>
+                    <h4>
+                      <span class="l-en">c · Agent-Guided Residue-Level CDR Evolution</span>
+                      <span class="l-zh">c · 智能体驱动的残基级 CDR 演化</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en">Root A (<code>W1-s08 → W2-s05 → W8-s02</code>):</span><span class="l-zh">Root A（<code>W1-s08 → W2-s05 → W8-s02</code>）：</span></strong>
+                    <span class="l-en">Surgical 1-aa <strong><code>T29V</code></strong> knockout (<code>llm_repair</code>) eliminates the <code>N27-F28-T29</code> CDR1 N-glyc motif while keeping <code>0.70 Å</code> pose intact (<code>0.8038</code>, <code>5/5</code> clean), then <code>rfd4_all_cdrs</code> remodels CDR1–3 (<code>16→15 aa</code>) to lift <code>ipTM 0.897</code> / <code>pLDDT 0.928</code>.</span>
+                    <span class="l-zh">单残基 <strong><code>T29V</code></strong> 外科级修复（<code>llm_repair</code>）精准消除 <code>N27-F28-T29</code> 糖基化位点并保持 <code>0.70 Å</code> 姿态（<code>0.8038</code>、<code>5/5</code> 清洁），随后 <code>rfd4_all_cdrs</code> 重塑 CDR1–3（<code>16→15 aa</code>）推升至 <code>ipTM 0.897</code> / <code>pLDDT 0.928</code>。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en">Root B (<code>W1-s17 → W7-s03 → W11-s03</code>):</span><span class="l-zh">Root B（<code>W1-s17 → W7-s03 → W11-s03</code>）：</span></strong>
+                    <span class="l-en">8-aa <code>solublempnn_polish</code> locks <code>CDR1</code> (<code>2.57 → 1.89 Å</code>), then <code>rfd4_all_cdrs</code> compacts <code>CDR3</code> (<code>19→17 aa</code>) into the <strong><code>0.8401</code></strong> global clean peak.</span>
+                    <span class="l-zh">8 残基 <code>solublempnn_polish</code> 率先锁紧 <code>CDR1</code>（<code>2.57 → 1.89 Å</code>），随后 <code>rfd4_all_cdrs</code> 将 <code>CDR3</code> 由 <code>19→17 aa</code> 紧缩，登顶全局 <strong><code>0.8401</code></strong> 清洁峰值。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-indigo">T29V 1-aa</span>
+                  <span class="tok hi-slate">8-aa MPNN</span>
+                  <span class="tok">CDR3 19→17 aa</span>
+                </div>
+              </article>
+            </div>
+          </figcaption>
+        </figure>
 
         <!-- 4-Panel GFP Deep Exploration Figure -->
         <figure class="paper-fig-card" style="margin-top:22px;">
