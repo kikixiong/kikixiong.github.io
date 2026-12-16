@@ -2381,39 +2381,39 @@ dialog::backdrop {
         </div>
         <figure class="paper-fig-card" id="architecture-figure">
           <div class="paper-fig-head">
-            <span><strong>系统总览：任务隔离、等预算闭环迭代与留出验证防火墙</strong></span>
+            <span><strong>系统总览：三尺度闭环进化架构与统一 MCP 工具总线</strong></span>
             <a href="fig2-architecture.png" target="_blank" rel="noopener">查看原图 ↗</a>
           </div>
           <img
             src="fig2-architecture.png"
-            width="1586"
-            height="992"
+            width="1344"
+            height="756"
             loading="eager"
-            alt="NanoBuddy 等预算闭环架构图：左侧为完整构建体与 t=0 FR|CDR 边界扫描及 Task A/B 先验隔离，中间顺时针展示生成、评估、在线 TargetPlaybook 与 NegativeMemory 分析、多算子编辑与跨谱系重组（Crossover / Transfer / Restructure）、同批复评与晋级/剪枝循环，右侧为多样性上限冻结与 heldout_v4 三模型独立终评。"
+            alt="NanoBuddy 三尺度闭环架构图（v24）：上方为序列级进化闭环（Prior Gate & CDR Edit、可选经审计 Recombination、Tiered Dev Eval、Lineage & Pool），中层横向集成 MCP 工具总线（Prior & Mask、Design & Edit、Dev Folding、Lineage & Ledger）并挂接 NanoBuddy Harness；底部左右镜像投影放大展示 2. Task-Specific Playbook（单靶点在线）与 3. Harness-Level Skill Evolution（跨任务离线 3.1→3.2→3.3）。"
           />
           <figcaption class="paper-fig-cap">
             <ul class="paper-fig-list">
-              <li><strong>左（A）完整构建体与输入隔离：</strong>全部采用无截断完整抗原结构，消耗 GPU 名额前先做 <code>t=0</code> <code>FR|CDR</code> 边界 N-糖基化风险扫描；Task A 锁定亲本 FR 隐藏 CDR 与姿态，Task B 屏蔽全部同靶点结合子。</li>
-              <li><strong>中（B）等预算闭环环路：</strong>同批 <code>ESMFold2</code> 复评叠加上游结构保真与成药性门控；<code>Analyzer</code> 仅从当前实验臂历史更新零泄漏在线 <code>TargetPlaybook</code>（2×2 姿态–热点路由）和 <code>NegativeMemory</code> 失败剪枝；<code>Editor &amp; Recombination</code> 除局部 CDR 编辑外，结合姿态门控 <strong>Crossover</strong>（双亲交叉）并借鉴 <a href="#se-agent-inspiration">SE-Agent（arXiv:2508.02085）</a> 拓展 <strong>Transfer</strong>（跨谱系经验迁移）与 <strong>Restructure</strong>（全池诊断重构）；中心同步维护含交叉、迁移与剪枝/重构标记的谱系 DAG 及多指标收敛示意。</li>
-              <li><strong>右（C）留出防火墙（<code>heldout_v4</code>）：</strong>按根多样性上限冻结 Top-K 提名，零反馈回流，独立跑 <code>ESMFold2+Ant-MSA</code>、<code>AlphaFold 3+Dual-MSA</code> 与 <code>OpenDDE+Ant-MSA</code> 三路正交终评。</li>
+              <li><strong>① 序列级进化闭环（上方全宽 · 单步候选尺度）：</strong>顺时针串联 <code>Prior Gate &amp; CDR Edit</code>（Task A/B 先验掩码与 <code>RFD4 / SolubleMPNN / LLM</code>）、可选经审计的 <code>Recombination</code>（<code>Crossover / Transfer / Restructure</code>）、<code>Tiered Dev Eval</code>（<code>ESMFold2 Dev</code>、<code>Boltz-2</code> 门控与亲子同批复评 <code>Δm</code>）及 <code>Lineage &amp; Pool</code>（不可变谱系 DAG 与规则冻结提名 <code>balanced_rank_v1</code>）；中间由 <code>NanoBuddy Harness</code> 经统一横向 <strong>MCP 工具总线</strong>（<code>Prior &amp; Mask</code>、<code>Design &amp; Edit</code>、<code>Dev Folding</code>、<code>Lineage &amp; Ledger</code>）调度执行，留出多预测器复评严格隔离在环外。</li>
+              <li><strong>② 任务专属 Playbook（左下投影放大 · 单靶点在线）：</strong>仅从当前实验臂开发轨迹在线更新 <code>TargetPlaybook</code>（<code>P0 → P1 → Pt</code>）、<code>2×2 Pose–Hotspot</code> 路由与 <code>NegativeMemory (N1–N6)</code>，与运行前静态 <code>TaskProfile</code> 严格分离。</li>
+              <li><strong>③ Harness 级技能进化（右下投影放大 · 跨任务离线）：</strong>共享技能 <code>Kt</code> 在单次任务内固定调用（<code>read_skill</code>），仅在跨任务离线阶段经 <code>3.1 Induce</code> → <code>3.2 Audit &amp; Replay</code>（零泄漏、跨 ≥2 靶点复测）→ <code>3.3 Promote</code>（<code>Kt+1 ← K't</code>）晋升并更新历史洞察 <code>L / V</code>。</li>
             </ul>
           </figcaption>
         </figure>
         <div class="paper-overview-grid">
           <figure class="paper-fig-card" id="motivation-figure">
             <div class="paper-fig-head">
-              <span><strong>研究动机：为什么从头设计 VHH 不容易</strong></span>
+              <span><strong>研究动机：单域 VHH 设计难点与三尺度闭环对比</strong></span>
               <a href="fig1-teaser.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </div>
             <img
               src="fig1-teaser.png"
-              width="1086"
-              height="1448"
+              width="864"
+              height="1152"
               loading="lazy"
-              alt="纳米抗体从头设计动机对比图：上方对比 IgG 平面表位与 VHH 延长 CDR3 伸入凹槽的难点，中部对比三类常见方法的局限，下方概括 NanoBuddy 的对应设计。"
+              alt="纳米抗体从头设计动机对比图（v8）：上方具象对比 IgG 平面结合、VHH 延长 CDR3 伸入窄槽与单点改动导致折叠完好但结合失效的结构敏感性；下方对比固定骨架突变、开环采样与单代理漂移三种旧范式，以及 NanoBuddy 三尺度闭环的具象实现。"
             />
             <figcaption class="paper-fig-cap">
-              VHH 只有常规抗体约十分之一大小，主要靠一根较长的 CDR3 环伸进抗原凹槽结合。局部只改一两个残基，常出现自身折叠还很稳、结合位置却偏移的情况；图下方对比了三种常见做法的短板与 NanoBuddy 的对应设计。
+              <strong>(a)</strong> VHH 仅约常规 IgG 的十分之一，依赖细长 CDR3 探入窄槽；极小的 CDR3 改动常保持 β-桶折叠完好却直接破坏口袋结合。<strong>(b)</strong> 对比固定骨架先验泄漏、开环无反馈采样与单代理假姿态漂移三类短板，NanoBuddy 以 ① 序列进化（含剪枝与亲子同批复评）、② 在线 Playbook 与 ③ 跨任务技能协同将初始种子稳定推进至口袋结合态，并经双任务掩码与规则冻结列表送入独立盲评。
             </figcaption>
           </figure>
           <div class="paper-overview-copy">
