@@ -1,0 +1,469 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" width="1440" height="760" fill="#152D28">
+  <defs>
+    <style>
+      text {
+        font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .mono {
+        font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+      .title { font-size: 20.5px; font-weight: 700; letter-spacing: -0.35px; fill: #152D28; }
+      .subtitle { font-size: 12.2px; font-weight: 450; fill: #536B65; }
+      .stage-title { font-size: 14px; font-weight: 700; fill: #152D28; letter-spacing: -0.15px; }
+      .stage-sub { font-size: 10.6px; font-weight: 500; fill: #58706A; }
+      .card-title { font-size: 12.3px; font-weight: 700; }
+      .card-body { font-size: 10.9px; font-weight: 450; fill: #2E4842; }
+      .card-goal { font-size: 10.7px; font-weight: 550; fill: #29453F; }
+      .box-title { font-size: 11.1px; font-weight: 700; }
+      .box-sub { font-size: 9.7px; font-weight: 500; }
+      .pill-txt { font-size: 9.8px; font-weight: 700; }
+      .kicker { font-size: 9.6px; font-weight: 700; letter-spacing: 0.5px; }
+      .phase-title { font-size: 13px; font-weight: 700; fill: #152D28; }
+      .phase-sub { font-size: 10.7px; font-weight: 480; fill: #3E5953; }
+    </style>
+
+    <!-- Soft drop shadow for elevated cards & flywheel banner -->
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#152D28" flood-opacity="0.055"/>
+    </filter>
+    <filter id="pill-shadow" x="-3%" y="-12%" width="106%" height="134%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#146451" flood-opacity="0.12"/>
+    </filter>
+
+    <!-- Arrowhead markers -->
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#146451"/>
+    </marker>
+    <marker id="arr-emerald-lg" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
+      <path d="M 1.2 1.8 L 10.4 6 L 1.2 10.2 z" fill="#146451"/>
+    </marker>
+    <marker id="arr-steel" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2E6099"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#B5671B"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#474B94"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6A8079"/>
+    </marker>
+
+    <!-- Subtle gradients -->
+    <linearGradient id="bg-stage1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3FAF6"/>
+      <stop offset="100%" stop-color="#F9FCFA"/>
+    </linearGradient>
+    <linearGradient id="bg-stage2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F9F8"/>
+      <stop offset="100%" stop-color="#FCFDFC"/>
+    </linearGradient>
+    <linearGradient id="bg-stage3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5F5FC"/>
+      <stop offset="100%" stop-color="#FAFAFE"/>
+    </linearGradient>
+    <linearGradient id="bg-flywheel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7F6EE"/>
+      <stop offset="50%" stop-color="#F3FBF7"/>
+      <stop offset="100%" stop-color="#E7F6EE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp White Editorial Canvas -->
+  <rect x="0" y="0" width="1440" height="760" fill="#FFFFFF"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="header">
+    <text x="32" y="36" class="title">NanoBuddy Next Plan: Trajectory-Distilled Recursive Self-Improvement (RSI) Flywheel</text>
+    <text x="32" y="57" class="subtitle">Closing the loop from audited in-context search traces to policy SFT / DPO / RL, operator adaptation, skill promotion, and wet-lab calibration</text>
+
+    <!-- Right Zero-Leak Badge -->
+    <g transform="translate(1224, 20)">
+      <rect x="0" y="0" width="184" height="28" rx="14" fill="#FDF4F3" stroke="#E4B9B4" stroke-width="1.2"/>
+      <g transform="translate(11, 6)" fill="none" stroke="#B53B3B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 1.5 L14 4 V8.2 C14 11.7 11.4 14.3 8 15.5 C4.6 14.3 2 11.7 2 8.2 V4 Z"/>
+        <polyline points="5.5 8.2 7.3 10 10.7 6.4"/>
+      </g>
+      <text x="34" y="17.8" class="mono kicker" fill="#9E2D2D">ZERO HELD-OUT LEAK</text>
+    </g>
+    <line x1="32" y1="70" x2="1408" y2="70" stroke="#DFE8E3" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== STAGE 1: AUDITED TRAJECTORY HARVEST ==================== -->
+  <g id="stage-1">
+    <rect x="32" y="100" width="394" height="458" rx="13" fill="url(#bg-stage1)" stroke="#B7D8C9" stroke-width="1.35" filter="url(#card-shadow)"/>
+    <rect x="33" y="100" width="392" height="4.5" rx="2" fill="#146451"/>
+
+    <!-- Stage 1 Header -->
+    <circle cx="59" cy="128" r="12.5" fill="#146451"/>
+    <text x="59" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="80" y="126" class="stage-title">Audited Trajectory Harvest</text>
+    <text x="80" y="142" class="stage-sub">Zero Held-Out Leak · Multi-Target Campaign Traces</text>
+
+    <!-- Sub-card 1.1: Verified Winning Lineages -->
+    <g transform="translate(46, 156)">
+      <rect x="0" y="0" width="366" height="89" rx="9" fill="#FFFFFF" stroke="#C6DFD3" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="89" rx="2" fill="#146451"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#146451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="4" cy="4" r="2.2"/><circle cx="14" cy="4" r="2.2"/><circle cx="4" cy="14" r="2.2"/>
+        <line x1="4" y1="6.2" x2="4" y2="11.8"/><path d="M14 6.2 C14 10.8 9.2 12.2 6.2 13.4"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#0E4A3C">Verified Winning Lineages</text>
+      <rect x="288" y="8.5" width="66" height="19" rx="9.5" fill="#E3F3EB" stroke="#B7D9C9" stroke-width="0.9"/>
+      <text x="321" y="21.3" text-anchor="middle" class="mono pill-txt" fill="#0E4A3C">5/5 Clean</text>
+      <text x="14" y="41" class="card-body">Multi-gate rescues (<tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">G0 → G2</tspan>): surgical <tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">T29V</tspan> repair,</text>
+      <text x="14" y="56.5" class="card-body"><tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">MPNN</tspan> CDR1 lock &amp; <tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">rfd4_all_cdrs</tspan> peak (<tspan font-weight="700" fill="#0E4A3C">0.840</tspan>).</text>
+      <rect x="14" y="65" width="114" height="17" rx="4.5" fill="#EEF7F2" stroke="#C5DFD2" stroke-width="0.8"/>
+      <text x="71" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#146451">CDR1 2.57→0.57 Å</text>
+      <rect x="134" y="65" width="84" height="17" rx="4.5" fill="#EEF7F2" stroke="#C5DFD2" stroke-width="0.8"/>
+      <text x="176" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#146451">3/3 Hotspots</text>
+      <rect x="224" y="65" width="74" height="17" rx="4.5" fill="#F2F6F4" stroke="#D2DFD8" stroke-width="0.8"/>
+      <text x="261" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#2A4640">0 Clashes</text>
+    </g>
+
+    <!-- Sub-card 1.2: Contrastive Failure & Gated Traces -->
+    <g transform="translate(46, 255)">
+      <rect x="0" y="0" width="366" height="89" rx="9" fill="#FFFFFF" stroke="#E5CFC1" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="89" rx="2" fill="#C25E28"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#C25E28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 2 L15 14 H2 Z"/><line x1="8.5" y1="6.5" x2="8.5" y2="10"/><circle cx="8.5" cy="12.2" r="0.6" fill="#C25E28"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#8C3B14">Contrastive Failure &amp; Gated Traces</text>
+      <rect x="284" y="8.5" width="70" height="19" rx="9.5" fill="#FDF1E8" stroke="#E6C3AA" stroke-width="0.9"/>
+      <text x="319" y="21.3" text-anchor="middle" class="mono pill-txt" fill="#9A4315">(v⁺, v⁻)</text>
+      <text x="14" y="41" class="card-body"><tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">keep_parent</tspan> rollbacks, <tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">0/13</tspan> dead-root pivots, pose-drift</text>
+      <text x="14" y="56.5" class="card-body">&amp; liability catches → natural <tspan font-weight="700" fill="#8C3B14">(winner v⁺, rejected v⁻)</tspan> pairs.</text>
+      <rect x="14" y="65" width="98" height="17" rx="4.5" fill="#FCF3EE" stroke="#E8C9B7" stroke-width="0.8"/>
+      <text x="63" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#9A4315">0/13 Dead-Root</text>
+      <rect x="118" y="65" width="94" height="17" rx="4.5" fill="#FCF3EE" stroke="#E8C9B7" stroke-width="0.8"/>
+      <text x="165" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#9A4315">Pose +46 Å Cut</text>
+      <rect x="218" y="65" width="88" height="17" rx="4.5" fill="#FDF3F3" stroke="#E6C0C0" stroke-width="0.8"/>
+      <text x="262" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#9E2D2D">Liab. Caught</text>
+    </g>
+
+    <!-- Sub-card 1.3: Decision & Memory Logs -->
+    <g transform="translate(46, 354)">
+      <rect x="0" y="0" width="366" height="75" rx="9" fill="#FFFFFF" stroke="#C7D7E8" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="75" rx="2" fill="#2E6099"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#2E6099" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="2" width="12" height="14" rx="2"/><line x1="5.5" y1="6" x2="11.5" y2="6"/><line x1="5.5" y1="9.5" x2="11.5" y2="9.5"/><line x1="5.5" y1="13" x2="9" y2="13"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#1E4470">Decision &amp; Memory Logs</text>
+      <rect x="278" y="8.5" width="76" height="19" rx="9.5" fill="#EAF1FA" stroke="#C1D5EB" stroke-width="0.9"/>
+      <text x="316" y="21.3" text-anchor="middle" class="mono pill-txt" fill="#234A78">DAG Ledger</text>
+      <text x="14" y="42" class="mono" font-size="10.3" font-weight="600" fill="#1D3E63">(State, Playbook P<tspan dy="2.2" font-size="7.6">t</tspan><tspan dy="-2.2">, Skill K</tspan><tspan dy="2.2" font-size="7.6">t</tspan><tspan dy="-2.2">, Action a, Δm)</tspan></text>
+      <text x="14" y="60" class="card-body">Immutable lineage DAG provenance &amp; operator routing history.</text>
+    </g>
+
+    <!-- Curated Filter Gate -->
+    <g transform="translate(46, 440)">
+      <rect x="0" y="0" width="366" height="104" rx="9" fill="#E8F5EE" stroke="#146451" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <g transform="translate(12, 10)" fill="none" stroke="#146451" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="1.5 2.5 14.5 2.5 9.5 8.5 9.5 13.5 6.5 12 6.5 8.5 1.5 2.5"/>
+      </g>
+      <text x="33" y="21.5" class="card-title" fill="#0E4A3C">Strict Curated Harvest Gate</text>
+
+      <!-- 3 Filter Criteria Pills -->
+      <rect x="12" y="30" width="118" height="19" rx="9.5" fill="#FFFFFF" stroke="#B7D9C9" stroke-width="0.9"/>
+      <text x="71" y="42.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#146451">Zero Held-Out Leak</text>
+      <rect x="136" y="30" width="102" height="19" rx="9.5" fill="#FFFFFF" stroke="#B7D9C9" stroke-width="0.9"/>
+      <text x="187" y="42.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#146451">Multi-Gate Clean</text>
+      <rect x="244" y="30" width="110" height="19" rx="9.5" fill="#FFFFFF" stroke="#B7D9C9" stroke-width="0.9"/>
+      <text x="299" y="42.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#146451">Seq / Root Dedup</text>
+
+      <line x1="183" y1="52" x2="183" y2="66" stroke="#146451" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+
+      <!-- 3 Emitted Datasets -->
+      <rect x="12" y="72" width="96" height="23" rx="6" fill="#146451"/>
+      <text x="60" y="86.8" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#FFFFFF">SFT Traces</text>
+      <rect x="115" y="72" width="118" height="23" rx="6" fill="#2E6099"/>
+      <text x="174" y="86.8" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#FFFFFF">Pref. Pairs (v⁺/v⁻)</text>
+      <rect x="240" y="72" width="114" height="23" rx="6" fill="#B5671B"/>
+      <text x="297" y="86.8" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#FFFFFF">Verifiable Rewards</text>
+    </g>
+  </g>
+
+  <!-- ==================== CONNECTOR BUS: STAGE 1 -> STAGE 2 (Clean Gutter) ==================== -->
+  <g id="bus-1-to-2">
+    <line x1="426" y1="330" x2="446" y2="330" stroke="#146451" stroke-width="2.1"/>
+    <line x1="446" y1="230" x2="446" y2="492" stroke="#146451" stroke-width="2.1" stroke-linecap="round"/>
+    <line x1="446" y1="230" x2="465" y2="230" stroke="#146451" stroke-width="2" marker-end="url(#arr-emerald)"/>
+    <line x1="446" y1="372" x2="465" y2="372" stroke="#2E6099" stroke-width="2" marker-end="url(#arr-steel)"/>
+    <line x1="446" y1="492" x2="465" y2="492" stroke="#B5671B" stroke-width="2" marker-end="url(#arr-amber)"/>
+  </g>
+
+  <!-- ==================== STAGE 2: MULTI-LEVEL RSI DISTILLATION & POLICY TRAINING ==================== -->
+  <g id="stage-2">
+    <rect x="468" y="100" width="520" height="458" rx="13" fill="url(#bg-stage2)" stroke="#C6D6CE" stroke-width="1.35" filter="url(#card-shadow)"/>
+    <rect x="469" y="100" width="518" height="4.5" rx="2" fill="#152D28"/>
+
+    <!-- Stage 2 Header -->
+    <circle cx="495" cy="128" r="12.5" fill="#152D28"/>
+    <text x="495" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="516" y="126" class="stage-title">Multi-Level RSI Distillation &amp; Policy Training</text>
+    <text x="516" y="142" class="stage-sub">Three Co-Evolving Scales: Policy Weights · Domain Sequence Editors · Audited Skills</text>
+
+    <!-- TRACK 2A: Agent Policy RSI (Emerald) -->
+    <g transform="translate(483, 156)">
+      <rect x="0" y="0" width="490" height="147" rx="10" fill="#F2FAF6" stroke="#A6D0BE" stroke-width="1.25"/>
+      <rect x="12" y="10" width="66" height="19" rx="9.5" fill="#146451"/>
+      <text x="45" y="22.8" text-anchor="middle" class="mono" font-size="9.3" font-weight="700" fill="#FFFFFF">TRACK 2A</text>
+      <text x="86" y="23.5" class="card-title" fill="#0E4A3C">Agent Policy RSI (<tspan class="mono" font-size="11.6">π<tspan dy="2.2" font-size="8">θ</tspan><tspan dy="-2.2"> → π</tspan><tspan dy="2.2" font-size="8">θ+1</tspan><tspan dy="-2.2"></tspan></tspan>)</text>
+      <rect x="382" y="10" width="96" height="19" rx="9.5" fill="#FFFFFF" stroke="#B7D8C9" stroke-width="0.9"/>
+      <text x="430" y="22.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#146451">Weight Evolution</text>
+
+      <!-- 3-Step Pipeline -->
+      <g transform="translate(12, 37)">
+        <rect x="0" y="0" width="132" height="41" rx="7" fill="#FFFFFF" stroke="#B7D8C9" stroke-width="1.1"/>
+        <text x="66" y="16.5" text-anchor="middle" class="box-title" fill="#0E4A3C">Trajectory SFT</text>
+        <text x="66" y="31.5" text-anchor="middle" class="box-sub" fill="#4E6761">Diagnose → Route → Fix</text>
+
+        <line x1="132" y1="20.5" x2="150" y2="20.5" stroke="#146451" stroke-width="1.7" marker-end="url(#arr-emerald)"/>
+
+        <rect x="153" y="0" width="138" height="41" rx="7" fill="#FFFFFF" stroke="#B7D8C9" stroke-width="1.1"/>
+        <text x="222" y="16.5" text-anchor="middle" class="box-title" fill="#0E4A3C">Contrastive DPO</text>
+        <text x="222" y="31.5" text-anchor="middle" class="box-sub" fill="#4E6761">Win v⁺ vs. Rollback v⁻</text>
+
+        <line x1="291" y1="20.5" x2="309" y2="20.5" stroke="#146451" stroke-width="1.7" marker-end="url(#arr-emerald)"/>
+
+        <rect x="312" y="0" width="154" height="41" rx="7" fill="#E3F4EC" stroke="#146451" stroke-width="1.25"/>
+        <text x="389" y="16.5" text-anchor="middle" class="box-title" fill="#0E4A3C">Verifiable RL (GRPO/RFT)</text>
+        <text x="389" y="31.5" text-anchor="middle" class="box-sub" fill="#145A49">Multi-Step Rescue Policy</text>
+      </g>
+
+      <!-- Verifier Reward Bar -->
+      <g transform="translate(12, 87)">
+        <rect x="0" y="0" width="466" height="27" rx="6" fill="#FFFFFF" stroke="#C5DFD2" stroke-width="1"/>
+        <rect x="6" y="4.5" width="90" height="18" rx="4" fill="#E3F3EB"/>
+        <text x="51" y="16.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#0E4A3C">VERIFIER REWARD</text>
+        <text x="103" y="16.8" class="mono" font-size="9.8" font-weight="600" fill="#1E463C">ipSAE · ipTM · pLDDT · Pose/CDR RMSD · ΔSASA · 0-Liab</text>
+      </g>
+
+      <text x="14" y="134" class="card-goal"><tspan font-weight="700" fill="#0E4A3C">Goal:</tspan> Internalize diagnostic routing &amp; multi-step rescue directly into policy weights.</text>
+    </g>
+
+    <!-- TRACK 2B: Sequence-Operator Adaptation (Steel Blue) -->
+    <g transform="translate(483, 314)">
+      <rect x="0" y="0" width="490" height="112" rx="10" fill="#F2F7FD" stroke="#B6CFE8" stroke-width="1.25"/>
+      <rect x="12" y="10" width="66" height="19" rx="9.5" fill="#2E6099"/>
+      <text x="45" y="22.8" text-anchor="middle" class="mono" font-size="9.3" font-weight="700" fill="#FFFFFF">TRACK 2B</text>
+      <text x="86" y="23.5" class="card-title" fill="#1E4470">Sequence-Operator Adaptation (<tspan class="mono" font-size="11.4">LoRA / DPO</tspan>)</text>
+      <rect x="392" y="10" width="86" height="19" rx="9.5" fill="#FFFFFF" stroke="#BFD5EB" stroke-width="0.9"/>
+      <text x="435" y="22.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#2E6099">CDR Editors</text>
+
+      <!-- 2-Step Pipeline -->
+      <g transform="translate(12, 36)">
+        <rect x="0" y="0" width="222" height="41" rx="7" fill="#FFFFFF" stroke="#BFD5EB" stroke-width="1.1"/>
+        <text x="111" y="16.5" text-anchor="middle" class="box-title" fill="#1E4470">Clean G0→G2 CDR &amp; Packing Traces</text>
+        <text x="111" y="31.5" text-anchor="middle" class="box-sub" fill="#4E6761">T29V repair · MPNN lock · 3-CDR packing</text>
+
+        <line x1="222" y1="20.5" x2="242" y2="20.5" stroke="#2E6099" stroke-width="1.7" marker-end="url(#arr-steel)"/>
+
+        <rect x="245" y="0" width="221" height="41" rx="7" fill="#E6F0FA" stroke="#2E6099" stroke-width="1.2"/>
+        <text x="355.5" y="16.5" text-anchor="middle" class="box-title" fill="#1E4470">Domain Sequence &amp; CDR Editors</text>
+        <text x="355.5" y="31.5" text-anchor="middle" class="box-sub" fill="#295282">Lightweight LoRA / DPO repair adapters</text>
+      </g>
+
+      <text x="14" y="98" class="card-goal"><tspan font-weight="700" fill="#1E4470">Goal:</tspan> Higher per-attempt clean hit rate &amp; lower CDR1–3 loop distortion.</text>
+    </g>
+
+    <!-- TRACK 2C: Harness-Level Skill Promotion (Amber) -->
+    <g transform="translate(483, 437)">
+      <rect x="0" y="0" width="490" height="107" rx="10" fill="#FDF7EE" stroke="#E5C69D" stroke-width="1.25"/>
+      <rect x="12" y="10" width="66" height="19" rx="9.5" fill="#B5671B"/>
+      <text x="45" y="22.8" text-anchor="middle" class="mono" font-size="9.3" font-weight="700" fill="#FFFFFF">TRACK 2C</text>
+      <text x="86" y="23.5" class="card-title" fill="#7D440E">Harness-Level Skill Promotion (<tspan class="mono" font-size="11.4">K<tspan dy="2.2" font-size="8">t</tspan><tspan dy="-2.2"> → K</tspan><tspan dy="2.2" font-size="8">t+1</tspan><tspan dy="-2.2"></tspan></tspan>)</text>
+      <rect x="388" y="10" width="90" height="19" rx="9.5" fill="#FFFFFF" stroke="#E5C69D" stroke-width="0.9"/>
+      <text x="433" y="22.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#9E5612">Offline Audit</text>
+
+      <!-- 3-Step Pipeline -->
+      <g transform="translate(12, 36)">
+        <rect x="0" y="0" width="134" height="39" rx="7" fill="#FFFFFF" stroke="#E5C69D" stroke-width="1.1"/>
+        <text x="67" y="16" text-anchor="middle" class="box-title" fill="#7D440E">Induce Diff (ΔK)</text>
+        <text x="67" y="30.5" text-anchor="middle" class="box-sub" fill="#5A6964">Multi-target routing diffs</text>
+
+        <line x1="134" y1="19.5" x2="152" y2="19.5" stroke="#B5671B" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+
+        <rect x="155" y="0" width="152" height="39" rx="7" fill="#FFFFFF" stroke="#E5C69D" stroke-width="1.1"/>
+        <text x="231" y="16" text-anchor="middle" class="box-title" fill="#7D440E">Zero-Leak Replay Audit</text>
+        <text x="231" y="30.5" text-anchor="middle" class="box-sub" fill="#5A6964">≥2 targets · admit / reject</text>
+
+        <line x1="307" y1="19.5" x2="325" y2="19.5" stroke="#B5671B" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+
+        <rect x="328" y="0" width="138" height="39" rx="7" fill="#FAECD8" stroke="#B5671B" stroke-width="1.2"/>
+        <text x="397" y="16" text-anchor="middle" class="box-title" fill="#7D440E">Lock K<tspan dy="2" font-size="7.6">t+1</tspan></text>
+        <text x="397" y="30.5" text-anchor="middle" class="box-sub" fill="#7D440E">Frozen alongside π<tspan dy="2" font-size="7.2">θ+1</tspan></text>
+      </g>
+
+      <text x="14" y="95" class="card-goal"><tspan font-weight="700" fill="#7D440E">Goal:</tspan> Auditable, cross-target routing rules co-promoted alongside updated policy weights.</text>
+    </g>
+  </g>
+
+  <!-- ==================== DISJOINT ZERO-LEAK FIREWALL & BUS 2 -> 3 (Clean Gutter) ==================== -->
+  <g id="firewall-2-to-3">
+    <!-- Firewall Top Tag Sitting Cleanly Above Cards -->
+    <rect x="963" y="76" width="108" height="19" rx="9.5" fill="#FDF3F2" stroke="#D99187" stroke-width="1"/>
+    <text x="1017" y="88.5" text-anchor="middle" class="mono" font-size="8.9" font-weight="700" fill="#A63226">BLIND FIREWALL</text>
+
+    <!-- Vertical Dashed Zero-Leak Barrier -->
+    <line x1="1017" y1="98" x2="1017" y2="558" stroke="#C04A3B" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+    <!-- Collector Spine Cleanly in Gutter (x = 988 .. 1002) Crossing Firewall into Stage 3 (x = 1042) -->
+    <line x1="988" y1="230" x2="1002" y2="230" stroke="#146451" stroke-width="1.9"/>
+    <line x1="988" y1="372" x2="1002" y2="372" stroke="#2E6099" stroke-width="1.9"/>
+    <line x1="988" y1="492" x2="1002" y2="492" stroke="#B5671B" stroke-width="1.9"/>
+    <line x1="1002" y1="230" x2="1002" y2="492" stroke="#474B94" stroke-width="2" stroke-linecap="round"/>
+    <line x1="1002" y1="246" x2="1038" y2="246" stroke="#474B94" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  </g>
+
+  <!-- ==================== STAGE 3: BLIND VERIFICATION & WET-LAB CALIBRATION ==================== -->
+  <g id="stage-3">
+    <rect x="1042" y="100" width="366" height="458" rx="13" fill="url(#bg-stage3)" stroke="#C6C8E8" stroke-width="1.35" filter="url(#card-shadow)"/>
+    <rect x="1043" y="100" width="364" height="4.5" rx="2" fill="#474B94"/>
+
+    <!-- Stage 3 Header -->
+    <circle cx="1069" cy="128" r="12.5" fill="#474B94"/>
+    <text x="1069" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="1090" y="126" class="stage-title">Blind Verification &amp; Wet-Lab Loop</text>
+    <text x="1090" y="142" class="stage-sub">Disjoint Promotion Gate &amp; Assay Calibration</text>
+
+    <!-- Sub-card 3.1: Disjoint Multi-Predictor Firewall -->
+    <g transform="translate(1056, 156)">
+      <rect x="0" y="0" width="338" height="174" rx="9" fill="#FFFFFF" stroke="#C8CAE8" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="174" rx="2" fill="#474B94"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#474B94" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 1.5 L14 4 V8.2 C14 11.7 11.4 14.3 8 15.5 C4.6 14.3 2 11.7 2 8.2 V4 Z"/>
+        <polyline points="5.5 8.2 7.3 10 10.7 6.4"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#2E3272">Disjoint Multi-Predictor Firewall</text>
+      <text x="14" y="39" class="card-body">Blind held-out benchmark panel (strictly unseen in Stage 1–2)</text>
+
+      <!-- 2x2 Predictor Tiles -->
+      <g transform="translate(14, 49)">
+        <rect x="0" y="0" width="150" height="26" rx="6" fill="#F0F1FA" stroke="#CBCDEB" stroke-width="0.95"/>
+        <text x="75" y="16.8" text-anchor="middle" class="mono" font-size="10.4" font-weight="700" fill="#34387A">ESMFold2</text>
+
+        <rect x="160" y="0" width="150" height="26" rx="6" fill="#F0F1FA" stroke="#CBCDEB" stroke-width="0.95"/>
+        <text x="235" y="16.8" text-anchor="middle" class="mono" font-size="10.4" font-weight="700" fill="#34387A">AlphaFold 3</text>
+
+        <rect x="0" y="33" width="150" height="26" rx="6" fill="#EDF3FA" stroke="#C1D5EB" stroke-width="0.95"/>
+        <text x="75" y="49.8" text-anchor="middle" class="mono" font-size="10.4" font-weight="700" fill="#234A78">OpenDDE</text>
+
+        <rect x="160" y="33" width="150" height="26" rx="6" fill="#EDF3FA" stroke="#C1D5EB" stroke-width="0.95"/>
+        <text x="235" y="49.8" text-anchor="middle" class="mono" font-size="10.4" font-weight="700" fill="#234A78">Boltz-2</text>
+      </g>
+
+      <!-- Strict Promotion Gate Box -->
+      <g transform="translate(14, 120)">
+        <rect x="0" y="0" width="310" height="42" rx="7" fill="#EBF7F1" stroke="#146451" stroke-width="1.15"/>
+        <text x="155" y="16.8" text-anchor="middle" class="box-title" fill="#0E4A3C">Promote (<tspan class="mono">π<tspan dy="2" font-size="7.6">θ+1</tspan><tspan dy="-2">, K</tspan><tspan dy="2" font-size="7.6">t+1</tspan><tspan dy="-2"></tspan></tspan>) ONLY on</text>
+        <text x="155" y="32" text-anchor="middle" class="box-sub" fill="#145A49">verified blind multi-target lift (disjoint held-out pass)</text>
+      </g>
+    </g>
+
+    <!-- Downward Connector: Blind Shortlist -> Wet-Lab Assay -->
+    <line x1="1225" y1="330" x2="1225" y2="352" stroke="#B5671B" stroke-width="2" marker-end="url(#arr-amber)"/>
+    <rect x="1237" y="333" width="118" height="17" rx="8.5" fill="#FDF7EE" stroke="#E5C69D" stroke-width="0.9"/>
+    <text x="1296" y="344.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#9A5311">Shortlisted VHHs</text>
+
+    <!-- Sub-card 3.2: Prospective Wet-Lab Assay Loop -->
+    <g transform="translate(1056, 357)">
+      <rect x="0" y="0" width="338" height="187" rx="9" fill="#FFFFFF" stroke="#E5C69D" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="187" rx="2" fill="#B5671B"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#B5671B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 H11 M7.5 2 V6.8 L3.2 13.5 A1.2 1.2 0 0 0 4.2 15.2 H12.8 A1.2 1.2 0 0 0 13.8 13.5 L9.5 6.8 V2"/>
+        <line x1="5.2" y1="11.2" x2="11.8" y2="11.2"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#7D440E">Prospective Wet-Lab Assay Loop</text>
+      <text x="14" y="39" class="card-body">Experimental readouts calibrate structural rewards &amp; priors</text>
+
+      <!-- 3 Assay Readout Rows -->
+      <g transform="translate(14, 49)">
+        <rect x="0" y="0" width="310" height="23" rx="5.5" fill="#FDF7EE" stroke="#ECD4B6" stroke-width="0.85"/>
+        <rect x="4" y="3.5" width="76" height="16" rx="3.5" fill="#B5671B"/>
+        <text x="42" y="14.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#FFFFFF">BLI / SPR</text>
+        <text x="89" y="15" class="card-body" font-size="10.4">Binding Affinity (<tspan class="mono" font-size="9.7" font-weight="600" fill="#152D28">K<tspan dy="2" font-size="7.1">D</tspan><tspan dy="-2">, k</tspan><tspan dy="2" font-size="7.1">on</tspan><tspan dy="-2"> / k</tspan><tspan dy="2" font-size="7.1">off</tspan><tspan dy="-2"></tspan></tspan>)</text>
+
+        <rect x="0" y="28" width="310" height="23" rx="5.5" fill="#FDF7EE" stroke="#ECD4B6" stroke-width="0.85"/>
+        <rect x="4" y="31.5" width="76" height="16" rx="3.5" fill="#2E6099"/>
+        <text x="42" y="42.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#FFFFFF">EXPRESSION</text>
+        <text x="89" y="43" class="card-body" font-size="10.4">Purified VHH Yield &amp; Solubility</text>
+
+        <rect x="0" y="56" width="310" height="23" rx="5.5" fill="#FDF7EE" stroke="#ECD4B6" stroke-width="0.85"/>
+        <rect x="4" y="59.5" width="76" height="16" rx="3.5" fill="#146451"/>
+        <text x="42" y="70.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#FFFFFF">STABILITY</text>
+        <text x="89" y="71" class="card-body" font-size="10.4">Thermal <tspan class="mono" font-size="9.7" font-weight="600" fill="#152D28">T<tspan dy="2" font-size="7.1">m</tspan><tspan dy="-2"></tspan></tspan> &amp; Aggregation Risk</text>
+      </g>
+
+      <!-- Calibration Output Box -->
+      <g transform="translate(14, 136)">
+        <rect x="0" y="0" width="310" height="40" rx="7" fill="#FAF0E2" stroke="#D79E5C" stroke-width="1.1"/>
+        <text x="155" y="16.5" text-anchor="middle" class="box-title" fill="#7D440E">Wet-Lab Calibrated Verifier &amp; Priors</text>
+        <text x="155" y="31" text-anchor="middle" class="box-sub" fill="#7D440E">Closes in-silico-to-reality gap for Gen n+1 campaigns</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== SWEEPING RECURSIVE FLYWHEEL RETURN ARROW ==================== -->
+  <g id="rsi-flywheel">
+    <path d="M 1225 558 V 587 Q 1225 603 1209 603 H 245 Q 229 603 229 587 V 565"
+          fill="none" stroke="#146451" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-emerald-lg)"/>
+
+    <g transform="translate(320, 580)" filter="url(#pill-shadow)">
+      <rect x="0" y="0" width="800" height="46" rx="23" fill="url(#bg-flywheel)" stroke="#146451" stroke-width="1.6"/>
+      <circle cx="26" cy="23" r="14" fill="#146451"/>
+      <g transform="translate(17.5, 14.5)" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.5 7.5 A6 6 0 0 0 3.8 4.8 L2.5 6.2"/>
+        <polyline points="2.5 2.5 2.5 6.2 6.2 6.2"/>
+        <path d="M2.5 9.5 A6 6 0 0 0 13.2 12.2 L14.5 10.8"/>
+        <polyline points="14.5 14.5 14.5 10.8 10.8 10.8"/>
+      </g>
+      <text x="50" y="19.2" class="mono" font-size="11.1" font-weight="700" fill="#0E4A3C" letter-spacing="0.3">RECURSIVE SELF-IMPROVEMENT FLYWHEEL  (Gen n → Gen n+1)</text>
+      <text x="50" y="35.2" font-size="10.9" font-weight="550" fill="#23493F">Promoted (<tspan class="mono" font-size="10.5" font-weight="700" fill="#0E4A3C">π<tspan dy="2" font-size="7.5">θ+1</tspan><tspan dy="-2">, K</tspan><tspan dy="2" font-size="7.5">t+1</tspan><tspan dy="-2"></tspan></tspan>) + Wet-Lab Calibrated Verifier  →  Next-Gen Multi-Target Campaigns  →  Richer Winning Trajectories</text>
+    </g>
+  </g>
+
+  <!-- ==================== 3-PHASE ROADMAP STRIP ==================== -->
+  <g id="roadmap-strip" transform="translate(0, 648)">
+    <!-- Phase 1: Now (Completed) -->
+    <g transform="translate(32, 0)">
+      <rect x="0" y="0" width="440" height="90" rx="10" fill="#F3FAF6" stroke="#B7D8C9" stroke-width="1.2"/>
+      <rect x="0" y="0" width="4.5" height="90" rx="2" fill="#146451"/>
+      <rect x="16" y="12" width="166" height="19" rx="9.5" fill="#146451"/>
+      <text x="99" y="24.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#FFFFFF">PHASE 1 · NOW (COMPLETED)</text>
+      <circle cx="416" cy="21.5" r="9.5" fill="#DFF2E9" stroke="#146451" stroke-width="1.2"/>
+      <polyline points="411.5 21.5 414.6 24.5 420.5 18.5" fill="none" stroke="#146451" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="16" y="51" class="phase-title">Zero-Weight Harness</text>
+      <text x="16" y="71" class="phase-sub">Online Playbook <tspan class="mono" font-size="10.2" font-weight="600" fill="#152D28">P<tspan dy="2" font-size="7.5">t</tspan><tspan dy="-2"></tspan></tspan> + Frozen Skill <tspan class="mono" font-size="10.2" font-weight="600" fill="#152D28">K<tspan dy="2" font-size="7.5">t</tspan><tspan dy="-2"></tspan></tspan> + Multi-Gate Audit</text>
+    </g>
+
+    <line x1="474" y1="45" x2="494" y2="45" stroke="#6A8079" stroke-width="2" marker-end="url(#arr-muted)"/>
+
+    <!-- Phase 2: Next (In Progress) -->
+    <g transform="translate(500, 0)">
+      <rect x="0" y="0" width="440" height="90" rx="10" fill="#F4F5FC" stroke="#C4C7E8" stroke-width="1.2"/>
+      <rect x="0" y="0" width="4.5" height="90" rx="2" fill="#474B94"/>
+      <rect x="16" y="12" width="174" height="19" rx="9.5" fill="#474B94"/>
+      <text x="103" y="24.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#FFFFFF">PHASE 2 · NEXT (IN PROGRESS)</text>
+      <circle cx="416" cy="21.5" r="9.5" fill="#E8E9F8" stroke="#474B94" stroke-width="1.2"/>
+      <circle cx="416" cy="21.5" r="3.8" fill="#474B94"/>
+      <text x="16" y="51" class="phase-title">Trajectory-Distilled RSI</text>
+      <text x="16" y="71" class="phase-sub"><tspan class="mono" font-size="10.2" font-weight="600" fill="#2E3272">SFT / DPO / GRPO</tspan> on Verified Win/Fail DAGs + Cross-Target Skill Audit</text>
+    </g>
+
+    <line x1="942" y1="45" x2="962" y2="45" stroke="#6A8079" stroke-width="2" marker-end="url(#arr-muted)"/>
+
+    <!-- Phase 3: Horizon -->
+    <g transform="translate(968, 0)">
+      <rect x="0" y="0" width="440" height="90" rx="10" fill="#FDF7EE" stroke="#E5C69D" stroke-width="1.2"/>
+      <rect x="0" y="0" width="4.5" height="90" rx="2" fill="#B5671B"/>
+      <rect x="16" y="12" width="124" height="19" rx="9.5" fill="#B5671B"/>
+      <text x="78" y="24.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#FFFFFF">PHASE 3 · HORIZON</text>
+      <circle cx="416" cy="21.5" r="9.5" fill="#FAECD8" stroke="#B5671B" stroke-width="1.2"/>
+      <circle cx="416" cy="21.5" r="4.5" fill="none" stroke="#B5671B" stroke-width="1.5"/>
+      <text x="16" y="51" class="phase-title">Wet-Lab Calibrated VHH Agent</text>
+      <text x="16" y="71" class="phase-sub"><tspan class="mono" font-size="10.2" font-weight="600" fill="#7D440E">BLI / SPR</tspan> Reward Calibration → Autonomous Multi-Target Discovery</text>
+    </g>
+  </g>
+</svg>

@@ -875,6 +875,10 @@
             <span class="l-en">Method &amp; Scope</span>
             <span class="l-zh">方法总结与范围</span>
           </a>
+          <a href="#next-plan">
+            <span class="l-en">Next Plan</span>
+            <span class="l-zh">后续规划</span>
+          </a>
         </nav>
         <div class="head-controls">
           <div class="lang-switch" role="group" aria-label="Language switch">
@@ -2719,6 +2723,146 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- ==================== SECTION 5: NEXT PLAN & RECURSIVE SELF-IMPROVEMENT ==================== -->
+      <section id="next-plan" class="section" aria-labelledby="next-plan-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Section 05 · Next Plan &amp; Recursive Self-Improvement</span>
+            <h2 id="next-plan-title">
+              <span class="l-en">Next Plan: Trajectory-Distilled Recursive Self-Improvement (RSI)</span>
+              <span class="l-zh">后续规划：基于成功轨迹沉淀的递归自进化（RSI）</span>
+            </h2>
+          </div>
+          <p>
+            <span class="l-en">Closing the loop from audited multi-gate search trajectories to policy SFT / DPO / RL, domain operator adaptation, audited skill promotion, and wet-lab calibration.</span>
+            <span class="l-zh">打通从多门控可审计搜索轨迹到策略 SFT / DPO / RL 训练、领域算子微调、离线技能晋升与湿实验闭环校准的递归进化飞轮。</span>
+          </p>
+        </div>
+
+        <figure class="paper-fig-card">
+          <div class="paper-fig-head">
+            <strong>
+              <span class="l-en">Next Plan Architecture · Trajectory-Distilled Recursive Self-Improvement (RSI) Flywheel</span>
+              <span class="l-zh">后续规划架构 · 轨迹沉淀递归自进化（RSI）飞轮</span>
+            </strong>
+            <div class="fig-links">
+              <a href="fig-next-plan-rsi.svg?v=1" target="_blank" rel="noopener"><span class="l-en">Vector SVG ↗</span><span class="l-zh">矢量 SVG ↗</span></a>
+              <a href="fig-next-plan-rsi.png?v=1" target="_blank" rel="noopener"><span class="l-en">High-Res PNG ↗</span><span class="l-zh">高清 PNG ↗</span></a>
+            </div>
+          </div>
+          <div class="fig-stage">
+            <img
+              class="zoomable"
+              src="fig-next-plan-rsi.png?v=1"
+              width="2880"
+              height="1520"
+              loading="lazy"
+              data-title-en="NanoBuddy Next Plan · Trajectory-Distilled Recursive Self-Improvement (RSI) Flywheel"
+              data-cap-en="Three-stage RSI flywheel closing the loop from audited in-context search to compounding Gen n → Gen n+1 VHH design: (1) Zero-leak harvest of verified multi-gate winning lineages, contrastive failure rollbacks (v⁺, v⁻), and immutable DAG decision logs; (2) Co-evolution across Agent Policy RSI (Trajectory SFT → Contrastive DPO → Verifiable-Reward GRPO/RFT), Sequence-Operator LoRA/DPO adaptation, and offline audited Harness Skill promotion (Kt → Kt+1); (3) Disjoint multi-predictor blind firewall (ESMFold2, AlphaFold 3, OpenDDE, Boltz-2) and prospective BLI/SPR wet-lab calibration feeding back into next-generation campaigns."
+              data-title-zh="NanoBuddy 后续规划 · 基于成功轨迹沉淀的递归自进化（RSI）飞轮"
+              data-cap-zh="三阶段递归自进化（RSI）飞轮，将可审计在线搜索闭环推向代际复利演进（Gen n → Gen n+1）：（1）零留出泄漏的成功谱系、反例回退偏好对（v⁺, v⁻）与不可变 DAG 决策日志沉淀；（2）策略权重 RSI（轨迹 SFT → 对比 DPO → 可验证奖励 GRPO/RFT）、领域序列编辑算子微调（LoRA / DPO）与离线技能晋升（Kt → Kt+1）三层协同；（3）多模型盲测防火墙（ESMFold2、AlphaFold 3、OpenDDE、Boltz-2）与前瞻性 BLI / SPR 湿实验校准回灌下一代多靶点设计。"
+              alt="Three-stage NanoBuddy Next Plan Recursive Self-Improvement (RSI) Flywheel architecture diagram showing Stage 1 Audited Trajectory Harvest (verified winning lineages, contrastive failure traces, decision DAG logs, and strict curated filter gate), Stage 2 Multi-Level RSI Distillation across Agent Policy SFT/DPO/GRPO, Sequence-Operator LoRA/DPO adaptation, and Harness Skill Promotion, Stage 3 Disjoint Multi-Predictor Blind Firewall and Prospective Wet-Lab BLI/SPR Calibration, a sweeping bottom Gen n to Gen n+1 flywheel arrow, and a 3-phase roadmap strip."
+            />
+            <span class="zoom-hint"><span class="l-en">Click to zoom ⤢</span><span class="l-zh">点击放大 ⤢</span></span>
+          </div>
+
+          <!-- Attached 3-Column Scannable Bilingual Roadmap Breakdown -->
+          <figcaption class="cap-bento">
+            <div class="analysis-grid-3">
+              <article class="analysis-card tone-green">
+                <div class="ac-head">
+                  <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-git"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-green"><span class="l-en">Stage 1 · Trajectory Harvest</span><span class="l-zh">阶段 1 · 轨迹沉淀</span></span>
+                    <h4>
+                      <span class="l-en">1 · Winning &amp; Contrastive Trace Harvest</span>
+                      <span class="l-zh">1 · 成功与反例轨迹沉淀</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en">Verified SFT demonstrations:</span><span class="l-zh">可验证 SFT 示范轨迹：</span></strong>
+                    <span class="l-en">Immutable lineage DAGs capture end-to-end multi-gate <code>(diagnose → route → rescue)</code> trajectories—from surgical <code>T29V</code> repair and <code>MPNN</code> loop locks to <code>0.840</code> clean peaks—under strict zero held-out leak filtering.</span>
+                    <span class="l-zh">不可变谱系 DAG 完整记录经多门控核验的 <code>（诊断 → 路由 → 救援）</code> 全程轨迹——涵盖单点 <code>T29V</code> 修复、<code>MPNN</code> 锁环至 <code>0.840</code> 清洁峰值——并严格执行零留出泄漏过滤。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en">Natural contrastive pairs:</span><span class="l-zh">天然正负对比偏好对：</span></strong>
+                    <span class="l-en">Logged <code>keep_parent</code> rollbacks, <code>0/13</code> dead-root pivots, pose-drift blocks, and liability catches pair directly with clean winners as <code>(v⁺, v⁻)</code> preference data after sequence and root deduplication.</span>
+                    <span class="l-zh">自动留存的 <code>keep_parent</code> 回退、<code>0/13</code> 死根转向、姿态漂移拦截与成药性瑕疵捕获，经序列与谱系根去重后直接与洁净赢家构成 <code>(v⁺, v⁻)</code> 偏好训练对。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-green">Zero-Leak DAG</span>
+                  <span class="tok hi-slate">(v⁺, v⁻) Pairs</span>
+                  <span class="tok">SFT / RL</span>
+                </div>
+              </article>
+
+              <article class="analysis-card tone-indigo">
+                <div class="ac-head">
+                  <span class="ic-box c-indigo"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-indigo"><span class="l-en">Stage 2 · Multi-Level RSI</span><span class="l-zh">阶段 2 · 三层协同自进化</span></span>
+                    <h4>
+                      <span class="l-en">2 · Policy RL &amp; Operator Co-Evolution</span>
+                      <span class="l-zh">2 · 策略强化学习与算子协同演进</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en">Beyond zero-weight search:</span><span class="l-zh">迈向策略权重内化：</span></strong>
+                    <span class="l-en">Advances from today's zero-weight harness to <strong>Trajectory SFT → Contrastive DPO → Verifiable-Reward GRPO / RFT</strong> (<code>πθ → πθ+1</code>) driven by deterministic multi-gate structural verifiers (<code>ipSAE</code>, <code>ipTM</code>, <code>pLDDT</code>, <code>Pose/CDR RMSD</code>, <code>ΔSASA</code>, <code>0-liab</code>).</span>
+                    <span class="l-zh">从当前零权重更新框架推进至 <strong>轨迹 SFT → 对比 DPO → 可验证奖励 GRPO / RFT</strong>（<code>πθ → πθ+1</code>），由确定性多门控结构与成药性验证器直接提供奖励信号。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en">Operator &amp; skill co-promotion:</span><span class="l-zh">领域算子与技能协同晋升：</span></strong>
+                    <span class="l-en">Distills clean <code>G0 → G2</code> edits into lightweight domain CDR editors (<code>LoRA / DPO</code>) while offline zero-leak replay audits (<code>≥2</code> targets) lock promoted skills (<code>Kt → Kt+1</code>) alongside updated policy weights.</span>
+                    <span class="l-zh">将洁净 <code>G0 → G2</code> 编辑蒸馏至轻量级领域 CDR 编辑器（<code>LoRA / DPO</code>），同步以跨靶点零泄漏离线回放审计（<code>≥2</code> 靶点）将晋升技能（<code>Kt → Kt+1</code>）与新策略协同锁定。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-indigo">SFT→DPO→GRPO</span>
+                  <span class="tok hi-slate">CDR LoRA</span>
+                  <span class="tok">Kt → Kt+1</span>
+                </div>
+              </article>
+
+              <article class="analysis-card tone-amber">
+                <div class="ac-head">
+                  <span class="ic-box c-amber"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-amber"><span class="l-en">Stage 3 · Verify &amp; Calibrate</span><span class="l-zh">阶段 3 · 盲测验证与实验校准</span></span>
+                    <h4>
+                      <span class="l-en">3 · Blind Firewall &amp; Wet-Lab Closed Loop</span>
+                      <span class="l-zh">3 · 盲测防火墙与湿实验闭环校准</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en">Disjoint promotion firewall:</span><span class="l-zh">多模型盲测晋升防火墙：</span></strong>
+                    <span class="l-en">Candidate <code>(πθ+1, Kt+1)</code> upgrades cross a strict zero-leak multi-predictor held-out firewall (<code>ESMFold2</code>, <code>AlphaFold 3</code>, <code>OpenDDE</code>, <code>Boltz-2</code>) and promote ONLY on verified blind multi-target lift.</span>
+                    <span class="l-zh">候选 <code>(πθ+1, Kt+1)</code> 升级必须通过严格隔离的四模型盲测留出防火墙（<code>ESMFold2</code>、<code>AlphaFold 3</code>、<code>OpenDDE</code>、<code>Boltz-2</code>），仅在跨靶点真实增益获证后准予晋升。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en">Wet-lab reward calibration:</span><span class="l-zh">湿实验奖励与先验校准：</span></strong>
+                    <span class="l-en">Prospective <code>BLI / SPR</code> affinity, purified expression, and thermal stability assays calibrate structural rewards and target priors—closing the in-silico-to-reality gap for compounding <code>Gen n → Gen n+1</code> discovery.</span>
+                    <span class="l-zh">前瞻性 <code>BLI / SPR</code> 亲和力、纯化表达与热稳定性实测反哺结构验证器与靶点先验，闭合计算到现实的鸿沟，驱动 <code>Gen n → Gen n+1</code> 复利发现。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-indigo">4-Eval Firewall</span>
+                  <span class="tok hi-amber">BLI / SPR</span>
+                  <span class="tok">Gen n → n+1</span>
+                </div>
+              </article>
+            </div>
+          </figcaption>
+        </figure>
       </section>
     </main>
 
