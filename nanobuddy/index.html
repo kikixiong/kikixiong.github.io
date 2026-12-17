@@ -721,6 +721,55 @@
       }
       .tok.hi-red { background: #fbeaea; color: #9c2b2b; border-color: #e6bcbc; }
 
+      /* Presentation Collapsible Q&A Backup (<details class="supp-collapse">) */
+      details.supp-collapse {
+        margin-top: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 2px 10px rgba(21, 45, 40, 0.03);
+      }
+      details.supp-collapse > summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 18px;
+        font-size: 13.5px;
+        font-weight: 680;
+        color: var(--ink);
+        background: #f5f9f6;
+        border-radius: 11px;
+        user-select: none;
+        transition: background 0.15s ease;
+      }
+      details.supp-collapse > summary::-webkit-details-marker { display: none; }
+      details.supp-collapse > summary:hover { background: #eaf3ee; }
+      details.supp-collapse[open] > summary {
+        border-bottom: 1px solid var(--line);
+        border-radius: 11px 11px 0 0;
+      }
+      .supp-sum-left { display: inline-flex; align-items: center; gap: 10px; }
+      .supp-chev {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 24px; height: 24px; border-radius: 999px;
+        background: #ffffff; border: 1px solid #c6dad0; color: var(--green); flex-shrink: 0;
+        transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+      }
+      details.supp-collapse[open] .supp-chev {
+        transform: rotate(180deg); background: var(--green); border-color: var(--green); color: #ffffff;
+      }
+      .supp-collapse-body { padding: 18px; }
+      .supp-collapse-body > .paper-fig-card:first-child { margin-top: 0; }
+      .supp-compact-strip .cap-tile {
+        border-top: 3px solid var(--green);
+        box-shadow: 0 2px 10px rgba(21, 45, 40, 0.03);
+      }
+      .supp-compact-strip .cap-tile.t-card-indigo { border-top-color: var(--indigo); }
+      .supp-compact-strip .cap-tile.t-card-slate { border-top-color: var(--slate); }
+
       /* Footer */
       footer {
         margin-top: 62px; border-top: 1px solid var(--line); padding: 24px 0 38px;
@@ -845,6 +894,9 @@
         <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
         </symbol>
+        <symbol id="ic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </symbol>
       </defs>
     </svg>
 
@@ -861,23 +913,23 @@
         <nav id="site-nav" aria-label="Page navigation">
           <a href="#architecture">
             <span class="l-en">Architecture</span>
-            <span class="l-zh">核心架构与主图</span>
+            <span class="l-zh">核心架构</span>
           </a>
-          <a href="#rfd4-benchmark">
-            <span class="l-en">RFD4 Benchmark</span>
-            <span class="l-zh">RFD4 对比结果</span>
+          <a href="#hero-case">
+            <span class="l-en">Hero Case</span>
+            <span class="l-zh">谱系实录</span>
           </a>
           <a href="#gfp-exploration">
-            <span class="l-en">GFP Exploration</span>
-            <span class="l-zh">GFP 深度精修</span>
+            <span class="l-en">GFP Scaling</span>
+            <span class="l-zh">GFP 深精修</span>
           </a>
-          <a href="#method-scope">
-            <span class="l-en">Method &amp; Scope</span>
-            <span class="l-zh">方法总结与范围</span>
+          <a href="#rfd4-benchmark">
+            <span class="l-en">Multi-Target</span>
+            <span class="l-zh">多靶点拓展</span>
           </a>
           <a href="#next-plan">
-            <span class="l-en">Next Plan</span>
-            <span class="l-zh">后续规划</span>
+            <span class="l-en">Next Plan · RSI</span>
+            <span class="l-zh">后续规划 · RSI</span>
           </a>
         </nav>
         <div class="head-controls">
@@ -956,18 +1008,18 @@
           </div>
 
           <div class="hero-actions">
-            <a class="primary" href="#rfd4-benchmark">
-              <span class="l-en">RFD4 Benchmark</span>
-              <span class="l-zh">RFD4 对比结果</span>
+            <a class="primary" href="#hero-case">
+              <span class="l-en">Hero Case</span>
+              <span class="l-zh">谱系救援实录</span>
               <span aria-hidden="true">↓</span>
             </a>
             <a class="hero-secondary" href="#gfp-exploration">
-              <span class="l-en">GFP Scaling Curves</span>
-              <span class="l-zh">GFP 精修演进</span>
+              <span class="l-en">GFP Deep Scaling</span>
+              <span class="l-zh">GFP 深度精修</span>
             </a>
             <a class="hero-secondary" href="#architecture">
-              <span class="l-en">Main Figures (v28 / v8)</span>
-              <span class="l-zh">架构主图 (v28 / v8)</span>
+              <span class="l-en">Architecture (v28 / v8)</span>
+              <span class="l-zh">核心架构 (v28 / v8)</span>
             </a>
           </div>
         </div>
@@ -1026,36 +1078,20 @@
           </div>
         </div>
         <p class="tldr-body">
-          <span class="l-en"><strong>NanoBuddy</strong> is a feedback-driven, auditable agentic search framework for dual-task nanobody (VHH) design (<strong>Task A</strong> fixed target-parent FR; <strong>Task B</strong> blind external donor FR). By separating <strong>Sequence-Level Evolution</strong>, online <strong>Task-Specific Playbooks</strong>, and <strong>Harness-Level Frozen Skills</strong> behind deterministic <code>balanced_rank_v1</code> nomination and blind multi-predictor held-out verification, NanoBuddy lifts 6-condition 3-Gate yield to <strong>30.83%</strong> (+22.92 / +19.17 pp vs. RFD4 One-Shot &amp; Fixed Refine), leads 2-evaluator held-out joint passes (<strong>7/24</strong>), and is the sole orthogonal arm reaching <strong>4/4</strong> 5-Gate Clean on blind GFP by <code>B = 60</code> (<strong>0.724</strong> effective ipSAE; full-trajectory peak <strong>0.840</strong>).</span>
-          <span class="l-zh"><strong>NanoBuddy</strong> 是面向双任务纳米抗体（VHH）设计（<strong>Task A</strong> 固定同靶点亲本框架；<strong>Task B</strong> 无亲本盲测外部框架）的反馈驱动、可审计智能体搜索框架。通过将<strong>序列级演化</strong>、在线<strong>任务 Playbook</strong> 与评测期锁定的<strong>共享冻结技能</strong>分层解耦，并衔接确定性规则冻结（<code>balanced_rank_v1</code>）与盲测多模型留出验证，NanoBuddy 将六条件 3-Gate 通过率提升至 <strong>30.83%</strong>（较 RFD4 直出与固定精修分别提升 +22.92 / +19.17 pp），在两路留出共同通过中领先（<strong>7/24</strong>），并在盲测 GFP 的 <code>B = 60</code>（40 次精修）正交消融中唯一达成 <strong>4/4</strong> 五项全清洁（有效 ipSAE <strong>0.724</strong>，完整轨迹峰值 <strong>0.840</strong>）。</span>
+          <span class="l-en"><strong>NanoBuddy</strong> is a feedback-driven, auditable agentic search framework for dual-task nanobody (VHH) design (<strong>Task A</strong> fixed target-parent FR; <strong>Task B</strong> blind external donor FR). By decoupling <strong>Sequence-Level Evolution</strong>, online <strong>Task-Specific Playbooks</strong>, and <strong>Harness-Level Frozen Skills</strong> behind deterministic <code>balanced_rank_v1</code> nomination and blind multi-predictor verification, NanoBuddy rescues blind GFP lineages to a <strong>0.840</strong> clean peak (<code>CDR1 2.57→0.57 Å</code>), is the sole orthogonal arm reaching <strong>4/4</strong> 5-Gate Clean at <code>B = 60</code> (<strong>0.724</strong>), generalizes across our multi-target pilot (<strong>30.83%</strong> 3-Gate pass; <strong>7/24</strong> 2-eval held-out), and feeds audited traces into our trajectory-distilled <strong>RSI</strong> next plan.</span>
+          <span class="l-zh"><strong>NanoBuddy</strong> 是面向双任务纳米抗体（VHH）设计（<strong>Task A</strong> 固定同靶点亲本框架；<strong>Task B</strong> 无亲本盲测外部框架）的反馈驱动、可审计智能体搜索框架。通过将<strong>序列级演化</strong>、在线<strong>任务 Playbook</strong> 与评测期锁定的<strong>共享冻结技能</strong>分层解耦，并衔接确定性规则冻结（<code>balanced_rank_v1</code>）与盲测多模型验证，NanoBuddy 将盲测 GFP 谱系救援至 <strong>0.840</strong> 清洁峰值（<code>CDR1 2.57→0.57 Å</code>），在 <code>B = 60</code> 正交消融中唯一达成 <strong>4/4</strong> 五项全清洁（<strong>0.724</strong>），跨多靶点试跑保持领先（<strong>30.83%</strong> 通过率；两路留出 <strong>7/24</strong>），并将可审计成功与反例轨迹沉淀至后续 <strong>RSI</strong> 递归自进化闭环。</span>
         </p>
       </section>
 
       <!-- ==================== SCOPE STRIP ==================== -->
       <section class="scope-strip" aria-label="Headline benchmark metrics">
         <div class="scope-card">
-          <strong>30.83%</strong>
+          <strong>0.840</strong>
           <span class="scope-label">
-            <span class="l-en">6-Cond Dev 3-Gate Pass</span>
-            <span class="l-zh">六条件开发 3-Gate 通过率</span>
+            <span class="l-en">GFP Hero Peak Clean ipSAE</span>
+            <span class="l-zh">GFP 典型谱系清洁峰值</span>
           </span>
-          <small>vs. 7.92% (+22.92 pp) · 11.67% (+19.17 pp)</small>
-        </div>
-        <div class="scope-card">
-          <strong><span class="l-en">6 Conditions</span><span class="l-zh">4 靶点 · 6 条件</span></strong>
-          <span class="scope-label">
-            <span class="l-en">4 Targets · Dual-Task Panel</span>
-            <span class="l-zh">双任务先验隔离面板</span>
-          </span>
-          <small>Task A (3) + B (3) · 40 ref/cond · K ≤ 4</small>
-        </div>
-        <div class="scope-card">
-          <strong>7 / 24</strong>
-          <span class="scope-label">
-            <span class="l-en">2-Eval Held-Out Joint Pass</span>
-            <span class="l-zh">两评估器留出共同通过</span>
-          </span>
-          <small>ESMFold2 ∩ AF3 vs. 4/22 &amp; 3/24</small>
+          <small>Root B +0.302 · ipTM 0.923 · CDR1 0.57 Å</small>
         </div>
         <div class="scope-card">
           <strong>0.724</strong>
@@ -1064,8 +1100,30 @@
             <span class="l-zh">GFP Top-4 五项清洁 (B = 60)</span>
           </span>
           <small>
-            <span class="l-en">4/4 clean at 40 refines · peak 0.804</span>
-            <span class="l-zh">40 次精修 4/4 全清洁 · 峰值 0.804</span>
+            <span class="l-en">Only 4/4 arm at 40 refines · +0.153–0.229 vs. ablations</span>
+            <span class="l-zh">40 次精修唯一 4/4 · 领先消融 +0.153–0.229</span>
+          </small>
+        </div>
+        <div class="scope-card">
+          <strong>16.7×</strong>
+          <span class="scope-label">
+            <span class="l-en">Strict 4-Gate Yield Lift</span>
+            <span class="l-zh">严格四门控产出提升</span>
+          </span>
+          <small>
+            <span class="l-en">50% vs. 3.0% one-shot · G0→G4 RMSD 50.7→2.28 Å</span>
+            <span class="l-zh">50% vs. 3.0% 直出 · G0→G4 RMSD 50.7→2.28 Å</span>
+          </small>
+        </div>
+        <div class="scope-card">
+          <strong>30.83%</strong>
+          <span class="scope-label">
+            <span class="l-en">Multi-Target 3-Gate Pass</span>
+            <span class="l-zh">多靶点 3-Gate 通过率</span>
+          </span>
+          <small>
+            <span class="l-en">+22.92 / +19.17 pp vs. RFD4 · 7/24 held-out</span>
+            <span class="l-zh">较 RFD4 +22.92 / +19.17 pp · 留出 7/24</span>
           </small>
         </div>
       </section>
@@ -1328,447 +1386,151 @@
         </div>
       </section>
 
-      <!-- ==================== SECTION 2: RFD4 BENCHMARK ==================== -->
-      <section id="rfd4-benchmark" class="section" aria-labelledby="rfd4-title">
+      <!-- ==================== SECTION 2: FEATURED GFP HERO CASE WALKTHROUGH ==================== -->
+      <section id="hero-case" class="section" aria-labelledby="hero-case-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 02 · Benchmark Results</span>
-            <h2 id="rfd4-title">
-              <span class="l-en">Benchmark Results: NanoBuddy vs. RFD4 Baselines</span>
-              <span class="l-zh">核心基准实验：NanoBuddy 与 RFD4 基线对比</span>
+            <span class="section-kicker">Section 02 · Featured Hero Case Walkthrough</span>
+            <h2 id="hero-case-title">
+              <span class="l-en">GFP Hero Case: Branching VHH Lineage Search &amp; 3D Complex Rescue</span>
+              <span class="l-zh">GFP 典型案例实录：分支谱系搜索与 3D 复合物救援</span>
             </h2>
           </div>
           <p>
-            <span class="l-en">Matched-budget dual-task comparisons against RFD4 baselines across four targets.</span>
-            <span class="l-zh">等预算四靶点对照，覆盖 RFD4 基线与多模型留出验证。</span>
+            <span class="l-en">End-to-end trace of how Playbook pruning, Frozen Skills, and residue-level CDR evolution rescue two blind GFP roots to 0.840 clean peak.</span>
+            <span class="l-zh">完整呈现 Playbook 剪枝、冻结技能与残基级 CDR 演化如何将两条盲测 GFP 谱系救援至 0.840 清洁峰值。</span>
           </p>
         </div>
 
+        <!-- Featured GFP Hero Case Trajectory Analysis (v4) -->
         <figure class="paper-fig-card">
           <div class="paper-fig-head">
             <strong>
-              <span class="l-en">NanoBuddy vs. RFD4 Baselines: Dual-Task Yield, Held-Out Verification &amp; 3-Evaluator Controls</span>
-              <span class="l-zh">NanoBuddy vs. RFD4 基线全景对比：双任务通过率、留出验证与三评估器对照</span>
+              <span class="l-en">GFP Hero Case Trajectory Analysis · Branching VHH Lineage Search &amp; 3D Complex Rescue</span>
+              <span class="l-zh">GFP 典型案例轨迹剖析 · 分支谱系搜索与 3D 复合物救援实录</span>
             </strong>
             <div class="fig-links">
-              <a href="fig-rfd4-benchmark.svg?v=20261216" target="_blank" rel="noopener"><span class="l-en">Vector SVG ↗</span><span class="l-zh">矢量 SVG ↗</span></a>
-              <a href="fig-rfd4-benchmark.png?v=20261216" target="_blank" rel="noopener"><span class="l-en">High-Res PNG ↗</span><span class="l-zh">高清 PNG ↗</span></a>
+              <a href="fig-gfp-hero-lineage.svg?v=4" target="_blank" rel="noopener"><span class="l-en">Vector SVG ↗</span><span class="l-zh">矢量 SVG ↗</span></a>
+              <a href="fig-gfp-hero-lineage.png?v=4" target="_blank" rel="noopener"><span class="l-en">High-Res PNG ↗</span><span class="l-zh">高清 PNG ↗</span></a>
             </div>
           </div>
           <div class="fig-stage">
             <img
               class="zoomable"
-              src="fig-rfd4-benchmark.png?v=20261216"
-              width="4186"
-              height="2546"
-              loading="eager"
-              data-title-en="NanoBuddy vs. RFD4 Baselines: Dual-Task Design, Held-Out Verification &amp; 3-Evaluator Controls"
-              data-cap-en="a. Per-condition dev 3-gate pass rate across 6 dual-task conditions (4 targets); b. Rule-frozen nomination ipSAE across Dev, Held-Out ESMFold2, and Held-Out AlphaFold 3 with 2-evaluator joint passes; c. Complete 3-evaluator dual-target control on IL-4Rα and GFP."
-              data-title-zh="NanoBuddy vs. RFD4 基线对比（双任务六条件 · 留出验证 · 完整三评估器对照）"
-              data-cap-zh="a. 四靶点六条件分条件开发 3-Gate 通过率；b. 规则冻结提名在开发期、ESMFold2 留出与 AlphaFold 3 留出下的 ipSAE 及两路共同通过；c. IL-4Rα 与 GFP 完整三评估器双靶点对照。"
-              alt="Three-panel benchmark comparing NanoBuddy against RFD4 One-Shot and RFD4 Fixed Refine across 6 dual-task conditions, held-out verification, and 3-evaluator dual-target controls."
+              src="fig-gfp-hero-lineage.png?v=4"
+              width="4000"
+              height="2400"
+              loading="lazy"
+              data-title-en="GFP Hero Case Trajectory Analysis (v4) · Branching VHH Lineage Search &amp; 3D Complex Rescue"
+              data-cap-en="Continuous W1–W13 campaign trajectory from the shared 20-seed pool: (a) Dual-lineage search rescuing Root A [1–2] (W1-s08 → W2-s05 → W8-s02) and Root B [3–4] (W1-s17 → W7-s03 → W11-s03, climbing to 0.8401 clean peak) paired with the GFP-aligned PyMOL 3D Complex Proof (G0 W1-s17 → G2 W11-s03, ipTM 0.839 → 0.923, CDR1 2.57 → 0.57 Å); (b) Color-coded negative-memory guardrails: dead-root pruning [b1] (W1-s07 0/13, W1-s11 0/10), crossover pose hold [b2] (W9 +0.213 / ΔPose +46.1 Å), and dev-gate catch [b3] (W10 0.8068); (c) Residue-level CDR micro-diagrams [1–4] (T29V bar, CDR1–3 rigidity, CDR1 loop-lock arch, 3-CDR × 3-hotspot contact map), 122-aa VHH provenance, 5-axis radar polygon (G0 → G1 → G2), and 3× Top-4 portfolio endgame (0.778, 4/4)."
+              data-title-zh="GFP 典型案例轨迹剖析（v4）· 分支谱系搜索与 3D 复合物救援实录"
+              data-cap-zh="从共享 20 条初代池出发的连续 W1–W13 完整轨迹剖析：(a) 双谱系并行救援 Root A [1–2]（W1-s08 → W2-s05 → W8-s02）与 Root B [3–4]（W1-s17 → W7-s03 → W11-s03，攀升至 0.8401 清洁峰值），右侧附同视角 GFP 对齐 PyMOL 3D 复合物对照（G0 W1-s17 → G2 W11-s03，ipTM 0.839 → 0.923，CDR1 2.57 → 0.57 Å）；(b) 彩色交叉索引负向记忆与多门控拦截：死根剪枝 [b1]（W1-s07 0/13、W1-s11 0/10）、重组姿态阻断 [b2]（W9 +0.213 / ΔPose +46.1 Å）与成药性闸门拦截 [b3]（W10 0.8068）；(c) 残基级微图示 [1–4]（T29V 替换条、CDR1–3 刚性、CDR1 锁环弧与 3-CDR × 3 热点接触图）、122 aa 域溯源、五轴雷达（G0 → G1 → G2）及 3× Top-4 终局组合（0.778，4/4）。"
+              alt="Three-panel GFP Hero Case v4 trajectory figure tracing the continuous W1 to W13 campaign from the shared 20-seed pool: Panel a branching dual-lineage rescue across Root A [1-2] and Root B [3-4] with side-by-side GFP-aligned PyMOL 3D Complex Proof comparing G0 W1-s17 to G2 W11-s03 (ipSAE 0.5382 to 0.8401, CDR1 2.57 to 0.57 A); Panel b Playbook V5 dead-root pruning [b1] and multi-gate guardrails [b2-b3]; Panel c residue-level CDR evolution diagrams [1-4], 5-axis radar polygon (G0 to G2), and 3x Top-4 portfolio endgame."
             />
             <span class="zoom-hint"><span class="l-en">Click to zoom ⤢</span><span class="l-zh">点击放大 ⤢</span></span>
           </div>
-          <!-- 3-Column Visual Stat-Card Grid -->
+          <!-- Attached 3-Column Scannable Bilingual Mechanistic Breakdown -->
           <figcaption class="cap-bento">
-            <div class="cap-grid-3">
-              <div class="cap-tile">
-                <div class="cap-tile-head">
-                  <span class="ic-box sm c-green"><svg class="ic-sm" aria-hidden="true"><use href="#ic-trophy"/></svg></span>
-                  <span><span class="l-en">a · Dual-Task Yield (40 ref/cond)</span><span class="l-zh">a · 双任务通过率（40 次/条件）</span></span>
+            <div class="analysis-grid-3">
+              <article class="analysis-card tone-green">
+                <div class="ac-head">
+                  <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-git"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-green"><span class="l-en">Dual-Lineage &amp; 3D Proof</span><span class="l-zh">双谱系与 3D 复合物实证</span></span>
+                    <h4>
+                      <span class="l-en">a · Dual-Lineage Search &amp; 3D Complex Rescue</span>
+                      <span class="l-zh">a · 双谱系搜索与 3D 复合物救援</span>
+                    </h4>
+                  </div>
                 </div>
-                <div class="cap-stat-row">
-                  <span class="cap-stat-big t-green">30.83%</span>
-                  <span class="cap-stat-sub">vs. 7.92% / 11.67%</span>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en">Parallel roots <code>[1–2]</code> &amp; <code>[3–4]</code>:</span><span class="l-zh">双赢谱系 <code>[1–2]</code> 与 <code>[3–4]</code>：</span></strong>
+                    <span class="l-en">Branches the 20-seed pool along <strong>Root A <code>[1–2]</code></strong> (<code>W1-s08 → W2-s05 → W8-s02</code>, <code>0.8038</code> &amp; <code>0.8009</code>) and <strong>Root B <code>[3–4]</code></strong> (<code>W1-s17 → W7-s03 → W11-s03</code>, climbing <strong><code>+0.302</code></strong> from <code>0.5382</code> to peak clean <strong><code>0.8401</code></strong>, <code>ipTM 0.839 → 0.923</code>).</span>
+                    <span class="l-zh">从 20 条初代池分化出 <strong>Root A <code>[1–2]</code></strong>（<code>W1-s08 → W2-s05 → W8-s02</code>，<code>0.8038</code> 与 <code>0.8009</code>）与 <strong>Root B <code>[3–4]</code></strong>（<code>W1-s17 → W7-s03 → W11-s03</code>，由 <code>0.5382</code> 跃升 <strong><code>+0.302</code></strong> 至清洁峰值 <strong><code>0.8401</code></strong>，<code>ipTM 0.839 → 0.923</code>）。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en">PyMOL 3D Complex Proof:</span><span class="l-zh">PyMOL 3D 复合物实证：</span></strong>
+                    <span class="l-en">Same-camera GFP-aligned 3D renders confirm Root B's loop lock—tightening failing <code>CDR1</code> (<code>2.57 → 1.89 →</code> <strong><code>0.57 Å</code></strong>, <code>−2.01 Å</code>) and <code>CDR3</code> (<code>1.16 →</code> <strong><code>0.31 Å</code></strong>, <code>−0.85 Å</code>) across <code>3/3</code> hotspots with <code>0</code> clashes.</span>
+                    <span class="l-zh">同视角 GFP 对齐 3D 渲染实证 Root B 的界面锁紧——将失洽的 <code>CDR1</code>（<code>2.57 → 1.89 →</code> <strong><code>0.57 Å</code></strong>，<code>−2.01 Å</code>）与 <code>CDR3</code>（<code>1.16 →</code> <strong><code>0.31 Å</code></strong>，<code>−0.85 Å</code>）全面收紧，保持 <code>3/3</code> 热点与 <code>0</code> 碰撞。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-green">3D 0.8401</span>
+                  <span class="tok hi-green">CDR1 −2.01 Å</span>
+                  <span class="tok">3/3 HS · 0 Clash</span>
                 </div>
-                <div class="tok-row">
-                  <span class="tok hi-green"><span class="l-en">5/6 Wins</span><span class="l-zh">5/6 条件领先</span></span>
-                  <span class="tok">Avg A 35.83%</span>
-                  <span class="tok">Avg B 25.83%</span>
-                </div>
-              </div>
+              </article>
 
-              <div class="cap-tile">
-                <div class="cap-tile-head">
-                  <span class="ic-box sm c-slate"><svg class="ic-sm" aria-hidden="true"><use href="#ic-shield"/></svg></span>
-                  <span><span class="l-en">b · Rule-Frozen Held-Out (K ≤ 4)</span><span class="l-zh">b · 规则冻结留出（K ≤ 4）</span></span>
+              <article class="analysis-card tone-amber">
+                <div class="ac-head">
+                  <span class="ic-box c-amber"><svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-amber"><span class="l-en">Negative Memory &amp; Gates</span><span class="l-zh">负向记忆与门控防线</span></span>
+                    <h4>
+                      <span class="l-en">b · Dead-Root Pruning [b1] &amp; Multi-Gate Guards [b2–b3]</span>
+                      <span class="l-zh">b · 死根剪枝 [b1] 与多门控防线 [b2–b3]</span>
+                    </h4>
+                  </div>
                 </div>
-                <div class="cap-stat-row">
-                  <span class="cap-stat-big t-slate">7 / 24</span>
-                  <span class="cap-stat-sub"><span class="l-en">2-eval joint (vs. 4/22 &amp; 3/24)</span><span class="l-zh">两路联合通过（vs 4/22, 3/24）</span></span>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en"><code>[b1]</code> Playbook V5 dead-root pivot:</span><span class="l-zh"><code>[b1]</code> Playbook V5 死根转向：</span></strong>
+                    <span class="l-en">After <code>W3 / W5 / W6</code> all collapsed on weak root <code>W1-s07</code> (<code>0/13</code> clean, Pose <code>+9–49 Å</code>), Playbook V5 pruned <code>W1-s07</code> (and <code>W1-s11</code>, <code>0/10</code>) and pivoted budget to 3-hotspot Root B (<code>W1-s17</code>).</span>
+                    <span class="l-zh">在 <code>W3 / W5 / W6</code> 于弱根 <code>W1-s07</code> 连续失利（<code>0/13</code> 清洁，姿态漂移 <code>+9–49 Å</code>）后，Playbook V5 剪除 <code>W1-s07</code>（及 <code>0/10</code> 的 <code>W1-s11</code>），将预算转向三热点洁净根 Root B（<code>W1-s17</code>）。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en"><code>[b2–b3]</code> Pose &amp; dev-gate catches:</span><span class="l-zh"><code>[b2–b3]</code> 姿态与成药性闸门：</span></strong>
+                    <span class="l-en"><code>[b2]</code> <code>W9</code> crossover (<code>s17 × W2-s05</code>) lifted <code>+0.213 ipSAE</code> (<code>4/5</code> 3-gate clean) while 5-gate pose held its <code>+46.1 Å</code> drift out of Top-4; <code>[b3]</code> <code>W10</code> blocked raw <code>0.8068</code> (<code>W10-s03</code>) for sequence liability (<code>keep_parent</code> preserved clean <code>W2-s05</code>).</span>
+                    <span class="l-zh"><code>[b2]</code> <code>W9</code> 重组（<code>s17 × W2-s05</code>）跃升 <code>+0.213 ipSAE</code>（<code>4/5</code> 三门控清洁），但五门控姿态校验拦截其 <code>+46.1 Å</code> 漂移；<code>[b3]</code> <code>W10</code> 阻断原始高分 <code>0.8068</code>（<code>W10-s03</code>）的序列瑕疵，以 <code>keep_parent</code> 保住洁净的 <code>W2-s05</code>。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-red">[b1] 0/13</span>
+                  <span class="tok hi-amber">[b2] +0.213 Held</span>
+                  <span class="tok">[b3] 0.807 Cut</span>
                 </div>
-                <div class="tok-row">
-                  <span class="tok hi-slate">Dev 0.592</span>
-                  <span class="tok hi-slate">ESM2 0.450</span>
-                  <span class="tok hi-slate">AF3 0.226</span>
-                </div>
-              </div>
+              </article>
 
-              <div class="cap-tile">
-                <div class="cap-tile-head">
-                  <span class="ic-box sm c-indigo"><svg class="ic-sm" aria-hidden="true"><use href="#ic-cube"/></svg></span>
-                  <span><span class="l-en">c · 3-Evaluator Control (K = 10)</span><span class="l-zh">c · 完整三评估器对照（K = 10）</span></span>
+              <article class="analysis-card tone-indigo">
+                <div class="ac-head">
+                  <span class="ic-box c-indigo"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg></span>
+                  <div>
+                    <span class="ac-meta t-indigo"><span class="l-en">Residue Micro-Diagrams &amp; Radar</span><span class="l-zh">残基图示与五轴雷达</span></span>
+                    <h4>
+                      <span class="l-en">c · Residue-Level CDR Evolution [1–4] &amp; 5-Axis Radar</span>
+                      <span class="l-zh">c · 残基级 CDR 演化 [1–4] 与五轴雷达</span>
+                    </h4>
+                  </div>
                 </div>
-                <div class="cap-stat-row">
-                  <span class="cap-stat-big t-indigo">IL-4Rα 3/3</span>
-                  <span class="cap-stat-sub"><span class="l-en">5/10 ≥2-way · 3/10 3-way</span><span class="l-zh">三模型全领先 · 3/10 三路全过</span></span>
+                <ul class="ac-points">
+                  <li>
+                    <strong><span class="l-en">Inline edit maps <code>[1–4]</code>:</span><span class="l-zh">残基级演化图示 <code>[1–4]</code>：</span></strong>
+                    <span class="l-en"><code>[1]</code> 1-aa <strong><code>T29V</code></strong> clears <code>N27-F28-T29</code> N-glyc at <code>0.70 Å</code> pose (<code>0.8038</code>), <code>[2]</code> <code>rfd4_all_cdrs</code> (<code>16→15 aa</code>) locks CDR1–3 (<code>0.30 / 0.25 / 0.81 Å</code>); <code>[3]</code> 8-aa <code>mpnn_polish</code> arches <code>CDR1</code> (<code>2.57 → 1.89 Å</code>), <code>[4]</code> <code>rfd4_all_cdrs</code> (<code>19→17 aa</code>) seats the 3-CDR paratope on <code>3</code> GFP hotspots (<code>0.57 / 0.16 / 0.31 Å</code>).</span>
+                    <span class="l-zh"><code>[1]</code> 单点 <strong><code>T29V</code></strong> 清除 <code>N27-F28-T29</code> 糖基化并稳住 <code>0.70 Å</code> 姿态（<code>0.8038</code>），<code>[2]</code> <code>rfd4_all_cdrs</code>（<code>16→15 aa</code>）锁紧 CDR1–3（<code>0.30 / 0.25 / 0.81 Å</code>）；<code>[3]</code> 8 残基 <code>mpnn_polish</code> 弯折锁定 <code>CDR1</code>（<code>2.57 → 1.89 Å</code>），<code>[4]</code> <code>rfd4_all_cdrs</code>（<code>19→17 aa</code>）令三 CDR 互补位精准贴合 <code>3</code> 处 GFP 热点（<code>0.57 / 0.16 / 0.31 Å</code>）。</span>
+                  </li>
+                  <li>
+                    <strong><span class="l-en">5-axis radar &amp; 3× endgame:</span><span class="l-zh">五轴雷达与 3× 终局领先：</span></strong>
+                    <span class="l-en">122-aa ANARCI provenance and the 5-axis radar polygon (<code>G0 → G1 → G2</code>) confirm coupled gains across <code>ipSAE</code>, <code>ipTM</code>, <code>pLDDT</code>, <code>CDR1</code>, and <code>CDR3</code>, anchoring the <strong><code>0.778 (4/4)</code></strong> 3× lead.</span>
+                    <span class="l-zh">122 aa ANARCI 域溯源与 <code>G0 → G1 → G2</code> 五轴雷达同步印证 <code>ipSAE</code>、<code>ipTM</code>、<code>pLDDT</code>、<code>CDR1</code> 与 <code>CDR3</code> 协同跃升，奠定 3× 终局 <strong><code>0.778 (4/4)</code></strong> 全场领先。</span>
+                  </li>
+                </ul>
+                <div class="ac-foot">
+                  <span class="tok hi-indigo">[1] T29V</span>
+                  <span class="tok hi-slate">[3–4] 3-CDR Lock</span>
+                  <span class="tok">5-Axis · 0.778</span>
                 </div>
-                <div class="tok-row">
-                  <span class="tok hi-indigo">0.387 / 0.412 / 0.379</span>
-                  <span class="tok">GFP 3/10 3-way</span>
-                </div>
-              </div>
+              </article>
             </div>
           </figcaption>
         </figure>
-
-        <!-- Clean 3-Tab Showcase Tables -->
-        <div class="table-panel">
-          <div class="tabs-bar" role="tablist" aria-label="Switch benchmark tables" data-tabgroup="papertables">
-            <button class="tab-btn" role="tab" aria-selected="true" data-target="tbl-pertarget">
-              <span class="l-en">Per-Condition 3-Gate Yield (6 Conds)</span>
-              <span class="l-zh">分条件 3-Gate 通过率（6 条件）</span>
-            </button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-target="tbl-overall-heldout">
-              <span class="l-en">Overall Structural Quality &amp; Held-Out</span>
-              <span class="l-zh">总体结构质量与留出验证</span>
-            </button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-target="tbl-dual-protdbench">
-              <span class="l-en">3-Evaluator Dual-Target &amp; ProtDBench</span>
-              <span class="l-zh">完整三模型双靶点 &amp; ProtDBench</span>
-            </button>
-          </div>
-
-          <!-- Tab 1: Per-Condition 6-Cond Pass Rate -->
-          <div id="tbl-pertarget" class="tab-panel" role="tabpanel">
-            <h3>
-              <span class="l-en">Per-Condition Internal 3-Gate Pass Rate (% ↑ · 40 Matched Attempts/Cond)</span>
-              <span class="l-zh">分条件内部 3-Gate 通过率（% ↑ · 每条件 40 次等预算尝试）</span>
-            </h3>
-            <p class="table-sub">
-              <span class="l-en">4 antigens · Task A (3) + Task B (3) · best per column in bold.</span>
-              <span class="l-zh">4 靶点 · Task A（3）+ Task B（3）· 每列最优值加粗。</span>
-            </p>
-            <div class="table-wrap">
-              <table class="paper-table">
-                <thead>
-                  <tr class="group-row">
-                    <th rowspan="2" class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
-                    <th colspan="4">Task A · Target Parent FR (% ↑)</th>
-                    <th colspan="4">Task B · External Donor FR (% ↑)</th>
-                    <th rowspan="2"><span class="l-en">6-Cond<br/>Mean</span><span class="l-zh">6 条件<br/>均值</span></th>
-                  </tr>
-                  <tr class="col-row">
-                    <th>A·GFP</th>
-                    <th>A·TNF-α</th>
-                    <th>A·IL-4Rα</th>
-                    <th>Avg. A</th>
-                    <th>B·GFP</th>
-                    <th>B·IL-4Rα</th>
-                    <th>B·TfR1</th>
-                    <th>Avg. B</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>RFD4 One-Shot</td>
-                    <td>10.0</td><td>5.0</td><td>17.5</td><td>10.83</td>
-                    <td>10.0</td><td>5.0</td><td>0.0</td><td>5.00</td><td>7.92</td>
-                  </tr>
-                  <tr>
-                    <td>RFD4 Fixed Refine</td>
-                    <td>7.5</td><td>7.5</td><td class="win-blue">37.5</td><td>17.50</td>
-                    <td>2.5</td><td>7.5</td><td>7.5</td><td>5.83</td><td>11.67</td>
-                  </tr>
-                  <tr class="ours-row">
-                    <td>NanoBuddy (Ours)</td>
-                    <td class="win">35.0</td><td class="win">45.0</td><td>27.5</td><td class="win">35.83</td>
-                    <td class="win">52.5</td><td class="win">12.5</td><td class="win">12.5</td><td class="win">25.83</td><td class="win">30.83</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="hl-bar">
-              <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-trophy"/></svg>
-              <strong>+22.92 pp</strong> <span class="l-en">vs. One-Shot (7.92%)</span><span class="l-zh">对比直出 (7.92%)</span>
-              <span class="hl-sep">·</span>
-              <strong>+19.17 pp</strong> <span class="l-en">vs. Fixed Refine (11.67%)</span><span class="l-zh">对比固定精修 (11.67%)</span>
-              <span class="hl-sep">·</span>
-              <span class="l-en">Peaks:</span><span class="l-zh">峰值：</span> <code>B·GFP 52.5%</code> · <code>A·TNF-α 45.0%</code>
-            </div>
-          </div>
-
-          <!-- Tab 2: Overall Structural Quality & Held-Out Verification -->
-          <div id="tbl-overall-heldout" class="tab-panel" role="tabpanel" hidden>
-            <h3>
-              <span class="l-en">Overall Structural Quality &amp; Rule-Frozen Held-Out Verification</span>
-              <span class="l-zh">总体结构质量指标与规则冻结留出验证</span>
-            </h3>
-            <p class="table-sub">
-              <span class="l-en">Pool quality + <code>balanced_rank_v1</code> nominees (<code>K ≤ 4</code>/cond) · 3-seed median ESMFold2 + AF3.</span>
-              <span class="l-zh">候选池质量 + <code>balanced_rank_v1</code> 冻结提名（<code>K ≤ 4</code>/条件）· 3-Seed 中位数复评。</span>
-            </p>
-            <div class="table-wrap">
-              <table class="paper-table">
-                <thead>
-                  <tr class="group-row">
-                    <th rowspan="2" class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
-                    <th colspan="5"><span class="l-en">Development Pool Quality</span><span class="l-zh">开发候选池结构质量</span></th>
-                    <th colspan="4"><span class="l-en">Frozen Nominations &amp; Held-Out (3-Seed Median)</span><span class="l-zh">规则冻结提名与留出验证（3-Seed 中位数）</span></th>
-                  </tr>
-                  <tr class="col-row">
-                    <th>Mean ipSAE ↑</th>
-                    <th>Best ipSAE ↑</th>
-                    <th>Pair ipTM ↑</th>
-                    <th>VHH pLDDT ↑</th>
-                    <th>Pose RMSD ↓ (Å)</th>
-                    <th>Dev Frozen ↑</th>
-                    <th>Held-Out ESM2 ↑</th>
-                    <th>Held-Out AF3 ↑</th>
-                    <th><span class="l-en">2-Eval Joint ↑</span><span class="l-zh">两路通过 ↑</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>RFD4 One-Shot</td>
-                    <td>0.060</td><td>0.828</td><td>0.250</td><td>0.826</td><td>40.90</td>
-                    <td>0.475</td><td>0.356</td><td>0.217</td><td>4 / 22</td>
-                  </tr>
-                  <tr>
-                    <td>RFD4 Fixed Refine</td>
-                    <td>0.079</td><td>0.832</td><td>0.279</td><td>0.830</td><td>37.95</td>
-                    <td>0.394</td><td>0.242</td><td>0.102</td><td>3 / 24</td>
-                  </tr>
-                  <tr class="ours-row">
-                    <td>NanoBuddy (Ours)</td>
-                    <td class="win">0.222</td><td class="win">0.888</td><td class="win">0.395</td><td class="win">0.848</td><td class="win">20.97</td>
-                    <td class="win">0.592</td><td class="win">0.450</td><td class="win">0.226</td><td class="win">7 / 24</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="hl-bar">
-              <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-trending"/></svg>
-              <strong>2.8×</strong> <span class="l-en">pool ipSAE (0.222 vs. 0.079)</span><span class="l-zh">候选池均值 (0.222 vs 0.079)</span>
-              <span class="hl-sep">·</span>
-              <strong>~2×</strong> <span class="l-en">lower RMSD (20.97 vs. 37.95 Å)</span><span class="l-zh">更低 RMSD (20.97 vs 37.95 Å)</span>
-              <span class="hl-sep">·</span>
-              <span class="l-en">Leads Dev, ESM2, AF3 &amp;</span><span class="l-zh">三阶段全面领先 · 两路通过</span> <strong>7/24</strong>
-            </div>
-          </div>
-
-          <!-- Tab 3: Complete 3-Evaluator Dual-Target + ProtDBench -->
-          <div id="tbl-dual-protdbench" class="tab-panel" role="tabpanel" hidden>
-            <h3>
-              <span class="l-en">Complete 3-Evaluator Dual-Target Control &amp; ProtDBench 10-Target Local Control</span>
-              <span class="l-zh">完整三评估器双靶点对照与 ProtDBench 十靶点本地对照</span>
-            </h3>
-            <p class="table-sub">
-              <span class="l-en">Independent completed suites across three orthogonal structure predictors and general binder targets.</span>
-              <span class="l-zh">独立完成的三模型双靶点批次（<code>IL-4Rα</code>、<code>GFP</code>）与 ProtDBench 十靶点本地对照。</span>
-            </p>
-            <div class="table-wrap">
-              <table class="paper-table">
-                <thead>
-                  <tr class="col-row">
-                    <th class="txt"><span class="l-en">Target</span><span class="l-zh">靶点</span></th>
-                    <th class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
-                    <th>ESMFold2 ipSAE ↑</th>
-                    <th>OpenDDE ipSAE ↑</th>
-                    <th>AF3 ipSAE ↑</th>
-                    <th><span class="l-en">≥2-Way Pass ↑</span><span class="l-zh">≥2 路通过 ↑</span></th>
-                    <th><span class="l-en">3-Way Pass ↑</span><span class="l-zh">3 路全过 ↑</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="section-sep">
-                    <td colspan="7">
-                      <span class="l-en">Panel A · Complete 3-Evaluator Dual-Target Control (100 attempts/method, K = 10 frozen nominees)</span>
-                      <span class="l-zh">Panel A · 完整三评估器双靶点批次（每靶每方法 100 次尝试，K = 10 冻结提名）</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>IL-4Rα</td><td class="txt">RFD4 One-Shot</td><td>0.2107</td><td>0.1849</td><td>0.0027</td><td>0 / 10</td><td>0 / 10</td>
-                  </tr>
-                  <tr>
-                    <td>IL-4Rα</td><td class="txt">RFD4 Fixed Refine</td><td>0.2662</td><td>0.2223</td><td>0.0348</td><td>1 / 10</td><td>0 / 10</td>
-                  </tr>
-                  <tr class="ours-row">
-                    <td>IL-4Rα</td><td class="txt">NanoBuddy (Ours)</td><td class="win">0.3872</td><td class="win">0.4118</td><td class="win">0.3785</td><td class="win">5 / 10</td><td class="win">3 / 10</td>
-                  </tr>
-                  <tr>
-                    <td>GFP</td><td class="txt">RFD4 One-Shot</td><td>0.4213</td><td>0.4139</td><td>0.1837</td><td>5 / 10</td><td>1 / 10</td>
-                  </tr>
-                  <tr>
-                    <td>GFP</td><td class="txt">RFD4 Fixed Refine</td><td class="win-blue">0.4627</td><td class="win-blue">0.4217</td><td class="win-blue">0.2768</td><td class="win-blue">6 / 10</td><td>2 / 10</td>
-                  </tr>
-                  <tr class="ours-row">
-                    <td>GFP</td><td class="txt">NanoBuddy (Ours)</td><td>0.3889</td><td>0.3649</td><td>0.2305</td><td>3 / 10</td><td class="win">3 / 10</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="table-wrap" style="margin-top:16px;">
-              <table class="paper-table">
-                <thead>
-                  <tr class="col-row">
-                    <th class="txt">
-                      <span class="l-en">Panel B · ProtDBench 10-Target Local Control (K = 2/target = 20 nominees)</span>
-                      <span class="l-zh">Panel B · ProtDBench 10 靶点本地对照（K = 2/靶点 = 20 条冻结提名）</span>
-                    </th>
-                    <th><span class="l-en">Budget</span><span class="l-zh">预算</span></th>
-                    <th><span class="l-en">Nominees</span><span class="l-zh">提名数</span></th>
-                    <th><span class="l-en">AF3 Strict ↑</span><span class="l-zh">AF3 严格 ↑</span></th>
-                    <th><span class="l-en">Boltz-2 Strict ↑</span><span class="l-zh">Boltz-2 严格 ↑</span></th>
-                    <th><span class="l-en">AF3 Targets ↑</span><span class="l-zh">AF3 靶点数 ↑</span></th>
-                    <th><span class="l-en">Boltz-2 Clusters (TM=0.5)</span><span class="l-zh">Boltz-2 结构簇 (TM=0.5)</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>RFD4 Low</td><td>80</td><td>20</td><td>9 / 20</td><td>7 / 20</td><td>5 / 10</td><td>4</td>
-                  </tr>
-                  <tr>
-                    <td>RFD4 High</td><td>40</td><td>20</td><td>9 / 20</td><td>5 / 20</td><td class="win-blue">7 / 10</td><td>5</td>
-                  </tr>
-                  <tr class="ours-row">
-                    <td>NanoBuddy (Ours)</td><td>80</td><td>20</td><td>9 / 20</td><td>7 / 20</td><td>5 / 10</td>
-                    <td class="win"><span class="l-en">7 (ties at 7 @ TM=0.6)</span><span class="l-zh">7 (TM=0.6 时均 7)</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="hl-bar">
-              <svg class="ic-sm t-slate" aria-hidden="true"><use href="#ic-sliders"/></svg>
-              <strong><span class="l-en">Local Control:</span><span class="l-zh">本地对照口径：</span></strong>
-              <span class="l-en">20 frozen nominees evaluated under local AF3 &amp; Boltz-2</span>
-              <span class="l-zh">每组 20 条冻结提名本地 AF3 &amp; Boltz-2 等预算比较</span>
-              <span class="hl-sep">·</span>
-              <span class="l-en">Distinct from official leaderboard rankings</span>
-              <span class="l-zh">与官方全采样榜单口径区分</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Section 02 Structured Result Analysis & Baseline Contrast -->
-        <div class="analysis-block" aria-label="Benchmark analysis and baseline contrast">
-          <div class="analysis-head">
-            <span class="analysis-kicker">
-              <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-spark"/></svg>
-              <span class="l-en">Benchmark Analysis &amp; Baseline Contrast</span>
-              <span class="l-zh">基准结果诊断与基线机制对照</span>
-            </span>
-          </div>
-          <div class="analysis-grid-3">
-            <article class="analysis-card tone-slate">
-              <div class="ac-head">
-                <span class="ic-box c-slate"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg></span>
-                <div>
-                  <span class="ac-meta t-slate"><span class="l-en">Protocol Contrast</span><span class="l-zh">协议机制对比</span></span>
-                  <h4>
-                    <span class="l-en">How Fixed RFD4 Refine Works vs. NanoBuddy</span>
-                    <span class="l-zh">Fixed RFD4 Refine 如何“固定”及与 NanoBuddy 的区别</span>
-                  </h4>
-                </div>
-              </div>
-              <ul class="ac-points">
-                <li>
-                  <strong><span class="l-en">Fixed script:</span><span class="l-zh">固定脚本：</span></strong>
-                  <span class="l-en">Static <code>20 init + 20 refine</code> split running hardcoded <code>rfd4_cdr3_only</code> rebuilds—zero failure diagnosis, operator routing, liability repair, or cross-round memory.</span>
-                  <span class="l-zh">静态 <code>20 初代 + 20 精修</code> 拆分，机械执行写死的 <code>rfd4_cdr3_only</code> 重建——零失败诊断、零算子路由、零瑕疵修复与零跨轮记忆。</span>
-                </li>
-                <li>
-                  <strong><span class="l-en">NanoBuddy routing:</span><span class="l-zh">闭环诊断路由：</span></strong>
-                  <span class="l-en">Diagnoses pose drift vs. loop distortion vs. liabilities, consults Playbook + Frozen Skill, and routes across <code>llm_repair</code>, <code>rfd4</code>, <code>solublempnn_polish</code>, and recombination.</span>
-                  <span class="l-zh">区分姿态漂移、环变形与序列瑕疵，查阅 Playbook 与冻结技能，动态调度 <code>llm_repair</code>、<code>rfd4</code>、<code>solublempnn_polish</code> 及跨谱系重组。</span>
-                </li>
-                <li>
-                  <strong><span class="l-en">Empirical split:</span><span class="l-zh">实测分化：</span></strong>
-                  <span class="l-en">Fixed Refine only wins where naive CDR3 redraws fit (<code>A·IL-4Rα 37.5%</code>), collapsing to <code>11.67%</code> overall (<code>B·GFP 2.5%</code>) and <code>3/24</code> held-out (<code>AF3 0.102</code>).</span>
-                  <span class="l-zh">固定精修仅在简单 CDR3 重绘适用的 <code>A·IL-4Rα</code> 占优（<code>37.5%</code>），总均值跌至 <code>11.67%</code>（<code>B·GFP 2.5%</code>），留出仅 <code>3/24</code>（<code>AF3 0.102</code>）。</span>
-                </li>
-              </ul>
-              <div class="ac-foot">
-                <span class="tok hi-slate">Fixed 11.67% · 3/24</span>
-                <span class="tok hi-green">NanoBuddy 30.83% · 7/24</span>
-              </div>
-            </article>
-
-            <article class="analysis-card tone-green">
-              <div class="ac-head">
-                <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-trending"/></svg></span>
-                <div>
-                  <span class="ac-meta t-green"><span class="l-en">Yield Multiplier</span><span class="l-zh">闭环产出优势</span></span>
-                  <h4>
-                    <span class="l-en">Why Adaptive Routing Multiplies Pool &amp; Held-Out Yield</span>
-                    <span class="l-zh">为什么闭环路由大幅提升候选池与留出产出</span>
-                  </h4>
-                </div>
-              </div>
-              <ul class="ac-points">
-                <li>
-                  <strong><span class="l-en">Targeted fixes:</span><span class="l-zh">定向修复替代盲抽：</span></strong>
-                  <span class="l-en">Lifts pool mean ipSAE <strong>2.8×</strong> over Fixed Refine (<code>0.222</code> vs. <code>0.079</code>) while cutting pool Pose RMSD nearly in half (<code>20.97</code> vs. <code>37.95 Å</code>).</span>
-                  <span class="l-zh">候选池平均 ipSAE 达固定精修的 <strong>2.8×</strong>（<code>0.222 vs 0.079</code>），同时平均 Pose RMSD 压低近一半（<code>20.97 vs 37.95 Å</code>）。</span>
-                </li>
-                <li>
-                  <strong><span class="l-en">Dual-task transfer:</span><span class="l-zh">双任务一致领先：</span></strong>
-                  <span class="l-en">Holds across fixed-FR Task A (<code>35.83%</code> vs. <code>17.50%</code>) and blind Task B (<code>25.83%</code> vs. <code>5.83%</code>), winning 5 of 6 matched-budget conditions.</span>
-                  <span class="l-zh">在固定框架 Task A（<code>35.83% vs 17.50%</code>）与盲设计 Task B（<code>25.83% vs 5.83%</code>）均大幅领先，6 条件中 5 项居首。</span>
-                </li>
-                <li>
-                  <strong><span class="l-en">Frozen transfer:</span><span class="l-zh">冻结复评领跑：</span></strong>
-                  <span class="l-en">Leads every frozen stage—Dev (<code>0.592</code>), Held-Out ESMFold2 (<code>0.450</code>), AF3 (<code>0.226</code>)—and delivers <strong>7/24</strong> 2-evaluator joint passes.</span>
-                  <span class="l-zh">统一冻结提名在开发（<code>0.592</code>）、留出 ESMFold2（<code>0.450</code>）与 AF3（<code>0.226</code>）三阶段全领跑，两路联合通过 <strong>7/24</strong>。</span>
-                </li>
-              </ul>
-              <div class="ac-foot">
-                <span class="tok hi-green">2.8× Pool ipSAE</span>
-                <span class="tok hi-green">RMSD 20.97 Å</span>
-                <span class="tok">5/6 Wins</span>
-              </div>
-            </article>
-
-            <article class="analysis-card tone-indigo">
-              <div class="ac-head">
-                <span class="ic-box c-indigo"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span>
-                <div>
-                  <span class="ac-meta t-indigo"><span class="l-en">External Controls</span><span class="l-zh">跨模型与泛化边界</span></span>
-                  <h4>
-                    <span class="l-en">Cross-Predictor &amp; General-Binder Scope</span>
-                    <span class="l-zh">跨模型复评与通用结合物结论边界</span>
-                  </h4>
-                </div>
-              </div>
-              <ul class="ac-points">
-                <li>
-                  <strong><span class="l-en">3-evaluator batch:</span><span class="l-zh">完整三模型批次：</span></strong>
-                  <span class="l-en">Dominates <code>IL-4Rα</code> on all 3 predictors (<code>5/10 ≥2-way</code>, <code>3/10 3-way</code> vs. <code>0/10</code>) and records the highest 3-way consensus count on <code>GFP</code> (<code>3/10</code> vs. <code>2/10</code>) despite target-level mean variance.</span>
-                  <span class="l-zh"><code>IL-4Rα</code> 三评估器全线领先（<code>5/10 ≥2 路</code>、<code>3/10 三路全过</code> vs <code>0/10</code>）；<code>GFP</code> 三路共识提名最多（<code>3/10 vs 2/10</code>），均值呈现靶点差异。</span>
-                </li>
-                <li>
-                  <strong><span class="l-en">ProtDBench local:</span><span class="l-zh">ProtDBench 本地对照：</span></strong>
-                  <span class="l-en">Matches budget-aligned RFD4 Low strict hits (<code>9/20 AF3</code>, <code>7/20 Boltz-2</code>) while widening Boltz-2 structural diversity (<code>7</code> vs. <code>4</code> clusters at <code>TM=0.5</code>).</span>
-                  <span class="l-zh">与同预算 RFD4 Low 严格通过打平（<code>AF3 9/20</code>、<code>Boltz-2 7/20</code>），同时扩展 Boltz-2 结构簇多样性（<code>TM=0.5</code> 下 <code>7 vs 4</code> 簇）。</span>
-                </li>
-              </ul>
-              <div class="ac-foot">
-                <span class="tok hi-indigo">IL-4Rα 3/3</span>
-                <span class="tok">GFP 3/10</span>
-                <span class="tok hi-green">7 vs 4 Clusters</span>
-              </div>
-            </article>
-          </div>
-        </div>
       </section>
 
       <!-- ==================== SECTION 3: GFP DEEP EXPLORATION & ORTHOGONAL ABLATION ==================== -->
       <section id="gfp-exploration" class="section" aria-labelledby="gfp-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 03 · GFP Task B Deep Exploration &amp; Orthogonal Ablation</span>
+            <span class="section-kicker">Section 03 · GFP Deep Exploration &amp; Orthogonal Ablation</span>
             <h2 id="gfp-title">
               <span class="l-en">GFP Deep Exploration &amp; Three-Pillar Orthogonal Ablation (B = 60)</span>
               <span class="l-zh">GFP 深度探索与三支柱正交消融（B = 60 · 40 次精修）</span>
@@ -2172,128 +1934,6 @@
           </div>
         </div>
 
-        <!-- Featured GFP Hero Case Trajectory Analysis (v4) -->
-        <figure id="hero-case" class="paper-fig-card" style="margin-top:24px;">
-          <div class="paper-fig-head">
-            <strong>
-              <span class="l-en">GFP Hero Case Trajectory Analysis · Branching VHH Lineage Search &amp; 3D Complex Rescue</span>
-              <span class="l-zh">GFP 典型案例轨迹剖析 · 分支谱系搜索与 3D 复合物救援实录</span>
-            </strong>
-            <div class="fig-links">
-              <a href="fig-gfp-hero-lineage.svg?v=4" target="_blank" rel="noopener"><span class="l-en">Vector SVG ↗</span><span class="l-zh">矢量 SVG ↗</span></a>
-              <a href="fig-gfp-hero-lineage.png?v=4" target="_blank" rel="noopener"><span class="l-en">High-Res PNG ↗</span><span class="l-zh">高清 PNG ↗</span></a>
-            </div>
-          </div>
-          <div class="fig-stage">
-            <img
-              class="zoomable"
-              src="fig-gfp-hero-lineage.png?v=4"
-              width="4000"
-              height="2400"
-              loading="lazy"
-              data-title-en="GFP Hero Case Trajectory Analysis (v4) · Branching VHH Lineage Search &amp; 3D Complex Rescue"
-              data-cap-en="Continuous W1–W13 campaign trajectory from the shared 20-seed pool: (a) Dual-lineage search rescuing Root A [1–2] (W1-s08 → W2-s05 → W8-s02) and Root B [3–4] (W1-s17 → W7-s03 → W11-s03, climbing to 0.8401 clean peak) paired with the GFP-aligned PyMOL 3D Complex Proof (G0 W1-s17 → G2 W11-s03, ipTM 0.839 → 0.923, CDR1 2.57 → 0.57 Å); (b) Color-coded negative-memory guardrails: dead-root pruning [b1] (W1-s07 0/13, W1-s11 0/10), crossover pose hold [b2] (W9 +0.213 / ΔPose +46.1 Å), and dev-gate catch [b3] (W10 0.8068); (c) Residue-level CDR micro-diagrams [1–4] (T29V bar, CDR1–3 rigidity, CDR1 loop-lock arch, 3-CDR × 3-hotspot contact map), 122-aa VHH provenance, 5-axis radar polygon (G0 → G1 → G2), and 3× Top-4 portfolio endgame (0.778, 4/4)."
-              data-title-zh="GFP 典型案例轨迹剖析（v4）· 分支谱系搜索与 3D 复合物救援实录"
-              data-cap-zh="从共享 20 条初代池出发的连续 W1–W13 完整轨迹剖析：(a) 双谱系并行救援 Root A [1–2]（W1-s08 → W2-s05 → W8-s02）与 Root B [3–4]（W1-s17 → W7-s03 → W11-s03，攀升至 0.8401 清洁峰值），右侧附同视角 GFP 对齐 PyMOL 3D 复合物对照（G0 W1-s17 → G2 W11-s03，ipTM 0.839 → 0.923，CDR1 2.57 → 0.57 Å）；(b) 彩色交叉索引负向记忆与多门控拦截：死根剪枝 [b1]（W1-s07 0/13、W1-s11 0/10）、重组姿态阻断 [b2]（W9 +0.213 / ΔPose +46.1 Å）与成药性闸门拦截 [b3]（W10 0.8068）；(c) 残基级微图示 [1–4]（T29V 替换条、CDR1–3 刚性、CDR1 锁环弧与 3-CDR × 3 热点接触图）、122 aa 域溯源、五轴雷达（G0 → G1 → G2）及 3× Top-4 终局组合（0.778，4/4）。"
-              alt="Three-panel GFP Hero Case v4 trajectory figure tracing the continuous W1 to W13 campaign from the shared 20-seed pool: Panel a branching dual-lineage rescue across Root A [1-2] and Root B [3-4] with side-by-side GFP-aligned PyMOL 3D Complex Proof comparing G0 W1-s17 to G2 W11-s03 (ipSAE 0.5382 to 0.8401, CDR1 2.57 to 0.57 A); Panel b Playbook V5 dead-root pruning [b1] and multi-gate guardrails [b2-b3]; Panel c residue-level CDR evolution diagrams [1-4], 5-axis radar polygon (G0 to G2), and 3x Top-4 portfolio endgame."
-            />
-            <span class="zoom-hint"><span class="l-en">Click to zoom ⤢</span><span class="l-zh">点击放大 ⤢</span></span>
-          </div>
-          <!-- Attached 3-Column Scannable Bilingual Mechanistic Breakdown -->
-          <figcaption class="cap-bento">
-            <div class="analysis-grid-3">
-              <article class="analysis-card tone-green">
-                <div class="ac-head">
-                  <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-git"/></svg></span>
-                  <div>
-                    <span class="ac-meta t-green"><span class="l-en">Dual-Lineage &amp; 3D Proof</span><span class="l-zh">双谱系与 3D 复合物实证</span></span>
-                    <h4>
-                      <span class="l-en">a · Dual-Lineage Search &amp; 3D Complex Rescue</span>
-                      <span class="l-zh">a · 双谱系搜索与 3D 复合物救援</span>
-                    </h4>
-                  </div>
-                </div>
-                <ul class="ac-points">
-                  <li>
-                    <strong><span class="l-en">Parallel roots <code>[1–2]</code> &amp; <code>[3–4]</code>:</span><span class="l-zh">双赢谱系 <code>[1–2]</code> 与 <code>[3–4]</code>：</span></strong>
-                    <span class="l-en">Branches the 20-seed pool along <strong>Root A <code>[1–2]</code></strong> (<code>W1-s08 → W2-s05 → W8-s02</code>, <code>0.8038</code> &amp; <code>0.8009</code>) and <strong>Root B <code>[3–4]</code></strong> (<code>W1-s17 → W7-s03 → W11-s03</code>, climbing <strong><code>+0.302</code></strong> from <code>0.5382</code> to peak clean <strong><code>0.8401</code></strong>, <code>ipTM 0.839 → 0.923</code>).</span>
-                    <span class="l-zh">从 20 条初代池分化出 <strong>Root A <code>[1–2]</code></strong>（<code>W1-s08 → W2-s05 → W8-s02</code>，<code>0.8038</code> 与 <code>0.8009</code>）与 <strong>Root B <code>[3–4]</code></strong>（<code>W1-s17 → W7-s03 → W11-s03</code>，由 <code>0.5382</code> 跃升 <strong><code>+0.302</code></strong> 至清洁峰值 <strong><code>0.8401</code></strong>，<code>ipTM 0.839 → 0.923</code>）。</span>
-                  </li>
-                  <li>
-                    <strong><span class="l-en">PyMOL 3D Complex Proof:</span><span class="l-zh">PyMOL 3D 复合物实证：</span></strong>
-                    <span class="l-en">Same-camera GFP-aligned 3D renders confirm Root B's loop lock—tightening failing <code>CDR1</code> (<code>2.57 → 1.89 →</code> <strong><code>0.57 Å</code></strong>, <code>−2.01 Å</code>) and <code>CDR3</code> (<code>1.16 →</code> <strong><code>0.31 Å</code></strong>, <code>−0.85 Å</code>) across <code>3/3</code> hotspots with <code>0</code> clashes.</span>
-                    <span class="l-zh">同视角 GFP 对齐 3D 渲染实证 Root B 的界面锁紧——将失洽的 <code>CDR1</code>（<code>2.57 → 1.89 →</code> <strong><code>0.57 Å</code></strong>，<code>−2.01 Å</code>）与 <code>CDR3</code>（<code>1.16 →</code> <strong><code>0.31 Å</code></strong>，<code>−0.85 Å</code>）全面收紧，保持 <code>3/3</code> 热点与 <code>0</code> 碰撞。</span>
-                  </li>
-                </ul>
-                <div class="ac-foot">
-                  <span class="tok hi-green">3D 0.8401</span>
-                  <span class="tok hi-green">CDR1 −2.01 Å</span>
-                  <span class="tok">3/3 HS · 0 Clash</span>
-                </div>
-              </article>
-
-              <article class="analysis-card tone-amber">
-                <div class="ac-head">
-                  <span class="ic-box c-amber"><svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg></span>
-                  <div>
-                    <span class="ac-meta t-amber"><span class="l-en">Negative Memory &amp; Gates</span><span class="l-zh">负向记忆与门控防线</span></span>
-                    <h4>
-                      <span class="l-en">b · Dead-Root Pruning [b1] &amp; Multi-Gate Guards [b2–b3]</span>
-                      <span class="l-zh">b · 死根剪枝 [b1] 与多门控防线 [b2–b3]</span>
-                    </h4>
-                  </div>
-                </div>
-                <ul class="ac-points">
-                  <li>
-                    <strong><span class="l-en"><code>[b1]</code> Playbook V5 dead-root pivot:</span><span class="l-zh"><code>[b1]</code> Playbook V5 死根转向：</span></strong>
-                    <span class="l-en">After <code>W3 / W5 / W6</code> all collapsed on weak root <code>W1-s07</code> (<code>0/13</code> clean, Pose <code>+9–49 Å</code>), Playbook V5 pruned <code>W1-s07</code> (and <code>W1-s11</code>, <code>0/10</code>) and pivoted budget to 3-hotspot Root B (<code>W1-s17</code>).</span>
-                    <span class="l-zh">在 <code>W3 / W5 / W6</code> 于弱根 <code>W1-s07</code> 连续失利（<code>0/13</code> 清洁，姿态漂移 <code>+9–49 Å</code>）后，Playbook V5 剪除 <code>W1-s07</code>（及 <code>0/10</code> 的 <code>W1-s11</code>），将预算转向三热点洁净根 Root B（<code>W1-s17</code>）。</span>
-                  </li>
-                  <li>
-                    <strong><span class="l-en"><code>[b2–b3]</code> Pose &amp; dev-gate catches:</span><span class="l-zh"><code>[b2–b3]</code> 姿态与成药性闸门：</span></strong>
-                    <span class="l-en"><code>[b2]</code> <code>W9</code> crossover (<code>s17 × W2-s05</code>) lifted <code>+0.213 ipSAE</code> (<code>4/5</code> 3-gate clean) while 5-gate pose held its <code>+46.1 Å</code> drift out of Top-4; <code>[b3]</code> <code>W10</code> blocked raw <code>0.8068</code> (<code>W10-s03</code>) for sequence liability (<code>keep_parent</code> preserved clean <code>W2-s05</code>).</span>
-                    <span class="l-zh"><code>[b2]</code> <code>W9</code> 重组（<code>s17 × W2-s05</code>）跃升 <code>+0.213 ipSAE</code>（<code>4/5</code> 三门控清洁），但五门控姿态校验拦截其 <code>+46.1 Å</code> 漂移；<code>[b3]</code> <code>W10</code> 阻断原始高分 <code>0.8068</code>（<code>W10-s03</code>）的序列瑕疵，以 <code>keep_parent</code> 保住洁净的 <code>W2-s05</code>。</span>
-                  </li>
-                </ul>
-                <div class="ac-foot">
-                  <span class="tok hi-red">[b1] 0/13</span>
-                  <span class="tok hi-amber">[b2] +0.213 Held</span>
-                  <span class="tok">[b3] 0.807 Cut</span>
-                </div>
-              </article>
-
-              <article class="analysis-card tone-indigo">
-                <div class="ac-head">
-                  <span class="ic-box c-indigo"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg></span>
-                  <div>
-                    <span class="ac-meta t-indigo"><span class="l-en">Residue Micro-Diagrams &amp; Radar</span><span class="l-zh">残基图示与五轴雷达</span></span>
-                    <h4>
-                      <span class="l-en">c · Residue-Level CDR Evolution [1–4] &amp; 5-Axis Radar</span>
-                      <span class="l-zh">c · 残基级 CDR 演化 [1–4] 与五轴雷达</span>
-                    </h4>
-                  </div>
-                </div>
-                <ul class="ac-points">
-                  <li>
-                    <strong><span class="l-en">Inline edit maps <code>[1–4]</code>:</span><span class="l-zh">残基级演化图示 <code>[1–4]</code>：</span></strong>
-                    <span class="l-en"><code>[1]</code> 1-aa <strong><code>T29V</code></strong> clears <code>N27-F28-T29</code> N-glyc at <code>0.70 Å</code> pose (<code>0.8038</code>), <code>[2]</code> <code>rfd4_all_cdrs</code> (<code>16→15 aa</code>) locks CDR1–3 (<code>0.30 / 0.25 / 0.81 Å</code>); <code>[3]</code> 8-aa <code>mpnn_polish</code> arches <code>CDR1</code> (<code>2.57 → 1.89 Å</code>), <code>[4]</code> <code>rfd4_all_cdrs</code> (<code>19→17 aa</code>) seats the 3-CDR paratope on <code>3</code> GFP hotspots (<code>0.57 / 0.16 / 0.31 Å</code>).</span>
-                    <span class="l-zh"><code>[1]</code> 单点 <strong><code>T29V</code></strong> 清除 <code>N27-F28-T29</code> 糖基化并稳住 <code>0.70 Å</code> 姿态（<code>0.8038</code>），<code>[2]</code> <code>rfd4_all_cdrs</code>（<code>16→15 aa</code>）锁紧 CDR1–3（<code>0.30 / 0.25 / 0.81 Å</code>）；<code>[3]</code> 8 残基 <code>mpnn_polish</code> 弯折锁定 <code>CDR1</code>（<code>2.57 → 1.89 Å</code>），<code>[4]</code> <code>rfd4_all_cdrs</code>（<code>19→17 aa</code>）令三 CDR 互补位精准贴合 <code>3</code> 处 GFP 热点（<code>0.57 / 0.16 / 0.31 Å</code>）。</span>
-                  </li>
-                  <li>
-                    <strong><span class="l-en">5-axis radar &amp; 3× endgame:</span><span class="l-zh">五轴雷达与 3× 终局领先：</span></strong>
-                    <span class="l-en">122-aa ANARCI provenance and the 5-axis radar polygon (<code>G0 → G1 → G2</code>) confirm coupled gains across <code>ipSAE</code>, <code>ipTM</code>, <code>pLDDT</code>, <code>CDR1</code>, and <code>CDR3</code>, anchoring the <strong><code>0.778 (4/4)</code></strong> 3× lead.</span>
-                    <span class="l-zh">122 aa ANARCI 域溯源与 <code>G0 → G1 → G2</code> 五轴雷达同步印证 <code>ipSAE</code>、<code>ipTM</code>、<code>pLDDT</code>、<code>CDR1</code> 与 <code>CDR3</code> 协同跃升，奠定 3× 终局 <strong><code>0.778 (4/4)</code></strong> 全场领先。</span>
-                  </li>
-                </ul>
-                <div class="ac-foot">
-                  <span class="tok hi-indigo">[1] T29V</span>
-                  <span class="tok hi-slate">[3–4] 3-CDR Lock</span>
-                  <span class="tok">5-Axis · 0.778</span>
-                </div>
-              </article>
-            </div>
-          </figcaption>
-        </figure>
 
         <!-- 4-Panel GFP Deep Exploration Figure -->
         <figure class="paper-fig-card" style="margin-top:22px;">
@@ -2594,11 +2234,517 @@
         </div>
       </section>
 
-      <!-- ==================== SECTION 4: THREE-TIER METHOD SUMMARY & SCOPE ==================== -->
+      <!-- ==================== SECTION 4: SUPPLEMENTARY MULTI-TARGET & EXTERNAL CONTROLS ==================== -->
+      <section id="rfd4-benchmark" class="section" aria-labelledby="rfd4-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Section 04 · Supplementary Multi-Target &amp; External Controls</span>
+            <h2 id="rfd4-title">
+              <span class="l-en">Multi-Target Generalization &amp; External Controls (Compact Summary)</span>
+              <span class="l-zh">多靶点泛化与外部对照（精简概览）</span>
+            </h2>
+          </div>
+          <p>
+            <span class="l-en">Compact takeaway across our matched-budget dual-task pilot and open binder controls; expand below for full figures and tables.</span>
+            <span class="l-zh">双任务多靶点试跑与外部通用结合物对照精简结论；下方可一键展开完整图表与数据表。</span>
+          </p>
+        </div>
+
+        <!-- Visible Compact 3-Column Presentation Summary Strip -->
+        <div class="cap-grid-3 supp-compact-strip">
+          <div class="cap-tile">
+            <div class="cap-tile-head">
+              <span class="ic-box sm c-green"><svg class="ic-sm" aria-hidden="true"><use href="#ic-trending"/></svg></span>
+              <span><span class="l-en">Dual-Task Matched-Budget Pilot</span><span class="l-zh">双任务等预算多靶点试跑</span></span>
+            </div>
+            <div class="cap-stat-row">
+              <span class="cap-stat-big t-green">30.83%</span>
+              <span class="cap-stat-sub"><span class="l-en">+22.92 / +19.17 pp vs. RFD4</span><span class="l-zh">较 RFD4 +22.92 / +19.17 pp</span></span>
+            </div>
+            <div class="tok-row">
+              <span class="tok hi-green">Task A 35.8%</span>
+              <span class="tok hi-green">Task B 25.8%</span>
+              <span class="tok">5/6 Wins</span>
+            </div>
+          </div>
+
+          <div class="cap-tile t-card-indigo">
+            <div class="cap-tile-head">
+              <span class="ic-box sm c-indigo"><svg class="ic-sm" aria-hidden="true"><use href="#ic-shield"/></svg></span>
+              <span><span class="l-en">Frozen Held-Out &amp; 3-Eval Controls</span><span class="l-zh">冻结留出与三评估器对照</span></span>
+            </div>
+            <div class="cap-stat-row">
+              <span class="cap-stat-big t-indigo">7 / 24</span>
+              <span class="cap-stat-sub"><span class="l-en">ESMFold2 ∩ AF3 Joint Pass</span><span class="l-zh">ESMFold2 ∩ AF3 共同通过</span></span>
+            </div>
+            <div class="tok-row">
+              <span class="tok hi-indigo">IL-4Rα 3/3 Sweep</span>
+              <span class="tok">GFP 3/10 3-Way</span>
+            </div>
+          </div>
+
+          <div class="cap-tile t-card-slate">
+            <div class="cap-tile-head">
+              <span class="ic-box sm c-slate"><svg class="ic-sm" aria-hidden="true"><use href="#ic-cube"/></svg></span>
+              <span><span class="l-en">ProtDBench 10-Target Local Control</span><span class="l-zh">ProtDBench 十靶点本地对照</span></span>
+            </div>
+            <div class="cap-stat-row">
+              <span class="cap-stat-big t-slate">7 vs. 4</span>
+              <span class="cap-stat-sub"><span class="l-en">Boltz-2 Clusters (TM=0.5)</span><span class="l-zh">Boltz-2 结构簇（TM=0.5）</span></span>
+            </div>
+            <div class="tok-row">
+              <span class="tok hi-slate">AF3 9/20</span>
+              <span class="tok">Boltz-2 7/20</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Q&A Reference Backup (Collapsed by Default) -->
+        <details class="supp-collapse">
+          <summary>
+            <span class="supp-sum-left">
+              <span class="ic-box sm c-green"><svg class="ic-sm" aria-hidden="true"><use href="#ic-layers"/></svg></span>
+              <span>
+                <span class="l-en">Expand Full Multi-Target RFD4 Benchmark Figure, 3 Tables &amp; Protocol Analysis (Q&amp;A Reference)</span>
+                <span class="l-zh">展开完整多靶点 RFD4 对比主图、三组数据表与机制分析（答辩参考）</span>
+              </span>
+            </span>
+            <span class="supp-chev" aria-hidden="true"><svg class="ic-sm"><use href="#ic-chevron"/></svg></span>
+          </summary>
+          <div class="supp-collapse-body">
+              <p>
+                <span class="l-en">Matched-budget dual-task comparisons against RFD4 baselines across four targets.</span>
+                <span class="l-zh">等预算四靶点对照，覆盖 RFD4 基线与多模型留出验证。</span>
+              </p>
+            </div>
+
+            <figure class="paper-fig-card">
+              <div class="paper-fig-head">
+                <strong>
+                  <span class="l-en">NanoBuddy vs. RFD4 Baselines: Dual-Task Yield, Held-Out Verification &amp; 3-Evaluator Controls</span>
+                  <span class="l-zh">NanoBuddy vs. RFD4 基线全景对比：双任务通过率、留出验证与三评估器对照</span>
+                </strong>
+                <div class="fig-links">
+                  <a href="fig-rfd4-benchmark.svg?v=20261216" target="_blank" rel="noopener"><span class="l-en">Vector SVG ↗</span><span class="l-zh">矢量 SVG ↗</span></a>
+                  <a href="fig-rfd4-benchmark.png?v=20261216" target="_blank" rel="noopener"><span class="l-en">High-Res PNG ↗</span><span class="l-zh">高清 PNG ↗</span></a>
+                </div>
+              </div>
+              <div class="fig-stage">
+                <img
+                  class="zoomable"
+                  src="fig-rfd4-benchmark.png?v=20261216"
+                  width="4186"
+                  height="2546"
+                  loading="eager"
+                  data-title-en="NanoBuddy vs. RFD4 Baselines: Dual-Task Design, Held-Out Verification &amp; 3-Evaluator Controls"
+                  data-cap-en="a. Per-condition dev 3-gate pass rate across 6 dual-task conditions (4 targets); b. Rule-frozen nomination ipSAE across Dev, Held-Out ESMFold2, and Held-Out AlphaFold 3 with 2-evaluator joint passes; c. Complete 3-evaluator dual-target control on IL-4Rα and GFP."
+                  data-title-zh="NanoBuddy vs. RFD4 基线对比（双任务六条件 · 留出验证 · 完整三评估器对照）"
+                  data-cap-zh="a. 四靶点六条件分条件开发 3-Gate 通过率；b. 规则冻结提名在开发期、ESMFold2 留出与 AlphaFold 3 留出下的 ipSAE 及两路共同通过；c. IL-4Rα 与 GFP 完整三评估器双靶点对照。"
+                  alt="Three-panel benchmark comparing NanoBuddy against RFD4 One-Shot and RFD4 Fixed Refine across 6 dual-task conditions, held-out verification, and 3-evaluator dual-target controls."
+                />
+                <span class="zoom-hint"><span class="l-en">Click to zoom ⤢</span><span class="l-zh">点击放大 ⤢</span></span>
+              </div>
+              <!-- 3-Column Visual Stat-Card Grid -->
+              <figcaption class="cap-bento">
+                <div class="cap-grid-3">
+                  <div class="cap-tile">
+                    <div class="cap-tile-head">
+                      <span class="ic-box sm c-green"><svg class="ic-sm" aria-hidden="true"><use href="#ic-trophy"/></svg></span>
+                      <span><span class="l-en">a · Dual-Task Yield (40 ref/cond)</span><span class="l-zh">a · 双任务通过率（40 次/条件）</span></span>
+                    </div>
+                    <div class="cap-stat-row">
+                      <span class="cap-stat-big t-green">30.83%</span>
+                      <span class="cap-stat-sub">vs. 7.92% / 11.67%</span>
+                    </div>
+                    <div class="tok-row">
+                      <span class="tok hi-green"><span class="l-en">5/6 Wins</span><span class="l-zh">5/6 条件领先</span></span>
+                      <span class="tok">Avg A 35.83%</span>
+                      <span class="tok">Avg B 25.83%</span>
+                    </div>
+                  </div>
+
+                  <div class="cap-tile">
+                    <div class="cap-tile-head">
+                      <span class="ic-box sm c-slate"><svg class="ic-sm" aria-hidden="true"><use href="#ic-shield"/></svg></span>
+                      <span><span class="l-en">b · Rule-Frozen Held-Out (K ≤ 4)</span><span class="l-zh">b · 规则冻结留出（K ≤ 4）</span></span>
+                    </div>
+                    <div class="cap-stat-row">
+                      <span class="cap-stat-big t-slate">7 / 24</span>
+                      <span class="cap-stat-sub"><span class="l-en">2-eval joint (vs. 4/22 &amp; 3/24)</span><span class="l-zh">两路联合通过（vs 4/22, 3/24）</span></span>
+                    </div>
+                    <div class="tok-row">
+                      <span class="tok hi-slate">Dev 0.592</span>
+                      <span class="tok hi-slate">ESM2 0.450</span>
+                      <span class="tok hi-slate">AF3 0.226</span>
+                    </div>
+                  </div>
+
+                  <div class="cap-tile">
+                    <div class="cap-tile-head">
+                      <span class="ic-box sm c-indigo"><svg class="ic-sm" aria-hidden="true"><use href="#ic-cube"/></svg></span>
+                      <span><span class="l-en">c · 3-Evaluator Control (K = 10)</span><span class="l-zh">c · 完整三评估器对照（K = 10）</span></span>
+                    </div>
+                    <div class="cap-stat-row">
+                      <span class="cap-stat-big t-indigo">IL-4Rα 3/3</span>
+                      <span class="cap-stat-sub"><span class="l-en">5/10 ≥2-way · 3/10 3-way</span><span class="l-zh">三模型全领先 · 3/10 三路全过</span></span>
+                    </div>
+                    <div class="tok-row">
+                      <span class="tok hi-indigo">0.387 / 0.412 / 0.379</span>
+                      <span class="tok">GFP 3/10 3-way</span>
+                    </div>
+                  </div>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Clean 3-Tab Showcase Tables -->
+            <div class="table-panel">
+              <div class="tabs-bar" role="tablist" aria-label="Switch benchmark tables" data-tabgroup="papertables">
+                <button class="tab-btn" role="tab" aria-selected="true" data-target="tbl-pertarget">
+                  <span class="l-en">Per-Condition 3-Gate Yield (6 Conds)</span>
+                  <span class="l-zh">分条件 3-Gate 通过率（6 条件）</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-target="tbl-overall-heldout">
+                  <span class="l-en">Overall Structural Quality &amp; Held-Out</span>
+                  <span class="l-zh">总体结构质量与留出验证</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-target="tbl-dual-protdbench">
+                  <span class="l-en">3-Evaluator Dual-Target &amp; ProtDBench</span>
+                  <span class="l-zh">完整三模型双靶点 &amp; ProtDBench</span>
+                </button>
+              </div>
+
+              <!-- Tab 1: Per-Condition 6-Cond Pass Rate -->
+              <div id="tbl-pertarget" class="tab-panel" role="tabpanel">
+                <h3>
+                  <span class="l-en">Per-Condition Internal 3-Gate Pass Rate (% ↑ · 40 Matched Attempts/Cond)</span>
+                  <span class="l-zh">分条件内部 3-Gate 通过率（% ↑ · 每条件 40 次等预算尝试）</span>
+                </h3>
+                <p class="table-sub">
+                  <span class="l-en">4 antigens · Task A (3) + Task B (3) · best per column in bold.</span>
+                  <span class="l-zh">4 靶点 · Task A（3）+ Task B（3）· 每列最优值加粗。</span>
+                </p>
+                <div class="table-wrap">
+                  <table class="paper-table">
+                    <thead>
+                      <tr class="group-row">
+                        <th rowspan="2" class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
+                        <th colspan="4">Task A · Target Parent FR (% ↑)</th>
+                        <th colspan="4">Task B · External Donor FR (% ↑)</th>
+                        <th rowspan="2"><span class="l-en">6-Cond<br/>Mean</span><span class="l-zh">6 条件<br/>均值</span></th>
+                      </tr>
+                      <tr class="col-row">
+                        <th>A·GFP</th>
+                        <th>A·TNF-α</th>
+                        <th>A·IL-4Rα</th>
+                        <th>Avg. A</th>
+                        <th>B·GFP</th>
+                        <th>B·IL-4Rα</th>
+                        <th>B·TfR1</th>
+                        <th>Avg. B</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>RFD4 One-Shot</td>
+                        <td>10.0</td><td>5.0</td><td>17.5</td><td>10.83</td>
+                        <td>10.0</td><td>5.0</td><td>0.0</td><td>5.00</td><td>7.92</td>
+                      </tr>
+                      <tr>
+                        <td>RFD4 Fixed Refine</td>
+                        <td>7.5</td><td>7.5</td><td class="win-blue">37.5</td><td>17.50</td>
+                        <td>2.5</td><td>7.5</td><td>7.5</td><td>5.83</td><td>11.67</td>
+                      </tr>
+                      <tr class="ours-row">
+                        <td>NanoBuddy (Ours)</td>
+                        <td class="win">35.0</td><td class="win">45.0</td><td>27.5</td><td class="win">35.83</td>
+                        <td class="win">52.5</td><td class="win">12.5</td><td class="win">12.5</td><td class="win">25.83</td><td class="win">30.83</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="hl-bar">
+                  <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-trophy"/></svg>
+                  <strong>+22.92 pp</strong> <span class="l-en">vs. One-Shot (7.92%)</span><span class="l-zh">对比直出 (7.92%)</span>
+                  <span class="hl-sep">·</span>
+                  <strong>+19.17 pp</strong> <span class="l-en">vs. Fixed Refine (11.67%)</span><span class="l-zh">对比固定精修 (11.67%)</span>
+                  <span class="hl-sep">·</span>
+                  <span class="l-en">Peaks:</span><span class="l-zh">峰值：</span> <code>B·GFP 52.5%</code> · <code>A·TNF-α 45.0%</code>
+                </div>
+              </div>
+
+              <!-- Tab 2: Overall Structural Quality & Held-Out Verification -->
+              <div id="tbl-overall-heldout" class="tab-panel" role="tabpanel" hidden>
+                <h3>
+                  <span class="l-en">Overall Structural Quality &amp; Rule-Frozen Held-Out Verification</span>
+                  <span class="l-zh">总体结构质量指标与规则冻结留出验证</span>
+                </h3>
+                <p class="table-sub">
+                  <span class="l-en">Pool quality + <code>balanced_rank_v1</code> nominees (<code>K ≤ 4</code>/cond) · 3-seed median ESMFold2 + AF3.</span>
+                  <span class="l-zh">候选池质量 + <code>balanced_rank_v1</code> 冻结提名（<code>K ≤ 4</code>/条件）· 3-Seed 中位数复评。</span>
+                </p>
+                <div class="table-wrap">
+                  <table class="paper-table">
+                    <thead>
+                      <tr class="group-row">
+                        <th rowspan="2" class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
+                        <th colspan="5"><span class="l-en">Development Pool Quality</span><span class="l-zh">开发候选池结构质量</span></th>
+                        <th colspan="4"><span class="l-en">Frozen Nominations &amp; Held-Out (3-Seed Median)</span><span class="l-zh">规则冻结提名与留出验证（3-Seed 中位数）</span></th>
+                      </tr>
+                      <tr class="col-row">
+                        <th>Mean ipSAE ↑</th>
+                        <th>Best ipSAE ↑</th>
+                        <th>Pair ipTM ↑</th>
+                        <th>VHH pLDDT ↑</th>
+                        <th>Pose RMSD ↓ (Å)</th>
+                        <th>Dev Frozen ↑</th>
+                        <th>Held-Out ESM2 ↑</th>
+                        <th>Held-Out AF3 ↑</th>
+                        <th><span class="l-en">2-Eval Joint ↑</span><span class="l-zh">两路通过 ↑</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>RFD4 One-Shot</td>
+                        <td>0.060</td><td>0.828</td><td>0.250</td><td>0.826</td><td>40.90</td>
+                        <td>0.475</td><td>0.356</td><td>0.217</td><td>4 / 22</td>
+                      </tr>
+                      <tr>
+                        <td>RFD4 Fixed Refine</td>
+                        <td>0.079</td><td>0.832</td><td>0.279</td><td>0.830</td><td>37.95</td>
+                        <td>0.394</td><td>0.242</td><td>0.102</td><td>3 / 24</td>
+                      </tr>
+                      <tr class="ours-row">
+                        <td>NanoBuddy (Ours)</td>
+                        <td class="win">0.222</td><td class="win">0.888</td><td class="win">0.395</td><td class="win">0.848</td><td class="win">20.97</td>
+                        <td class="win">0.592</td><td class="win">0.450</td><td class="win">0.226</td><td class="win">7 / 24</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="hl-bar">
+                  <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-trending"/></svg>
+                  <strong>2.8×</strong> <span class="l-en">pool ipSAE (0.222 vs. 0.079)</span><span class="l-zh">候选池均值 (0.222 vs 0.079)</span>
+                  <span class="hl-sep">·</span>
+                  <strong>~2×</strong> <span class="l-en">lower RMSD (20.97 vs. 37.95 Å)</span><span class="l-zh">更低 RMSD (20.97 vs 37.95 Å)</span>
+                  <span class="hl-sep">·</span>
+                  <span class="l-en">Leads Dev, ESM2, AF3 &amp;</span><span class="l-zh">三阶段全面领先 · 两路通过</span> <strong>7/24</strong>
+                </div>
+              </div>
+
+              <!-- Tab 3: Complete 3-Evaluator Dual-Target + ProtDBench -->
+              <div id="tbl-dual-protdbench" class="tab-panel" role="tabpanel" hidden>
+                <h3>
+                  <span class="l-en">Complete 3-Evaluator Dual-Target Control &amp; ProtDBench 10-Target Local Control</span>
+                  <span class="l-zh">完整三评估器双靶点对照与 ProtDBench 十靶点本地对照</span>
+                </h3>
+                <p class="table-sub">
+                  <span class="l-en">Independent completed suites across three orthogonal structure predictors and general binder targets.</span>
+                  <span class="l-zh">独立完成的三模型双靶点批次（<code>IL-4Rα</code>、<code>GFP</code>）与 ProtDBench 十靶点本地对照。</span>
+                </p>
+                <div class="table-wrap">
+                  <table class="paper-table">
+                    <thead>
+                      <tr class="col-row">
+                        <th class="txt"><span class="l-en">Target</span><span class="l-zh">靶点</span></th>
+                        <th class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
+                        <th>ESMFold2 ipSAE ↑</th>
+                        <th>OpenDDE ipSAE ↑</th>
+                        <th>AF3 ipSAE ↑</th>
+                        <th><span class="l-en">≥2-Way Pass ↑</span><span class="l-zh">≥2 路通过 ↑</span></th>
+                        <th><span class="l-en">3-Way Pass ↑</span><span class="l-zh">3 路全过 ↑</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="section-sep">
+                        <td colspan="7">
+                          <span class="l-en">Panel A · Complete 3-Evaluator Dual-Target Control (100 attempts/method, K = 10 frozen nominees)</span>
+                          <span class="l-zh">Panel A · 完整三评估器双靶点批次（每靶每方法 100 次尝试，K = 10 冻结提名）</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>IL-4Rα</td><td class="txt">RFD4 One-Shot</td><td>0.2107</td><td>0.1849</td><td>0.0027</td><td>0 / 10</td><td>0 / 10</td>
+                      </tr>
+                      <tr>
+                        <td>IL-4Rα</td><td class="txt">RFD4 Fixed Refine</td><td>0.2662</td><td>0.2223</td><td>0.0348</td><td>1 / 10</td><td>0 / 10</td>
+                      </tr>
+                      <tr class="ours-row">
+                        <td>IL-4Rα</td><td class="txt">NanoBuddy (Ours)</td><td class="win">0.3872</td><td class="win">0.4118</td><td class="win">0.3785</td><td class="win">5 / 10</td><td class="win">3 / 10</td>
+                      </tr>
+                      <tr>
+                        <td>GFP</td><td class="txt">RFD4 One-Shot</td><td>0.4213</td><td>0.4139</td><td>0.1837</td><td>5 / 10</td><td>1 / 10</td>
+                      </tr>
+                      <tr>
+                        <td>GFP</td><td class="txt">RFD4 Fixed Refine</td><td class="win-blue">0.4627</td><td class="win-blue">0.4217</td><td class="win-blue">0.2768</td><td class="win-blue">6 / 10</td><td>2 / 10</td>
+                      </tr>
+                      <tr class="ours-row">
+                        <td>GFP</td><td class="txt">NanoBuddy (Ours)</td><td>0.3889</td><td>0.3649</td><td>0.2305</td><td>3 / 10</td><td class="win">3 / 10</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="table-wrap" style="margin-top:16px;">
+                  <table class="paper-table">
+                    <thead>
+                      <tr class="col-row">
+                        <th class="txt">
+                          <span class="l-en">Panel B · ProtDBench 10-Target Local Control (K = 2/target = 20 nominees)</span>
+                          <span class="l-zh">Panel B · ProtDBench 10 靶点本地对照（K = 2/靶点 = 20 条冻结提名）</span>
+                        </th>
+                        <th><span class="l-en">Budget</span><span class="l-zh">预算</span></th>
+                        <th><span class="l-en">Nominees</span><span class="l-zh">提名数</span></th>
+                        <th><span class="l-en">AF3 Strict ↑</span><span class="l-zh">AF3 严格 ↑</span></th>
+                        <th><span class="l-en">Boltz-2 Strict ↑</span><span class="l-zh">Boltz-2 严格 ↑</span></th>
+                        <th><span class="l-en">AF3 Targets ↑</span><span class="l-zh">AF3 靶点数 ↑</span></th>
+                        <th><span class="l-en">Boltz-2 Clusters (TM=0.5)</span><span class="l-zh">Boltz-2 结构簇 (TM=0.5)</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>RFD4 Low</td><td>80</td><td>20</td><td>9 / 20</td><td>7 / 20</td><td>5 / 10</td><td>4</td>
+                      </tr>
+                      <tr>
+                        <td>RFD4 High</td><td>40</td><td>20</td><td>9 / 20</td><td>5 / 20</td><td class="win-blue">7 / 10</td><td>5</td>
+                      </tr>
+                      <tr class="ours-row">
+                        <td>NanoBuddy (Ours)</td><td>80</td><td>20</td><td>9 / 20</td><td>7 / 20</td><td>5 / 10</td>
+                        <td class="win"><span class="l-en">7 (ties at 7 @ TM=0.6)</span><span class="l-zh">7 (TM=0.6 时均 7)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="hl-bar">
+                  <svg class="ic-sm t-slate" aria-hidden="true"><use href="#ic-sliders"/></svg>
+                  <strong><span class="l-en">Local Control:</span><span class="l-zh">本地对照口径：</span></strong>
+                  <span class="l-en">20 frozen nominees evaluated under local AF3 &amp; Boltz-2</span>
+                  <span class="l-zh">每组 20 条冻结提名本地 AF3 &amp; Boltz-2 等预算比较</span>
+                  <span class="hl-sep">·</span>
+                  <span class="l-en">Distinct from official leaderboard rankings</span>
+                  <span class="l-zh">与官方全采样榜单口径区分</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 02 Structured Result Analysis & Baseline Contrast -->
+            <div class="analysis-block" aria-label="Benchmark analysis and baseline contrast">
+              <div class="analysis-head">
+                <span class="analysis-kicker">
+                  <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-spark"/></svg>
+                  <span class="l-en">Benchmark Analysis &amp; Baseline Contrast</span>
+                  <span class="l-zh">基准结果诊断与基线机制对照</span>
+                </span>
+              </div>
+              <div class="analysis-grid-3">
+                <article class="analysis-card tone-slate">
+                  <div class="ac-head">
+                    <span class="ic-box c-slate"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg></span>
+                    <div>
+                      <span class="ac-meta t-slate"><span class="l-en">Protocol Contrast</span><span class="l-zh">协议机制对比</span></span>
+                      <h4>
+                        <span class="l-en">How Fixed RFD4 Refine Works vs. NanoBuddy</span>
+                        <span class="l-zh">Fixed RFD4 Refine 如何“固定”及与 NanoBuddy 的区别</span>
+                      </h4>
+                    </div>
+                  </div>
+                  <ul class="ac-points">
+                    <li>
+                      <strong><span class="l-en">Fixed script:</span><span class="l-zh">固定脚本：</span></strong>
+                      <span class="l-en">Static <code>20 init + 20 refine</code> split running hardcoded <code>rfd4_cdr3_only</code> rebuilds—zero failure diagnosis, operator routing, liability repair, or cross-round memory.</span>
+                      <span class="l-zh">静态 <code>20 初代 + 20 精修</code> 拆分，机械执行写死的 <code>rfd4_cdr3_only</code> 重建——零失败诊断、零算子路由、零瑕疵修复与零跨轮记忆。</span>
+                    </li>
+                    <li>
+                      <strong><span class="l-en">NanoBuddy routing:</span><span class="l-zh">闭环诊断路由：</span></strong>
+                      <span class="l-en">Diagnoses pose drift vs. loop distortion vs. liabilities, consults Playbook + Frozen Skill, and routes across <code>llm_repair</code>, <code>rfd4</code>, <code>solublempnn_polish</code>, and recombination.</span>
+                      <span class="l-zh">区分姿态漂移、环变形与序列瑕疵，查阅 Playbook 与冻结技能，动态调度 <code>llm_repair</code>、<code>rfd4</code>、<code>solublempnn_polish</code> 及跨谱系重组。</span>
+                    </li>
+                    <li>
+                      <strong><span class="l-en">Empirical split:</span><span class="l-zh">实测分化：</span></strong>
+                      <span class="l-en">Fixed Refine only wins where naive CDR3 redraws fit (<code>A·IL-4Rα 37.5%</code>), collapsing to <code>11.67%</code> overall (<code>B·GFP 2.5%</code>) and <code>3/24</code> held-out (<code>AF3 0.102</code>).</span>
+                      <span class="l-zh">固定精修仅在简单 CDR3 重绘适用的 <code>A·IL-4Rα</code> 占优（<code>37.5%</code>），总均值跌至 <code>11.67%</code>（<code>B·GFP 2.5%</code>），留出仅 <code>3/24</code>（<code>AF3 0.102</code>）。</span>
+                    </li>
+                  </ul>
+                  <div class="ac-foot">
+                    <span class="tok hi-slate">Fixed 11.67% · 3/24</span>
+                    <span class="tok hi-green">NanoBuddy 30.83% · 7/24</span>
+                  </div>
+                </article>
+
+                <article class="analysis-card tone-green">
+                  <div class="ac-head">
+                    <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-trending"/></svg></span>
+                    <div>
+                      <span class="ac-meta t-green"><span class="l-en">Yield Multiplier</span><span class="l-zh">闭环产出优势</span></span>
+                      <h4>
+                        <span class="l-en">Why Adaptive Routing Multiplies Pool &amp; Held-Out Yield</span>
+                        <span class="l-zh">为什么闭环路由大幅提升候选池与留出产出</span>
+                      </h4>
+                    </div>
+                  </div>
+                  <ul class="ac-points">
+                    <li>
+                      <strong><span class="l-en">Targeted fixes:</span><span class="l-zh">定向修复替代盲抽：</span></strong>
+                      <span class="l-en">Lifts pool mean ipSAE <strong>2.8×</strong> over Fixed Refine (<code>0.222</code> vs. <code>0.079</code>) while cutting pool Pose RMSD nearly in half (<code>20.97</code> vs. <code>37.95 Å</code>).</span>
+                      <span class="l-zh">候选池平均 ipSAE 达固定精修的 <strong>2.8×</strong>（<code>0.222 vs 0.079</code>），同时平均 Pose RMSD 压低近一半（<code>20.97 vs 37.95 Å</code>）。</span>
+                    </li>
+                    <li>
+                      <strong><span class="l-en">Dual-task transfer:</span><span class="l-zh">双任务一致领先：</span></strong>
+                      <span class="l-en">Holds across fixed-FR Task A (<code>35.83%</code> vs. <code>17.50%</code>) and blind Task B (<code>25.83%</code> vs. <code>5.83%</code>), winning 5 of 6 matched-budget conditions.</span>
+                      <span class="l-zh">在固定框架 Task A（<code>35.83% vs 17.50%</code>）与盲设计 Task B（<code>25.83% vs 5.83%</code>）均大幅领先，6 条件中 5 项居首。</span>
+                    </li>
+                    <li>
+                      <strong><span class="l-en">Frozen transfer:</span><span class="l-zh">冻结复评领跑：</span></strong>
+                      <span class="l-en">Leads every frozen stage—Dev (<code>0.592</code>), Held-Out ESMFold2 (<code>0.450</code>), AF3 (<code>0.226</code>)—and delivers <strong>7/24</strong> 2-evaluator joint passes.</span>
+                      <span class="l-zh">统一冻结提名在开发（<code>0.592</code>）、留出 ESMFold2（<code>0.450</code>）与 AF3（<code>0.226</code>）三阶段全领跑，两路联合通过 <strong>7/24</strong>。</span>
+                    </li>
+                  </ul>
+                  <div class="ac-foot">
+                    <span class="tok hi-green">2.8× Pool ipSAE</span>
+                    <span class="tok hi-green">RMSD 20.97 Å</span>
+                    <span class="tok">5/6 Wins</span>
+                  </div>
+                </article>
+
+                <article class="analysis-card tone-indigo">
+                  <div class="ac-head">
+                    <span class="ic-box c-indigo"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span>
+                    <div>
+                      <span class="ac-meta t-indigo"><span class="l-en">External Controls</span><span class="l-zh">跨模型与泛化边界</span></span>
+                      <h4>
+                        <span class="l-en">Cross-Predictor &amp; General-Binder Scope</span>
+                        <span class="l-zh">跨模型复评与通用结合物结论边界</span>
+                      </h4>
+                    </div>
+                  </div>
+                  <ul class="ac-points">
+                    <li>
+                      <strong><span class="l-en">3-evaluator batch:</span><span class="l-zh">完整三模型批次：</span></strong>
+                      <span class="l-en">Dominates <code>IL-4Rα</code> on all 3 predictors (<code>5/10 ≥2-way</code>, <code>3/10 3-way</code> vs. <code>0/10</code>) and records the highest 3-way consensus count on <code>GFP</code> (<code>3/10</code> vs. <code>2/10</code>) despite target-level mean variance.</span>
+                      <span class="l-zh"><code>IL-4Rα</code> 三评估器全线领先（<code>5/10 ≥2 路</code>、<code>3/10 三路全过</code> vs <code>0/10</code>）；<code>GFP</code> 三路共识提名最多（<code>3/10 vs 2/10</code>），均值呈现靶点差异。</span>
+                    </li>
+                    <li>
+                      <strong><span class="l-en">ProtDBench local:</span><span class="l-zh">ProtDBench 本地对照：</span></strong>
+                      <span class="l-en">Matches budget-aligned RFD4 Low strict hits (<code>9/20 AF3</code>, <code>7/20 Boltz-2</code>) while widening Boltz-2 structural diversity (<code>7</code> vs. <code>4</code> clusters at <code>TM=0.5</code>).</span>
+                      <span class="l-zh">与同预算 RFD4 Low 严格通过打平（<code>AF3 9/20</code>、<code>Boltz-2 7/20</code>），同时扩展 Boltz-2 结构簇多样性（<code>TM=0.5</code> 下 <code>7 vs 4</code> 簇）。</span>
+                    </li>
+                  </ul>
+                  <div class="ac-foot">
+                    <span class="tok hi-indigo">IL-4Rα 3/3</span>
+                    <span class="tok">GFP 3/10</span>
+                    <span class="tok hi-green">7 vs 4 Clusters</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ==================== SECTION 5: THREE-TIER METHOD SUMMARY & SCOPE ==================== -->
       <section id="method-scope" class="section" aria-labelledby="scope-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 04 · Method Summary &amp; Evaluation Scope</span>
+            <span class="section-kicker">Section 05 · Method Summary &amp; Evaluation Scope</span>
             <h2 id="scope-title">
               <span class="l-en">Three-Tier Adaptation &amp; Computational Evaluation Scope</span>
               <span class="l-zh">三尺度自适应总结与计算评估范围</span>
@@ -2725,11 +2871,11 @@
         </div>
       </section>
 
-      <!-- ==================== SECTION 5: NEXT PLAN & RECURSIVE SELF-IMPROVEMENT ==================== -->
+      <!-- ==================== SECTION 6: NEXT PLAN & RECURSIVE SELF-IMPROVEMENT ==================== -->
       <section id="next-plan" class="section" aria-labelledby="next-plan-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 05 · Next Plan &amp; Recursive Self-Improvement</span>
+            <span class="section-kicker">Section 06 · Next Plan &amp; Recursive Self-Improvement</span>
             <h2 id="next-plan-title">
               <span class="l-en">Next Plan: Trajectory-Distilled Recursive Self-Improvement (RSI)</span>
               <span class="l-zh">后续规划：基于成功轨迹沉淀的递归自进化（RSI）</span>
