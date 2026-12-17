@@ -75,8 +75,8 @@
 
   <!-- ==================== HEADER ==================== -->
   <g id="header">
-    <text x="32" y="36" class="title">NanoBuddy Next Plan: Trajectory-Distilled Recursive Self-Improvement (RSI) Flywheel</text>
-    <text x="32" y="57" class="subtitle">Closing the loop from audited in-context search traces to policy SFT / DPO / RL, operator adaptation, skill promotion, and wet-lab calibration</text>
+    <text x="32" y="36" class="title">NanoBuddy Further Direction: Trajectory-Distilled RSI &amp; Sim-to-Real Flywheel</text>
+    <text x="32" y="57" class="subtitle">NanoBuddy as a data generator &amp; simulation environment for trajectory post-training — bridging the Sim-to-Real gap via blind firewalls &amp; wet-lab calibration</text>
 
     <!-- Right Zero-Leak Badge -->
     <g transform="translate(1224, 20)">
@@ -99,7 +99,7 @@
     <circle cx="59" cy="128" r="12.5" fill="#146451"/>
     <text x="59" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">1</text>
     <text x="80" y="126" class="stage-title">Audited Trajectory Harvest</text>
-    <text x="80" y="142" class="stage-sub">Zero Held-Out Leak · Multi-Target Campaign Traces</text>
+    <text x="80" y="142" class="stage-sub" style="font-size: 9.9px">Data Generator &amp; Simulation Env · Verified Post-Training Traces</text>
 
     <!-- Sub-card 1.1: Verified Winning Lineages -->
     <g transform="translate(46, 156)">
@@ -399,7 +399,7 @@
       <!-- Calibration Output Box -->
       <g transform="translate(14, 136)">
         <rect x="0" y="0" width="310" height="40" rx="7" fill="#FAF0E2" stroke="#D79E5C" stroke-width="1.1"/>
-        <text x="155" y="16.5" text-anchor="middle" class="box-title" fill="#7D440E">Wet-Lab Calibrated Verifier &amp; Priors</text>
+        <text x="155" y="16.5" text-anchor="middle" class="box-title" style="font-size: 9.9px" fill="#7D440E">Bridging the Sim-to-Real Gap (Reward &amp; Prior Calibration)</text>
         <text x="155" y="31" text-anchor="middle" class="box-sub" fill="#7D440E">Closes in-silico-to-reality gap for Gen n+1 campaigns</text>
       </g>
     </g>
