@@ -1,6 +1,9 @@
 # News timeline entries — newest first.
 # Each entry: date (YYYY-MM string), text (markdown allowed; **bold** for venues).
 
+- date: "2026-12"
+  text: "One paper accepted to **ICLR 2027**."
+
 - date: "2026-09"
   text: "One paper accepted to **NeurIPS 2026**."
 
