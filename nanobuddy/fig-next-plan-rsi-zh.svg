@@ -1,0 +1,469 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" width="1440" height="760" fill="#152D28">
+  <defs>
+    <style>
+      text {
+        font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .mono {
+        font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+      .title { font-size: 20.5px; font-weight: 700; letter-spacing: -0.35px; fill: #152D28; }
+      .subtitle { font-size: 12.2px; font-weight: 450; fill: #536B65; }
+      .stage-title { font-size: 14px; font-weight: 700; fill: #152D28; letter-spacing: -0.15px; }
+      .stage-sub { font-size: 10.6px; font-weight: 500; fill: #58706A; }
+      .card-title { font-size: 12.3px; font-weight: 700; }
+      .card-body { font-size: 10.9px; font-weight: 450; fill: #2E4842; }
+      .card-goal { font-size: 10.7px; font-weight: 550; fill: #29453F; }
+      .box-title { font-size: 11.1px; font-weight: 700; }
+      .box-sub { font-size: 9.7px; font-weight: 500; }
+      .pill-txt { font-size: 9.8px; font-weight: 700; }
+      .kicker { font-size: 9.6px; font-weight: 700; letter-spacing: 0.5px; }
+      .phase-title { font-size: 13px; font-weight: 700; fill: #152D28; }
+      .phase-sub { font-size: 10.7px; font-weight: 480; fill: #3E5953; }
+    </style>
+
+    <!-- Soft drop shadow for elevated cards & flywheel banner -->
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#152D28" flood-opacity="0.055"/>
+    </filter>
+    <filter id="pill-shadow" x="-3%" y="-12%" width="106%" height="134%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#146451" flood-opacity="0.12"/>
+    </filter>
+
+    <!-- Arrowhead markers -->
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#146451"/>
+    </marker>
+    <marker id="arr-emerald-lg" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
+      <path d="M 1.2 1.8 L 10.4 6 L 1.2 10.2 z" fill="#146451"/>
+    </marker>
+    <marker id="arr-steel" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2E6099"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#B5671B"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#474B94"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6A8079"/>
+    </marker>
+
+    <!-- Subtle gradients -->
+    <linearGradient id="bg-stage1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3FAF6"/>
+      <stop offset="100%" stop-color="#F9FCFA"/>
+    </linearGradient>
+    <linearGradient id="bg-stage2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F9F8"/>
+      <stop offset="100%" stop-color="#FCFDFC"/>
+    </linearGradient>
+    <linearGradient id="bg-stage3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5F5FC"/>
+      <stop offset="100%" stop-color="#FAFAFE"/>
+    </linearGradient>
+    <linearGradient id="bg-flywheel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7F6EE"/>
+      <stop offset="50%" stop-color="#F3FBF7"/>
+      <stop offset="100%" stop-color="#E7F6EE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp White Editorial Canvas -->
+  <rect x="0" y="0" width="1440" height="760" fill="#FFFFFF"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="header">
+    <text x="32" y="36" class="title">NanoBuddy 未来方向：轨迹蒸馏 RSI 与 Sim-to-Real 湿实验闭环飞轮</text>
+    <text x="32" y="57" class="subtitle">将 NanoBuddy 作为轨迹后训练的数据生成器与仿真环境——依托盲测防火墙与湿实验标定，打通 Sim-to-Real 鸿沟</text>
+
+    <!-- Right Zero-Leak Badge -->
+    <g transform="translate(1224, 20)">
+      <rect x="0" y="0" width="184" height="28" rx="14" fill="#FDF4F3" stroke="#E4B9B4" stroke-width="1.2"/>
+      <g transform="translate(11, 6)" fill="none" stroke="#B53B3B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 1.5 L14 4 V8.2 C14 11.7 11.4 14.3 8 15.5 C4.6 14.3 2 11.7 2 8.2 V4 Z"/>
+        <polyline points="5.5 8.2 7.3 10 10.7 6.4"/>
+      </g>
+      <text x="34" y="17.8" class="mono kicker" fill="#9E2D2D">零留出盲测泄漏</text>
+    </g>
+    <line x1="32" y1="70" x2="1408" y2="70" stroke="#DFE8E3" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== STAGE 1: AUDITED TRAJECTORY HARVEST ==================== -->
+  <g id="stage-1">
+    <rect x="32" y="100" width="394" height="458" rx="13" fill="url(#bg-stage1)" stroke="#B7D8C9" stroke-width="1.35" filter="url(#card-shadow)"/>
+    <rect x="33" y="100" width="392" height="4.5" rx="2" fill="#146451"/>
+
+    <!-- Stage 1 Header -->
+    <circle cx="59" cy="128" r="12.5" fill="#146451"/>
+    <text x="59" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="80" y="126" class="stage-title">受审轨迹资产收割</text>
+    <text x="80" y="142" class="stage-sub" style="font-size: 9.9px">数据生成器与仿真环境 · 经核验的后训练轨迹</text>
+
+    <!-- Sub-card 1.1: Verified Winning Lineages -->
+    <g transform="translate(46, 156)">
+      <rect x="0" y="0" width="366" height="89" rx="9" fill="#FFFFFF" stroke="#C6DFD3" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="89" rx="2" fill="#146451"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#146451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="4" cy="4" r="2.2"/><circle cx="14" cy="4" r="2.2"/><circle cx="4" cy="14" r="2.2"/>
+        <line x1="4" y1="6.2" x2="4" y2="11.8"/><path d="M14 6.2 C14 10.8 9.2 12.2 6.2 13.4"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#0E4A3C">经核验的胜出谱系</text>
+      <rect x="288" y="8.5" width="66" height="19" rx="9.5" fill="#E3F3EB" stroke="#B7D9C9" stroke-width="0.9"/>
+      <text x="321" y="21.3" text-anchor="middle" class="mono pill-txt" fill="#0E4A3C">五项全过</text>
+      <text x="14" y="41" class="card-body">多门控救援（<tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">G0 → G2</tspan>）：精准 <tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">T29V</tspan> 修复、</text>
+      <text x="14" y="56.5" class="card-body"><tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">MPNN</tspan> 锁环与全环重塑冲顶（<tspan font-weight="700" fill="#0E4A3C">0.840</tspan>）。</text>
+      <rect x="14" y="65" width="114" height="17" rx="4.5" fill="#EEF7F2" stroke="#C5DFD2" stroke-width="0.8"/>
+      <text x="71" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#146451">CDR1 2.57→0.57 Å</text>
+      <rect x="134" y="65" width="84" height="17" rx="4.5" fill="#EEF7F2" stroke="#C5DFD2" stroke-width="0.8"/>
+      <text x="176" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#146451">3/3 热点锁合</text>
+      <rect x="224" y="65" width="74" height="17" rx="4.5" fill="#F2F6F4" stroke="#D2DFD8" stroke-width="0.8"/>
+      <text x="261" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#2A4640">0 原子碰撞</text>
+    </g>
+
+    <!-- Sub-card 1.2: Contrastive Failure & Gated Traces -->
+    <g transform="translate(46, 255)">
+      <rect x="0" y="0" width="366" height="89" rx="9" fill="#FFFFFF" stroke="#E5CFC1" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="89" rx="2" fill="#C25E28"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#C25E28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 2 L15 14 H2 Z"/><line x1="8.5" y1="6.5" x2="8.5" y2="10"/><circle cx="8.5" cy="12.2" r="0.6" fill="#C25E28"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#8C3B14">对比失败与门控拦截轨迹</text>
+      <rect x="284" y="8.5" width="70" height="19" rx="9.5" fill="#FDF1E8" stroke="#E6C3AA" stroke-width="0.9"/>
+      <text x="319" y="21.3" text-anchor="middle" class="mono pill-txt" fill="#9A4315">(v⁺, v⁻)</text>
+      <text x="14" y="41" class="card-body">亲代回滚、<tspan class="mono" font-size="10.3" font-weight="600" fill="#152D28">0/13</tspan> 死根切换、姿态漂移与成药</text>
+      <text x="14" y="56.5" class="card-body">瑕疵拦截 → 天然构成 <tspan font-weight="700" fill="#8C3B14">(胜出 v⁺, 淘汰 v⁻)</tspan> 偏好对。</text>
+      <rect x="14" y="65" width="98" height="17" rx="4.5" fill="#FCF3EE" stroke="#E8C9B7" stroke-width="0.8"/>
+      <text x="63" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#9A4315">0/13 死根剪枝</text>
+      <rect x="118" y="65" width="94" height="17" rx="4.5" fill="#FCF3EE" stroke="#E8C9B7" stroke-width="0.8"/>
+      <text x="165" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#9A4315">姿态偏 +46Å 拦截</text>
+      <rect x="218" y="65" width="88" height="17" rx="4.5" fill="#FDF3F3" stroke="#E6C0C0" stroke-width="0.8"/>
+      <text x="262" y="76.5" text-anchor="middle" class="mono" font-size="9.3" font-weight="600" fill="#9E2D2D">成药瑕疵拦停</text>
+    </g>
+
+    <!-- Sub-card 1.3: Decision & Memory Logs -->
+    <g transform="translate(46, 354)">
+      <rect x="0" y="0" width="366" height="75" rx="9" fill="#FFFFFF" stroke="#C7D7E8" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="75" rx="2" fill="#2E6099"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#2E6099" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="2" width="12" height="14" rx="2"/><line x1="5.5" y1="6" x2="11.5" y2="6"/><line x1="5.5" y1="9.5" x2="11.5" y2="9.5"/><line x1="5.5" y1="13" x2="9" y2="13"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#1E4470">决策与记忆全量账本</text>
+      <rect x="278" y="8.5" width="76" height="19" rx="9.5" fill="#EAF1FA" stroke="#C1D5EB" stroke-width="0.9"/>
+      <text x="316" y="21.3" text-anchor="middle" class="mono pill-txt" fill="#234A78">DAG 溯源账本</text>
+      <text x="14" y="42" class="mono" font-size="10.0" font-weight="600" fill="#1D3E63">(状态, Playbook P<tspan dy="2.2" font-size="7.4">t</tspan><tspan dy="-2.2">, 技能 K</tspan><tspan dy="2.2" font-size="7.4">t</tspan><tspan dy="-2.2">, 动作 a, 指标增益 Δm)</tspan></text>
+      <text x="14" y="60" class="card-body">不可篡改的谱系 DAG 溯源与算子路由完整记录。</text>
+    </g>
+
+    <!-- Curated Filter Gate -->
+    <g transform="translate(46, 440)">
+      <rect x="0" y="0" width="366" height="104" rx="9" fill="#E8F5EE" stroke="#146451" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <g transform="translate(12, 10)" fill="none" stroke="#146451" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="1.5 2.5 14.5 2.5 9.5 8.5 9.5 13.5 6.5 12 6.5 8.5 1.5 2.5"/>
+      </g>
+      <text x="33" y="21.5" class="card-title" fill="#0E4A3C">严格精选入库门控</text>
+
+      <!-- 3 Filter Criteria Pills -->
+      <rect x="12" y="30" width="118" height="19" rx="9.5" fill="#FFFFFF" stroke="#B7D9C9" stroke-width="0.9"/>
+      <text x="71" y="42.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#146451">零留出集泄漏</text>
+      <rect x="136" y="30" width="102" height="19" rx="9.5" fill="#FFFFFF" stroke="#B7D9C9" stroke-width="0.9"/>
+      <text x="187" y="42.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#146451">多门控清洁</text>
+      <rect x="244" y="30" width="110" height="19" rx="9.5" fill="#FFFFFF" stroke="#B7D9C9" stroke-width="0.9"/>
+      <text x="299" y="42.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#146451">序列/根系去重</text>
+
+      <line x1="183" y1="52" x2="183" y2="66" stroke="#146451" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+
+      <!-- 3 Emitted Datasets -->
+      <rect x="12" y="72" width="96" height="23" rx="6" fill="#146451"/>
+      <text x="60" y="86.8" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#FFFFFF">SFT 示范轨迹</text>
+      <rect x="115" y="72" width="118" height="23" rx="6" fill="#2E6099"/>
+      <text x="174" y="86.8" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#FFFFFF">偏好对 (v⁺/v⁻)</text>
+      <rect x="240" y="72" width="114" height="23" rx="6" fill="#B5671B"/>
+      <text x="297" y="86.8" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#FFFFFF">可验证奖励信号</text>
+    </g>
+  </g>
+
+  <!-- ==================== CONNECTOR BUS: STAGE 1 -> STAGE 2 (Clean Gutter) ==================== -->
+  <g id="bus-1-to-2">
+    <line x1="426" y1="330" x2="446" y2="330" stroke="#146451" stroke-width="2.1"/>
+    <line x1="446" y1="230" x2="446" y2="492" stroke="#146451" stroke-width="2.1" stroke-linecap="round"/>
+    <line x1="446" y1="230" x2="465" y2="230" stroke="#146451" stroke-width="2" marker-end="url(#arr-emerald)"/>
+    <line x1="446" y1="372" x2="465" y2="372" stroke="#2E6099" stroke-width="2" marker-end="url(#arr-steel)"/>
+    <line x1="446" y1="492" x2="465" y2="492" stroke="#B5671B" stroke-width="2" marker-end="url(#arr-amber)"/>
+  </g>
+
+  <!-- ==================== STAGE 2: MULTI-LEVEL RSI DISTILLATION & POLICY TRAINING ==================== -->
+  <g id="stage-2">
+    <rect x="468" y="100" width="520" height="458" rx="13" fill="url(#bg-stage2)" stroke="#C6D6CE" stroke-width="1.35" filter="url(#card-shadow)"/>
+    <rect x="469" y="100" width="518" height="4.5" rx="2" fill="#152D28"/>
+
+    <!-- Stage 2 Header -->
+    <circle cx="495" cy="128" r="12.5" fill="#152D28"/>
+    <text x="495" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="516" y="126" class="stage-title">多层级 RSI 蒸馏与策略后训练</text>
+    <text x="516" y="142" class="stage-sub">三尺度协同进化：策略权重 · 领域序列编辑器 · 受审共享技能</text>
+
+    <!-- TRACK 2A: Agent Policy RSI (Emerald) -->
+    <g transform="translate(483, 156)">
+      <rect x="0" y="0" width="490" height="147" rx="10" fill="#F2FAF6" stroke="#A6D0BE" stroke-width="1.25"/>
+      <rect x="12" y="10" width="66" height="19" rx="9.5" fill="#146451"/>
+      <text x="45" y="22.8" text-anchor="middle" class="mono" font-size="9.3" font-weight="700" fill="#FFFFFF">路径 2A</text>
+      <text x="86" y="23.5" class="card-title" fill="#0E4A3C">智能体策略自进化（<tspan class="mono" font-size="11.6">π<tspan dy="2.2" font-size="8">θ</tspan><tspan dy="-2.2"> → π</tspan><tspan dy="2.2" font-size="8">θ+1</tspan><tspan dy="-2.2"></tspan></tspan>）</text>
+      <rect x="382" y="10" width="96" height="19" rx="9.5" fill="#FFFFFF" stroke="#B7D8C9" stroke-width="0.9"/>
+      <text x="430" y="22.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#146451">权重内化进化</text>
+
+      <!-- 3-Step Pipeline -->
+      <g transform="translate(12, 37)">
+        <rect x="0" y="0" width="132" height="41" rx="7" fill="#FFFFFF" stroke="#B7D8C9" stroke-width="1.1"/>
+        <text x="66" y="16.5" text-anchor="middle" class="box-title" fill="#0E4A3C">轨迹监督微调 (SFT)</text>
+        <text x="66" y="31.5" text-anchor="middle" class="box-sub" fill="#4E6761">诊断 → 路由 → 修复</text>
+
+        <line x1="132" y1="20.5" x2="150" y2="20.5" stroke="#146451" stroke-width="1.7" marker-end="url(#arr-emerald)"/>
+
+        <rect x="153" y="0" width="138" height="41" rx="7" fill="#FFFFFF" stroke="#B7D8C9" stroke-width="1.1"/>
+        <text x="222" y="16.5" text-anchor="middle" class="box-title" fill="#0E4A3C">对比偏好优化 (DPO)</text>
+        <text x="222" y="31.5" text-anchor="middle" class="box-sub" fill="#4E6761">胜出 v⁺ vs. 回滚 v⁻</text>
+
+        <line x1="291" y1="20.5" x2="309" y2="20.5" stroke="#146451" stroke-width="1.7" marker-end="url(#arr-emerald)"/>
+
+        <rect x="312" y="0" width="154" height="41" rx="7" fill="#E3F4EC" stroke="#146451" stroke-width="1.25"/>
+        <text x="389" y="16.5" text-anchor="middle" class="box-title" fill="#0E4A3C">可验证强化学习 (GRPO/RFT)</text>
+        <text x="389" y="31.5" text-anchor="middle" class="box-sub" fill="#145A49">多步联合救援策略</text>
+      </g>
+
+      <!-- Verifier Reward Bar -->
+      <g transform="translate(12, 87)">
+        <rect x="0" y="0" width="466" height="27" rx="6" fill="#FFFFFF" stroke="#C5DFD2" stroke-width="1"/>
+        <rect x="6" y="4.5" width="90" height="18" rx="4" fill="#E3F3EB"/>
+        <text x="51" y="16.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#0E4A3C">验证器奖励</text>
+        <text x="103" y="16.8" class="mono" font-size="9.8" font-weight="600" fill="#1E463C">ipSAE · ipTM · pLDDT · 姿态/CDR RMSD · ΔSASA · 零瑕疵</text>
+      </g>
+
+      <text x="14" y="134" class="card-goal"><tspan font-weight="700" fill="#0E4A3C">目标：</tspan>将结构诊断路由与多步协同救援能力直接内化到策略模型权重。</text>
+    </g>
+
+    <!-- TRACK 2B: Sequence-Operator Adaptation (Steel Blue) -->
+    <g transform="translate(483, 314)">
+      <rect x="0" y="0" width="490" height="112" rx="10" fill="#F2F7FD" stroke="#B6CFE8" stroke-width="1.25"/>
+      <rect x="12" y="10" width="66" height="19" rx="9.5" fill="#2E6099"/>
+      <text x="45" y="22.8" text-anchor="middle" class="mono" font-size="9.3" font-weight="700" fill="#FFFFFF">路径 2B</text>
+      <text x="86" y="23.5" class="card-title" fill="#1E4470">序列编辑算子微调（<tspan class="mono" font-size="11.4">LoRA / DPO</tspan>）</text>
+      <rect x="392" y="10" width="86" height="19" rx="9.5" fill="#FFFFFF" stroke="#BFD5EB" stroke-width="0.9"/>
+      <text x="435" y="22.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#2E6099">CDR 专用编辑</text>
+
+      <!-- 2-Step Pipeline -->
+      <g transform="translate(12, 36)">
+        <rect x="0" y="0" width="222" height="41" rx="7" fill="#FFFFFF" stroke="#BFD5EB" stroke-width="1.1"/>
+        <text x="111" y="16.5" text-anchor="middle" class="box-title" fill="#1E4470">清洁 G0→G2 环重塑与堆积轨迹</text>
+        <text x="111" y="31.5" text-anchor="middle" class="box-sub" fill="#4E6761">T29V 修复 · MPNN 锁环 · 三环协同堆积</text>
+
+        <line x1="222" y1="20.5" x2="242" y2="20.5" stroke="#2E6099" stroke-width="1.7" marker-end="url(#arr-steel)"/>
+
+        <rect x="245" y="0" width="221" height="41" rx="7" fill="#E6F0FA" stroke="#2E6099" stroke-width="1.2"/>
+        <text x="355.5" y="16.5" text-anchor="middle" class="box-title" fill="#1E4470">领域序列与 CDR 微调编辑器</text>
+        <text x="355.5" y="31.5" text-anchor="middle" class="box-sub" fill="#295282">轻量级 LoRA / DPO 定向修复适配器</text>
+      </g>
+
+      <text x="14" y="98" class="card-goal"><tspan font-weight="700" fill="#1E4470">目标：</tspan>提升单次编辑清洁命中率，降低 CDR1–3 环构象畸变。</text>
+    </g>
+
+    <!-- TRACK 2C: Harness-Level Skill Promotion (Amber) -->
+    <g transform="translate(483, 437)">
+      <rect x="0" y="0" width="490" height="107" rx="10" fill="#FDF7EE" stroke="#E5C69D" stroke-width="1.25"/>
+      <rect x="12" y="10" width="66" height="19" rx="9.5" fill="#B5671B"/>
+      <text x="45" y="22.8" text-anchor="middle" class="mono" font-size="9.3" font-weight="700" fill="#FFFFFF">路径 2C</text>
+      <text x="86" y="23.5" class="card-title" fill="#7D440E">框架级共享技能晋升（<tspan class="mono" font-size="11.4">K<tspan dy="2.2" font-size="8">t</tspan><tspan dy="-2.2"> → K</tspan><tspan dy="2.2" font-size="8">t+1</tspan><tspan dy="-2.2"></tspan></tspan>）</text>
+      <rect x="388" y="10" width="90" height="19" rx="9.5" fill="#FFFFFF" stroke="#E5C69D" stroke-width="0.9"/>
+      <text x="433" y="22.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#9E5612">离线严格审计</text>
+
+      <!-- 3-Step Pipeline -->
+      <g transform="translate(12, 36)">
+        <rect x="0" y="0" width="134" height="39" rx="7" fill="#FFFFFF" stroke="#E5C69D" stroke-width="1.1"/>
+        <text x="67" y="16" text-anchor="middle" class="box-title" fill="#7D440E">归纳技能差分 (ΔK)</text>
+        <text x="67" y="30.5" text-anchor="middle" class="box-sub" fill="#5A6964">跨靶点路由策略差分</text>
+
+        <line x1="134" y1="19.5" x2="152" y2="19.5" stroke="#B5671B" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+
+        <rect x="155" y="0" width="152" height="39" rx="7" fill="#FFFFFF" stroke="#E5C69D" stroke-width="1.1"/>
+        <text x="231" y="16" text-anchor="middle" class="box-title" fill="#7D440E">零泄漏重放审计</text>
+        <text x="231" y="30.5" text-anchor="middle" class="box-sub" fill="#5A6964">≥2 靶点实证 · 准入 / 驳回</text>
+
+        <line x1="307" y1="19.5" x2="325" y2="19.5" stroke="#B5671B" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+
+        <rect x="328" y="0" width="138" height="39" rx="7" fill="#FAECD8" stroke="#B5671B" stroke-width="1.2"/>
+        <text x="397" y="16" text-anchor="middle" class="box-title" fill="#7D440E">锁定技能 K<tspan dy="2" font-size="7.6">t+1</tspan></text>
+        <text x="397" y="30.5" text-anchor="middle" class="box-sub" fill="#7D440E">与策略 π<tspan dy="2" font-size="7.2">θ+1</tspan><tspan dy="-2"> 协同冻结</tspan></text>
+      </g>
+
+      <text x="14" y="95" class="card-goal"><tspan font-weight="700" fill="#7D440E">目标：</tspan>将可审计的跨靶点路由先验与更新后策略权重协同发布。</text>
+    </g>
+  </g>
+
+  <!-- ==================== DISJOINT ZERO-LEAK FIREWALL & BUS 2 -> 3 (Clean Gutter) ==================== -->
+  <g id="firewall-2-to-3">
+    <!-- Firewall Top Tag Sitting Cleanly Above Cards -->
+    <rect x="963" y="76" width="108" height="19" rx="9.5" fill="#FDF3F2" stroke="#D99187" stroke-width="1"/>
+    <text x="1017" y="88.5" text-anchor="middle" class="mono" font-size="8.9" font-weight="700" fill="#A63226">盲测防火墙</text>
+
+    <!-- Vertical Dashed Zero-Leak Barrier -->
+    <line x1="1017" y1="98" x2="1017" y2="558" stroke="#C04A3B" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+    <!-- Collector Spine Cleanly in Gutter (x = 988 .. 1002) Crossing Firewall into Stage 3 (x = 1042) -->
+    <line x1="988" y1="230" x2="1002" y2="230" stroke="#146451" stroke-width="1.9"/>
+    <line x1="988" y1="372" x2="1002" y2="372" stroke="#2E6099" stroke-width="1.9"/>
+    <line x1="988" y1="492" x2="1002" y2="492" stroke="#B5671B" stroke-width="1.9"/>
+    <line x1="1002" y1="230" x2="1002" y2="492" stroke="#474B94" stroke-width="2" stroke-linecap="round"/>
+    <line x1="1002" y1="246" x2="1038" y2="246" stroke="#474B94" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  </g>
+
+  <!-- ==================== STAGE 3: BLIND VERIFICATION & WET-LAB CALIBRATION ==================== -->
+  <g id="stage-3">
+    <rect x="1042" y="100" width="366" height="458" rx="13" fill="url(#bg-stage3)" stroke="#C6C8E8" stroke-width="1.35" filter="url(#card-shadow)"/>
+    <rect x="1043" y="100" width="364" height="4.5" rx="2" fill="#474B94"/>
+
+    <!-- Stage 3 Header -->
+    <circle cx="1069" cy="128" r="12.5" fill="#474B94"/>
+    <text x="1069" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="1090" y="126" class="stage-title">盲测验证与湿实验校准闭环</text>
+    <text x="1090" y="142" class="stage-sub">严格隔离准入门控与湿实验标定</text>
+
+    <!-- Sub-card 3.1: Disjoint Multi-Predictor Firewall -->
+    <g transform="translate(1056, 156)">
+      <rect x="0" y="0" width="338" height="174" rx="9" fill="#FFFFFF" stroke="#C8CAE8" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="174" rx="2" fill="#474B94"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#474B94" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 1.5 L14 4 V8.2 C14 11.7 11.4 14.3 8 15.5 C4.6 14.3 2 11.7 2 8.2 V4 Z"/>
+        <polyline points="5.5 8.2 7.3 10 10.7 6.4"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#2E3272">独立多预测器盲测防火墙</text>
+      <text x="14" y="39" class="card-body">留出盲测靶点面板（阶段 1–2 严格不可见）</text>
+
+      <!-- 2x2 Predictor Tiles -->
+      <g transform="translate(14, 49)">
+        <rect x="0" y="0" width="150" height="26" rx="6" fill="#F0F1FA" stroke="#CBCDEB" stroke-width="0.95"/>
+        <text x="75" y="16.8" text-anchor="middle" class="mono" font-size="10.4" font-weight="700" fill="#34387A">ESMFold2</text>
+
+        <rect x="160" y="0" width="150" height="26" rx="6" fill="#F0F1FA" stroke="#CBCDEB" stroke-width="0.95"/>
+        <text x="235" y="16.8" text-anchor="middle" class="mono" font-size="10.4" font-weight="700" fill="#34387A">AlphaFold 3</text>
+
+        <rect x="0" y="33" width="150" height="26" rx="6" fill="#EDF3FA" stroke="#C1D5EB" stroke-width="0.95"/>
+        <text x="75" y="49.8" text-anchor="middle" class="mono" font-size="10.4" font-weight="700" fill="#234A78">OpenDDE</text>
+
+        <rect x="160" y="33" width="150" height="26" rx="6" fill="#EDF3FA" stroke="#C1D5EB" stroke-width="0.95"/>
+        <text x="235" y="49.8" text-anchor="middle" class="mono" font-size="10.4" font-weight="700" fill="#234A78">Boltz-2</text>
+      </g>
+
+      <!-- Strict Promotion Gate Box -->
+      <g transform="translate(14, 120)">
+        <rect x="0" y="0" width="310" height="42" rx="7" fill="#EBF7F1" stroke="#146451" stroke-width="1.15"/>
+        <text x="155" y="16.8" text-anchor="middle" class="box-title" fill="#0E4A3C">仅在满足条件时晋升 (<tspan class="mono">π<tspan dy="2" font-size="7.6">θ+1</tspan><tspan dy="-2">, K</tspan><tspan dy="2" font-size="7.6">t+1</tspan><tspan dy="-2"></tspan></tspan>)：</text>
+        <text x="155" y="32" text-anchor="middle" class="box-sub" fill="#145A49">通过严格隔离的多靶点留出盲测净提升核验</text>
+      </g>
+    </g>
+
+    <!-- Downward Connector: Blind Shortlist -> Wet-Lab Assay -->
+    <line x1="1225" y1="330" x2="1225" y2="352" stroke="#B5671B" stroke-width="2" marker-end="url(#arr-amber)"/>
+    <rect x="1237" y="333" width="118" height="17" rx="8.5" fill="#FDF7EE" stroke="#E5C69D" stroke-width="0.9"/>
+    <text x="1296" y="344.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#9A5311">优选提名 VHH</text>
+
+    <!-- Sub-card 3.2: Prospective Wet-Lab Assay Loop -->
+    <g transform="translate(1056, 357)">
+      <rect x="0" y="0" width="338" height="187" rx="9" fill="#FFFFFF" stroke="#E5C69D" stroke-width="1.15"/>
+      <rect x="0" y="0" width="4" height="187" rx="2" fill="#B5671B"/>
+      <g transform="translate(13, 11)" fill="none" stroke="#B5671B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 H11 M7.5 2 V6.8 L3.2 13.5 A1.2 1.2 0 0 0 4.2 15.2 H12.8 A1.2 1.2 0 0 0 13.8 13.5 L9.5 6.8 V2"/>
+        <line x1="5.2" y1="11.2" x2="11.8" y2="11.2"/>
+      </g>
+      <text x="35" y="21.5" class="card-title" fill="#7D440E">前瞻性湿实验表征闭环</text>
+      <text x="14" y="39" class="card-body">真实湿实验读数反向标定结构奖励函数与先验权重</text>
+
+      <!-- 3 Assay Readout Rows -->
+      <g transform="translate(14, 49)">
+        <rect x="0" y="0" width="310" height="23" rx="5.5" fill="#FDF7EE" stroke="#ECD4B6" stroke-width="0.85"/>
+        <rect x="4" y="3.5" width="76" height="16" rx="3.5" fill="#B5671B"/>
+        <text x="42" y="14.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#FFFFFF">BLI / SPR</text>
+        <text x="89" y="15" class="card-body" font-size="10.4">真实亲和力（<tspan class="mono" font-size="9.7" font-weight="600" fill="#152D28">K<tspan dy="2" font-size="7.1">D</tspan><tspan dy="-2">, k</tspan><tspan dy="2" font-size="7.1">on</tspan><tspan dy="-2"> / k</tspan><tspan dy="2" font-size="7.1">off</tspan><tspan dy="-2"></tspan></tspan>）</text>
+
+        <rect x="0" y="28" width="310" height="23" rx="5.5" fill="#FDF7EE" stroke="#ECD4B6" stroke-width="0.85"/>
+        <rect x="4" y="31.5" width="76" height="16" rx="3.5" fill="#2E6099"/>
+        <text x="42" y="42.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#FFFFFF">表达量</text>
+        <text x="89" y="43" class="card-body" font-size="10.4">纯化 VHH 表达产量与溶解度</text>
+
+        <rect x="0" y="56" width="310" height="23" rx="5.5" fill="#FDF7EE" stroke="#ECD4B6" stroke-width="0.85"/>
+        <rect x="4" y="59.5" width="76" height="16" rx="3.5" fill="#146451"/>
+        <text x="42" y="70.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#FFFFFF">稳定性</text>
+        <text x="89" y="71" class="card-body" font-size="10.4">热稳定性 <tspan class="mono" font-size="9.7" font-weight="600" fill="#152D28">T<tspan dy="2" font-size="7.1">m</tspan><tspan dy="-2"></tspan></tspan> 与聚集风险</text>
+      </g>
+
+      <!-- Calibration Output Box -->
+      <g transform="translate(14, 136)">
+        <rect x="0" y="0" width="310" height="40" rx="7" fill="#FAF0E2" stroke="#D79E5C" stroke-width="1.1"/>
+        <text x="155" y="16.5" text-anchor="middle" class="box-title" style="font-size: 9.9px" fill="#7D440E">弥合 Sim-to-Real 鸿沟（奖励与先验双标定）</text>
+        <text x="155" y="31" text-anchor="middle" class="box-sub" fill="#7D440E">为第 n+1 代演化任务打通计算预测到真实结合的闭环</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== SWEEPING RECURSIVE FLYWHEEL RETURN ARROW ==================== -->
+  <g id="rsi-flywheel">
+    <path d="M 1225 558 V 587 Q 1225 603 1209 603 H 245 Q 229 603 229 587 V 565"
+          fill="none" stroke="#146451" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-emerald-lg)"/>
+
+    <g transform="translate(320, 580)" filter="url(#pill-shadow)">
+      <rect x="0" y="0" width="800" height="46" rx="23" fill="url(#bg-flywheel)" stroke="#146451" stroke-width="1.6"/>
+      <circle cx="26" cy="23" r="14" fill="#146451"/>
+      <g transform="translate(17.5, 14.5)" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.5 7.5 A6 6 0 0 0 3.8 4.8 L2.5 6.2"/>
+        <polyline points="2.5 2.5 2.5 6.2 6.2 6.2"/>
+        <path d="M2.5 9.5 A6 6 0 0 0 13.2 12.2 L14.5 10.8"/>
+        <polyline points="14.5 14.5 14.5 10.8 10.8 10.8"/>
+      </g>
+      <text x="50" y="19.2" class="mono" font-size="11.1" font-weight="700" fill="#0E4A3C" letter-spacing="0.3">递归自我改进飞轮（第 n 代 → 第 n+1 代持续跃升）</text>
+      <text x="50" y="35.2" font-size="10.9" font-weight="550" fill="#23493F">晋升版本 (<tspan class="mono" font-size="10.5" font-weight="700" fill="#0E4A3C">π<tspan dy="2" font-size="7.5">θ+1</tspan><tspan dy="-2">, K</tspan><tspan dy="2" font-size="7.5">t+1</tspan><tspan dy="-2"></tspan></tspan>) + 湿实验标定验证器  →  驱动下一代多靶点演化任务  →  收割更高质量胜出轨迹</text>
+    </g>
+  </g>
+
+  <!-- ==================== 3-PHASE ROADMAP STRIP ==================== -->
+  <g id="roadmap-strip" transform="translate(0, 648)">
+    <!-- Phase 1: Now (Completed) -->
+    <g transform="translate(32, 0)">
+      <rect x="0" y="0" width="440" height="90" rx="10" fill="#F3FAF6" stroke="#B7D8C9" stroke-width="1.2"/>
+      <rect x="0" y="0" width="4.5" height="90" rx="2" fill="#146451"/>
+      <rect x="16" y="12" width="166" height="19" rx="9.5" fill="#146451"/>
+      <text x="99" y="24.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#FFFFFF">阶段 1 · 当前（已完成）</text>
+      <circle cx="416" cy="21.5" r="9.5" fill="#DFF2E9" stroke="#146451" stroke-width="1.2"/>
+      <polyline points="411.5 21.5 414.6 24.5 420.5 18.5" fill="none" stroke="#146451" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="16" y="51" class="phase-title">零权重更新进化框架</text>
+      <text x="16" y="71" class="phase-sub">在线 Playbook <tspan class="mono" font-size="10.2" font-weight="600" fill="#152D28">P<tspan dy="2" font-size="7.5">t</tspan><tspan dy="-2"></tspan></tspan> + 冻结技能 <tspan class="mono" font-size="10.2" font-weight="600" fill="#152D28">K<tspan dy="2" font-size="7.5">t</tspan><tspan dy="-2"></tspan></tspan> + 多门控审计</text>
+    </g>
+
+    <line x1="474" y1="45" x2="494" y2="45" stroke="#6A8079" stroke-width="2" marker-end="url(#arr-muted)"/>
+
+    <!-- Phase 2: Next (In Progress) -->
+    <g transform="translate(500, 0)">
+      <rect x="0" y="0" width="440" height="90" rx="10" fill="#F4F5FC" stroke="#C4C7E8" stroke-width="1.2"/>
+      <rect x="0" y="0" width="4.5" height="90" rx="2" fill="#474B94"/>
+      <rect x="16" y="12" width="174" height="19" rx="9.5" fill="#474B94"/>
+      <text x="103" y="24.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#FFFFFF">阶段 2 · 下一步（推进中）</text>
+      <circle cx="416" cy="21.5" r="9.5" fill="#E8E9F8" stroke="#474B94" stroke-width="1.2"/>
+      <circle cx="416" cy="21.5" r="3.8" fill="#474B94"/>
+      <text x="16" y="51" class="phase-title">轨迹蒸馏递归自进化</text>
+      <text x="16" y="71" class="phase-sub">基于受审胜负 DAG 的 <tspan class="mono" font-size="10.2" font-weight="600" fill="#2E3272">SFT / DPO / GRPO</tspan> + 跨靶点技能审计</text>
+    </g>
+
+    <line x1="942" y1="45" x2="962" y2="45" stroke="#6A8079" stroke-width="2" marker-end="url(#arr-muted)"/>
+
+    <!-- Phase 3: Horizon -->
+    <g transform="translate(968, 0)">
+      <rect x="0" y="0" width="440" height="90" rx="10" fill="#FDF7EE" stroke="#E5C69D" stroke-width="1.2"/>
+      <rect x="0" y="0" width="4.5" height="90" rx="2" fill="#B5671B"/>
+      <rect x="16" y="12" width="124" height="19" rx="9.5" fill="#B5671B"/>
+      <text x="78" y="24.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#FFFFFF">阶段 3 · 远景目标</text>
+      <circle cx="416" cy="21.5" r="9.5" fill="#FAECD8" stroke="#B5671B" stroke-width="1.2"/>
+      <circle cx="416" cy="21.5" r="4.5" fill="none" stroke="#B5671B" stroke-width="1.5"/>
+      <text x="16" y="51" class="phase-title">湿实验标定自主纳米抗体智能体</text>
+      <text x="16" y="71" class="phase-sub"><tspan class="mono" font-size="10.2" font-weight="600" fill="#7D440E">BLI / SPR</tspan> 湿实验奖励标定 → 自主多靶点纳米抗体发现</text>
+    </g>
+  </g>
+</svg>

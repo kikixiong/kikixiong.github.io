@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" width="640" height="215" role="img" aria-labelledby="ta-title ta-desc">
+  <title id="ta-title">Task A: Fixed Target-Parent Framework CDR Redesign</title>
+  <desc id="ta-desc">Schematic showing visible antigen pocket and locked slate-blue parental FR1-4 framework, redesigned amber CDR1-3 loops, crimson mask chip for withheld parental CDRs and pose, and 7-segment FR/CDR sequence bar.</desc>
+  <defs>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7D8FA3"/>
+    </marker>
+    <linearGradient id="ag-grad-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7EEF5"/>
+      <stop offset="100%" stop-color="#D4DFEB"/>
+    </linearGradient>
+    <linearGradient id="fr-grad-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#365BA3"/>
+      <stop offset="100%" stop-color="#25437D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Calm Matte Card Canvas -->
+  <rect x="1" y="1" width="638" height="213" rx="12" fill="#F4F7FA" stroke="#D8E2EC" stroke-width="1.5"/>
+
+  <!-- Subtle Header Strip -->
+  <text x="20" y="23" class="sans" font-size="11" font-weight="700" fill="#2B4C8C" letter-spacing="0.02em">任务 A · 固定靶点亲代框架 (FR)</text>
+  <rect x="444" y="10" width="176" height="19" rx="9.5" fill="#FBEAEA" stroke="#E5B7B7" stroke-width="1"/>
+  <text x="532" y="23" class="sans" font-size="9.5" font-weight="650" fill="#B33A3A" text-anchor="middle">✕ 亲代 CDR 与姿态已屏蔽</text>
+
+  <!-- LEFT: Antigen with Recessed Pocket -->
+  <g transform="translate(22, 36)">
+    <rect x="0" y="0" width="166" height="104" rx="9" fill="#FFFFFF" stroke="#DFE7EF" stroke-width="1"/>
+    <!-- Antigen body with recessed cleft on right/top-center -->
+    <path d="M 18 72 C 18 46, 36 28, 60 28 C 72 28, 76 46, 86 48 C 96 50, 102 32, 114 30 C 136 28, 150 48, 148 70 C 146 86, 128 92, 84 92 C 40 92, 18 86, 18 72 Z"
+          fill="url(#ag-grad-a)" stroke="#8FA3B8" stroke-width="1.4"/>
+    <!-- Recessed pocket inner shading -->
+    <path d="M 70 33 C 75 49, 80 54, 88 54 C 96 54, 101 44, 106 32"
+          fill="none" stroke="#647B92" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <!-- Epitope hotspot dots -->
+    <circle cx="77" cy="46" r="3.4" fill="#D9822B" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="88" cy="52" r="3.4" fill="#D9822B" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="98" cy="44" r="3.4" fill="#D9822B" stroke="#FFFFFF" stroke-width="1"/>
+    <text x="83" y="18" class="sans" font-size="10.2" font-weight="700" fill="#28384A" text-anchor="middle">靶点抗原 A（可见）</text>
+    <text x="83" y="81" class="sans" font-size="9.2" font-weight="600" fill="#52657A" text-anchor="middle">凹陷结合口袋</text>
+  </g>
+
+  <!-- Connector Arrow: Antigen -> VHH -->
+  <line x1="194" y1="88" x2="220" y2="88" stroke="#7D8FA3" stroke-width="1.5" marker-end="url(#arr-a)"/>
+
+  <!-- CENTER: VHH with Locked Slate-Blue Parent FR & Dashed Amber Editable CDRs -->
+  <g transform="translate(226, 36)">
+    <rect x="0" y="0" width="188" height="104" rx="9" fill="#FFFFFF" stroke="#DFE7EF" stroke-width="1"/>
+    <text x="94" y="17" class="sans" font-size="10.2" font-weight="700" fill="#28384A" text-anchor="middle">VHH · 锁定亲代框架</text>
+
+    <!-- Single-domain VHH beta-barrel (4 locked slate-blue strands) -->
+    <rect x="44" y="46" width="15" height="44" rx="4" fill="url(#fr-grad-a)"/>
+    <rect x="65" y="44" width="16" height="47" rx="4" fill="url(#fr-grad-a)"/>
+    <rect x="87" y="44" width="16" height="47" rx="4" fill="url(#fr-grad-a)"/>
+    <rect x="109" y="46" width="15" height="44" rx="4" fill="url(#fr-grad-a)"/>
+    <!-- Bottom conserved turn connectors -->
+    <path d="M 52 90 Q 62 97 73 91 M 95 91 Q 106 97 116 90" fill="none" stroke="#2B4C8C" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Editable dashed amber CDR loops on top -->
+    <path d="M 52 46 C 50 31, 69 31, 71 44" fill="#F6E9D6" fill-opacity="0.7" stroke="#B06D1E" stroke-width="2" stroke-dasharray="4 2.5"/>
+    <path d="M 75 44 C 76 23, 99 20, 97 44" fill="#F6E9D6" fill-opacity="0.85" stroke="#B06D1E" stroke-width="2.2" stroke-dasharray="4 2.5"/>
+    <path d="M 99 44 C 102 31, 118 31, 116 46" fill="#F6E9D6" fill-opacity="0.7" stroke="#B06D1E" stroke-width="2" stroke-dasharray="4 2.5"/>
+
+    <!-- Tiny Lock Badge on FR -->
+    <g transform="translate(134, 62)">
+      <rect x="0" y="0" width="46" height="20" rx="5" fill="#E6EEF9" stroke="#9EB4DC" stroke-width="1"/>
+      <text x="23" y="13.5" class="sans" font-size="8.8" font-weight="700" fill="#2B4C8C" text-anchor="middle">锁定</text>
+    </g>
+    <!-- Editable CDR label -->
+    <text x="157" y="37" class="sans" font-size="8.8" font-weight="700" fill="#B06D1E" text-anchor="middle">CDR1–3</text>
+    <text x="157" y="48" class="sans" font-size="8.3" font-weight="500" fill="#8C591A" text-anchor="middle">重新设计</text>
+    <text x="22" y="72" class="sans" font-size="8.8" font-weight="700" fill="#2B4C8C" text-anchor="middle">FR1–4</text>
+  </g>
+
+  <!-- RIGHT: Visibility Contract Summary Chips -->
+  <g transform="translate(428, 36)">
+    <rect x="0" y="0" width="192" height="29" rx="7" fill="#E9F0FA" stroke="#B9CCE8" stroke-width="1"/>
+    <circle cx="14" cy="14.5" r="4" fill="#2B4C8C"/>
+    <text x="24" y="18" class="sans" font-size="9.7" font-weight="650" fill="#1F3B70">亲代 FR1–4 可见且锁定</text>
+
+    <rect x="0" y="37" width="192" height="29" rx="7" fill="#FBF2E4" stroke="#E4C69C" stroke-width="1"/>
+    <circle cx="14" cy="51.5" r="4" fill="#B06D1E"/>
+    <text x="24" y="55" class="sans" font-size="9.7" font-weight="650" fill="#8A5212">重新设计 CDR1–3 三环</text>
+
+    <rect x="0" y="74" width="192" height="30" rx="7" fill="#FBEAEA" stroke="#E5B7B7" stroke-width="1"/>
+    <circle cx="14" cy="89" r="4" fill="#B33A3A"/>
+    <text x="24" y="92.5" class="sans" font-size="9.7" font-weight="650" fill="#9A2D2D">原生 CDR 与结合姿态已屏蔽</text>
+  </g>
+
+  <!-- BOTTOM: 7-Segment ANARCI Sequence Track -->
+  <g transform="translate(22, 154)">
+    <!-- Track segments summing cleanly to 596px -->
+    <rect x="0"   y="0" width="76"  height="26" rx="5" fill="#2B4C8C"/>
+    <rect x="81"  y="0" width="60"  height="26" rx="5" fill="#F6E9D6" stroke="#B06D1E" stroke-width="1.5" stroke-dasharray="4 2.5"/>
+    <rect x="146" y="0" width="68"  height="26" rx="5" fill="#2B4C8C"/>
+    <rect x="219" y="0" width="60"  height="26" rx="5" fill="#F6E9D6" stroke="#B06D1E" stroke-width="1.5" stroke-dasharray="4 2.5"/>
+    <rect x="284" y="0" width="108" height="26" rx="5" fill="#2B4C8C"/>
+    <rect x="397" y="0" width="126" height="26" rx="5" fill="#F4E2C6" stroke="#B06D1E" stroke-width="1.8" stroke-dasharray="5 2.5"/>
+    <rect x="528" y="0" width="68"  height="26" rx="5" fill="#2B4C8C"/>
+
+    <text x="38"  y="16.5" class="mono" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">FR1</text>
+    <text x="111" y="16.5" class="mono" font-size="10.2" font-weight="700" fill="#8F5412" text-anchor="middle">CDR1</text>
+    <text x="180" y="16.5" class="mono" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">FR2</text>
+    <text x="249" y="16.5" class="mono" font-size="10.2" font-weight="700" fill="#8F5412" text-anchor="middle">CDR2</text>
+    <text x="338" y="16.5" class="mono" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">FR3</text>
+    <text x="460" y="16.5" class="mono" font-size="10.5" font-weight="700" fill="#8F5412" text-anchor="middle">CDR3（延长环）</text>
+    <text x="562" y="16.5" class="mono" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">FR4</text>
+
+    <!-- Bottom Legend -->
+    <rect x="118" y="36" width="11" height="11" rx="2.5" fill="#2B4C8C"/>
+    <text x="134" y="45" class="sans" font-size="9.6" font-weight="600" fill="#3B4D61">锁定的靶点亲代框架（FR1–FR4）</text>
+    <rect x="332" y="36" width="11" height="11" rx="2.5" fill="#F6E9D6" stroke="#B06D1E" stroke-width="1.4" stroke-dasharray="3 1.5"/>
+    <text x="348" y="45" class="sans" font-size="9.6" font-weight="600" fill="#3B4D61">重新设计的环区（CDR1–CDR3）</text>
+  </g>
+</svg>
