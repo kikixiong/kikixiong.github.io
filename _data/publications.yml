@@ -10,7 +10,9 @@ publications:
     thumbnail: "images/publications/thumbs/scTAT.webp"
     first_author: true
     featured: true
+    categories: ["bio"]
     tags: ["Single-Cell", "Tokenization", "Foundation Model"]
+    tldr: "Dynamic per-cell gene-set tokenization (scTAT) matching top one-gene-one-token models on cell-type annotation at half the token budget."
     links:
       - { name: "Paper", url: "https://arxiv.org/abs/2611.05410" }
     bibtex: |
@@ -31,6 +33,9 @@ publications:
     venue_short: "NeurIPS '26"
     date: "2026-09"
     thumbnail: "images/publications/thumbs/occstress.webp"
+    categories: ["robotics"]
+    tags: ["4D Occupancy", "Robustness", "Benchmark"]
+    tldr: "Two-track robustness benchmark stress-testing 4D occupancy world models against cascading upstream perception errors and controlled state corruptions."
     links:
       - { name: "Paper", url: "https://arxiv.org/abs/2512.15621" }
       - { name: "Project", url: "https://insailab.org/OccStress/" }
@@ -53,7 +58,9 @@ publications:
     thumbnail: "images/publications/thumbs/CoCoS.webp"
     first_author: true
     featured: true
+    categories: ["bio"]
     tags: ["Single-Cell", "Contrastive Learning", "Foundation Model"]
+    tldr: "Contrastive pretraining over co-expression-partitioned transcriptomic views with expression-aware hard negatives to strengthen whole-cell representations."
     links:
       - { name: "Paper", url: "https://arxiv.org/abs/2608.00985" }
     bibtex: |
@@ -73,7 +80,9 @@ publications:
     venue_short: "KDD '26"
     date: "2026-08-08"
     thumbnail: "images/publications/thumbs/CrediBench.webp"
+    categories: ["graph"]
     tags: ["Temporal Graph", "Misinformation", "Benchmark"]
+    tldr: "Web-scale temporal network benchmark (40M+ domains, 1B+ edges per snapshot) combining hyperlink topology, webpage text, and time for source credibility."
     links:
       - { name: "Paper",   url: "https://arxiv.org/abs/2509.23340" }
       - { name: "Code",    url: "https://github.com/ekmpa/CrediGraph" }
@@ -96,7 +105,9 @@ publications:
     date: "2026-11"
     thumbnail: "images/publications/thumbs/DEAF.webp"
     first_author: true
+    categories: ["multimodal"]
     tags: ["Multimodal", "Benchmark", "MLLM"]
+    tldr: "Diagnostic benchmark of 2,700+ acoustic–semantic conflict stimuli probing whether audio language models genuinely listen or fall back on text priors."
     links:
       - { name: "Paper", url: "https://arxiv.org/abs/2603.18048" }
       - { name: "Code", url: "https://github.com/kikixiong/DEAF" }
@@ -118,7 +129,9 @@ publications:
     venue_short: "CVPR '26"
     date: "2026-06"
     thumbnail: "images/publications/thumbs/CLAIMS.webp"
+    categories: ["robotics"]
     tags: ["Humanoid", "Motion", "Robotics"]
+    tldr: "Closed-loop automated motion synthesis with physics and VLM verification that iteratively scales physics-based humanoid control across dynamic skills."
     links:
       - { name: "Paper", url: "https://arxiv.org/abs/2602.21599" }
     bibtex: |
@@ -138,7 +151,9 @@ publications:
     venue_short: "AACL-IJCNLP '26"
     date: "2026-11"
     thumbnail: "images/publications/thumbs/T2MBench.webp"
+    categories: ["robotics"]
     tags: ["Text-to-Motion", "Benchmark", "Generalization"]
+    tldr: "OOD text-to-motion benchmark (1,025 prompts) combining LLM semantic, multi-factor motion, and fine-grained spatiotemporal accuracy evaluations."
     links:
       - { name: "Paper", url: "https://arxiv.org/abs/2602.13751" }
     bibtex: |
@@ -159,7 +174,9 @@ publications:
     venue_short: "Preprint"
     date: "2026-01"
     thumbnail: "images/publications/thumbs/V-FAT.webp"
+    categories: ["multimodal"]
     tags: ["Multimodal", "Benchmark", "MLLM"]
+    tldr: "Three-level VQA benchmark (4,026 instances) decoupling internal corpus bias and external instruction sycophancy to measure visual fidelity in MLLMs."
     links:
       - { name: "Paper", url: "https://arxiv.org/abs/2601.04897" }
     bibtex: |
@@ -179,7 +196,9 @@ publications:
     date: "2025-11"
     thumbnail: ""
     first_author: true
+    categories: ["multimodal"]
     tags: ["LLM", "Evaluation", "Persona"]
+    tldr: "Psychometrically grounded evaluation framework examining measurement validity, response bias, and behavioral consistency in LLM persona modeling."
     links:
       - { name: "Paper",      url: "https://openreview.net/forum?id=j1jDozwwmx" }
       - { name: "NeurIPS",    url: "https://neurips.cc/virtual/2025/loc/mexico-city/129930" }
@@ -199,7 +218,9 @@ publications:
     date: "2025-06"
     thumbnail: "images/publications/thumbs/XATGRN.webp"
     first_author: true
+    categories: ["graph", "bio"]
     tags: ["GNN", "Bioinformatics", "Genomics"]
+    tldr: "Dual-complex graph embeddings with cross-attention fusion for inferring directed gene regulatory networks under skewed degree distributions."
     links:
       - { name: "Paper", url: "https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-025-06186-1" }
       - { name: "Code",  url: "https://github.com/kikixiong/XATGRN" }
@@ -217,21 +238,25 @@ publications:
 
   - title: "MutBERT: Probabilistic Genome Representation Improves Genomics Foundation Models"
     authors: "Weicai Long, Houcheng Su, **Jiaqi Xiong**, Yanlin Zhang"
-    venue: "bioRxiv (Accepted at ISMB 2025)"
+    venue: "Bioinformatics, Vol. 41 (ISMB/ECCB 2025 Proceedings)"
     venue_short: "ISMB '25"
     date: "2025-07-15"
     thumbnail: "images/publications/thumbs/MutBERT.webp"
+    categories: ["bio"]
     tags: ["Genomics", "Foundation Model", "BERT"]
+    tldr: "Probabilistic genome representation injecting SNP frequencies and mutation priors into masked language modeling for stronger compact genomics models."
     links:
-      - { name: "Paper", url: "https://www.biorxiv.org/content/10.1101/2025.01.23.634452v1" }
+      - { name: "Paper",   url: "https://academic.oup.com/bioinformatics/article/41/Supplement_1/i294/8199401" }
+      - { name: "bioRxiv", url: "https://www.biorxiv.org/content/10.1101/2025.01.23.634452v1" }
     bibtex: |
       @article{long2025mutbert,
         title   = {{MutBERT}: Probabilistic Genome Representation Improves Genomics Foundation Models},
         author  = {Long, Weicai and Su, Houcheng and Xiong, Jiaqi and Zhang, Yanlin},
-        journal = {bioRxiv},
+        journal = {Bioinformatics},
+        volume  = {41},
+        number  = {Supplement_1},
         year    = {2025},
-        doi     = {10.1101/2025.01.23.634452},
-        note    = {Accepted at ISMB 2025}
+        url     = {https://academic.oup.com/bioinformatics/article/41/Supplement_1/i294/8199401}
       }
 
   - title: "PillarTrack: Boosting Pillar Representation for Transformer-based 3D Single Object Tracking on Point Clouds"
@@ -240,7 +265,9 @@ publications:
     venue_short: "KBS '26"
     date: "2026-10-25"
     thumbnail: "images/publications/thumbs/PillarTrack.webp"
+    categories: ["robotics"]
     tags: ["3D Tracking", "Point Cloud", "Transformer"]
+    tldr: "Pillar-based Transformer tracker with a pyramid-encoded feature encoder preserving geometric structure on sparse LiDAR point clouds."
     links:
       - { name: "Paper", url: "https://arxiv.org/abs/2404.07495" }
     bibtex: |

@@ -31,6 +31,15 @@ layout: compress
 
     <button class="ox-to-top" aria-label="Back to top" type="button">↑</button>
 
+    <div class="ox-lightbox" id="ox-lightbox" role="dialog" aria-modal="true" aria-label="Figure preview" hidden>
+      <div class="ox-lightbox__backdrop" data-lightbox-close></div>
+      <figure class="ox-lightbox__dialog">
+        <button class="ox-lightbox__close" type="button" aria-label="Close preview" data-lightbox-close>&times;</button>
+        <img class="ox-lightbox__img" alt="">
+        <figcaption class="ox-lightbox__caption"></figcaption>
+      </figure>
+    </div>
+
     {% include scripts.html %}
 
   </body>

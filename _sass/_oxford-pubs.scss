@@ -4,6 +4,61 @@
    line: venue · links · BibTeX.
    ========================================================================== */
 
+/* --- Category filter toolbar ---------------------------------------------- */
+.ox-pub-toolbar {
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ox-pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ox-pub-filter {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: 1px solid var(--ox-border);
+  border-radius: $radius-pill;
+  background: var(--ox-surface);
+  color: var(--ox-text);
+  font-family: $sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, color 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+.ox-pub-filter:hover {
+  border-color: var(--ox-gold);
+  color: var(--ox-primary);
+}
+
+.ox-pub-filter.is-active {
+  background: var(--ox-primary);
+  border-color: var(--ox-primary);
+  color: var(--ox-gold);
+}
+
+.ox-pub-filter__count {
+  font-size: 0.68rem;
+  opacity: 0.78;
+}
+
+.page__content .ox-pub-legend {
+  margin: 0;
+  font-family: $sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ox-text-muted);
+}
+
 .ox-pub-list {
   margin: 0;
   padding: 0;
@@ -26,6 +81,8 @@
   transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
+.ox-pub[hidden] { display: none; }
+
 .ox-pub:hover,
 .ox-pub:focus-within {
   border-color: rgba(200, 169, 81, 0.5);
@@ -35,10 +92,38 @@
 .ox-pub--text { grid-template-columns: minmax(0, 1fr); }
 
 .ox-pub__thumb {
+  position: relative;
   overflow: hidden;
   border-radius: 4px;
   border: 1px solid var(--ox-border);
   background: #fff;
+}
+
+.ox-pub__thumb--zoomable {
+  cursor: zoom-in;
+}
+
+.ox-pub__thumb--zoomable::after {
+  content: "⤢";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgba(0, 33, 71, 0.78);
+  color: $oxford-gold;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  pointer-events: none;
+}
+
+.ox-pub__thumb--zoomable:hover::after {
+  opacity: 1;
 }
 
 .ox-pub__thumb img {
@@ -70,6 +155,27 @@
 
 .ox-pub__authors strong,
 .ox-pub__authors b { color: var(--ox-primary); }
+
+.page__content .ox-pub__tldr {
+  margin: 2px 0 5px;
+  font-family: $sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--ox-text-muted);
+}
+
+.ox-pub__first-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--ox-gold);
+  border-radius: 4px;
+  font-family: $sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ox-primary);
+  margin-right: 2px;
+}
 
 .ox-pub__meta {
   display: flex;

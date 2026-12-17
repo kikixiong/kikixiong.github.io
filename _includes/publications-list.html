@@ -1,7 +1,45 @@
 {%- comment -%} Feature selected papers, then sort the rest newest first. {%- endcomment -%}
-{%- assign dated_groups = site.data.publications.publications | group_by: "date" | sort: "name" | reverse -%}
+{%- assign pubs = site.data.publications.publications -%}
+{%- assign dated_groups = pubs | group_by: "date" | sort: "name" | reverse -%}
+{%- assign total_count = pubs | size -%}
+{%- assign first_count = pubs | where: "first_author", true | size -%}
+{%- assign bio_count = 0 -%}
+{%- assign robotics_count = 0 -%}
+{%- assign multimodal_count = 0 -%}
+{%- assign graph_count = 0 -%}
+{%- for p in pubs -%}
+  {%- if p.categories contains "bio" -%}{%- assign bio_count = bio_count | plus: 1 -%}{%- endif -%}
+  {%- if p.categories contains "robotics" -%}{%- assign robotics_count = robotics_count | plus: 1 -%}{%- endif -%}
+  {%- if p.categories contains "multimodal" -%}{%- assign multimodal_count = multimodal_count | plus: 1 -%}{%- endif -%}
+  {%- if p.categories contains "graph" -%}{%- assign graph_count = graph_count | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+
+<div class="ox-pub-toolbar">
+  <div class="ox-pub-filters" role="group" aria-label="Filter publications">
+    <button class="ox-pub-filter is-active" type="button" data-pub-filter="all" aria-pressed="true">
+      All <span class="ox-pub-filter__count">{{ total_count }}</span>
+    </button>
+    <button class="ox-pub-filter" type="button" data-pub-filter="first" aria-pressed="false">
+      First Author <span class="ox-pub-filter__count">{{ first_count }}</span>
+    </button>
+    <button class="ox-pub-filter" type="button" data-pub-filter="bio" aria-pressed="false">
+      Bio &amp; Single-Cell <span class="ox-pub-filter__count">{{ bio_count }}</span>
+    </button>
+    <button class="ox-pub-filter" type="button" data-pub-filter="robotics" aria-pressed="false">
+      Robotics &amp; 3D <span class="ox-pub-filter__count">{{ robotics_count }}</span>
+    </button>
+    <button class="ox-pub-filter" type="button" data-pub-filter="multimodal" aria-pressed="false">
+      Multimodal &amp; LLM <span class="ox-pub-filter__count">{{ multimodal_count }}</span>
+    </button>
+    <button class="ox-pub-filter" type="button" data-pub-filter="graph" aria-pressed="false">
+      Graph <span class="ox-pub-filter__count">{{ graph_count }}</span>
+    </button>
+  </div>
+  <p class="ox-pub-legend">* indicates equal contribution · click figures to enlarge</p>
+</div>
+
 <div class="ox-pub-list">
-  {%- for pub in site.data.publications.publications -%}
+  {%- for pub in pubs -%}
     {%- if pub.featured -%}
       {% include publication-item.html pub=pub %}
     {%- endif -%}

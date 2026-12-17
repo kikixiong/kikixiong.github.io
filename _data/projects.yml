@@ -1,0 +1,37 @@
+# Open-Source Projects & Agent Skills — rendered as a 2-column grid.
+# Each entry:
+#   name        : display title
+#   badge       : short category label ("Agent Skill", "Skill Suite", "Blog", "LaTeX")
+#   description : concise 1–2 sentence summary
+#   tags        : list of 2–3 short technical tags
+#   links       : list of { name, url }
+
+projects:
+  - name: "craft-scientific-figure-prompts"
+    badge: "Agent Skill"
+    description: "Five-stage Agent Skill that separates visual grammar from scientific truth to turn reference figures into auditable, style-consistent image-generation prompts — with prompt validation and post-generation inspection."
+    tags: ["SKILL.md", "Scientific Figures", "Python"]
+    links:
+      - { name: "GitHub", url: "https://github.com/kikixiong/craft-scientific-figure-prompts" }
+
+  - name: "kiki-custom-skill"
+    badge: "Skill Suite"
+    description: "Modular research agent skill suite (202 skills) covering literature search, experimental auditing, ML workflows, and academic writing, with portable CLI installers for Codex and Claude Code."
+    tags: ["Agentic AI", "Codex / Claude Code", "Python"]
+    links:
+      - { name: "GitHub", url: "https://github.com/kikixiong/kiki-custom-skill" }
+
+  - name: "Research Blog & Reading Notes"
+    badge: "Blog"
+    description: "Companion technical blog and structured reading directory covering ML foundations, single-cell foundation models, and agentic AI build logs."
+    tags: ["ML Foundations", "Single-Cell", "Jekyll"]
+    links:
+      - { name: "Live Site", url: "https://kikixiong.github.io/blogs/" }
+      - { name: "GitHub",    url: "https://github.com/kikixiong/blogs" }
+
+  - name: "SCNU-ABD-Thesis-template"
+    badge: "LaTeX"
+    description: "First Overleaf-ready XeLaTeX undergraduate thesis template for the SCNU–Aberdeen Joint Institute with bilingual abstracts and smart appendix numbering."
+    tags: ["XeLaTeX", "Overleaf", "Open Source"]
+    links:
+      - { name: "GitHub", url: "https://github.com/kikixiong/SCNU-ABD-Thesis-template" }

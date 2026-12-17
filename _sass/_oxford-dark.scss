@@ -41,10 +41,52 @@ html[data-theme="dark"] .page__content > h1,
 html[data-theme="dark"] .page__content .ox-intro__title,
 html[data-theme="dark"] .ox-about-header__name,
 html[data-theme="dark"] .ox-pub__title,
+html[data-theme="dark"] .ox-proj__name,
 html[data-theme="dark"] .ox-roadmap .ox-roadmap__title,
 html[data-theme="dark"] .ox-honors__heading,
 html[data-theme="dark"] .ox-honors__title {
   color: var(--ox-text);
+}
+
+html[data-theme="dark"] .ox-pub-filter {
+  background: var(--ox-surface);
+  border-color: var(--ox-border);
+  color: var(--ox-text);
+}
+html[data-theme="dark"] .ox-pub-filter:hover {
+  border-color: var(--ox-gold);
+  color: $oxford-gold;
+}
+html[data-theme="dark"] .ox-pub-filter.is-active {
+  background: $oxford-gold;
+  border-color: $oxford-gold;
+  color: $oxford-blue-deep;
+}
+
+html[data-theme="dark"] .ox-pub__first-pill,
+html[data-theme="dark"] .ox-proj__badge {
+  color: $oxford-gold;
+  border-color: rgba(200, 169, 81, 0.65);
+}
+
+html[data-theme="dark"] .ox-proj__card:hover,
+html[data-theme="dark"] .ox-proj__card:focus-within {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="dark"] .ox-proj__tag {
+  color: $oxford-gold;
+  background: rgba(200, 169, 81, 0.12);
+}
+
+html[data-theme="dark"] .ox-lightbox__close {
+  color: $oxford-gold;
+  border-color: var(--ox-border);
+}
+html[data-theme="dark"] .ox-lightbox__close:hover {
+  background: $oxford-gold;
+  color: $oxford-blue-deep;
+  border-color: $oxford-gold;
 }
 
 /* White-background figures are dimmed so they don't glare on navy. */

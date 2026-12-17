@@ -12,6 +12,9 @@ main:
   - title: "Publications"
     url: "/#publications"
 
+  - title: "Projects"
+    url: "/#open-source--agent-skills"
+
   - title: "Blogs"
     url: "https://kikixiong.github.io/blogs/"
 

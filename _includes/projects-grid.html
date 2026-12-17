@@ -1,0 +1,46 @@
+{%- comment -%}
+  Open-Source Projects & Agent Skills — 2-column editorial grid.
+  Reads from _data/projects.yml; matches .ox-pub and .ox-roadmap visual tokens.
+{%- endcomment -%}
+
+<ul class="ox-projects">
+  {%- for proj in site.data.projects.projects -%}
+    <li class="ox-proj__card">
+      <div class="ox-proj__header">
+        <h3 class="ox-proj__name">
+          {%- if proj.links and proj.links.size > 0 -%}
+            <a href="{{ proj.links[0].url }}" target="_blank" rel="noopener">{{ proj.name }}</a>
+          {%- else -%}
+            {{ proj.name }}
+          {%- endif -%}
+        </h3>
+        {%- if proj.badge and proj.badge != "" -%}
+          <span class="ox-proj__badge">{{ proj.badge }}</span>
+        {%- endif -%}
+      </div>
+      <p class="ox-proj__desc">{{ proj.description }}</p>
+      <div class="ox-proj__footer">
+        <div class="ox-proj__links">
+          {%- for link in proj.links -%}
+            {%- unless forloop.first -%}<span class="ox-pub__sep" aria-hidden="true">·</span>{%- endunless -%}
+            <a href="{{ link.url }}" target="_blank" rel="noopener">
+              {%- if link.url contains 'github.com/' -%}
+                <i class="fab fa-github ox-pub__link-icon" aria-hidden="true"></i>
+              {%- else -%}
+                <i class="fas fa-external-link-alt ox-pub__link-icon" aria-hidden="true"></i>
+              {%- endif -%}
+              {{- link.name -}}
+            </a>
+          {%- endfor -%}
+        </div>
+        {%- if proj.tags and proj.tags.size > 0 -%}
+          <div class="ox-proj__tags">
+            {%- for t in proj.tags -%}
+              <span class="ox-proj__tag">{{ t }}</span>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

@@ -2,17 +2,31 @@
 {%- assign bib_id = pub.title | slugify | append: '-bib' -%}
 {%- assign has_thumb = false -%}
 {%- if pub.thumbnail and pub.thumbnail != "" -%}{%- assign has_thumb = true -%}{%- endif -%}
+{%- assign cats = pub.categories | join: ' ' -%}
 
-<article class="ox-pub{% unless has_thumb %} ox-pub--text{% endunless %}">
+<article class="ox-pub{% unless has_thumb %} ox-pub--text{% endunless %}"
+         data-first="{% if pub.first_author %}true{% else %}false{% endif %}"
+         data-cats="{{ cats }}">
   {%- if has_thumb -%}
-  <div class="ox-pub__thumb">
+  <div class="ox-pub__thumb ox-pub__thumb--zoomable"
+       data-lightbox-src="{{ pub.thumbnail }}"
+       data-lightbox-alt="{{ pub.title | escape }}"
+       role="button"
+       tabindex="0"
+       aria-label="Enlarge figure for {{ pub.title | escape }}">
     <img src="{{ pub.thumbnail }}" alt="" loading="lazy">
   </div>
   {%- endif -%}
   <div class="ox-pub__body">
     <h4 class="ox-pub__title">{{ pub.title }}</h4>
     <div class="ox-pub__authors">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+    {%- if pub.tldr and pub.tldr != "" -%}
+    <p class="ox-pub__tldr">{{ pub.tldr }}</p>
+    {%- endif -%}
     <div class="ox-pub__meta">
+      {%- if pub.first_author -%}
+        <span class="ox-pub__first-pill">First author</span>
+      {%- endif -%}
       <span class="ox-pub__venue">{{ pub.venue }}</span>
       {%- for link in pub.links -%}
         <span class="ox-pub__sep" aria-hidden="true">·</span>

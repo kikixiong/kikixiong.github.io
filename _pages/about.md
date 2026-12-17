@@ -70,6 +70,11 @@ redirect_from:
 {% include publications-list.html %}
 
 
+# Open-Source & Agent Skills
+
+{% include projects-grid.html %}
+
+
 # Honors and Awards
 
 {% include honors-grid.html %}

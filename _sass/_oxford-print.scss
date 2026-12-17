@@ -70,10 +70,14 @@
   .ox-pub__bib-toggle,
   .ox-pub__bib,
   .ox-pub .copy-btn,
+  .ox-pub-toolbar,
+  .ox-lightbox,
   nav.ox-topnav,
   .skip-link {
     display: none !important;
   }
+
+  .ox-pub[hidden] { display: grid !important; }
 
   /* -------- Layout: collapse two-column to single-column flow -------- */
   .ox-layout,
