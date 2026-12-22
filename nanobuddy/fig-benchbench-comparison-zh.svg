@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 588" width="1280" height="588" role="img" aria-label="BenchBench-VHH 本地评测：四靶点独立 Mol-1 ipTM 对比（截至 2026 年 12 月 22 日）">
+  <defs>
+    <style>
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
+      .t-mono { font-family: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+    <linearGradient id="oursGradV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b8067"/>
+      <stop offset="100%" stop-color="#115444"/>
+    </linearGradient>
+    <linearGradient id="oursGradH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#115444"/>
+      <stop offset="100%" stop-color="#1b8067"/>
+    </linearGradient>
+    <pattern id="diagHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#fbf3e6"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#d9a86c" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1280" height="588" fill="#ffffff"/>
+  <rect x="0" y="0" width="1280" height="68" fill="#f6faf7"/>
+  <line x1="0" y1="68" x2="1280" y2="68" stroke="#d9e4dd" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="30" y="31" class="t-sans" font-size="17.5" font-weight="750" fill="#152d28">BenchBench-VHH 本地评测：四靶点独立 Mol-1 ipTM 对比（截至 2026 年 12 月 22 日）</text>
+  <text x="30" y="53" class="t-sans" font-size="12" font-weight="500" fill="#536862">每方法每靶点 24 条候选（NanoBuddy 同一临床框架 ≤ 6 条） · 七种官方基线对比 · 橙色虚线为七种基线算术均值</text>
+
+
+  <!-- Panel A Frame -->
+  <rect x="24" y="82" width="772" height="420" rx="10" fill="#fcfdfc" stroke="#dce6df" stroke-width="1"/>
+  <text x="42" y="108" class="t-sans" font-size="13.5" font-weight="720" fill="#152d28">a · 分靶点平均 Mol-1 ipTM（PD-L1 · IL7RA · LAG3 · TrkA）</text>
+
+  <rect x="42" y="121" width="10" height="10" rx="2.5" fill="#146451"/>
+  <text x="56" y="130" class="t-sans" font-size="10.6" font-weight="700" fill="#0d4437">NanoBuddy</text>
+  <rect x="130" y="121" width="10" height="10" rx="2.5" fill="#2b4c8c"/>
+  <text x="144" y="130" class="t-sans" font-size="10.6" font-weight="550" fill="#3a544d">Promera-2</text>
+  <rect x="212" y="121" width="10" height="10" rx="2.5" fill="#4b79a8"/>
+  <text x="226" y="130" class="t-sans" font-size="10.6" font-weight="550" fill="#3a544d">BindCraft2</text>
+  <rect x="295" y="121" width="10" height="10" rx="2.5" fill="#7393b0"/>
+  <text x="309" y="130" class="t-sans" font-size="10.6" font-weight="550" fill="#3a544d">Germinal</text>
+  <rect x="368" y="121" width="10" height="10" rx="2.5" fill="#8da6bd"/>
+  <text x="382" y="130" class="t-sans" font-size="10.6" font-weight="550" fill="#3a544d">ESMFold2</text>
+  <rect x="447" y="121" width="10" height="10" rx="2.5" fill="#a8bac9"/>
+  <text x="461" y="130" class="t-sans" font-size="10.6" font-weight="550" fill="#3a544d">mBER</text>
+  <rect x="503" y="121" width="10" height="10" rx="2.5" fill="#becad4"/>
+  <text x="517" y="130" class="t-sans" font-size="10.6" font-weight="550" fill="#3a544d">BoltzGen</text>
+  <rect x="576" y="121" width="10" height="10" rx="2.5" fill="#d0d9e0"/>
+  <text x="590" y="130" class="t-sans" font-size="10.6" font-weight="550" fill="#3a544d">RFD4-Prot.</text>
+  <line x1="660" y1="126" x2="676" y2="126" stroke="#b06d1e" stroke-width="2.2" stroke-dasharray="4,2"/>
+  <text x="680" y="130" class="t-sans" font-size="10.4" font-weight="650" fill="#9a5c14">七基线均值</text>
+  <line x1="82" y1="434.0" x2="776" y2="434.0" stroke="#b8cbc1" stroke-width="1.2"/>
+  <text x="74" y="437.5" text-anchor="end" class="t-mono" font-size="10.5" fill="#536862">0.0</text>
+  <line x1="82" y1="382.0" x2="776" y2="382.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="74" y="385.5" text-anchor="end" class="t-mono" font-size="10.5" fill="#536862">0.2</text>
+  <line x1="82" y1="330.0" x2="776" y2="330.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="74" y="333.5" text-anchor="end" class="t-mono" font-size="10.5" fill="#536862">0.4</text>
+  <line x1="82" y1="278.0" x2="776" y2="278.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="74" y="281.5" text-anchor="end" class="t-mono" font-size="10.5" fill="#536862">0.6</text>
+  <line x1="82" y1="226.0" x2="776" y2="226.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="74" y="229.5" text-anchor="end" class="t-mono" font-size="10.5" fill="#536862">0.8</text>
+  <line x1="82" y1="174.0" x2="776" y2="174.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="74" y="177.5" text-anchor="end" class="t-mono" font-size="10.5" fill="#536862">1.0</text>
+  <line x1="82" y1="213.0" x2="776" y2="213.0" stroke="#146451" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="730.0" y="197.0" width="44" height="13.5" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#c8dfd4" stroke-width="0.7"/>
+  <text x="752.0" y="206.5" text-anchor="middle" class="t-sans" font-size="9" font-weight="650" fill="#146451">0.85 线</text>
+  <text x="42" y="304.0" text-anchor="middle" transform="rotate(-90 42 304.0)" class="t-sans" font-size="11.2" font-weight="650" fill="#2e4842">平均 Mol-1 ipTM ↑</text>
+  <rect x="92.0" y="174" width="153.5" height="260" rx="4" fill="#f4f8f5" fill-opacity="0.55"/>
+  <rect x="98.0" y="193.7" width="15.5" height="240.3" rx="2.5" fill="url(#oursGradV)" stroke="#0b3a2f" stroke-width="0.9"/>
+  <text x="112.5" y="188.7" text-anchor="end" class="t-mono" font-size="9.8" font-weight="750" fill="#0d4437">0.9244</text>
+  <rect x="116.0" y="189.3" width="15.5" height="244.7" rx="2.5" fill="#2b4c8c"/>
+  <line x1="123.8" y1="188.3" x2="127.8" y2="177.3" stroke="#2b4c8c" stroke-width="0.9" stroke-opacity="0.7"/>
+  <text x="126.8" y="175.3" text-anchor="start" class="t-mono" font-size="9.5" font-weight="700" fill="#2b4c8c">0.9410</text>
+  <rect x="134.0" y="209.9" width="15.5" height="224.1" rx="2.5" fill="#4b79a8"/>
+  <rect x="152.0" y="246.4" width="15.5" height="187.6" rx="2.5" fill="#7393b0"/>
+  <rect x="170.0" y="231.0" width="15.5" height="203.0" rx="2.5" fill="#8da6bd"/>
+  <rect x="188.0" y="350.9" width="15.5" height="83.1" rx="2.5" fill="#a8bac9"/>
+  <rect x="206.0" y="273.6" width="15.5" height="160.4" rx="2.5" fill="#becad4"/>
+  <rect x="224.0" y="271.8" width="15.5" height="162.2" rx="2.5" fill="#d0d9e0"/>
+  <line x1="94.0" y1="253.3" x2="243.5" y2="253.3" stroke="#b06d1e" stroke-width="2" stroke-dasharray="4,2.5"/>
+  <rect x="201.5" y="238.8" width="40" height="13" rx="3" fill="#fffaf2" stroke="#e4c79e" stroke-width="0.8"/>
+  <text x="221.5" y="248.3" text-anchor="middle" class="t-mono" font-size="8.6" font-weight="650" fill="#9a5c14">0.70</text>
+  <text x="168.8" y="453" text-anchor="middle" class="t-sans" font-size="13" font-weight="750" fill="#152d28">PD-L1</text>
+  <text x="168.8" y="469" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="550" fill="#536862">冻结 1,000 · ≥0.85: 23/24</text>
+  <rect x="132.8" y="476" width="72" height="18" rx="9" fill="#eef4ed" stroke="#b9d2c5" stroke-width="0.9"/>
+  <text x="168.8" y="488.5" text-anchor="middle" class="t-mono" font-size="9.8" font-weight="700" fill="#1f4d41">排名 2/8</text>
+  <rect x="265.5" y="174" width="153.5" height="260" rx="4" fill="#f4f8f5" fill-opacity="0.55"/>
+  <rect x="271.5" y="196.9" width="15.5" height="237.1" rx="2.5" fill="url(#oursGradV)" stroke="#0b3a2f" stroke-width="0.9"/>
+  <text x="279.2" y="191.9" text-anchor="middle" class="t-mono" font-size="10.0" font-weight="750" fill="#0d4437">0.9120</text>
+  <rect x="289.5" y="218.1" width="15.5" height="215.9" rx="2.5" fill="#2b4c8c"/>
+  <rect x="307.5" y="240.3" width="15.5" height="193.7" rx="2.5" fill="#4b79a8"/>
+  <rect x="325.5" y="308.2" width="15.5" height="125.8" rx="2.5" fill="#7393b0"/>
+  <rect x="343.5" y="201.4" width="15.5" height="232.6" rx="2.5" fill="#8da6bd"/>
+  <text x="351.2" y="196.4" text-anchor="middle" class="t-mono" font-size="9.3" font-weight="650" fill="#4b6880">0.8947</text>
+  <rect x="361.5" y="351.1" width="15.5" height="82.9" rx="2.5" fill="#a8bac9"/>
+  <rect x="379.5" y="327.0" width="15.5" height="107.0" rx="2.5" fill="#becad4"/>
+  <rect x="397.5" y="393.4" width="15.5" height="40.6" rx="2.5" fill="#d0d9e0"/>
+  <line x1="267.5" y1="291.4" x2="417.0" y2="291.4" stroke="#b06d1e" stroke-width="2" stroke-dasharray="4,2.5"/>
+  <rect x="375.0" y="276.9" width="40" height="13" rx="3" fill="#fffaf2" stroke="#e4c79e" stroke-width="0.8"/>
+  <text x="395.0" y="286.4" text-anchor="middle" class="t-mono" font-size="8.6" font-weight="650" fill="#9a5c14">0.55</text>
+  <text x="342.2" y="453" text-anchor="middle" class="t-sans" font-size="13" font-weight="750" fill="#152d28">IL7RA</text>
+  <text x="342.2" y="469" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="550" fill="#536862">中期 924 · ≥0.85: 22/24</text>
+  <rect x="306.2" y="476" width="72" height="18" rx="9" fill="#dff2e9" stroke="#146451" stroke-width="0.9"/>
+  <text x="342.2" y="488.5" text-anchor="middle" class="t-mono" font-size="9.8" font-weight="700" fill="#0d4437">排名 1/8</text>
+  <rect x="439.0" y="174" width="153.5" height="260" rx="4" fill="#f4f8f5" fill-opacity="0.55"/>
+  <rect x="445.0" y="192.4" width="15.5" height="241.6" rx="2.5" fill="url(#oursGradV)" stroke="#0b3a2f" stroke-width="0.9"/>
+  <text x="452.8" y="187.4" text-anchor="middle" class="t-mono" font-size="10.0" font-weight="750" fill="#0d4437">0.9291</text>
+  <rect x="463.0" y="199.5" width="15.5" height="234.5" rx="2.5" fill="#2b4c8c"/>
+  <rect x="481.0" y="185.5" width="15.5" height="248.5" rx="2.5" fill="#4b79a8"/>
+  <text x="492.8" y="180.5" text-anchor="middle" class="t-mono" font-size="9.6" font-weight="700" fill="#2b4c8c">0.9558</text>
+  <rect x="499.0" y="216.0" width="15.5" height="218.0" rx="2.5" fill="#7393b0"/>
+  <rect x="517.0" y="329.8" width="15.5" height="104.2" rx="2.5" fill="#8da6bd"/>
+  <rect x="535.0" y="330.1" width="15.5" height="103.9" rx="2.5" fill="#a8bac9"/>
+  <rect x="553.0" y="374.3" width="15.5" height="59.7" rx="2.5" fill="#becad4"/>
+  <rect x="571.0" y="356.0" width="15.5" height="78.0" rx="2.5" fill="#d0d9e0"/>
+  <line x1="441.0" y1="284.4" x2="590.5" y2="284.4" stroke="#b06d1e" stroke-width="2" stroke-dasharray="4,2.5"/>
+  <rect x="548.5" y="269.9" width="40" height="13" rx="3" fill="#fffaf2" stroke="#e4c79e" stroke-width="0.8"/>
+  <text x="568.5" y="279.4" text-anchor="middle" class="t-mono" font-size="8.6" font-weight="650" fill="#9a5c14">0.58</text>
+  <text x="515.8" y="453" text-anchor="middle" class="t-sans" font-size="13" font-weight="750" fill="#152d28">LAG3</text>
+  <text x="515.8" y="469" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="550" fill="#536862">27轮 · 546 · ≥0.85: 22/24</text>
+  <rect x="479.8" y="476" width="72" height="18" rx="9" fill="#eef4ed" stroke="#b9d2c5" stroke-width="0.9"/>
+  <text x="515.8" y="488.5" text-anchor="middle" class="t-mono" font-size="9.8" font-weight="700" fill="#1f4d41">排名 2/8</text>
+  <rect x="612.5" y="174" width="153.5" height="260" rx="4" fill="#f4f8f5" fill-opacity="0.55"/>
+  <rect x="618.5" y="205.0" width="15.5" height="229.0" rx="2.5" fill="url(#oursGradV)" stroke="#0b3a2f" stroke-width="0.9"/>
+  <text x="633.0" y="200.0" text-anchor="end" class="t-mono" font-size="9.8" font-weight="750" fill="#0d4437">0.8809</text>
+  <rect x="636.5" y="201.0" width="15.5" height="233.0" rx="2.5" fill="#2b4c8c"/>
+  <line x1="644.2" y1="200.0" x2="648.2" y2="189.0" stroke="#2b4c8c" stroke-width="0.9" stroke-opacity="0.7"/>
+  <text x="647.2" y="187.0" text-anchor="start" class="t-mono" font-size="9.5" font-weight="700" fill="#2b4c8c">0.8963</text>
+  <rect x="654.5" y="225.7" width="15.5" height="208.3" rx="2.5" fill="#4b79a8"/>
+  <rect x="672.5" y="232.7" width="15.5" height="201.3" rx="2.5" fill="#7393b0"/>
+  <rect x="690.5" y="265.4" width="15.5" height="168.6" rx="2.5" fill="#8da6bd"/>
+  <rect x="708.5" y="218.7" width="15.5" height="215.3" rx="2.5" fill="#a8bac9"/>
+  <rect x="726.5" y="339.0" width="15.5" height="95.0" rx="2.5" fill="#becad4"/>
+  <rect x="744.5" y="307.9" width="15.5" height="126.1" rx="2.5" fill="#d0d9e0"/>
+  <line x1="614.5" y1="255.8" x2="764.0" y2="255.8" stroke="#b06d1e" stroke-width="2" stroke-dasharray="4,2.5"/>
+  <rect x="722.0" y="241.3" width="40" height="13" rx="3" fill="#fffaf2" stroke="#e4c79e" stroke-width="0.8"/>
+  <text x="742.0" y="250.8" text-anchor="middle" class="t-mono" font-size="8.6" font-weight="650" fill="#9a5c14">0.69</text>
+  <text x="689.2" y="453" text-anchor="middle" class="t-sans" font-size="13" font-weight="750" fill="#152d28">TrkA</text>
+  <text x="689.2" y="469" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="550" fill="#536862">28轮 · 516 · ≥0.85: 18/24</text>
+  <rect x="653.2" y="476" width="72" height="18" rx="9" fill="#eef4ed" stroke="#b9d2c5" stroke-width="0.9"/>
+  <text x="689.2" y="488.5" text-anchor="middle" class="t-mono" font-size="9.8" font-weight="700" fill="#1f4d41">排名 2/8</text>
+
+  <!-- Panel B Frame -->
+  <rect x="812" y="82" width="444" height="420" rx="10" fill="#fcfdfc" stroke="#dce6df" stroke-width="1"/>
+  <text x="830" y="108" class="t-sans" font-size="13.5" font-weight="720" fill="#152d28">b · 四靶点等权平均 Mol-1 ipTM</text>
+  <text x="830" y="126" class="t-sans" font-size="10.8" font-weight="500" fill="#536862">先求各靶点均值，再四靶点等权平均</text>
+
+  <rect x="1106" y="94" width="136" height="22" rx="11" fill="#e4f3ec" stroke="#b5d8c8" stroke-width="1"/>
+  <text x="1174.0" y="108.5" text-anchor="middle" class="t-mono" font-size="10.2" font-weight="700" fill="#0d4437">较最优基线 +0.0192</text>
+  <line x1="934.0" y1="144" x2="934.0" y2="459.0" stroke="#b8cbc1" stroke-width="1"/>
+  <text x="934.0" y="476.0" text-anchor="middle" class="t-mono" font-size="10" fill="#536862">0.0</text>
+  <line x1="985.6" y1="144" x2="985.6" y2="459.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="985.6" y="476.0" text-anchor="middle" class="t-mono" font-size="10" fill="#536862">0.2</text>
+  <line x1="1037.2" y1="144" x2="1037.2" y2="459.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="1037.2" y="476.0" text-anchor="middle" class="t-mono" font-size="10" fill="#536862">0.4</text>
+  <line x1="1088.8" y1="144" x2="1088.8" y2="459.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="1088.8" y="476.0" text-anchor="middle" class="t-mono" font-size="10" fill="#536862">0.6</text>
+  <line x1="1140.4" y1="144" x2="1140.4" y2="459.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="1140.4" y="476.0" text-anchor="middle" class="t-mono" font-size="10" fill="#536862">0.8</text>
+  <line x1="1192.0" y1="144" x2="1192.0" y2="459.0" stroke="#e6ede8" stroke-width="1"/>
+  <text x="1192.0" y="476.0" text-anchor="middle" class="t-mono" font-size="10" fill="#536862">1.0</text>
+  <rect x="822" y="147" width="424" height="26" rx="6" fill="#ebf5f0"/>
+  <text x="924" y="164.5" text-anchor="end" class="t-sans" font-size="11.8" font-weight="750" fill="#0d4437">NanoBuddy</text>
+  <rect x="934" y="150.0" width="235.2" height="20" rx="4" fill="url(#oursGradH)" stroke="#0b3a2f" stroke-width="0.9"/>
+  <text x="1176.2" y="164.5" class="t-mono" font-size="11.8" font-weight="750" fill="#0d4437">0.9116</text>
+  <text x="924" y="199.0" text-anchor="end" class="t-sans" font-size="11.2" font-weight="600" fill="#2e4842">Promera-2</text>
+  <rect x="934" y="186.0" width="230.2" height="18" rx="3.5" fill="#2b4c8c"/>
+  <text x="1171.2" y="199.0" class="t-mono" font-size="11" font-weight="600" fill="#3a544d">0.8923</text>
+  <text x="924" y="234.0" text-anchor="end" class="t-sans" font-size="11.2" font-weight="600" fill="#2e4842">BindCraft2</text>
+  <rect x="934" y="221.0" width="217.0" height="18" rx="3.5" fill="#4b79a8"/>
+  <text x="1158.0" y="234.0" class="t-mono" font-size="11" font-weight="600" fill="#3a544d">0.8410</text>
+  <text x="924" y="269.0" text-anchor="end" class="t-sans" font-size="11.2" font-weight="600" fill="#2e4842">Germinal</text>
+  <rect x="934" y="256.0" width="181.8" height="18" rx="3.5" fill="#7393b0"/>
+  <text x="1122.8" y="269.0" class="t-mono" font-size="11" font-weight="600" fill="#3a544d">0.7045</text>
+  <text x="924" y="304.0" text-anchor="end" class="t-sans" font-size="11.2" font-weight="600" fill="#2e4842">ESMFold2</text>
+  <rect x="934" y="291.0" width="175.7" height="18" rx="3.5" fill="#8da6bd"/>
+  <text x="1116.7" y="304.0" class="t-mono" font-size="11" font-weight="600" fill="#3a544d">0.6811</text>
+  <text x="924" y="333.5" text-anchor="end" class="t-sans" font-size="10.4" font-weight="700" fill="#9a5c14">七种基线均值</text>
+  <text x="924" y="344.5" text-anchor="end" class="t-sans" font-size="9.0" font-weight="550" fill="#b06d1e">（不参与排名）</text>
+  <rect x="934" y="326.0" width="161.5" height="18" rx="4" fill="url(#diagHatch)" stroke="#b06d1e" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="1102.5" y="339.0" class="t-mono" font-size="11" font-weight="700" fill="#9a5c14">0.6261</text>
+  <text x="924" y="374.0" text-anchor="end" class="t-sans" font-size="11.2" font-weight="600" fill="#2e4842">mBER</text>
+  <rect x="934" y="361.0" width="120.4" height="18" rx="3.5" fill="#a8bac9"/>
+  <text x="1061.4" y="374.0" class="t-mono" font-size="11" font-weight="600" fill="#3a544d">0.4665</text>
+  <text x="924" y="409.0" text-anchor="end" class="t-sans" font-size="11.2" font-weight="600" fill="#2e4842">BoltzGen</text>
+  <rect x="934" y="396.0" width="104.7" height="18" rx="3.5" fill="#becad4"/>
+  <text x="1045.7" y="409.0" class="t-mono" font-size="11" font-weight="600" fill="#3a544d">0.4059</text>
+  <text x="924" y="444.0" text-anchor="end" class="t-sans" font-size="11.2" font-weight="600" fill="#2e4842">RFD4-Proteina</text>
+  <rect x="934" y="431.0" width="100.9" height="18" rx="3.5" fill="#d0d9e0"/>
+  <text x="1041.9" y="444.0" class="t-mono" font-size="11" font-weight="600" fill="#3a544d">0.3912</text>
+
+  <!-- Bottom Disclosure Note -->
+  <rect x="24" y="518" width="1232" height="48" rx="8" fill="#f7faf7" stroke="#dde7e0" stroke-width="1"/>
+  <text x="38" y="546" class="t-sans" font-size="10.6" font-weight="500" fill="#46605a">注：PD-L1（冻结池 1,000 条）与 IL7RA（中期 924 条）为已有候选池重排；LAG3（第 27 轮 546/1,000）与 TrkA（第 28 轮 516/1,000）为未冻结中期检查点；Mol-1 ipTM 为未经实验校准的结构置信度指标。</text>
+</svg>

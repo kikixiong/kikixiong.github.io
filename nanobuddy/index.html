@@ -7,7 +7,7 @@
     <meta
       id="meta-desc"
       name="description"
-      content="NanoBuddy: Feedback-Driven and Auditable Agentic Search for Dual-Task Nanobody Design. Explore the three-scale self-evolving architecture, matched-budget RFD4 benchmarks, multi-predictor held-out verification, and GFP iterative refinement trajectories."
+      content="NanoBuddy: Feedback-Driven and Auditable Agentic Search for Dual-Task Nanobody Design. Features 0.9116 4-target mean Mol-1 ipTM on BenchBench-VHH, 100% wet-lab selection of team-submitted NK2R candidates in Tsinghua PDC 2026, three-scale self-evolving architecture, and GFP 3-pillar scaling."
     />
     <title>NanoBuddy · Feedback-Driven and Auditable Dual-Task Nanobody Design</title>
     <script>
@@ -145,8 +145,8 @@
       .brandmark i:nth-child(2) { height: 20px; }
       .brandmark i:nth-child(3) { height: 10px; }
       .headrow nav {
-        margin-left: auto; display: flex; align-items: center; gap: 22px;
-        font-size: 13.8px; font-weight: 600; color: #2b4841;
+        margin-left: auto; display: flex; align-items: center; gap: 18px;
+        font-size: 13.5px; font-weight: 600; color: #2b4841;
       }
       .headrow nav a {
         white-space: nowrap; position: relative; padding: 4px 0; transition: color 0.15s ease;
@@ -190,7 +190,8 @@
         padding: 36px 0 24px;
       }
       .hero > *, .scope-strip > *, .cards-3 > *, .table-panel, .gfp-live-grid > *,
-      .cap-grid-3 > *, .cap-grid-2 > *, .pill-strip-3 > *, .scope-footer-strip > *, .sec1-lower-grid > * {
+      .cap-grid-3 > *, .cap-grid-2 > *, .pill-strip-3 > *, .scope-footer-strip > *, .sec1-lower-grid > *,
+      .bb-status-grid > *, .bb-fw-bar-cell {
         min-width: 0;
       }
       .updated {
@@ -567,6 +568,82 @@
       table.paper-table tbody tr.ours-row td:first-child {
         color: var(--green-deep); box-shadow: inset 3px 0 0 var(--green); padding-left: 10px;
       }
+      table.paper-table tbody tr.prev-row { background: #f5faf7; color: #314b45; }
+      table.paper-table tbody tr.prev-row td:first-child {
+        box-shadow: inset 3px 0 0 #8fb7a8; padding-left: 10px;
+      }
+      table.paper-table tbody tr.mean-row {
+        background: #fcf7ee; color: #7e4f16; font-weight: 600;
+      }
+      table.paper-table tbody tr.mean-row td:first-child {
+        box-shadow: inset 3px 0 0 #d59a4e; padding-left: 10px;
+      }
+      td.not-run { color: #7e938d; font-style: italic; font-size: 12px; }
+
+      /* BenchBench-VHH Target Status Strip & Framework Diversity Sub-panel */
+      .bb-status-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px;
+        margin-top: 20px;
+      }
+      .bb-target-card {
+        background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 11px; padding: 13px 15px;
+        box-shadow: 0 2px 10px rgba(21, 45, 40, 0.03);
+        display: flex; flex-direction: column; gap: 6px;
+      }
+      .bb-target-card.is-rank1 {
+        background: linear-gradient(180deg, #f3faf6 0%, #ffffff 42%);
+        border-color: #b7d7c8;
+      }
+      .bb-target-top {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      }
+      .bb-target-name { font: 750 15px/1.2 var(--sans); color: var(--ink); }
+      .rank-pill {
+        display: inline-flex; align-items: center; gap: 4px;
+        font: 700 11px/1 var(--mono); padding: 4px 8px; border-radius: 999px;
+        background: #eef4ed; color: #1f4d41; border: 1px solid #c3d9ce;
+      }
+      .rank-pill.rank-1 {
+        background: var(--green); color: #ffffff; border-color: var(--green);
+      }
+      .bb-target-score {
+        font: 750 23px/1.15 var(--mono); color: var(--green-deep); letter-spacing: -0.02em;
+      }
+      .bb-target-meta {
+        font: 550 11.5px/1.4 var(--mono); color: var(--muted);
+      }
+      .bb-sub-divider {
+        margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line);
+      }
+      .bb-sub-head {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px;
+      }
+      .bb-sub-head h4 { font-size: 14.4px; font-weight: 720; color: var(--ink); }
+      .bb-fw-bar-wrap {
+        display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end;
+      }
+      .bb-fw-bar {
+        display: inline-block; width: 66px; height: 7px; border-radius: 999px;
+        background: #eaf1ec; overflow: hidden; vertical-align: middle;
+      }
+      .bb-fw-bar > i {
+        display: block; height: 100%; border-radius: 999px; background: var(--green);
+      }
+      .pdc-callout-stat {
+        display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px;
+        padding: 10px 13px; border-radius: 9px;
+        background: #ebf6f0; border: 1px solid #c1e0d1;
+      }
+      .pdc-callout-stat strong {
+        font: 750 22px/1.1 var(--mono); color: var(--green-deep); letter-spacing: -0.02em;
+      }
+      .pdc-callout-stat > span {
+        font-size: 12.6px; font-weight: 620; color: #1c4c3f;
+      }
       table.paper-table tbody tr.section-sep td {
         background: #f3f7f4; font-weight: 700; color: #1f3b34; text-align: left;
         padding: 7.5px 10px; border-top: 1.5px solid #c8d6ce;
@@ -807,12 +884,12 @@
       @media (max-width: 1024px) {
         .shell { padding: 0 24px; }
         .hero { grid-template-columns: 1fr; gap: 26px; padding: 30px 0 24px; }
-        .scope-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .scope-strip, .bb-status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cards-3, .gfp-live-grid, .sec1-lower-grid,
         .cap-grid-3, .cap-grid-2, .pill-strip-3, .scope-footer-strip,
         .analysis-grid-3, .analysis-grid-2 { grid-template-columns: 1fr; }
         .teaser-side-card img { max-width: 520px; margin: 0 auto; }
-        .headrow nav { gap: 16px; }
+        .headrow nav { gap: 14px; }
       }
       @media (max-width: 680px) {
         .shell { padding: 0 16px; }
@@ -825,7 +902,7 @@
         .herocopy h1 { font-size: 46px; }
         .herocopy h2 { font-size: 18px; }
         .hero-chips { grid-template-columns: 1fr; }
-        .scope-strip { grid-template-columns: 1fr; }
+        .scope-strip, .bb-status-grid { grid-template-columns: 1fr; }
         .table-panel { padding: 14px 12px; }
         .kv-icon-list li { flex-wrap: wrap; gap: 4px 8px; }
         .lesson-track { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
@@ -915,17 +992,21 @@
             <span class="l-en">Architecture</span>
             <span class="l-zh">核心架构</span>
           </a>
+          <a href="#benchbench">
+            <span class="l-en">BenchBench-VHH</span>
+            <span class="l-zh">BenchBench 评测</span>
+          </a>
           <a href="#hero-case">
             <span class="l-en">Hero Case</span>
             <span class="l-zh">谱系实录</span>
           </a>
           <a href="#gfp-exploration">
             <span class="l-en">GFP Scaling</span>
-            <span class="l-zh">GFP 深精修</span>
+            <span class="l-zh">GFP 精修</span>
           </a>
           <a href="#rfd4-benchmark">
             <span class="l-en">Multi-Target</span>
-            <span class="l-zh">多靶点拓展</span>
+            <span class="l-zh">多靶点对照</span>
           </a>
           <a href="#next-plan">
             <span class="l-en">Next Plan · RSI</span>
@@ -959,7 +1040,7 @@
             <span class="l-en">Research Showcase</span>
             <span class="l-zh">项目进展主页</span>
             <span class="rule"></span>
-            <time datetime="2026-12-16">2026-12-16</time>
+            <time datetime="2026-12-22"><span class="l-en">Dec 22, 2026</span><span class="l-zh">2026 年 12 月 22 日</span></time>
           </div>
           <h1 id="project-title">NanoBuddy</h1>
           <h2>
@@ -1008,14 +1089,14 @@
           </div>
 
           <div class="hero-actions">
-            <a class="primary" href="#hero-case">
-              <span class="l-en">Hero Case</span>
-              <span class="l-zh">谱系救援实录</span>
+            <a class="primary" href="#benchbench">
+              <span class="l-en">BenchBench-VHH Results</span>
+              <span class="l-zh">BenchBench-VHH 评测</span>
               <span aria-hidden="true">↓</span>
             </a>
-            <a class="hero-secondary" href="#gfp-exploration">
-              <span class="l-en">GFP Deep Scaling</span>
-              <span class="l-zh">GFP 深度精修</span>
+            <a class="hero-secondary" href="#hero-case">
+              <span class="l-en">GFP Hero Case</span>
+              <span class="l-zh">GFP 谱系实录</span>
             </a>
             <a class="hero-secondary" href="#architecture">
               <span class="l-en">Architecture &amp; Figures</span>
@@ -1072,58 +1153,61 @@
             TL;DR
           </span>
           <div class="tldr-tags">
-            <span class="tok hi-green"><span class="l-en">Three-Scale Loop</span><span class="l-zh">三尺度闭环</span></span>
-            <span class="tok hi-slate"><span class="l-en">Auditable &amp; Blind Held-Out</span><span class="l-zh">规则冻结与盲测留出</span></span>
-            <span class="tok"><span class="l-en">Zero Weight Updates</span><span class="l-zh">零权重更新</span></span>
+            <span class="tok hi-green"><span class="l-en">BenchBench 0.9116</span><span class="l-zh">BenchBench 0.9116</span></span>
+            <span class="tok hi-slate"><span class="l-en">PDC 2026 · 100% Selected</span><span class="l-zh">清华 PDC 2026 全部入选</span></span>
+            <span class="tok"><span class="l-en">Three-Scale Loop · Zero Weight Updates</span><span class="l-zh">三尺度闭环 · 零权重更新</span></span>
           </div>
         </div>
         <p class="tldr-body">
-          <span class="l-en"><strong>NanoBuddy</strong> is a feedback-driven, auditable agentic search framework for dual-task nanobody (VHH) design (<strong>Task A</strong> fixed target-parent FR; <strong>Task B</strong> blind external donor FR). By decoupling <strong>Sequence-Level Evolution</strong>, online <strong>Task-Specific Playbooks</strong>, and <strong>Harness-Level Frozen Skills</strong> behind deterministic rule-frozen Top-K nomination and blind multi-predictor verification, NanoBuddy rescues blind GFP lineages to a <strong>0.840</strong> clean peak (<code>CDR1 2.57→0.57 Å</code>), is the sole orthogonal arm reaching <strong>4/4</strong> 5-Gate Clean after <strong>40 refinements</strong> (<strong>0.724</strong>), generalizes across our multi-target pilot (<strong>30.83%</strong> 3-Gate pass; <strong>7/24</strong> 2-eval held-out), and feeds audited traces into our trajectory-distilled <strong>RSI</strong> next plan.</span>
-          <span class="l-zh"><strong>NanoBuddy</strong> 是面向双任务纳米抗体（VHH）设计（<strong>Task A</strong> 固定同靶点亲本框架；<strong>Task B</strong> 无亲本盲测外部框架）的反馈驱动、可审计智能体搜索框架。通过将<strong>序列级演化</strong>、在线<strong>任务 Playbook</strong> 与评测期锁定的<strong>共享冻结技能</strong>分层解耦，并衔接确定性规则冻结筛选与盲测多模型验证，NanoBuddy 将盲测 GFP 谱系救援至 <strong>0.840</strong> 清洁峰值（<code>CDR1 2.57→0.57 Å</code>），在 <strong>40 次精修</strong>正交消融中唯一达成 <strong>4/4</strong> 五项全清洁（<strong>0.724</strong>），跨多靶点试跑保持领先（<strong>30.83%</strong> 通过率；两路留出 <strong>7/24</strong>），并将可审计成功与反例轨迹沉淀至后续 <strong>RSI</strong> 递归自进化闭环。</span>
+          <span class="l-en"><strong>NanoBuddy</strong> pairs protein generative and structural models with a feedback-driven, auditable AI agent across <strong>Sequence-Level Evolution</strong>, online <strong>Task-Specific Playbooks</strong>, and <strong>Harness-Level Frozen Skills</strong>. As of <strong>Dec 22, 2026</strong>, NanoBuddy achieves a <strong>0.9116</strong> 4-target equal-weight mean Mol-1 ipTM on BenchBench-VHH (<code>85/96 ≥ 0.85</code>; <strong>+0.0192</strong> over best baseline Promera-2 at <code>0.8923</code>; Rank <strong>1/8</strong> on IL7RA and <strong>2/8</strong> on PD-L1, LAG3, TrkA) under diversity-constrained multi-model selection (24 nominees/target, <code>≤ 6</code> per clinical VHH framework). In the <strong>Tsinghua PDC 2026 NK2R</strong> agonist challenge, <strong>100% of team-submitted NanoBuddy candidates</strong> advanced past the top ~20% wet-lab screening cutoff (wet-lab confirmation pending), alongside <strong>4/4</strong> 5-Gate Clean GFP 3-pillar scaling (<code>2/4 → 4/4 → 4/4</code> across 40/60/80 budgets, <code>0.778</code> endgame; <code>0.840</code> clean hero peak).</span>
+          <span class="l-zh"><strong>NanoBuddy</strong> 将蛋白质生成模型、结构预测模型与能从反馈中学习的 AI 智能体结合，解耦<strong>序列级演化</strong>、在线<strong>任务 Playbook</strong> 与评测期锁定的<strong>共享冻结技能</strong>，帮助研究者优先筛选值得送入实验验证的纳米抗体。截至 <strong>2026 年 12 月 22 日</strong>，在 BenchBench-VHH 本地评测中（每靶点 24 条候选、同一临床 VHH 框架 <code>≤ 6</code> 条），NanoBuddy 在四靶点上取得 <strong>0.9116</strong> 等权平均 Mol-1 ipTM（<code>85/96 ≥ 0.85</code>，较最优基线 Promera-2 的 <code>0.8923</code> 高出 <strong>+0.0192</strong>；IL7RA 排名 <strong>1/8</strong>，PD-L1、LAG3、TrkA 均为 <strong>2/8</strong>）。在<strong>清华 PDC 2026 NK2R</strong> 激动剂赛题中，团队提交的 NanoBuddy 候选在约前 20% 的湿实验筛选线中<strong>全部入选</strong>（实际结合与激活待湿实验确认）；同时在 GFP 三支柱扩展中达成 <strong>4/4</strong> 五项全清洁（40/60/80 预算下 <code>2/4 → 4/4 → 4/4</code>，终局 <code>0.778</code>；典型谱系清洁峰值 <code>0.840</code>）。</span>
         </p>
       </section>
 
       <!-- ==================== SCOPE STRIP ==================== -->
       <section class="scope-strip" aria-label="Headline benchmark metrics">
         <div class="scope-card">
+          <strong>0.9116</strong>
+          <span class="scope-label">
+            <span class="l-en">BenchBench-VHH 4-Target Mean ipTM</span>
+            <span class="l-zh">BenchBench-VHH 四靶点平均 ipTM</span>
+          </span>
+          <small>
+            <span class="l-en">85/96 ≥ 0.85 · +0.0192 vs. Promera-2 (0.8923) · Rank 1/8 IL7RA, 2/8 ×3</span>
+            <span class="l-zh">85/96 ≥ 0.85 · 较最优基线 +0.0192 · IL7RA 第 1/8，其余三靶第 2/8</span>
+          </small>
+        </div>
+        <div class="scope-card">
+          <strong><span class="l-en">100%</span><span class="l-zh">100% 入选</span></strong>
+          <span class="scope-label">
+            <span class="l-en">Tsinghua PDC 2026 · NK2R Selection</span>
+            <span class="l-zh">清华 PDC 2026 · NK2R 湿实验入选</span>
+          </span>
+          <small>
+            <span class="l-en">All team-submitted NanoBuddy designs selected (top ~20% cutoff; wet-lab pending)</span>
+            <span class="l-zh">团队提交候选在约前 20% 筛选中全部入选 · 结合与激活待湿实验确认</span>
+          </small>
+        </div>
+        <div class="scope-card">
+          <strong>4/4 <span style="font-size:16px;">(0.778)</span></strong>
+          <span class="scope-label">
+            <span class="l-en">GFP 3-Pillar Clean Scaling</span>
+            <span class="l-zh">GFP 三支柱五项全清洁扩展</span>
+          </span>
+          <small>
+            <span class="l-en">2/4 → 4/4 → 4/4 across 40/60/80 budgets · sole 4/4 arm at 40 refines (0.724)</span>
+            <span class="l-zh">40/60/80 预算达成 2/4 → 4/4 → 4/4 · 40 次精修唯一 4/4（0.724）</span>
+          </small>
+        </div>
+        <div class="scope-card">
           <strong>0.840</strong>
           <span class="scope-label">
-            <span class="l-en">GFP Hero Peak Clean ipSAE</span>
-            <span class="l-zh">GFP 典型谱系清洁峰值</span>
-          </span>
-          <small>Root B +0.302 · ipTM 0.923 · CDR1 0.57 Å</small>
-        </div>
-        <div class="scope-card">
-          <strong>0.724</strong>
-          <span class="scope-label">
-            <span class="l-en">GFP Top-4 5-Gate Clean (40 Ref)</span>
-            <span class="l-zh">GFP Top-4 五项清洁（40 次精修）</span>
+            <span class="l-en">GFP Hero Peak &amp; Multi-Target Lead</span>
+            <span class="l-zh">GFP 谱系峰值与多靶点领先</span>
           </span>
           <small>
-            <span class="l-en">Only 4/4 arm at 40 refines · +0.153–0.229 vs. ablations</span>
-            <span class="l-zh">40 次精修唯一 4/4 · 领先消融 +0.153–0.229</span>
-          </small>
-        </div>
-        <div class="scope-card">
-          <strong>16.7×</strong>
-          <span class="scope-label">
-            <span class="l-en">Strict 4-Gate Yield Lift</span>
-            <span class="l-zh">严格四门控产出提升</span>
-          </span>
-          <small>
-            <span class="l-en">50% vs. 3.0% one-shot · G0→G4 RMSD 50.7→2.28 Å</span>
-            <span class="l-zh">50% vs. 3.0% 直出 · G0→G4 RMSD 50.7→2.28 Å</span>
-          </small>
-        </div>
-        <div class="scope-card">
-          <strong>30.83%</strong>
-          <span class="scope-label">
-            <span class="l-en">Multi-Target 3-Gate Pass</span>
-            <span class="l-zh">多靶点 3-Gate 通过率</span>
-          </span>
-          <small>
-            <span class="l-en">+22.92 / +19.17 pp vs. RFD4 · 7/24 held-out</span>
-            <span class="l-zh">较 RFD4 +22.92 / +19.17 pp · 留出 7/24</span>
+            <span class="l-en">Root B +0.302 · CDR1 0.57 Å · 30.83% 3-Gate pass (7/24 held-out)</span>
+            <span class="l-zh">Root B +0.302 · CDR1 0.57 Å · 多靶点 30.83% 通过率（留出 7/24）</span>
           </small>
         </div>
       </section>
@@ -1430,11 +1514,959 @@
         </div>
       </section>
 
-      <!-- ==================== SECTION 2: FEATURED GFP HERO CASE WALKTHROUGH ==================== -->
+      <!-- ==================== SECTION 2: BENCHBENCH-VHH LOCAL EVALUATION & TSINGHUA PDC 2026 ==================== -->
+      <section id="benchbench" class="section" aria-labelledby="benchbench-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Section 02 · BenchBench-VHH &amp; Wet-Lab Selection</span>
+            <h2 id="benchbench-title">
+              <span class="l-en">BenchBench-VHH Local Evaluation &amp; Tsinghua PDC 2026</span>
+              <span class="l-zh">BenchBench-VHH 本地评测与清华 PDC 2026 进展</span>
+            </h2>
+          </div>
+          <p>
+            <span class="l-en">24 candidates per target (≤ 6 per clinical VHH framework across 15 frameworks) evaluated independently by held-out Mol-1 across four targets (as of Dec 22, 2026), alongside prospective wet-lab selection in the Tsinghua PDC 2026 NK2R agonist challenge.</span>
+            <span class="l-zh">截至 2026 年 12 月 22 日，每个靶点推荐 24 条候选（覆盖 15 个临床 VHH 框架、同一框架最多 6 条），由未参与搜索迭代的 Mol-1 独立评测四靶点表现，并同步汇报清华 PDC 2026 NK2R 激动剂赛题湿实验入选进展。</span>
+          </p>
+        </div>
+
+        <!-- BenchBench-VHH Visual Comparison Figure (EN & ZH Vector SVGs) -->
+        <figure class="paper-fig-card">
+          <div class="paper-fig-head">
+            <strong>
+              <span class="l-en">BenchBench-VHH Local Evaluation · NanoBuddy vs. Seven Official Baselines (Held-Out Mol-1 ipTM)</span>
+              <span class="l-zh">BenchBench-VHH 本地评测 · NanoBuddy 对比七种官方基线（独立 Mol-1 ipTM）</span>
+            </strong>
+            <div class="fig-links">
+              <a class="l-en" href="fig-benchbench-comparison.svg?v=20261222" target="_blank" rel="noopener">Vector SVG ↗</a>
+              <a class="l-zh" href="fig-benchbench-comparison-zh.svg?v=20261222" target="_blank" rel="noopener">中文矢量 SVG ↗</a>
+            </div>
+          </div>
+          <div class="fig-stage">
+            <img
+              class="zoomable l-en"
+              src="fig-benchbench-comparison.svg?v=20261222"
+              width="1280"
+              height="588"
+              loading="eager"
+              data-title-en="BenchBench-VHH Local Evaluation · NanoBuddy vs. Seven Official Baselines (Dec 22, 2026)"
+              data-cap-en="Per-target and 4-target equal-weight mean Mol-1 ipTM across PD-L1, IL7RA, LAG3, and TrkA (24 candidates/target; NanoBuddy cap ≤ 6 per clinical framework). NanoBuddy achieves 0.9116 overall (+0.0192 over best baseline Promera-2 at 0.8923), ranking 1/8 on IL7RA and 2/8 on PD-L1, LAG3, and TrkA. PD-L1 and IL7RA rerank existing pools while LAG3 and TrkA are unfrozen mid-run checkpoints; Mol-1 ipTM is an uncalibrated structural proxy."
+              data-title-zh="BenchBench-VHH 本地评测 · NanoBuddy 对比七种官方基线（2026 年 12 月 22 日）"
+              data-cap-zh="PD-L1、IL7RA、LAG3、TrkA 四靶点分项及等权平均 Mol-1 ipTM 对比（每组 24 条候选；NanoBuddy 同一临床框架 ≤ 6 条）。NanoBuddy 四靶点均值为 0.9116（较最优基线 Promera-2 的 0.8923 高出 +0.0192），在 IL7RA 排名 1/8，在 PD-L1、LAG3、TrkA 均为 2/8。PD-L1 与 IL7RA 为已有候选池重排，LAG3 与 TrkA 为未冻结中期检查点；Mol-1 ipTM 为未经实验校准的结构置信度指标。"
+              alt="Two-panel BenchBench-VHH comparison chart showing NanoBuddy vs seven official baselines (Promera-2, BindCraft2, Germinal, ESMFold2, mBER, BoltzGen, RFD4-Proteina) and the 7-baseline mean across PD-L1, IL7RA, LAG3, TrkA, and the 4-target equal-weight mean (0.9116)."
+            />
+            <img
+              class="zoomable l-zh"
+              src="fig-benchbench-comparison-zh.svg?v=20261222"
+              width="1280"
+              height="588"
+              loading="eager"
+              data-title-en="BenchBench-VHH Local Evaluation · NanoBuddy vs. Seven Official Baselines (Dec 22, 2026)"
+              data-cap-en="Per-target and 4-target equal-weight mean Mol-1 ipTM across PD-L1, IL7RA, LAG3, and TrkA (24 candidates/target; NanoBuddy cap ≤ 6 per clinical framework). NanoBuddy achieves 0.9116 overall (+0.0192 over best baseline Promera-2 at 0.8923), ranking 1/8 on IL7RA and 2/8 on PD-L1, LAG3, and TrkA. PD-L1 and IL7RA rerank existing pools while LAG3 and TrkA are unfrozen mid-run checkpoints; Mol-1 ipTM is an uncalibrated structural proxy."
+              data-title-zh="BenchBench-VHH 本地评测 · NanoBuddy 对比七种官方基线（2026 年 12 月 22 日）"
+              data-cap-zh="PD-L1、IL7RA、LAG3、TrkA 四靶点分项及等权平均 Mol-1 ipTM 对比（每组 24 条候选；NanoBuddy 同一临床框架 ≤ 6 条）。NanoBuddy 四靶点均值为 0.9116（较最优基线 Promera-2 的 0.8923 高出 +0.0192），在 IL7RA 排名 1/8，在 PD-L1、LAG3、TrkA 均为 2/8。PD-L1 与 IL7RA 为已有候选池重排，LAG3 与 TrkA 为未冻结中期检查点；Mol-1 ipTM 为未经实验校准的结构置信度指标。"
+              alt="BenchBench-VHH 中文双面板对比图：展示 NanoBuddy 与七种官方基线在 PD-L1、IL7RA、LAG3、TrkA 及四靶点等权平均（0.9116）上的 Mol-1 ipTM 对比。"
+            />
+            <span class="zoom-hint"><span class="l-en">Click to zoom ⤢</span><span class="l-zh">点击放大 ⤢</span></span>
+          </div>
+          <figcaption class="cap-bento">
+            <div class="cap-grid-3">
+              <div class="cap-tile">
+                <div class="cap-tile-head">
+                  <span class="ic-box sm c-green"><svg class="ic-sm" aria-hidden="true"><use href="#ic-trophy"/></svg></span>
+                  <span><span class="l-en">4-Target Equal-Weight Mean</span><span class="l-zh">四靶点等权平均</span></span>
+                </div>
+                <div class="cap-stat-row">
+                  <span class="cap-stat-big t-green">0.9116</span>
+                  <span class="cap-stat-sub"><span class="l-en">+0.0192 vs. Promera-2 (0.8923)</span><span class="l-zh">较最优基线 Promera-2 +0.0192</span></span>
+                </div>
+                <div class="tok-row">
+                  <span class="tok hi-green">85/96 ≥ 0.85</span>
+                  <span class="tok hi-slate">96/96 ≥ 0.70</span>
+                  <span class="tok"><span class="l-en">+0.2855 vs. 7-Mean</span><span class="l-zh">超七基线均值 +0.2855</span></span>
+                </div>
+              </div>
+
+              <div class="cap-tile">
+                <div class="cap-tile-head">
+                  <span class="ic-box sm c-slate"><svg class="ic-sm" aria-hidden="true"><use href="#ic-target"/></svg></span>
+                  <span><span class="l-en">Top-2 Across All Four Targets</span><span class="l-zh">四靶点全进前二</span></span>
+                </div>
+                <div class="cap-stat-row">
+                  <span class="cap-stat-big t-slate">1/8 · 2/8 ×3</span>
+                  <span class="cap-stat-sub"><span class="l-en">Local rank vs. 7 official baselines</span><span class="l-zh">与七种官方基线同口径排名</span></span>
+                </div>
+                <div class="tok-row">
+                  <span class="tok hi-green">IL7RA #1 (0.9120)</span>
+                  <span class="tok">LAG3 0.9291</span>
+                  <span class="tok">PD-L1 0.9244</span>
+                </div>
+              </div>
+
+              <div class="cap-tile">
+                <div class="cap-tile-head">
+                  <span class="ic-box sm c-indigo"><svg class="ic-sm" aria-hidden="true"><use href="#ic-shield"/></svg></span>
+                  <span><span class="l-en">Consensus &amp; Framework Diversity</span><span class="l-zh">多模型共识与框架多样性</span></span>
+                </div>
+                <div class="cap-stat-row">
+                  <span class="cap-stat-big t-indigo"><span class="l-en">24 / Target</span><span class="l-zh">24 条 / 靶点</span></span>
+                  <span class="cap-stat-sub"><span class="l-en">≤ 6 per clinical VHH framework</span><span class="l-zh">同一临床 VHH 框架 ≤ 6 条</span></span>
+                </div>
+                <div class="tok-row">
+                  <span class="tok hi-indigo"><span class="l-en">15 Clinical Frameworks</span><span class="l-zh">15 个临床框架</span></span>
+                  <span class="tok"><span class="l-en">Pre-Freeze Review</span><span class="l-zh">冻结前复核</span></span>
+                </div>
+              </div>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- 4-Target Status Strip -->
+        <div class="bb-status-grid" aria-label="Four-target local evaluation status">
+          <div class="bb-target-card">
+            <div class="bb-target-top">
+              <span class="bb-target-name">PD-L1</span>
+              <span class="rank-pill"><span class="l-en">Rank 2/8</span><span class="l-zh">排名 2/8</span></span>
+            </div>
+            <div class="bb-target-score">0.9244</div>
+            <div class="bb-target-meta">
+              <span class="l-en">ipTM ≥ 0.85: <strong>23/24</strong> · Rec. Top-4: 0.9280</span>
+              <span class="l-zh">ipTM ≥ 0.85：<strong>23/24</strong> · 推荐前四 0.9280</span>
+            </div>
+            <div class="tok-row">
+              <span class="tok"><span class="l-en">Frozen 1,000 · Reranked</span><span class="l-zh">冻结池重排 · 1,000 条</span></span>
+            </div>
+          </div>
+
+          <div class="bb-target-card is-rank1">
+            <div class="bb-target-top">
+              <span class="bb-target-name">IL7RA</span>
+              <span class="rank-pill rank-1"><span class="l-en">Rank 1/8</span><span class="l-zh">排名 1/8</span></span>
+            </div>
+            <div class="bb-target-score">0.9120</div>
+            <div class="bb-target-meta">
+              <span class="l-en">ipTM ≥ 0.85: <strong>22/24</strong> · Max: 0.9621</span>
+              <span class="l-zh">ipTM ≥ 0.85：<strong>22/24</strong> · 最高 0.9621</span>
+            </div>
+            <div class="tok-row">
+              <span class="tok hi-green"><span class="l-en">Mid-Run 924 · Reranked</span><span class="l-zh">中期重排 · 924 条</span></span>
+            </div>
+          </div>
+
+          <div class="bb-target-card">
+            <div class="bb-target-top">
+              <span class="bb-target-name">LAG3</span>
+              <span class="rank-pill"><span class="l-en">Rank 2/8</span><span class="l-zh">排名 2/8</span></span>
+            </div>
+            <div class="bb-target-score">0.9291</div>
+            <div class="bb-target-meta">
+              <span class="l-en">ipTM ≥ 0.85: <strong>22/24</strong> · &gt; 0.95: <strong>11/24</strong></span>
+              <span class="l-zh">ipTM ≥ 0.85：<strong>22/24</strong> · &gt; 0.95：<strong>11/24</strong></span>
+            </div>
+            <div class="tok-row">
+              <span class="tok hi-amber"><span class="l-en">Rd 27 Mid-Run · 546/1,000</span><span class="l-zh">第 27 轮中期 · 546/1,000</span></span>
+            </div>
+          </div>
+
+          <div class="bb-target-card">
+            <div class="bb-target-top">
+              <span class="bb-target-name">TrkA</span>
+              <span class="rank-pill"><span class="l-en">Rank 2/8</span><span class="l-zh">排名 2/8</span></span>
+            </div>
+            <div class="bb-target-score">0.8809</div>
+            <div class="bb-target-meta">
+              <span class="l-en">ipTM ≥ 0.85: <strong>18/24</strong> · ≥ 0.70: <strong>24/24</strong></span>
+              <span class="l-zh">ipTM ≥ 0.85：<strong>18/24</strong> · ≥ 0.70：<strong>24/24</strong></span>
+            </div>
+            <div class="tok-row">
+              <span class="tok hi-amber"><span class="l-en">Rd 28 Mid-Run · 516/1,000</span><span class="l-zh">第 28 轮中期 · 516/1,000</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Target Equal-Weight Table + Progress Snapshot Table -->
+        <div class="table-panel">
+          <div class="tabs-bar" role="tablist" aria-label="Switch BenchBench summary views" data-tabgroup="benchbench-overview">
+            <button class="tab-btn" role="tab" aria-selected="true" data-target="bb-equal-weight">
+              <span class="l-en">4-Target Equal-Weight Comparison</span>
+              <span class="l-zh">四靶点同口径等权比较</span>
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-target="bb-progress">
+              <span class="l-en">Progress Trajectory (Dec 21 → Dec 22)</span>
+              <span class="l-zh">中期快照到当前名单进展（12/21 → 12/22）</span>
+            </button>
+          </div>
+
+          <!-- Overview Tab 1: 4-Target Equal-Weight Comparison -->
+          <div id="bb-equal-weight" class="tab-panel" role="tabpanel">
+            <h3>
+              <span class="l-en">Four-Target Matched-Protocol Comparison · Mean Mol-1 ipTM (24 Candidates / Target)</span>
+              <span class="l-zh">四靶点同口径比较 · 平均 Mol-1 ipTM（每靶点 24 条候选）</span>
+            </h3>
+            <p class="table-sub">
+              <span class="l-en">Each column reports mean Mol-1 ipTM over 24 nominees. The final column is the equal-weight mean across the four targets computed prior to 4-decimal rounding. The 7-baseline arithmetic mean is shown for reference and excluded from ranking.</span>
+              <span class="l-zh">每列为 24 条候选的平均 Mol-1 ipTM。最后一列对四个靶点等权平均（先计算均值再保留四位小数）。七种官方方法的算术平均仅作参考，不参与排名。</span>
+            </p>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr class="col-row">
+                    <th class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
+                    <th>PD-L1 ↑</th>
+                    <th>IL7RA ↑</th>
+                    <th>LAG3 ↑</th>
+                    <th>TrkA ↑</th>
+                    <th><span class="l-en">4-Target Mean ↑</span><span class="l-zh">四靶点平均 ↑</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Promera-2</td>
+                    <td class="win-blue">0.9410</td><td>0.8302</td><td>0.9019</td><td class="win-blue">0.8963</td><td>0.8923</td>
+                  </tr>
+                  <tr>
+                    <td>BindCraft2</td>
+                    <td>0.8619</td><td>0.7450</td><td class="win-blue">0.9558</td><td>0.8012</td><td>0.8410</td>
+                  </tr>
+                  <tr>
+                    <td>Germinal</td>
+                    <td>0.7215</td><td>0.4837</td><td>0.8384</td><td>0.7744</td><td>0.7045</td>
+                  </tr>
+                  <tr>
+                    <td>ESMFold2</td>
+                    <td>0.7806</td><td>0.8947</td><td>0.4008</td><td>0.6484</td><td>0.6811</td>
+                  </tr>
+                  <tr>
+                    <td>mBER</td>
+                    <td>0.3196</td><td>0.3188</td><td>0.3995</td><td>0.8280</td><td>0.4665</td>
+                  </tr>
+                  <tr>
+                    <td>BoltzGen</td>
+                    <td>0.6168</td><td>0.4114</td><td>0.2298</td><td>0.3655</td><td>0.4059</td>
+                  </tr>
+                  <tr>
+                    <td>RFD4-Proteina</td>
+                    <td>0.6240</td><td>0.1562</td><td>0.3000</td><td>0.4849</td><td>0.3912</td>
+                  </tr>
+                  <tr class="mean-row">
+                    <td><span class="l-en">7-Baseline Mean (unranked)</span><span class="l-zh">七种基线均值（不参与排名）</span></td>
+                    <td>0.6951</td><td>0.5486</td><td>0.5752</td><td>0.6855</td><td>0.6261</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td><strong><span class="l-en">NanoBuddy (Dec 22)</span><span class="l-zh">NanoBuddy（12 月 22 日）</span></strong></td>
+                    <td>0.9244</td><td class="win">0.9120</td><td>0.9291</td><td>0.8809</td><td class="win">0.9116</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="hl-bar">
+              <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-trophy"/></svg>
+              <strong>+0.0192</strong>
+              <span class="l-en">over best baseline Promera-2 (0.8923)</span>
+              <span class="l-zh">高于最优基线 Promera-2（0.8923）</span>
+              <span class="hl-sep">·</span>
+              <strong>85/96</strong>
+              <span class="l-en">candidates reach Mol-1 ipTM ≥ 0.85 (96/96 ≥ 0.70)</span>
+              <span class="l-zh">条候选 ipTM ≥ 0.85（96/96 达到 ≥ 0.70）</span>
+              <span class="hl-sep">·</span>
+              <span class="l-en">Heterogeneous pool stages (see disclosures below)</span>
+              <span class="l-zh">四靶点处于不同进度阶段（详见下方声明）</span>
+            </div>
+          </div>
+
+          <!-- Overview Tab 2: Trajectory Progress (Dec 21 -> Dec 22) -->
+          <div id="bb-progress" class="tab-panel" role="tabpanel" hidden>
+            <h3>
+              <span class="l-en">From Earlier Mid-Run Snapshot to Current Nominees (1,000-Attempt Target Budget)</span>
+              <span class="l-zh">从 12 月 21 日中期快照到 12 月 22 日当前名单（每靶点 1,000 次预算）</span>
+            </h3>
+            <p class="table-sub">
+              <span class="l-en">Progress is reported as attempted designs out of 1,000 alongside mean Mol-1 ipTM. Dashes (<code>—</code>) indicate no comparable intermediate snapshot. Because compute budget, run progress, and candidate pools differ across checkpoints, mean deltas cannot be attributed solely to selection updates.</span>
+              <span class="l-zh">进度以已尝试设计数（满分 1,000）及平均 Mol-1 ipTM 表示；横线（<code>—</code>）表示无对应中间快照。各检查点的计算预算、运行进度与候选池不同，均值差异无法单独归因于选择策略更新。</span>
+            </p>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr class="col-row">
+                    <th class="txt"><span class="l-en">Target</span><span class="l-zh">靶点</span></th>
+                    <th><span class="l-en">Dec 21 Earlier Mid-Run<br/>(Attempts · Mean ipTM)</span><span class="l-zh">12 月 21 日中期快照<br/>（进度 · 平均 ipTM）</span></th>
+                    <th><span class="l-en">Dec 22 Pre-Rerank Snapshot<br/>(Attempts · Mean ipTM)</span><span class="l-zh">12 月 22 日重排前快照<br/>（进度 · 平均 ipTM）</span></th>
+                    <th><span class="l-en">Dec 22 Current Nominees<br/>(Attempts · Mean ipTM)</span><span class="l-zh">12 月 22 日当前名单<br/>（进度 · 平均 ipTM）</span></th>
+                    <th class="txt"><span class="l-en">Key Observation</span><span class="l-zh">关键观察</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>PD-L1</strong></td>
+                    <td>382 · 0.9023</td>
+                    <td>1,000 · 0.9245 <span class="l-en">(frozen)</span><span class="l-zh">（冻结）</span></td>
+                    <td class="win">1,000 · 0.9244 <span class="l-en">(reranked)</span><span class="l-zh">（重排）</span></td>
+                    <td class="txt">
+                      <span class="l-en">Same frozen 1,000 pool; Rec. Top-4 rose <code>0.9167 → 0.9280</code>.</span>
+                      <span class="l-zh">同一冻结池重排；推荐前四平均 ipTM 由 <code>0.9167 → 0.9280</code>。</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>IL7RA</strong></td>
+                    <td>360 · 0.8519</td>
+                    <td>900 · 0.9010 <span class="l-en">(mid-run)</span><span class="l-zh">（中期）</span></td>
+                    <td class="win">924 · 0.9120 <span class="l-en">(mid-run reranked)</span><span class="l-zh">（中期重排）</span></td>
+                    <td class="txt">
+                      <span class="l-en">Pool grew by +24 attempts between checkpoints; Rank 1/8 locally.</span>
+                      <span class="l-zh">两次评估间候选池新增 24 条，不可单独归因于重排；本地第 1/8。</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>LAG3</strong></td>
+                    <td>216 · 0.8194</td>
+                    <td>—</td>
+                    <td class="win">546 · 0.9291 <span class="l-en">(Rd 27 mid-run)</span><span class="l-zh">（第 27 轮中期）</span></td>
+                    <td class="txt">
+                      <span class="l-en"><code>11/24</code> exceed <code>0.95</code> ipTM; trails BindCraft2 (<code>0.9558</code>).</span>
+                      <span class="l-zh">第 27 轮 <code>11/24</code> 超过 <code>0.95</code>；均分低于 BindCraft2（<code>0.9558</code>）。</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>TrkA</strong></td>
+                    <td>240 · 0.8148</td>
+                    <td>—</td>
+                    <td class="win">516 · 0.8809 <span class="l-en">(Rd 28 mid-run)</span><span class="l-zh">（第 28 轮中期）</span></td>
+                    <td class="txt">
+                      <span class="l-en"><code>24/24 ≥ 0.70</code> ipTM; trails Promera-2 (<code>0.8963</code>).</span>
+                      <span class="l-zh">第 28 轮 <code>24/24 ≥ 0.70</code>；均分低于 Promera-2（<code>0.8963</code>）。</span>
+                    </td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td><strong><span class="l-en">4-Target Mean</span><span class="l-zh">四靶点平均</span></strong></td>
+                    <td><strong>0.8471</strong></td>
+                    <td>—</td>
+                    <td class="win"><strong>0.9116</strong></td>
+                    <td class="txt">
+                      <span class="l-en">Held-out Mol-1 evaluation; frozen final pools pending on mid-run targets.</span>
+                      <span class="l-zh">未参与迭代的 Mol-1 独立复评；中期靶点冻结后报告最终名单。</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Per-Target Full Metrics + Clinical VHH Framework Diversity Tabs -->
+        <div class="table-panel">
+          <div class="tabs-bar" role="tablist" aria-label="Switch BenchBench per-target metrics" data-tabgroup="benchbench-targets">
+            <button class="tab-btn" role="tab" aria-selected="true" data-target="bb-pdl1">
+              <span>PD-L1 · 0.9244 (#2)</span>
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-target="bb-il7ra">
+              <span>IL7RA · 0.9120 (#1)</span>
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-target="bb-lag3">
+              <span>LAG3 · 0.9291 (#2)</span>
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-target="bb-trka">
+              <span>TrkA · 0.8809 (#2)</span>
+            </button>
+          </div>
+
+          <!-- Per-Target Tab 1: PD-L1 -->
+          <div id="bb-pdl1" class="tab-panel" role="tabpanel">
+            <h3>
+              <span class="l-en">PD-L1 · Complete Local Mol-1 Metrics &amp; Clinical Framework Breakdown (24 Nominees / Method)</span>
+              <span class="l-zh">PD-L1 · 完整本地 Mol-1 指标与临床框架分布（每方法 24 条候选）</span>
+            </h3>
+            <p class="table-sub">
+              <span class="l-en">Rec. Top-4 averages the first 4 nominees in each method's original rank order; Post-hoc Top-4 averages the 4 highest Mol-1 ipTM scores. SPR reflects benchmark-reported binding hits; <code>—</code> denotes not measured.</span>
+              <span class="l-zh">推荐前四取各方法原始排序前四条的平均 ipTM；事后前四取 Mol-1 评分最高四条的均值。SPR 为基线报告实验命中数；<code>—</code> 表示未测。</span>
+            </p>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr class="col-row">
+                    <th class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
+                    <th><span class="l-en">Mean ipTM</span><span class="l-zh">平均 ipTM</span></th>
+                    <th><span class="l-en">Median</span><span class="l-zh">中位数</span></th>
+                    <th><span class="l-en">Max</span><span class="l-zh">最高值</span></th>
+                    <th>≥0.70</th>
+                    <th>≥0.85</th>
+                    <th>&gt;0.95</th>
+                    <th><span class="l-en">Mean ipSAE</span><span class="l-zh">平均 ipSAE</span></th>
+                    <th><span class="l-en">Rec. Top-4</span><span class="l-zh">推荐前四</span></th>
+                    <th><span class="l-en">Post-hoc Top-4</span><span class="l-zh">事后前四</span></th>
+                    <th>SPR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Promera-2</td>
+                    <td class="win-blue">0.9410</td><td class="win-blue">0.9543</td><td class="win-blue">0.9642</td>
+                    <td>23/24 (95.8%)</td><td>23/24</td><td class="win-blue">14/24</td><td>—</td><td class="win-blue">0.9545</td><td class="win-blue">0.9631</td><td>17/24</td>
+                  </tr>
+                  <tr class="prev-row">
+                    <td><span class="l-en">NanoBuddy (Pre-rerank, frozen 1,000)</span><span class="l-zh">NanoBuddy（重排前 · 冻结 1,000）</span></td>
+                    <td>0.9245</td><td>0.9295</td><td>0.9573</td>
+                    <td class="win">24/24 (100.0%)</td><td class="win">24/24</td><td>3/24</td><td>0.7045</td><td>0.9167</td><td>0.9522</td><td>—</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td><strong><span class="l-en">NanoBuddy (Reranked, frozen 1,000)</span><span class="l-zh">NanoBuddy（重排探索 · 冻结 1,000）</span></strong></td>
+                    <td>0.9244</td><td>0.9293</td><td>0.9510</td>
+                    <td class="win">24/24 (100.0%)</td><td>23/24</td><td>2/24</td><td>0.6969</td><td>0.9280</td><td>0.9501</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>BindCraft2</td>
+                    <td>0.8619</td><td>0.8808</td><td>0.9428</td>
+                    <td>22/24 (91.7%)</td><td>16/24</td><td>0/24</td><td>—</td><td>0.9022</td><td>0.9354</td><td>5/24</td>
+                  </tr>
+                  <tr>
+                    <td>ESMFold2</td>
+                    <td>0.7806</td><td>0.8785</td><td>0.9512</td>
+                    <td>19/24 (79.2%)</td><td>14/24</td><td>1/24</td><td>—</td><td>0.6699</td><td>0.9351</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>Germinal</td>
+                    <td>0.7215</td><td>0.8503</td><td>0.9325</td>
+                    <td>18/24 (75.0%)</td><td>12/24</td><td>0/24</td><td>—</td><td>0.6464</td><td>0.9119</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>RFD4-Proteina</td>
+                    <td>0.6240</td><td>0.8557</td><td>0.9532</td>
+                    <td>14/24 (58.3%)</td><td>13/24</td><td>1/24</td><td>—</td><td>0.7610</td><td>0.9440</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>BoltzGen</td>
+                    <td>0.6168</td><td>0.6607</td><td>0.8959</td>
+                    <td>10/24 (41.7%)</td><td>3/24</td><td>0/24</td><td>—</td><td>0.5856</td><td>0.8619</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>mBER</td>
+                    <td>0.3196</td><td>0.1949</td><td>0.9364</td>
+                    <td>4/24 (16.7%)</td><td>3/24</td><td>0/24</td><td>—</td><td>0.1883</td><td>0.8865</td><td>0/24</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bb-sub-divider">
+              <div class="bb-sub-head">
+                <h4><span class="l-en">PD-L1 · Clinical VHH Framework Diversity (6 Frameworks · Cap ≤ 6 / Framework)</span><span class="l-zh">PD-L1 · 入选临床 VHH 框架分布（6 个框架 · 单框架上限 ≤ 6）</span></h4>
+                <span class="tok hi-green"><span class="l-en">24 Nominees across 6/15 Clinical Frameworks</span><span class="l-zh">24 条候选分布于 6/15 个临床框架</span></span>
+              </div>
+              <div class="table-wrap">
+                <table class="paper-table">
+                  <thead>
+                    <tr class="col-row">
+                      <th class="txt"><span class="l-en">Clinical VHH Framework</span><span class="l-zh">临床 VHH 框架</span></th>
+                      <th><span class="l-en">Count (≤ 6)</span><span class="l-zh">数量（≤ 6）</span></th>
+                      <th><span class="l-en">Mean ipTM</span><span class="l-zh">平均 ipTM</span></th>
+                      <th><span class="l-en">Min ipTM</span><span class="l-zh">最低值</span></th>
+                      <th><span class="l-en">Max ipTM</span><span class="l-zh">最高值</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Podentamig1</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td class="win">0.9450</td><td>0.9297</td><td>0.9510</td></tr>
+                    <tr><td>Vobarilizumab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td>0.9092</td><td>0.8894</td><td>0.9315</td></tr>
+                    <tr><td>Isecarosmab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:83%"></i></span><strong>5</strong></span></td><td>0.9009</td><td>0.8047</td><td>0.9288</td></tr>
+                    <tr><td>Gocatamig2</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:67%"></i></span><strong>4</strong></span></td><td>0.9430</td><td>0.9357</td><td>0.9503</td></tr>
+                    <tr><td>Caplacizumab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:33%"></i></span><strong>2</strong></span></td><td>0.9284</td><td>0.9217</td><td>0.9351</td></tr>
+                    <tr><td>Lofacimig</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:17%"></i></span><strong>1</strong></span></td><td>0.9269</td><td>0.9269</td><td>0.9269</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Per-Target Tab 2: IL7RA -->
+          <div id="bb-il7ra" class="tab-panel" role="tabpanel" hidden>
+            <h3>
+              <span class="l-en">IL7RA · Complete Local Mol-1 Metrics &amp; Clinical Framework Breakdown (Rank 1/8)</span>
+              <span class="l-zh">IL7RA · 完整本地 Mol-1 指标与临床框架分布（本地排名 1/8）</span>
+            </h3>
+            <p class="table-sub">
+              <span class="l-en">NanoBuddy leads all 7 official baselines on Mean ipTM (<code>0.9120</code>), Max ipTM (<code>0.9621</code>), <code>≥0.85</code> count (<code>22/24</code>), and Recommended Top-4 (<code>0.9387</code>). Pool expanded by +24 attempts between earlier mid-run (900) and reranked (924) snapshots.</span>
+              <span class="l-zh">NanoBuddy 在平均 ipTM（<code>0.9120</code>）、最高值（<code>0.9621</code>）、<code>≥0.85</code> 数量（<code>22/24</code>）与推荐前四（<code>0.9387</code>）均领先全部七种官方基线。两次评估间候选池增加 24 条（900 → 924）。</span>
+            </p>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr class="col-row">
+                    <th class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
+                    <th><span class="l-en">Mean ipTM</span><span class="l-zh">平均 ipTM</span></th>
+                    <th><span class="l-en">Median</span><span class="l-zh">中位数</span></th>
+                    <th><span class="l-en">Max</span><span class="l-zh">最高值</span></th>
+                    <th>≥0.70</th>
+                    <th>≥0.85</th>
+                    <th>&gt;0.95</th>
+                    <th><span class="l-en">Mean ipSAE</span><span class="l-zh">平均 ipSAE</span></th>
+                    <th><span class="l-en">Rec. Top-4</span><span class="l-zh">推荐前四</span></th>
+                    <th><span class="l-en">Post-hoc Top-4</span><span class="l-zh">事后前四</span></th>
+                    <th>SPR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="ours-row">
+                    <td><strong><span class="l-en">NanoBuddy (Reranked, mid-run 924)</span><span class="l-zh">NanoBuddy（中期重排 · 924 条）</span></strong></td>
+                    <td class="win">0.9120</td><td>0.9202</td><td class="win">0.9621</td>
+                    <td class="win">24/24 (100.0%)</td><td class="win">22/24</td><td class="win">2/24</td><td>0.7604</td><td class="win">0.9387</td><td>0.9480</td><td>—</td>
+                  </tr>
+                  <tr class="prev-row">
+                    <td><span class="l-en">NanoBuddy (Earlier mid-run, 900)</span><span class="l-zh">NanoBuddy（前期中期 · 900 条）</span></td>
+                    <td>0.9010</td><td>0.9197</td><td>0.9547</td>
+                    <td>24/24 (100.0%)</td><td>21/24</td><td>1/24</td><td>0.7361</td><td>0.8992</td><td>0.9418</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>ESMFold2</td>
+                    <td>0.8947</td><td>0.9055</td><td>0.9485</td>
+                    <td>24/24 (100.0%)</td><td>20/24</td><td>0/24</td><td>—</td><td>0.9221</td><td>0.9417</td><td>1/24</td>
+                  </tr>
+                  <tr>
+                    <td>Promera-2</td>
+                    <td>0.8302</td><td class="win-blue">0.9214</td><td>0.9611</td>
+                    <td>21/24 (87.5%)</td><td>19/24</td><td>1/24</td><td>—</td><td>0.7579</td><td class="win-blue">0.9511</td><td>4/24</td>
+                  </tr>
+                  <tr>
+                    <td>BindCraft2</td>
+                    <td>0.7450</td><td>0.8101</td><td>0.8951</td>
+                    <td>19/24 (79.2%)</td><td>5/24</td><td>0/24</td><td>—</td><td>0.6957</td><td>0.8786</td><td>1/24</td>
+                  </tr>
+                  <tr>
+                    <td>Germinal</td>
+                    <td>0.4837</td><td>0.4734</td><td>0.9119</td>
+                    <td>8/24 (33.3%)</td><td>4/24</td><td>0/24</td><td>—</td><td>0.3326</td><td>0.8939</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>BoltzGen</td>
+                    <td>0.4114</td><td>0.3677</td><td>0.8133</td>
+                    <td>5/24 (20.8%)</td><td>0/24</td><td>0/24</td><td>—</td><td>0.5542</td><td>0.7834</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>mBER</td>
+                    <td>0.3188</td><td>0.2322</td><td>0.5501</td>
+                    <td>0/24 (0.0%)</td><td>0/24</td><td>0/24</td><td>—</td><td>0.2784</td><td>0.5415</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>RFD4-Proteina</td>
+                    <td>0.1562</td><td>0.1365</td><td>0.2835</td>
+                    <td>0/24 (0.0%)</td><td>0/24</td><td>0/24</td><td>—</td><td>0.1237</td><td>0.2499</td><td>0/24</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bb-sub-divider">
+              <div class="bb-sub-head">
+                <h4><span class="l-en">IL7RA · Clinical VHH Framework Diversity (5 Frameworks · Cap ≤ 6 / Framework)</span><span class="l-zh">IL7RA · 入选临床 VHH 框架分布（5 个框架 · 单框架上限 ≤ 6）</span></h4>
+                <span class="tok hi-green"><span class="l-en">24 Nominees across 5/15 Clinical Frameworks</span><span class="l-zh">24 条候选分布于 5/15 个临床框架</span></span>
+              </div>
+              <div class="table-wrap">
+                <table class="paper-table">
+                  <thead>
+                    <tr class="col-row">
+                      <th class="txt"><span class="l-en">Clinical VHH Framework</span><span class="l-zh">临床 VHH 框架</span></th>
+                      <th><span class="l-en">Count (≤ 6)</span><span class="l-zh">数量（≤ 6）</span></th>
+                      <th><span class="l-en">Mean ipTM</span><span class="l-zh">平均 ipTM</span></th>
+                      <th><span class="l-en">Min ipTM</span><span class="l-zh">最低值</span></th>
+                      <th><span class="l-en">Max ipTM</span><span class="l-zh">最高值</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Erfonrilimab-VHH2</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td class="win">0.9415</td><td>0.9275</td><td>0.9621</td></tr>
+                    <tr><td>Vobarilizumab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td>0.9242</td><td>0.8994</td><td>0.9375</td></tr>
+                    <tr><td>Gontivimab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td>0.8978</td><td>0.8813</td><td>0.9190</td></tr>
+                    <tr><td>Caplacizumab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:67%"></i></span><strong>4</strong></span></td><td>0.8669</td><td>0.8309</td><td>0.9214</td></tr>
+                    <tr><td>Brivekimig1</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:33%"></i></span><strong>2</strong></span></td><td>0.9200</td><td>0.9155</td><td>0.9245</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Per-Target Tab 3: LAG3 -->
+          <div id="bb-lag3" class="tab-panel" role="tabpanel" hidden>
+            <h3>
+              <span class="l-en">LAG3 · Complete Local Mol-1 Metrics &amp; Clinical Framework Breakdown (Round 27 Mid-Run · 546/1,000)</span>
+              <span class="l-zh">LAG3 · 完整本地 Mol-1 指标与临床框架分布（第 27 轮中期 · 546/1,000）</span>
+            </h3>
+            <p class="table-sub">
+              <span class="l-en">At Round 27 (unfrozen), NanoBuddy achieves <code>24/24 ≥ 0.70</code>, <code>22/24 ≥ 0.85</code>, and <code>11/24 &gt; 0.95</code> ipTM across 7 distinct clinical frameworks, ranking 2/8 behind BindCraft2 (<code>0.9558</code>) and ahead of Promera-2 (<code>0.9019</code>).</span>
+              <span class="l-zh">第 27 轮未冻结检查点下，NanoBuddy 在 7 个不同临床框架上取得 <code>24/24 ≥ 0.70</code>、<code>22/24 ≥ 0.85</code> 及 <code>11/24 &gt; 0.95</code>，排名 2/8（仅次于 BindCraft2 的 <code>0.9558</code>，高于 Promera-2 的 <code>0.9019</code>）。</span>
+            </p>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr class="col-row">
+                    <th class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
+                    <th><span class="l-en">Mean ipTM</span><span class="l-zh">平均 ipTM</span></th>
+                    <th><span class="l-en">Median</span><span class="l-zh">中位数</span></th>
+                    <th><span class="l-en">Max</span><span class="l-zh">最高值</span></th>
+                    <th>≥0.70</th>
+                    <th>≥0.85</th>
+                    <th>&gt;0.95</th>
+                    <th><span class="l-en">Mean ipSAE</span><span class="l-zh">平均 ipSAE</span></th>
+                    <th><span class="l-en">Rec. Top-4</span><span class="l-zh">推荐前四</span></th>
+                    <th><span class="l-en">Post-hoc Top-4</span><span class="l-zh">事后前四</span></th>
+                    <th>SPR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>BindCraft2</td>
+                    <td class="win-blue">0.9558</td><td class="win-blue">0.9578</td><td>0.9654</td>
+                    <td>24/24 (100.0%)</td><td class="win-blue">24/24</td><td class="win-blue">18/24</td><td>—</td><td class="win-blue">0.9566</td><td>0.9640</td><td>22/24</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td><strong><span class="l-en">NanoBuddy (Mid-run, Rd 27 · 546)</span><span class="l-zh">NanoBuddy（第 27 轮中期 · 546）</span></strong></td>
+                    <td>0.9291</td><td>0.9473</td><td>0.9653</td>
+                    <td class="win">24/24 (100.0%)</td><td>22/24</td><td>11/24</td><td>0.6337</td><td>0.9470</td><td>0.9597</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>Promera-2</td>
+                    <td>0.9019</td><td>0.9498</td><td class="win-blue">0.9704</td>
+                    <td>22/24 (91.7%)</td><td>22/24</td><td>12/24</td><td>—</td><td>0.9421</td><td class="win-blue">0.9681</td><td>5/24</td>
+                  </tr>
+                  <tr>
+                    <td>Germinal</td>
+                    <td>0.8384</td><td>0.8754</td><td>0.9456</td>
+                    <td>21/24 (87.5%)</td><td>14/24</td><td>0/24</td><td>—</td><td>0.8925</td><td>0.9417</td><td>1/24</td>
+                  </tr>
+                  <tr class="prev-row">
+                    <td><span class="l-en">NanoBuddy (Dec 21 mid-run, 216)</span><span class="l-zh">NanoBuddy（12 月 21 日中期 · 216）</span></td>
+                    <td>0.8194</td><td>0.9036</td><td>0.9539</td>
+                    <td>19/24 (79.2%)</td><td>15/24</td><td>1/24</td><td>0.4641</td><td>0.9459</td><td>0.9475</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>ESMFold2</td>
+                    <td>0.4008</td><td>0.3629</td><td>0.9145</td>
+                    <td>5/24 (20.8%)</td><td>2/24</td><td>0/24</td><td>—</td><td>0.2364</td><td>0.8338</td><td>3/24</td>
+                  </tr>
+                  <tr>
+                    <td>mBER</td>
+                    <td>0.3995</td><td>0.2587</td><td>0.9497</td>
+                    <td>4/24 (16.7%)</td><td>4/24</td><td>0/24</td><td>—</td><td>0.6583</td><td>0.9303</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>RFD4-Proteina</td>
+                    <td>0.3000</td><td>0.1665</td><td>0.9280</td>
+                    <td>3/24 (12.5%)</td><td>1/24</td><td>0/24</td><td>—</td><td>0.2363</td><td>0.7713</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>BoltzGen</td>
+                    <td>0.2298</td><td>0.1673</td><td>0.5485</td>
+                    <td>0/24 (0.0%)</td><td>0/24</td><td>0/24</td><td>—</td><td>0.3692</td><td>0.4995</td><td>0/24</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bb-sub-divider">
+              <div class="bb-sub-head">
+                <h4><span class="l-en">LAG3 · Clinical VHH Framework Diversity (7 Frameworks · Cap ≤ 6 / Framework)</span><span class="l-zh">LAG3 · 入选临床 VHH 框架分布（7 个框架 · 单框架上限 ≤ 6）</span></h4>
+                <span class="tok hi-green"><span class="l-en">24 Nominees across 7/15 Clinical Frameworks</span><span class="l-zh">24 条候选分布于 7/15 个临床框架</span></span>
+              </div>
+              <div class="table-wrap">
+                <table class="paper-table">
+                  <thead>
+                    <tr class="col-row">
+                      <th class="txt"><span class="l-en">Clinical VHH Framework</span><span class="l-zh">临床 VHH 框架</span></th>
+                      <th><span class="l-en">Count (≤ 6)</span><span class="l-zh">数量（≤ 6）</span></th>
+                      <th><span class="l-en">Mean ipTM</span><span class="l-zh">平均 ipTM</span></th>
+                      <th><span class="l-en">Min ipTM</span><span class="l-zh">最低值</span></th>
+                      <th><span class="l-en">Max ipTM</span><span class="l-zh">最高值</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Gontivimab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td>0.9534</td><td>0.9462</td><td>0.9603</td></tr>
+                    <tr><td>Erfonrilimab-VHH2</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td>0.9487</td><td>0.9364</td><td>0.9653</td></tr>
+                    <tr><td>Lofacimig</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:67%"></i></span><strong>4</strong></span></td><td>0.9331</td><td>0.9204</td><td>0.9484</td></tr>
+                    <tr><td>Isecarosmab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:50%"></i></span><strong>3</strong></span></td><td>0.8906</td><td>0.7664</td><td>0.9537</td></tr>
+                    <tr><td>Lunsekimig3</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:50%"></i></span><strong>3</strong></span></td><td>0.8727</td><td>0.7492</td><td>0.9432</td></tr>
+                    <tr><td>Podentamig1</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:17%"></i></span><strong>1</strong></span></td><td class="win">0.9562</td><td>0.9562</td><td>0.9562</td></tr>
+                    <tr><td>Caplacizumab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:17%"></i></span><strong>1</strong></span></td><td>0.9068</td><td>0.9068</td><td>0.9068</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Per-Target Tab 4: TrkA -->
+          <div id="bb-trka" class="tab-panel" role="tabpanel" hidden>
+            <h3>
+              <span class="l-en">TrkA · Complete Local Mol-1 Metrics &amp; Clinical Framework Breakdown (Round 28 Mid-Run · 516/1,000)</span>
+              <span class="l-zh">TrkA · 完整本地 Mol-1 指标与临床框架分布（第 28 轮中期 · 516/1,000）</span>
+            </h3>
+            <p class="table-sub">
+              <span class="l-en">At Round 28 (unfrozen), NanoBuddy is the only method reaching <code>24/24 (100.0%) ≥ 0.70</code> ipTM, balanced evenly at <code>6 × 4</code> across four clinical frameworks, ranking 2/8 behind Promera-2 (<code>0.8963</code>).</span>
+              <span class="l-zh">第 28 轮未冻结检查点下，NanoBuddy 是唯一达成 <code>24/24 (100.0%) ≥ 0.70</code> 的方法，四个临床框架均衡各占 6 条，排名 2/8（仅次于 Promera-2 的 <code>0.8963</code>）。</span>
+            </p>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr class="col-row">
+                    <th class="txt"><span class="l-en">Method</span><span class="l-zh">方法</span></th>
+                    <th><span class="l-en">Mean ipTM</span><span class="l-zh">平均 ipTM</span></th>
+                    <th><span class="l-en">Median</span><span class="l-zh">中位数</span></th>
+                    <th><span class="l-en">Max</span><span class="l-zh">最高值</span></th>
+                    <th>≥0.70</th>
+                    <th>≥0.85</th>
+                    <th>&gt;0.95</th>
+                    <th><span class="l-en">Mean ipSAE</span><span class="l-zh">平均 ipSAE</span></th>
+                    <th><span class="l-en">Rec. Top-4</span><span class="l-zh">推荐前四</span></th>
+                    <th><span class="l-en">Post-hoc Top-4</span><span class="l-zh">事后前四</span></th>
+                    <th>SPR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Promera-2</td>
+                    <td class="win-blue">0.8963</td><td>0.9236</td><td class="win-blue">0.9587</td>
+                    <td>22/24 (91.7%)</td><td class="win-blue">20/24</td><td>2/24</td><td>—</td><td>0.9269</td><td>0.9534</td><td>0/24</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td><strong><span class="l-en">NanoBuddy (Mid-run, Rd 28 · 516)</span><span class="l-zh">NanoBuddy（第 28 轮中期 · 516）</span></strong></td>
+                    <td>0.8809</td><td>0.9024</td><td>0.9395</td>
+                    <td class="win">24/24 (100.0%)</td><td>18/24</td><td>0/24</td><td>0.5695</td><td>0.8910</td><td>0.9357</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>mBER</td>
+                    <td>0.8280</td><td>0.8611</td><td>0.9396</td>
+                    <td>21/24 (87.5%)</td><td>13/24</td><td>0/24</td><td>—</td><td class="win-blue">0.9367</td><td>0.9367</td><td>0/24</td>
+                  </tr>
+                  <tr class="prev-row">
+                    <td><span class="l-en">NanoBuddy (Dec 21 mid-run, 240)</span><span class="l-zh">NanoBuddy（12 月 21 日中期 · 240）</span></td>
+                    <td>0.8148</td><td>0.8808</td><td>0.9429</td>
+                    <td>20/24 (83.3%)</td><td>18/24</td><td>0/24</td><td>0.4967</td><td>0.5503</td><td>0.9385</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>BindCraft2</td>
+                    <td>0.8012</td><td class="win-blue">0.9300</td><td>0.9583</td>
+                    <td>20/24 (83.3%)</td><td>19/24</td><td class="win-blue">6/24</td><td>—</td><td>0.8833</td><td class="win-blue">0.9556</td><td>1/24</td>
+                  </tr>
+                  <tr>
+                    <td>Germinal</td>
+                    <td>0.7744</td><td>0.8278</td><td>0.9364</td>
+                    <td>20/24 (83.3%)</td><td>10/24</td><td>0/24</td><td>—</td><td>0.8426</td><td>0.9314</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>ESMFold2</td>
+                    <td>0.6484</td><td>0.7994</td><td>0.9422</td>
+                    <td>13/24 (54.2%)</td><td>9/24</td><td>0/24</td><td>—</td><td>0.8499</td><td>0.9316</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>RFD4-Proteina</td>
+                    <td>0.4849</td><td>0.4331</td><td>0.8864</td>
+                    <td>8/24 (33.3%)</td><td>1/24</td><td>0/24</td><td>—</td><td>0.4137</td><td>0.8383</td><td>0/24</td>
+                  </tr>
+                  <tr>
+                    <td>BoltzGen</td>
+                    <td>0.3655</td><td>0.1984</td><td>0.8944</td>
+                    <td>6/24 (25.0%)</td><td>3/24</td><td>0/24</td><td>—</td><td>0.1904</td><td>0.8625</td><td>0/24</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bb-sub-divider">
+              <div class="bb-sub-head">
+                <h4><span class="l-en">TrkA · Clinical VHH Framework Diversity (4 Frameworks · Cap ≤ 6 / Framework)</span><span class="l-zh">TrkA · 入选临床 VHH 框架分布（4 个框架 · 单框架上限 ≤ 6）</span></h4>
+                <span class="tok hi-green"><span class="l-en">24 Nominees evenly balanced across 4/15 Clinical Frameworks</span><span class="l-zh">24 条候选均衡分布于 4/15 个临床框架</span></span>
+              </div>
+              <div class="table-wrap">
+                <table class="paper-table">
+                  <thead>
+                    <tr class="col-row">
+                      <th class="txt"><span class="l-en">Clinical VHH Framework</span><span class="l-zh">临床 VHH 框架</span></th>
+                      <th><span class="l-en">Count (≤ 6)</span><span class="l-zh">数量（≤ 6）</span></th>
+                      <th><span class="l-en">Mean ipTM</span><span class="l-zh">平均 ipTM</span></th>
+                      <th><span class="l-en">Min ipTM</span><span class="l-zh">最低值</span></th>
+                      <th><span class="l-en">Max ipTM</span><span class="l-zh">最高值</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Isecarosmab</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td class="win">0.9321</td><td>0.9175</td><td>0.9395</td></tr>
+                    <tr><td>Podentamig1</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td>0.8846</td><td>0.7523</td><td>0.9318</td></tr>
+                    <tr><td>Brivekimig1</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td>0.8780</td><td>0.8320</td><td>0.9131</td></tr>
+                    <tr><td>Lunsekimig3</td><td class="bb-fw-bar-cell"><span class="bb-fw-bar-wrap"><span class="bb-fw-bar"><i style="width:100%"></i></span><strong>6</strong></span></td><td>0.8287</td><td>0.7054</td><td>0.9340</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Remaining 13 BenchBench-VHH Targets Baseline Matrix -->
+        <details class="supp-collapse">
+          <summary>
+            <span class="supp-sum-left">
+              <span class="ic-box sm c-slate"><svg class="ic-sm" aria-hidden="true"><use href="#ic-layers"/></svg></span>
+              <span>
+                <span class="l-en">Expand Remaining 13 BenchBench-VHH Targets — Official Baseline Matrix (2,853 Public Sequences Across 17 Targets)</span>
+                <span class="l-zh">展开其余 13 个 BenchBench-VHH 靶点官方基线矩阵（17 靶点共 2,853 条公开设计）</span>
+              </span>
+            </span>
+            <span class="supp-chev" aria-hidden="true"><svg class="ic-sm"><use href="#ic-chevron"/></svg></span>
+          </summary>
+          <div class="supp-collapse-body">
+            <p class="table-sub">
+              <span class="l-en">The public BenchBench-VHH sequence release spans <strong>17 targets × 7 methods = 2,853 designs</strong> (BindCraft2 on <code>DLL4</code> has <strong>21</strong> sequences; all other target-method groups have <strong>24</strong>). NanoBuddy has no matched-protocol runs yet on these 13 targets (marked <em>Not yet run</em>) and they are excluded from the 4-target mean above.</span>
+              <span class="l-zh">BenchBench-VHH 公开序列集包含 <strong>17 个靶点、7 种方法，共 2,853 条设计</strong>（其中 <code>DLL4</code> 的 BindCraft2 组为 <strong>21</strong> 条，其余各组均为 <strong>24</strong> 条）。NanoBuddy 尚无以下 13 个靶点的同口径结果（标为<em>尚未评测</em>），不计入上方四靶点平均。</span>
+            </p>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr class="col-row">
+                    <th class="txt"><span class="l-en">Method (Targets 1–7)</span><span class="l-zh">方法（靶点 1–7）</span></th>
+                    <th>CD33</th><th>CSF1R</th><th>CSF2</th><th>DLL4*</th><th>FGF1</th><th>IFNA2</th><th>IGF1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>BindCraft2</td><td>0.4892</td><td class="win-blue">0.8852</td><td>0.6442</td><td>0.7190</td><td>0.8221</td><td>0.8045</td><td>0.7883</td></tr>
+                  <tr><td>BoltzGen</td><td>0.3712</td><td>0.3061</td><td>0.3928</td><td>0.2065</td><td>0.3794</td><td>0.5326</td><td>0.5247</td></tr>
+                  <tr><td>ESMFold2</td><td>0.8737</td><td>0.7021</td><td>0.8814</td><td>0.3052</td><td class="win-blue">0.8990</td><td>0.9013</td><td class="win-blue">0.9392</td></tr>
+                  <tr><td>Germinal</td><td>0.4504</td><td>0.5358</td><td>0.5231</td><td>0.2435</td><td>0.5110</td><td>0.8086</td><td>0.7211</td></tr>
+                  <tr><td>mBER</td><td>0.5525</td><td>0.7641</td><td>0.5965</td><td>0.2722</td><td>0.2180</td><td>0.7843</td><td>0.9284</td></tr>
+                  <tr><td>Promera-2</td><td class="win-blue">0.8855</td><td>0.7530</td><td class="win-blue">0.9123</td><td class="win-blue">0.8204</td><td>0.8124</td><td class="win-blue">0.9174</td><td>0.9091</td></tr>
+                  <tr><td>RFD4-Proteina</td><td>0.2688</td><td>0.2970</td><td>0.3694</td><td>0.2359</td><td>0.3049</td><td>0.4614</td><td>0.7643</td></tr>
+                  <tr class="mean-row">
+                    <td><span class="l-en">7-Baseline Mean</span><span class="l-zh">七种基线均值</span></td>
+                    <td>0.5559</td><td>0.6062</td><td>0.6171</td><td>0.4004</td><td>0.5639</td><td>0.7443</td><td>0.7964</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td><strong>NanoBuddy</strong></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap" style="margin-top:16px;">
+              <table class="paper-table">
+                <thead>
+                  <tr class="col-row">
+                    <th class="txt"><span class="l-en">Method (Targets 8–13)</span><span class="l-zh">方法（靶点 8–13）</span></th>
+                    <th>IL13</th><th>IL18</th><th>IL1B</th><th>IL20</th><th>MSLN</th><th>TGFA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>BindCraft2</td><td>0.8402</td><td>0.8395</td><td>0.8535</td><td>0.8823</td><td>0.7446</td><td>0.7282</td></tr>
+                  <tr><td>BoltzGen</td><td>0.3829</td><td>0.3980</td><td>0.5518</td><td>0.7086</td><td>0.3040</td><td>0.3379</td></tr>
+                  <tr><td>ESMFold2</td><td>0.7960</td><td>0.8077</td><td class="win-blue">0.8988</td><td class="win-blue">0.9165</td><td>0.7861</td><td class="win-blue">0.7868</td></tr>
+                  <tr><td>Germinal</td><td>0.6516</td><td>0.7182</td><td>0.6455</td><td>0.8234</td><td>0.7980</td><td>0.5165</td></tr>
+                  <tr><td>mBER</td><td>0.4497</td><td>0.4881</td><td>0.2141</td><td>0.4326</td><td>0.4052</td><td>0.6588</td></tr>
+                  <tr><td>Promera-2</td><td class="win-blue">0.8726</td><td class="win-blue">0.9067</td><td>0.8367</td><td>0.7264</td><td class="win-blue">0.9120</td><td>0.7406</td></tr>
+                  <tr><td>RFD4-Proteina</td><td>0.3477</td><td>0.4049</td><td>0.2918</td><td>0.4169</td><td>0.7173</td><td>0.4386</td></tr>
+                  <tr class="mean-row">
+                    <td><span class="l-en">7-Baseline Mean</span><span class="l-zh">七种基线均值</span></td>
+                    <td>0.6201</td><td>0.6519</td><td>0.6132</td><td>0.7010</td><td>0.6667</td><td>0.6010</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td><strong>NanoBuddy</strong></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                    <td class="not-run"><span class="l-en">Not yet run</span><span class="l-zh">尚未评测</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="hl-bar">
+              <svg class="ic-sm t-slate" aria-hidden="true"><use href="#ic-sliders"/></svg>
+              <strong>*DLL4:</strong>
+              <span class="l-en">BindCraft2 contains 21 sequences in the public BenchBench-VHH release; all other method-target groups contain 24 sequences (2,853 public baseline designs across 17 targets).</span>
+              <span class="l-zh">BenchBench-VHH 公开序列集中 BindCraft2 组包含 21 条序列，其余各组均为 24 条（17 个靶点共 2,853 条公开基线设计）。</span>
+            </div>
+          </div>
+        </details>
+
+        <!-- Tsinghua PDC 2026 NK2R Agonist Highlight + Strict Scientific Disclosures -->
+        <div class="analysis-block" aria-label="Tsinghua PDC 2026 NK2R highlight and scientific disclosures">
+          <div class="analysis-grid-2">
+            <article class="analysis-card tone-green">
+              <div class="ac-head">
+                <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg></span>
+                <div>
+                  <span class="ac-meta t-green"><span class="l-en">Prospective Challenge · Tsinghua PDC 2026</span><span class="l-zh">前瞻性竞赛进展 · 清华 PDC 2026</span></span>
+                  <h4>
+                    <span class="l-en">NK2R Agonist Nanobody Design — Wet-Lab Screening Selection</span>
+                    <span class="l-zh">NK2R 激动剂纳米抗体设计 — 湿实验筛选入选</span>
+                  </h4>
+                </div>
+              </div>
+              <div class="pdc-callout-stat">
+                <strong><span class="l-en">100% Selected</span><span class="l-zh">全部入选</span></strong>
+                <span>
+                  <span class="l-en">All team-submitted NanoBuddy candidates advanced past the top ~20% wet-lab screening cutoff</span>
+                  <span class="l-zh">团队提交的 NanoBuddy 候选在约前 20% 的湿实验验证名额中全部入选</span>
+                </span>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">Challenge objective:</span><span class="l-zh">赛题任务：</span></strong>
+                  <span class="l-en">In the Tsinghua PDC 2026 NK2R track, teams were tasked with designing functional nanobodies capable of not only binding but <strong>activating the NK2R receptor</strong>.</span>
+                  <span class="l-zh">在清华 PDC 2026 的 NK2R 赛题中，团队需要设计不仅能够结合、更能<strong>激活 NK2R 受体</strong>的功能性纳米抗体。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Preliminary evidence &amp; boundary:</span><span class="l-zh">初步证据与实验边界：</span></strong>
+                  <span class="l-en">Advancing every submitted NanoBuddy candidate into the ~top 20% wet-lab pool provides encouraging preliminary evidence of design and prioritization utility; <strong>actual binding and NK2R receptor activation await wet-lab confirmation</strong>.</span>
+                  <span class="l-zh">全部提交候选通过约前 20% 筛选线为 NanoBuddy 的设计与优先级筛选能力提供了初步证据；<strong>候选能否实际结合并激活 NK2R，仍需通过湿实验确认</strong>。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-green"><span class="l-en">Top ~20% Cutoff</span><span class="l-zh">约前 20% 入选线</span></span>
+                <span class="tok hi-slate">NK2R Agonist</span>
+                <span class="tok hi-amber"><span class="l-en">Wet-Lab Confirmation Pending</span><span class="l-zh">待湿实验确认</span></span>
+              </div>
+            </article>
+
+            <article class="analysis-card tone-amber">
+              <div class="ac-head">
+                <span class="ic-box c-amber"><svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg></span>
+                <div>
+                  <span class="ac-meta t-amber"><span class="l-en">Scientific Honesty &amp; Scope Disclosures</span><span class="l-zh">严谨口径与实验边界声明</span></span>
+                  <h4>
+                    <span class="l-en">BenchBench-VHH Local Evaluation Disclosures</span>
+                    <span class="l-zh">BenchBench-VHH 评测披露事项</span>
+                  </h4>
+                </div>
+              </div>
+              <ul class="ac-points">
+                <li>
+                  <strong><span class="l-en">Heterogeneous pool stages:</span><span class="l-zh">候选池与进度异质：</span></strong>
+                  <span class="l-en">PD-L1 (frozen 1,000) and IL7RA (mid-run 924) rerank existing candidate pools, whereas LAG3 (Round 27, 546/1,000) and TrkA (Round 28, 516/1,000) are unfrozen mid-run checkpoints. The 4-target mean (<code>0.9116</code>) aggregates exploratory progress across stages, and pool reranking alone cannot isolate full end-to-end gain.</span>
+                  <span class="l-zh">PD-L1（冻结 1,000）与 IL7RA（中期 924）基于已有候选池重排，LAG3（第 27 轮 546/1,000）与 TrkA（第 28 轮 516/1,000）为未冻结中期名单；四靶点均值汇总了不同进度的探索性结果，重排实验无法单独衡量整套流程的端到端增益。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Remaining 13 targets unmeasured:</span><span class="l-zh">其余 13 靶点尚未评测：</span></strong>
+                  <span class="l-en">Only 4 of 17 BenchBench-VHH targets have local NanoBuddy evaluations to date; the remaining 13 targets are explicitly listed above as <em>Not yet run</em> and excluded from the 4-target mean.</span>
+                  <span class="l-zh">当前仅完成 BenchBench-VHH 17 个靶点中的 4 个，其余 13 个靶点已在上方完整列出基线并标为<em>尚未评测</em>，不计入四靶点平均。</span>
+                </li>
+                <li>
+                  <strong><span class="l-en">Uncalibrated structural proxies &amp; pending SPR:</span><span class="l-zh">未经校准的结构指标与待测 SPR：</span></strong>
+                  <span class="l-en">Mol-1 ipTM and ipSAE are uncalibrated structural confidence proxies evaluated on a held-out predictor unseen during search. <strong>None of the four BenchBench-VHH NanoBuddy candidate sets have SPR wet-lab binding measurements yet</strong> (baseline SPR counts come from the benchmark report).</span>
+                  <span class="l-zh">Mol-1 ipTM 与 ipSAE 均为未经实验校准的结构置信度指标（由未参与设计迭代的独立模型计算）。<strong>四个靶点的 NanoBuddy 候选均尚未进行 SPR 湿实验结合测定</strong>（表中基线 SPR 命中数取自基线报告）。</span>
+                </li>
+              </ul>
+              <div class="ac-foot">
+                <span class="tok hi-amber"><span class="l-en">Uncalibrated Mol-1 Proxy</span><span class="l-zh">未校准 Mol-1 结构代理</span></span>
+                <span class="tok"><span class="l-en">0/4 BenchBench SPR Yet</span><span class="l-zh">四靶点 SPR 待测</span></span>
+                <span class="tok hi-slate"><span class="l-en">13/17 Not Yet Run</span><span class="l-zh">13/17 靶点未测</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: FEATURED GFP HERO CASE WALKTHROUGH ==================== -->
       <section id="hero-case" class="section" aria-labelledby="hero-case-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 02 · Featured Hero Case Walkthrough</span>
+            <span class="section-kicker">Section 03 · Featured Hero Case Walkthrough</span>
             <h2 id="hero-case-title">
               <span class="l-en">GFP Hero Case: Branching VHH Lineage Search &amp; 3D Complex Rescue</span>
               <span class="l-zh">GFP 典型案例实录：分支谱系搜索与 3D 复合物救援</span>
@@ -1584,11 +2616,11 @@
         </figure>
       </section>
 
-      <!-- ==================== SECTION 3: GFP DEEP EXPLORATION & ORTHOGONAL ABLATION ==================== -->
+      <!-- ==================== SECTION 4: GFP DEEP EXPLORATION & ORTHOGONAL ABLATION ==================== -->
       <section id="gfp-exploration" class="section" aria-labelledby="gfp-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 03 · GFP Deep Exploration &amp; Orthogonal Ablation</span>
+            <span class="section-kicker">Section 04 · GFP Deep Exploration &amp; Orthogonal Ablation</span>
             <h2 id="gfp-title">
               <span class="l-en">GFP Deep Exploration &amp; Three-Pillar Orthogonal Ablation (40 Refinements)</span>
               <span class="l-zh">GFP 深度探索与三支柱正交消融（40 次精修）</span>
@@ -2333,11 +3365,11 @@
         </div>
       </section>
 
-      <!-- ==================== SECTION 4: SUPPLEMENTARY MULTI-TARGET & EXTERNAL CONTROLS ==================== -->
+      <!-- ==================== SECTION 5: SUPPLEMENTARY MULTI-TARGET & EXTERNAL CONTROLS ==================== -->
       <section id="rfd4-benchmark" class="section" aria-labelledby="rfd4-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 04 · Supplementary Multi-Target &amp; External Controls</span>
+            <span class="section-kicker">Section 05 · Supplementary Multi-Target &amp; External Controls</span>
             <h2 id="rfd4-title">
               <span class="l-en">Multi-Target Generalization &amp; External Controls (Compact Summary)</span>
               <span class="l-zh">多靶点泛化与外部对照（精简概览）</span>
@@ -2853,19 +3885,19 @@
         </details>
       </section>
 
-      <!-- ==================== SECTION 5: THREE-TIER METHOD SUMMARY & SCOPE ==================== -->
+      <!-- ==================== SECTION 6: THREE-TIER METHOD SUMMARY & SCOPE ==================== -->
       <section id="method-scope" class="section" aria-labelledby="scope-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 05 · Method Summary &amp; Evaluation Scope</span>
+            <span class="section-kicker">Section 06 · Method Summary &amp; Evaluation Scope</span>
             <h2 id="scope-title">
               <span class="l-en">Three-Tier Adaptation &amp; Computational Evaluation Scope</span>
               <span class="l-zh">三尺度自适应总结与计算评估范围</span>
             </h2>
           </div>
           <p>
-            <span class="l-en">Three decoupled adaptation scales and transparent in silico evaluation boundaries.</span>
-            <span class="l-zh">三尺度自适应解耦总结与透明计算评估边界。</span>
+            <span class="l-en">Three decoupled adaptation scales, diversity-constrained multi-model nomination, and transparent in silico evaluation boundaries.</span>
+            <span class="l-zh">三尺度自适应解耦、兼顾框架多样性的多模型共识筛选，以及透明的计算评估边界。</span>
           </p>
         </div>
 
@@ -2889,7 +3921,7 @@
               </li>
               <li>
                 <svg class="ic-sm t-green" aria-hidden="true"><use href="#ic-check"/></svg>
-                <span><span class="l-en">Immutable DAG retaining parent rollbacks → rule-frozen Top-K</span><span class="l-zh">不可变 DAG 留存父代回退分支 → 规则冻结筛选导出</span></span>
+                <span><span class="l-en">Multi-model consensus selection (<code>24</code> nominees/target, <code>≤ 6</code> per clinical VHH framework) with agent pre-freeze review</span><span class="l-zh">综合多结构模型共识筛选（每靶点 <code>24</code> 条、同一临床框架 <code>≤ 6</code> 条），并在名单冻结前提示智能体复核关键候选</span></span>
               </li>
             </ul>
             <div class="pillar-meta">
@@ -2964,31 +3996,31 @@
             <span class="ic-box c-green"><svg class="ic" aria-hidden="true"><use href="#ic-cube"/></svg></span>
             <div>
               <strong><span class="l-en">Structure Predictors</span><span class="l-zh">多模型结构验证</span></strong>
-              <small>ESMFold2 · AlphaFold 3 · OpenDDE · Boltz-2</small>
+              <small>Mol-1 · ESMFold2 · AlphaFold 3 · OpenDDE · Boltz-2</small>
             </div>
           </div>
           <div class="scope-tile">
             <span class="ic-box c-slate"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg></span>
             <div>
               <strong><span class="l-en">Matched Budgets &amp; Separate Suites</span><span class="l-zh">等预算 · 分批独立汇报</span></strong>
-              <small><span class="l-en">Frozen rules · distinct batch denominators</span><span class="l-zh">统一冻结协议 · 严格分批不混池</span></small>
+              <small><span class="l-en">Frozen rules · 1,000-attempt BenchBench &amp; 40/60/80 GFP suites</span><span class="l-zh">统一冻结协议 · 严格区分各评测批次与候选池进度</span></small>
             </div>
           </div>
           <div class="scope-tile">
             <span class="ic-box c-amber"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg></span>
             <div>
-              <strong><span class="l-en">Wet-Lab Assays Pending</span><span class="l-zh">湿实验持续推进</span></strong>
-              <small><span class="l-en">Prospective BLI / SPR &amp; broader baselines</span><span class="l-zh">前瞻性 BLI / SPR 与多系统评测推进中</span></small>
+              <strong><span class="l-en">Wet-Lab Validation Pending</span><span class="l-zh">湿实验持续推进</span></strong>
+              <small><span class="l-en">PDC 2026 NK2R candidates selected; BenchBench SPR &amp; NK2R assays pending</span><span class="l-zh">PDC 2026 NK2R 候选已入选；BenchBench SPR 与 NK2R 激活待实测</span></small>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SECTION 6: FURTHER DIRECTION & RECURSIVE SELF-IMPROVEMENT ==================== -->
+      <!-- ==================== SECTION 7: FURTHER DIRECTION & RECURSIVE SELF-IMPROVEMENT ==================== -->
       <section id="next-plan" class="section" aria-labelledby="next-plan-title">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">Section 06 · Further Direction &amp; Recursive Self-Improvement</span>
+            <span class="section-kicker">Section 07 · Further Direction &amp; Recursive Self-Improvement</span>
             <h2 id="next-plan-title">
               <span class="l-en">Further Direction: Sim-to-Real Data Generation &amp; Trajectory-Distilled RSI</span>
               <span class="l-zh">后续方向：数据生成仿真、Sim-to-Real 与递归自进化（RSI）</span>
@@ -3143,8 +4175,8 @@
       <div class="shell">
         <div>
           <b>NanoBuddy</b> ·
-          <span class="l-en">Dual-Task Nanobody Design Showcase (<time datetime="2026-12-16">2026-12-16</time>)</span>
-          <span class="l-zh">双任务纳米抗体设计项目展示页（<time datetime="2026-12-16">2026-12-16</time>）</span>
+          <span class="l-en">Dual-Task Nanobody Design Showcase (<time datetime="2026-12-22">Dec 22, 2026</time>)</span>
+          <span class="l-zh">双任务纳米抗体设计项目展示页（<time datetime="2026-12-22">2026 年 12 月 22 日</time>）</span>
         </div>
         <div class="footer-links">
           <button type="button" class="footer-lang-link" id="footer-lang-toggle">
@@ -3177,12 +4209,12 @@
         const META = {
           en: {
             title: 'NanoBuddy · Feedback-Driven and Auditable Dual-Task Nanobody Design',
-            desc: 'NanoBuddy: Feedback-Driven and Auditable Agentic Search for Dual-Task Nanobody Design. Explore the three-scale self-evolving architecture, matched-budget RFD4 benchmarks, multi-predictor held-out verification, and GFP iterative refinement trajectories.',
+            desc: 'NanoBuddy: Feedback-Driven and Auditable Agentic Search for Dual-Task Nanobody Design. Features 0.9116 4-target mean Mol-1 ipTM on BenchBench-VHH, 100% wet-lab selection of team-submitted NK2R candidates in Tsinghua PDC 2026, three-scale self-evolving architecture, and GFP 3-pillar scaling.',
             htmlLang: 'en',
           },
           zh: {
             title: 'NanoBuddy · 反馈驱动且可审计的双任务纳米抗体设计',
-            desc: 'NanoBuddy：反馈驱动且可审计的双任务纳米抗体（VHH）智能体设计框架。查看三尺度自进化主架构、双任务 RFD4 对比实验、留出复评以及 GFP 深度精修演进结果。',
+            desc: 'NanoBuddy：反馈驱动且可审计的双任务纳米抗体（VHH）智能体设计框架。包含 BenchBench-VHH 四靶点 0.9116 平均 Mol-1 ipTM、清华 PDC 2026 NK2R 赛题候选全部入选湿实验筛选、三尺度自进化架构与 GFP 深度精修演进结果。',
             htmlLang: 'zh-CN',
           },
         };
